@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Book a Tutor Online — Free Demo Class | CBSE, JEE, NEET | IQ Pathshala</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<meta name="theme-color" content="#c9a84c"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#0a1628;--deep:#0d1f3c;--sf:#111a2e;--sf2:#162038;--sf3:#1a2640;
+  --br:rgba(255,255,255,0.07);--br2:rgba(201,168,76,0.28);
+  --gold:#c9a84c;--goldl:#e8c96a;--goldd:rgba(201,168,76,0.10);
+  --green:#4ecb71;--greend:rgba(78,203,113,0.12);
+  --blue:#4a9eff;--blued:rgba(74,158,255,0.12);
+  --red:#e05c5c;
+  --cream:#f5f0e8;--white:#ffffff;--muted:#8a9bb5;--dim:#2a3f5a;
+  --r:14px;--rs:10px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--cream);min-height:100vh;overflow-x:hidden;}
+button,input,select,textarea{font-family:'DM Sans',sans-serif;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-thumb{background:var(--dim);border-radius:2px;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 5%;background:rgba(10,22,40,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--br);}
+.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;}
+.logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--goldl));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.9rem;color:var(--navy);}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:#fff;}
+.logo-text span{color:var(--gold);}
+.nav-back{text-decoration:none;color:var(--muted);font-size:.85rem;font-weight:500;display:flex;align-items:center;gap:.4rem;border:1px solid var(--br);padding:.45rem .9rem;border-radius:50px;transition:all .2s;}
+.nav-back:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ── HERO ── */
+.hero{margin-top:72px;padding:3rem 5% 2.5rem;background:linear-gradient(135deg,var(--sf2) 0%,var(--navy) 60%,rgba(201,168,76,.07) 100%);border-bottom:1px solid var(--br);position:relative;overflow:hidden;}
+.hero::before{content:'📅';position:absolute;right:4%;top:50%;transform:translateY(-50%);font-size:12rem;opacity:.04;pointer-events:none;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--goldd);border:1px solid var(--br2);padding:.35rem .9rem;border-radius:50px;font-size:.75rem;font-weight:600;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem;}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,2.8rem);font-weight:900;color:#fff;line-height:1.15;margin-bottom:.7rem;}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero p{color:var(--muted);font-size:.95rem;line-height:1.7;max-width:520px;margin-bottom:1.5rem;}
+.hero-stats{display:flex;gap:2rem;flex-wrap:wrap;}
+.hs-stat-num{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--gold);}
+.hs-stat-lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+
+/* ── MODE SWITCHER ── */
+.mode-switcher{background:var(--sf);border-bottom:1px solid var(--br);padding:1.5rem 5%;position:sticky;top:72px;z-index:50;}
+.mode-switcher-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.mode-tabs{display:flex;gap:.5rem;background:var(--sf2);border-radius:50px;padding:4px;border:1px solid var(--br);}
+.mode-tab{padding:.6rem 1.6rem;border-radius:50px;font-size:.88rem;font-weight:700;border:none;background:transparent;color:var(--muted);cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:.5rem;}
+.mode-tab.active.online{background:var(--blued);color:var(--blue);}
+.mode-tab.active.offline{background:var(--greend);color:var(--green);}
+.mode-tab.active.both{background:var(--goldd);color:var(--gold);}
+.mode-tag{font-size:.7rem;font-weight:700;padding:.15rem .55rem;border-radius:50px;}
+.online-tag{background:rgba(74,158,255,.15);color:var(--blue);}
+.offline-tag{background:rgba(78,203,113,.15);color:var(--green);}
+.mode-desc{font-size:.8rem;color:var(--muted);}
+
+/* ── MAIN LAYOUT ── */
+.main{max-width:1100px;margin:2rem auto 5rem;padding:0 5%;display:grid;grid-template-columns:1fr 340px;gap:2rem;align-items:start;}
+@media(max-width:900px){.main{grid-template-columns:1fr;}}
+
+/* ── CLASS PRICING TABLE ── */
+.pricing-section{margin-bottom:2rem;}
+.section-head{margin-bottom:1.2rem;}
+.section-head h2{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:#fff;margin-bottom:.3rem;}
+.section-head p{font-size:.83rem;color:var(--muted);}
+
+/* Category tabs */
+.cat-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem;}
+.cat-tab{padding:.4rem 1rem;border-radius:50px;font-size:.78rem;font-weight:600;border:1px solid var(--br);background:transparent;color:var(--muted);cursor:pointer;transition:all .18s;}
+.cat-tab.active{background:var(--goldd);border-color:var(--br2);color:var(--gold);}
+
+/* Pricing card grid */
+.price-grid{display:grid;grid-template-columns:1fr;gap:.7rem;}
+.price-row{background:var(--sf);border:1px solid var(--br);border-radius:var(--r);overflow:hidden;transition:border-color .2s,box-shadow .2s;}
+.price-row:hover{border-color:rgba(201,168,76,.2);box-shadow:0 8px 24px rgba(0,0,0,.2);}
+.price-row.popular{border-color:rgba(201,168,76,.3);}
+.price-row-header{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;cursor:pointer;user-select:none;}
+.pr-class-badge{font-size:.7rem;font-weight:700;padding:.25rem .8rem;border-radius:50px;white-space:nowrap;}
+.badge-primary{background:var(--blued);border:1px solid rgba(74,158,255,.25);color:var(--blue);}
+.badge-board{background:var(--goldd);border:1px solid var(--br2);color:var(--gold);}
+.badge-advanced{background:rgba(251,146,60,.12);border:1px solid rgba(251,146,60,.25);color:#fb923c;}
+.badge-competitive{background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.25);color:#a78bfa;}
+.badge-intl{background:var(--greend);border:1px solid rgba(78,203,113,.25);color:var(--green);}
+.pr-info{flex:1;}
+.pr-class{font-size:.95rem;font-weight:700;color:#fff;}
+.pr-subjects{font-size:.75rem;color:var(--muted);margin-top:2px;}
+.pr-prices{display:flex;gap:1.2rem;align-items:center;}
+.pr-price-item{text-align:center;}
+.pr-price-val{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;}
+.online-price{color:var(--blue);}
+.offline-price{color:var(--green);}
+.pr-price-lbl{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:1px;}
+.pr-arrow{color:var(--dim);font-size:.9rem;transition:transform .2s;flex-shrink:0;}
+.price-row.open .pr-arrow{transform:rotate(180deg);}
+/* Detail panel */
+.pr-detail{display:none;border-top:1px solid var(--br);padding:1.2rem;}
+.price-row.open .pr-detail{display:block;}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+@media(max-width:500px){.detail-grid{grid-template-columns:1fr;}}
+.detail-card{border-radius:var(--rs);padding:1rem;border:1.5px solid;}
+.detail-card.online-card{background:var(--blued);border-color:rgba(74,158,255,.3);}
+.detail-card.offline-card{background:var(--greend);border-color:rgba(78,203,113,.3);}
+.dc-mode{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem;}
+.online-card .dc-mode{color:var(--blue);}
+.offline-card .dc-mode{color:var(--green);}
+.dc-price{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;margin-bottom:.2rem;}
+.online-card .dc-price{color:var(--blue);}
+.offline-card .dc-price{color:var(--green);}
+.dc-per{font-size:.72rem;color:var(--muted);}
+.dc-features{list-style:none;margin-top:.7rem;}
+.dc-features li{font-size:.78rem;color:var(--muted);padding:3px 0;display:flex;align-items:center;gap:.5rem;}
+.dc-features li::before{content:'✓';color:var(--gold);font-weight:700;flex-shrink:0;}
+.dc-book-btn{display:block;text-align:center;padding:.65rem;border-radius:var(--rs);font-size:.82rem;font-weight:700;text-decoration:none;margin-top:.9rem;transition:all .18s;}
+.online-card .dc-book-btn{background:var(--blue);color:#fff;}
+.offline-card .dc-book-btn{background:var(--green);color:#fff;}
+.dc-book-btn:hover{opacity:.88;transform:translateY(-1px);}
+/* Included subjects */
+.inc-subjects{display:flex;flex-wrap:wrap;gap:.4rem;}
+.inc-sub{font-size:.72rem;font-weight:600;padding:.2rem .6rem;border-radius:50px;background:rgba(255,255,255,.05);border:1px solid var(--br);color:var(--muted);}
+.inc-label{font-size:.75rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.5rem;}
+
+/* ── SIDEBAR ── */
+.sidebar{position:sticky;top:145px;}
+.booking-form-card{background:var(--sf);border:1px solid var(--br);border-radius:var(--r);overflow:hidden;}
+.bfc-header{background:linear-gradient(135deg,var(--sf2),var(--sf3));padding:1.2rem 1.4rem;border-bottom:1px solid var(--br);}
+.bfc-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:.2rem;}
+.bfc-sub{font-size:.75rem;color:var(--muted);}
+.bfc-body{padding:1.2rem;}
+.field{margin-bottom:.9rem;}
+.field label{display:block;font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-bottom:.4rem;}
+.field label .req{color:var(--gold);}
+.field input,.field select,.field textarea{width:100%;background:var(--sf2);border:1px solid var(--br);color:var(--cream);border-radius:var(--rs);padding:.7rem .9rem;font-size:.88rem;outline:none;transition:border-color .2s;-webkit-appearance:none;appearance:none;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.08);}
+.field input::placeholder,.field textarea::placeholder{color:var(--dim);}
+.field select option{background:var(--sf2);}
+.mode-toggle-field{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.9rem;}
+.mode-radio{position:relative;}
+.mode-radio input{display:none;}
+.mode-radio label{display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.7rem .5rem;border-radius:var(--rs);border:1px solid var(--br);background:var(--sf2);cursor:pointer;text-align:center;transition:all .2s;font-size:.78rem;font-weight:600;color:var(--muted);}
+.mode-radio input:checked + label.online-lbl{background:var(--blued);border-color:rgba(74,158,255,.4);color:var(--blue);}
+.mode-radio input:checked + label.offline-lbl{background:var(--greend);border-color:rgba(78,203,113,.4);color:var(--green);}
+.mode-radio label .mode-icon{font-size:1.2rem;}
+.submit-btn{width:100%;background:linear-gradient(135deg,var(--gold),var(--goldl));color:var(--navy);border:none;padding:.9rem;border-radius:var(--rs);font-size:.95rem;font-weight:800;cursor:pointer;transition:transform .2s,box-shadow .2s;display:flex;align-items:center;justify-content:center;gap:.5rem;box-shadow:0 4px 20px rgba(201,168,76,.3);}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,168,76,.45);}
+.submit-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.form-success-msg{display:none;background:var(--greend);border:1px solid rgba(78,203,113,.3);border-radius:var(--rs);padding:.9rem 1rem;font-size:.85rem;color:var(--green);text-align:center;margin-top:.7rem;font-weight:600;}
+.guarantee-strip{display:flex;flex-direction:column;gap:.4rem;padding:1rem 1.4rem;border-top:1px solid var(--br);background:rgba(255,255,255,.02);}
+.gs-item{display:flex;align-items:center;gap:.6rem;font-size:.75rem;color:var(--muted);}
+.gs-item span:first-child{font-size:.9rem;flex-shrink:0;}
+
+/* ── COMPARISON TABLE ── */
+.compare-section{margin-bottom:2rem;}
+.compare-table{width:100%;border-collapse:collapse;background:var(--sf);border-radius:var(--r);overflow:hidden;border:1px solid var(--br);}
+.compare-table th{padding:.9rem 1rem;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;}
+.compare-table th:first-child{text-align:left;color:var(--muted);background:var(--sf2);}
+.compare-table th.online-col{background:var(--blued);color:var(--blue);text-align:center;}
+.compare-table th.offline-col{background:var(--greend);color:var(--green);text-align:center;}
+.compare-table td{padding:.75rem 1rem;border-top:1px solid var(--br);font-size:.83rem;}
+.compare-table td:first-child{color:var(--muted);}
+.compare-table td:not(:first-child){text-align:center;font-weight:600;color:var(--cream);}
+.compare-table td .yes{color:var(--green);}
+.compare-table td .no{color:var(--dim);}
+
+/* ── FAQ ── */
+.faq-item{background:var(--sf);border:1px solid var(--br);border-radius:var(--rs);overflow:hidden;margin-bottom:.6rem;}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;cursor:pointer;font-size:.88rem;font-weight:600;color:#fff;user-select:none;}
+.faq-q .faq-arrow{color:var(--muted);transition:transform .2s;flex-shrink:0;}
+.faq-item.open .faq-arrow{transform:rotate(180deg);}
+.faq-a{display:none;padding:0 1.2rem 1rem;font-size:.83rem;color:var(--muted);line-height:1.7;}
+.faq-item.open .faq-a{display:block;}
+
+/* ── TOAST ── */
+#toastBox{position:fixed;bottom:24px;right:24px;z-index:999;display:flex;flex-direction:column;gap:8px;}
+.toast{background:var(--sf2);border:1px solid var(--br);color:var(--cream);padding:10px 14px;border-radius:var(--rs);font-size:.82rem;display:flex;align-items:center;gap:.5rem;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:slideUp .3s ease;}
+.toast.ok{border-color:rgba(78,203,113,.4);}
+.toast.err{border-color:rgba(224,92,92,.4);}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+/* Spinner */
+.spinner{width:16px;height:16px;border:2px solid rgba(10,22,40,.25);border-top-color:var(--navy);border-radius:50%;animation:spin .6s linear infinite;display:none;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+@media(max-width:600px){
+  .pr-prices{gap:.7rem;}
+  .pr-price-val{font-size:.95rem;}
+  .hero h1{font-size:1.8rem;}
+  .mode-switcher{top:64px;}
+}
+</style>
+
+<!-- ══ SEO — Meta Tags ════════════════════════════════════════ -->
+<meta name="description" content="Book a free demo class with a verified tutor in 5 minutes. CBSE, JEE, NEET, IB, IGCSE. Online & home tuition across India. No payment needed for demo."/>
+<meta name="keywords" content="book tutor online India, book home tutor, free demo class tutor, online tutor booking India, home tuition booking"/>
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"/>
+<meta name="revisit-after" content="3 days"/>
+<meta name="author" content="IQ Pathshala"/>
+<meta name="language" content="English"/>
+<meta name="geo.region" content="IN"/>
+<meta name="geo.placename" content="India"/>
+<meta name="geo.position" content="20.5937;78.9629"/>
+<meta name="ICBM" content="20.5937, 78.9629"/>
+<link rel="canonical" href="https://www.iqpathshala.com/book-tutor.html"/>
+<link rel="alternate" hreflang="en-IN"      href="https://www.iqpathshala.com/book-tutor.html"/>
+<link rel="alternate" hreflang="en"         href="https://www.iqpathshala.com/book-tutor.html"/>
+<link rel="alternate" hreflang="x-default"  href="https://www.iqpathshala.com/book-tutor.html"/>
+
+<!-- ══ Open Graph (Facebook, LinkedIn, WhatsApp previews) ═════ -->
+<meta property="og:type"         content="website"/>
+<meta property="og:url"          content="https://www.iqpathshala.com/book-tutor.html"/>
+<meta property="og:title"        content="Book a Tutor Online — Free Demo Class"/>
+<meta property="og:description"  content="Book a free demo class with a verified tutor in 5 minutes. CBSE, JEE, NEET, IB, IGCSE. Online & home tuition across India. No payment needed for demo."/>
+<meta property="og:image"        content="https://www.iqpathshala.com/assets/og-image.png"/>
+<meta property="og:image:width"  content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt"    content="IQ Pathshala — India's Best Online Tutoring Platform"/>
+<meta property="og:locale"       content="en_IN"/>
+<meta property="og:site_name"    content="IQ Pathshala"/>
+
+<!-- ══ Twitter Card ════════════════════════════════════════════ -->
+<meta name="twitter:card"        content="summary_large_image"/>
+<meta name="twitter:site"        content="@iqpathshala"/>
+<meta name="twitter:creator"     content="@iqpathshala"/>
+<meta name="twitter:title"       content="Book a Tutor Online — Free Demo Class"/>
+<meta name="twitter:description" content="Book a free demo class with a verified tutor in 5 minutes. CBSE, JEE, NEET, IB, IGCSE. Online & home tuition across India. No payment needed for demo."/>
+<meta name="twitter:image"       content="https://www.iqpathshala.com/assets/og-image.png"/>
+
+<!-- ══ Google Analytics 4 + Google Ads ════════════════════════ -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-XXXXXXXXXX',{page_path:window.location.pathname,send_page_view:true});
+gtag('config','AW-XXXXXXXXXX');
+</script>
+
+<!-- ══ Microsoft Clarity (Heatmaps) ════════════════════════════ -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window,document,"clarity","script","CLARITY_PROJECT_ID");
+</script>
+
+<!-- ══ Facebook Pixel ══════════════════════════════════════════ -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','FB_PIXEL_ID');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=FB_PIXEL_ID&ev=PageView&noscript=1"/></noscript>
+
+<!-- ══ GEO — Generative Engine Optimization ════════════════════
+     Allows: GPTBot · ClaudeBot · PerplexityBot · Google-Extended
+     See robots.txt for full AI crawler allowlist
+     ══════════════════════════════════════════════════════════ -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to Book a Tutor on IQ Pathshala","description":"Book a verified tutor in 5 simple steps","step":[{"@type":"HowToStep","name":"Choose your subject and board","text":"Select your board (CBSE/JEE/NEET/IB) and subject from the booking form."},{"@type":"HowToStep","name":"Enter your location","text":"Enter your city or address for home tuition, or choose online mode."},{"@type":"HowToStep","name":"Submit your request","text":"Click Book Free Demo — verified tutors are notified within seconds."},{"@type":"HowToStep","name":"Confirm via WhatsApp","text":"Receive tutor match on WhatsApp and confirm your free demo class."},{"@type":"HowToStep","name":"Attend your free demo","text":"Attend the 45-minute demo session — no payment required."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long does it take to get a tutor?","acceptedAnswer":{"@type":"Answer","text":"After submitting your request, you are matched with an available tutor within 5 minutes. For home tuition requests, the nearest tutor accepts within 7 minutes."}},{"@type":"Question","name":"Is the demo class really free?","acceptedAnswer":{"@type":"Answer","text":"Yes, completely free. No credit card or payment required. The 45-minute demo class lets you evaluate the tutor before committing to a paid package."}}]}</script>
+<script src="/assets/js/api.js"></script>
+</head>
+<body>
+<nav><a class="logo" href="index.html"><div class="logo-icon">IQ</div><div class="logo-text">IQ <span>Pathshala</span></div></a>
+<button class="hamburger" onclick="document.getElementById('nm').classList.toggle('open')"><span></span><span></span><span></span></button>
+<div class="nav-menu" id="nm"><a class="nav-link" href="index.html">🏠 Home</a><a class="nav-link" href="learn.html">🎓 Learn</a><a class="nav-link" href="lesson.html">▶ Lessons</a><a class="nav-link" href="quiz.html">🧠 Quiz</a><a class="nav-link" href="tutors.html">👨‍🏫 Tutors</a><a class="nav-link" href="study-material.html">📚 Material</a><a class="nav-link" href="dashboard.html">📊 Dashboard</a><a class="nav-link nav-teach" href="tutor-apply.html">Teach With Us</a><a class="nav-cta" href="book-tutor.html">Free Demo</a></div></nav>
+
+<!-- NAV -->
+
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Instant Tutor Matching</div>
+  <h1>Book a <em>Tutor</em><br/>Online or <em>In-Person</em></h1>
+  <p>Expert tutors for every class, board, and exam. Transparent pricing — no hidden fees. Choose online from anywhere, or in-person at your city.</p>
+  <div class="hero-stats">
+    <div><div class="hs-stat-num">500+</div><div class="hs-stat-lbl">Expert Tutors</div></div>
+    <div><div class="hs-stat-num">98%</div><div class="hs-stat-lbl">Satisfaction</div></div>
+    <div><div class="hs-stat-num">40+</div><div class="hs-stat-lbl">Countries</div></div>
+    <div><div class="hs-stat-num">24hr</div><div class="hs-stat-lbl">Response</div></div>
+  </div>
+</div>
+
+<!-- MODE SWITCHER -->
+<div class="mode-switcher">
+  <div class="mode-switcher-inner">
+    <div class="mode-tabs">
+      <button class="mode-tab both active" onclick="setMode('both',this)">📋 All Prices</button>
+      <button class="mode-tab online" onclick="setMode('online',this)">💻 Online Only</button>
+      <button class="mode-tab offline" onclick="setMode('offline',this)">🏠 In-Person Only</button>
+    </div>
+    <div class="mode-desc" id="modeDesc">Showing both online and in-person fees for all classes</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- LEFT: PRICING + BOOKING -->
+  <div>
+
+    <!-- CLASS-WISE PRICING -->
+    <div class="pricing-section">
+      <div class="section-head">
+        <h2>Class-Wise Fee Structure</h2>
+        <p>All prices per session (60 min). Volume discounts available on monthly plans.</p>
+      </div>
+
+      <!-- Category tabs -->
+      <div class="cat-tabs">
+        <button class="cat-tab active" onclick="filterCat('all',this)">All Classes</button>
+        <button class="cat-tab" onclick="filterCat('primary',this)">Class 6–8</button>
+        <button class="cat-tab" onclick="filterCat('secondary',this)">Class 9–10</button>
+        <button class="cat-tab" onclick="filterCat('senior',this)">Class 11–12</button>
+        <button class="cat-tab" onclick="filterCat('competitive',this)">JEE / NEET</button>
+        <button class="cat-tab" onclick="filterCat('international',this)">International</button>
+        <button class="cat-tab" onclick="filterCat('govtjob',this)">Govt. Jobs</button>
+      </div>
+
+      <!-- Pricing rows -->
+      <div class="price-grid" id="priceGrid">
+
+        <!-- CLASS 6 -->
+        <div class="price-row" data-cat="primary">
+          <div class="price-row-header" onclick="toggleRow(this)">
+            <span class="pr-class-badge badge-primary">Class 6</span>
+            <div class="pr-info">
+              <div class="pr-class">Class VI — Middle School</div>
+              <div class="pr-subjects">Maths · Science · English</div>
+            </div>
+            <div class="pr-prices">
+              <div class="pr-price-item online-col">
+                <div class="pr-price-val online-price">₹350</div>
+                <div class="pr-price-lbl">💻 Online</div>
+              </div>
+              <div class="pr-price-item offline-col">
+                <div class="pr-price-val offline-price">₹450</div>
+                <div class="pr-price-lbl">🏠 In-Person</div>
+              </div>
+            </div>
+            <span class="pr-arrow">▾</span>
+          </div>
+          <div class="pr-detail">
+            <div class="detail-grid">
+              <div class="detail-card online-card">
+                <div class="dc-mode">💻 Online Session</div>
+                <div class="dc-price">₹350<span style="font-size:.8rem;font-weight:400;color:var(--muted)">/session</span></div>
+                <div class="dc-per">60 minutes · via Google Meet / Zoom</div>
+                <ul class="dc-features">
+                  <li>Live 1-on-1 video session</li>
+                  <li>Digital whiteboard & screen share</li>
+                  <li>Session recording provided</li>
+                  <li>Notes & worksheets via email</li>
+                  <li>Available 7 days a week</li>
+                </ul>
+                <a class="dc-book-btn" href="#bookingForm" onclick="prefill('Class 6','online')">Book Online →</a>
+              </div>
+              <div class="detail-card offline-card">
+                <div class="dc-mode">🏠 In-Person Session</div>
+                <div class="dc-price">₹450<span style="font-size:.8rem;font-weight:400;color:var(--muted)">/session</span></div>
+                <div class="dc-per">60 minutes · at your home or our centre</div>
+                <ul class="dc-features">
+                  <li>Face-to-face learning</li>
+                  <li>Physical worksheets & textbooks</li>
+                  <li>Hands-on problem solving</li>
+                  <li>Flexible location (home/centre)</li>
+                  <li>Available in 20+ cities</li>
+                </ul>
+                <a class="dc-book-btn" href="#bookingForm" onclick="prefill('Class 6','in-person')">Book In-Person →</a>
+              </div>
+            </div>
+            <div class="inc-label">Subjects Covered</div>
+            <div class="inc-subjects">
+              <span class="inc-sub">🔢 Mathematics</span><span class="inc-sub">🔬 Science</span>
+              <span class="inc-sub">📖 English</span><span class="inc-sub">🌍 Social Science</span>
+              <span class="inc-sub">🇮🇳 Hindi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CLASS 7 -->
+        <div class="price-row" data-cat="primary">
+          <div class="price-row-header" onclick="toggleRow(this)">
+            <span class="pr-class-badge badge-primary">Class 7</span>
+            <div class="pr-info"><div class="pr-class">Class VII — Middle School</div><div class="pr-subjects">Maths · Science · English · Hindi</div></div>
+            <div class="pr-prices">
+              <div class="pr-price-item"><div class="pr-price-val online-price">₹350</div><div class="pr-price-lbl">💻 Online</div></div>
+              <div class="pr-price-item"><div class="pr-price-val offline-price">₹450</div><div class="pr-price-lbl">🏠 In-Person</div></div>
+            </div>
+            <span class="pr-arrow">▾</span>
+          </div>
+          <div class="pr-detail">
+            <div class="detail-grid">
+              <div class="detail-card online-card"><div class="dc-mode">💻 Online</div><div class="dc-price">₹350</div><div class="dc-per">/session · 60 min</div><ul class="dc-features"><li>Live video session</li><li>Digital worksheets</li><li>Session recording</li></ul><a class="dc-book-btn" href="#bookingForm" onclick="prefill('Class 7','online')">Book Online →</a></div>
+              <div class="detail-card offline-card"><div class="dc-mode">🏠 In-Person</div><div class="dc-price">₹450</div><div class="dc-per">/session · 60 min</div><ul class="dc-features"><li>At home or centre</li><li>Physical materials</li><li>20+ cities</li></ul><a class="dc-book-btn" href="#bookingForm" onclick="prefill('Class 7','in-person')">Book In-Person →</a></div>
+            </div>
+            <div class="inc-subjects"><span class="inc-sub">🔢 Maths</span><span class="inc-sub">🔬 Science</span><span class="inc-sub">📖 English</span><span class="inc-sub">🌍 Social Science</span><span class="inc-sub">🇮🇳 Hindi</span></div>
+          </div>
+        </div>
+
+        <!-- CLASS 8 -->
+        <div class="price-row" data-cat="primary">
+          <div class="price-row-header" onclick="toggleRow(this)">
+            <span class="pr-class-badge badge-primary">Class 8</span>
+            <div class="pr-info"><div class="pr-class">Class VIII — Middle School</div><div class="pr-subjects">Maths · Science · English · Hindi</div></div>
+            <div class="pr-prices">
+              <div class="pr-price-item"><div class="pr-price-val online-price">₹400</div><div class="pr-price-lbl">💻 Online</div></div>
+              <div class="pr-price-item"><div class="pr-price-val offline-price">₹500</div><div class="pr-price-lbl">🏠 In-Person</div></div>
+            </div>
+            <span class="pr-arrow">▾</span>
+          </div>
+          <div class="pr-detail">
+            <div class="detail-grid">
+              <div class="detail-card online-card"><div class="dc-mode">💻 Online</div><div class="dc-price">₹400</div><div class="dc-per">/session · 60 min</div><ul class="dc-features"><li>Live video session</li><li>Algebra & geometry focus</li><li>Digital worksheets</li></ul><a class="dc-book-btn" href="#bookingForm" onclick="prefill('Class 8','online')">Book Online →</a></div>
+              <div class="detail-card offline-card"><div class="dc-mode">🏠 In-Person</div><div class="dc-price">₹500</div><div class="dc-per">/session · 60 min</div><ul class="dc-features"><li>At home or centre</li><li>Physical textbooks</li><li>20+ cities</li></ul><a class="dc-book-btn" href="#bookingForm" onclick="prefill('Class 8','in-person')">Book In-Person →</a></div>
+            </div>
+            <div class="inc-subjects"><span class="inc-sub">🔢 Maths</span><span class="inc-sub">🔬 Science</span><span class="inc-sub">📖 English</span><span class="inc-sub">🌍 Social Science</span><span class="inc-sub">🇮🇳 Hindi</span></div>
+          </div>
+        </div>
+
+        <!-- CLASS 9 -->
+        <div class="price-row popular" data-cat="secondary">
+          <div class="price-row-header" onclick="toggleRow(this)">
+            <span class="pr-class-badge badge-board">Class 9</span>
+            <div class="pr-info"><div class="pr-class">Class IX — Board Preparation</div><div class="pr-subjects">Maths · Science · English · Social Science · Hindi</div></div>
+            <div class="pr-prices">
+              <div class="pr-price-item"><div class="pr-price-val online-price">₹550</div><div class="pr-price-lbl">💻 Online</div></div>
+              <div class="pr-price-item"><div class="pr-price-val offline-price">₹700</div><div class="pr-price-lbl">🏠 In-Person</div></div>
+            </div>
+            <span class="pr-arrow">▾</span>
+          </div>
+          <div class="pr-detail">
+            <div class="detail-grid">
+              <div class="detail-card online-card"><div class="dc-mode">💻 Online</div><div class="dc-price">₹550</div><div class="dc-per">/session · 60 min</div><ul class="dc-features"><li>Board pattern focus</li><li>Chapter-wise mock tests</li><li>NCERT solutions</li><li>Doubt clearing sessions</li></ul><a class="dc-book-btn" href="#bookingForm" onclick="prefill('Class 9','online')">Book Online →</a></div>
+              <div class="detail-card offline-card"><div class="dc-mode">🏠 In-Person</div><div class="dc-price">₹700</div><div class="dc-per">/session · 60 min</div><ul class="dc-features"><li>CBSE/ICSE board prep</li><li>Physical practice papers</li><li>Weekly progress tests</li><li>Parent feedback</li></ul><a class="dc-book-btn" href="#bookingForm" onclick="prefill('Class 9','in-person')">Book In-Person →</a></div>
+            </div>
+            <div class="inc-subjects"><span class="inc-sub">🔢 Maths</span><span class="inc-sub">⚗️ Science</span><span class="inc-sub">📖 English</span><span class="inc-sub">🌍 Social Science</span><span class="inc-sub">🇮🇳 Hindi/Sanskrit</span><span class="inc-sub">💻 Computer Science</span></div>
+          </div>
+        </div>
+
+        <!-- CLASS 10 -->
+        <div class="price-row popular" data-cat="secondary">
+          <div class="price-row-header" onclick="toggleRow(this)">
+            <span class="pr-class-badge badge-board">Class 10 🎯</span>
+            <div class="pr-info"><div class="pr-class">Class X — Board Exam Year</div><div class="pr-subjects">All CBSE/ICSE subjects · Board exam strategy</div></div>
+            <div class="pr-prices">
+              <div class="pr-price-item"><div class="pr-price-val online-price">₹600</div><div class="pr-price-lbl">💻 Online</div></div>
+              <div class="pr-price-item"><div class="pr-price-val offline-price">₹750</div><div class="pr-price-lbl">🏠 In-Person</div></div>
+            </div>
+            <span class="pr-arrow">▾</span>
+          </div>
+          <div class="pr-detail">
+            <div class="detail-grid">
+              <div class="detail-card online-card"><div class="dc-mode">💻 Online</div><div class="dc-price">₹600</div><div class="dc-per">/session · 60 min</div><ul class="dc-features"><li>Board exam strategy</li><li>Previous year papers</li><li>Answer writing technique</li><li>Full mock tests included</li><li>Emergency doubt sessions</li></ul><a class="dc-book-btn" href="#bookingForm" onclick="prefill('Class 10','online')">Book Online →</a></div>
+              <div class="detail-card offline-card"><div class="dc-mode">🏠 In-Person</div><div class="dc-price">₹750</div><div class="dc-per">/session · 60 min</div><ul class="dc-features"><li>CBSE/ICSE board focus</li><li>Handwritten practice</li><li>Mock board exams</li><li>Weekly revision plan</li><li>Parent report card</li></ul><a class="dc-book-btn" href="#bookingForm" onclick="prefill('Class 10','in-person')">Book In-Person →</a></div>
+            </div>
+            <div class="inc-subjects"><span class="inc-sub">🔢 Maths</span><span class="inc-sub">⚗️ Science</span><span class="inc-sub">📖 English</span><span class="inc-sub">🌍 Social Science</span><span class="inc-sub">🇮🇳 Hindi</span><span class="inc-sub">💻 Comp. Sci</span></div>
+          </div>
+        </div>
+
+        <!-- CLASS 11 PCM -->
+        <div class="price-row" data-cat="senior">
+          <div class="price-row-header" onclick="toggleRow(this)">
+            <span class="pr-class-badge badge-advanced">Class 11</span>
+            <div class="pr-info"><div class="pr-class">Class XI — PCM / PCB / Commerce</div><div class="pr-subjects">Physics · Chemistry · Maths · Biology · Accountancy</div></div>
+            <div class="pr-prices">
+              <div class="pr-price-item"><div class="pr-price-val online-price">₹700</div><div class="pr-price-lbl">💻 Online</div></div>
+              <div class="pr-price-item"><div class="pr-price-val offline-price">₹900</div><div class="pr-price-lbl">🏠 In-Person</div></div>
+            </div>
+            <span class="pr-arrow">▾</span>
+          </div>
+          <div class="pr-detail">
+            <div class="detail-grid">
+              <div class="detail-card online-card"><div class="dc-mode">💻 Online</div><div class="dc-price">₹700</div><div class="dc-per">/session · 60–90 min</div><ul class="dc-features"><li>NCERT + advanced concepts</li><li>JEE/NEET foundation</li><li>Chapter-wise tests</li><li>Formula sheets provided</li></ul><a class="dc-book-btn" href="#bookingForm" onclick="prefill('Class 11','online')">Book Online →</a></div>
+              <div class="detail-card offline-card"><div class="dc-mode">🏠 In-Person</div><div class="dc-price">₹900</div><div class="dc-per">/session · 60–90 min</div><ul class="dc-features"><li>Lab practicals support</li><li>Physical reference material</li><li>Hands-on experiments</li><li>Regular mock tests</li></ul><a class="dc-book-btn" href="#bookingForm" onclick="prefill('Class 11','in-person')">Book In-Person →</a></div>
+            </div>
+            <div class="inc-subjects"><span class="inc-sub">⚛️ Physics</span><span class="inc-sub">🧪 Chemistry</span><span class="inc-sub">🔢 Maths</span><span class="inc-sub">🧬 Biology</span><span class="inc-sub">📊 Accountancy</span><span class="inc-sub">📈 Economics</span><span class="inc-sub">💻 Comp. Sci</span></div>
+          </div>
+        </div>
+
+        <!-- CLASS 12 -->
+        <div class="price-row popular" data-cat="senior">
+          <div class="price-row-header" onclick="toggleRow(this)">
+            <span class="pr-class-badge badge-advanced">Class 12 🚀</span>
+            <div class="pr-info"><div class="pr-class">Class XII — Board + Entrance Prep</div><div class="pr-subjects">All subjects · Board + JEE/NEET strategy</div></div>
+            <div class="pr-prices">
+              <div class="pr-price-item"><div class="pr-price-val online-price">₹800</div><div class="pr-price-lbl">💻 Online</div></div>
+              <div class="pr-price-item"><div class="pr-price-val offline-price">₹1,000</div><div class="pr-price-lbl">🏠 In-Person</div></div>
+            </div>
+            <span class="pr-arrow">▾</span>
+          </div>
+          <div class="pr-detail">
+            <div class="detail-grid">
+              <div class="detail-card online-card"><div class="dc-mode">💻 Online</div><div class="dc-price">₹800</div><div class="dc-per">/session · 60–90 min</div><ul class="dc-features"><li>Board + entrance dual prep</li><li>Full mock tests & analysis</li><li>Answer writing technique</li><li>Last-minute revision plans</li><li>Emergency 24hr doubt support</li></ul><a class="dc-book-btn" href="#bookingForm" onclick="prefill('Class 12','online')">Book Online →</a></div>
+              <div class="detail-card offline-card"><div class="dc-mode">🏠 In-Person</div><div class="dc-price">₹1,000</div><div class="dc-per">/session · 60–90 min</div><ul class="dc-features"><li>Board exam simulation</li><li>Practical viva preparation</li><li>Project guidance</li><li>Rank booster sessions</li><li>Parent-tutor meetings</li></ul><a class="dc-book-btn" href="#bookingForm" onclick="prefill('Class 12','in-person')">Book In-Person →</a></div>
+            </div>
+            <div class="inc-subjects"><span class="inc-sub">⚛️ Physics</span><span class="inc-sub">🧪 Chemistry</span><span class="inc-sub">🔢 Maths</span><span class="inc-sub">🧬 Biology</span><span class="inc-sub">📊 Accounts</span><span class="inc-sub">📈 Economics</span><span class="inc-sub">📖 English</span></div>
+          </div>
+        </div>
+
+        <!-- JEE MAIN & ADVANCED -->
+        <div class="price-row" data-cat="competitive">
+          <div class="price-row-header" onclick="toggleRow(this)">
+            <span class="pr-class-badge badge-competitive">JEE</span>
+            <div class="pr-info"><div class="pr-class">JEE Main & Advanced</div><div class="pr-subjects">Physics · Chemistry · Mathematics · Problem Solving</div></div>
+            <div class="pr-prices">
+              <div class="pr-price-item"><div class="pr-price-val online-price">₹1,000</div><div class="pr-price-lbl">💻 Online</div></div>
+              <div class="pr-price-item"><div class="pr-price-val offline-price">₹1,200</div><div class="pr-price-lbl">🏠 In-Person</div></div>
+            </div>
+            <span class="pr-arrow">▾</span>
+          </div>
+          <div class="pr-detail">
+            <div class="detail-grid">
+              <div class="detail-card online-card"><div class="dc-mode">💻 Online</div><div class="dc-price">₹1,000</div><div class="dc-per">/session · 90 min</div><ul class="dc-features"><li>JEE-level problem solving</li><li>IIT rank booster strategy</li><li>Full test series access</li><li>PYQ analysis (20 years)</li><li>Personalised weak-point plan</li></ul><a class="dc-book-btn" href="#bookingForm" onclick="prefill('JEE Main & Advanced','online')">Book Online →</a></div>
+              <div class="detail-card offline-card"><div class="dc-mode">🏠 In-Person</div><div class="dc-price">₹1,200</div><div class="dc-per">/session · 90 min</div><ul class="dc-features"><li>Intensive drill sessions</li><li>Timed mock papers</li><li>Physical DPP sheets</li><li>Mentorship by IITians</li></ul><a class="dc-book-btn" href="#bookingForm" onclick="prefill('JEE Main & Advanced','in-person')">Book In-Person →</a></div>
+            </div>
+            <div class="inc-subjects"><span class="inc-sub">⚛️ Physics</span><span class="inc-sub">🧪 Chemistry</span><span class="inc-sub">🔢 Maths</span><span class="inc-sub">🎯 JEE Strategy</span><span class="inc-sub">📋 PYQ Practice</span></div>
+          </div>
+        </div>
+
+        <!-- NEET -->
+        <div class="price-row" data-cat="competitive">
+          <div class="price-row-header" onclick="toggleRow(this)">
+            <span class="pr-class-badge badge-competitive">NEET</span>
+            <div class="pr-info"><div class="pr-class">NEET UG Preparation</div><div class="pr-subjects">Biology · Physics · Chemistry · NCERT-based</div></div>
+            <div class="pr-prices">
+              <div class="pr-price-item"><div class="pr-price-val online-price">₹950</div><div class="pr-price-lbl">💻 Online</div></div>
+              <div class="pr-price-item"><div class="pr-price-val offline-price">₹1,150</div><div class="pr-price-lbl">🏠 In-Person</div></div>
+            </div>
+            <span class="pr-arrow">▾</span>
+          </div>
+          <div class="pr-detail">
+            <div class="detail-grid">
+              <div class="detail-card online-card"><div class="dc-mode">💻 Online</div><div class="dc-price">₹950</div><div class="dc-per">/session · 90 min</div><ul class="dc-features"><li>NCERT mastery focus</li><li>720-marks strategy</li><li>Biology diagrams & MCQs</li><li>Full NEET mock tests</li></ul><a class="dc-book-btn" href="#bookingForm" onclick="prefill('NEET UG','online')">Book Online →</a></div>
+              <div class="detail-card offline-card"><div class="dc-mode">🏠 In-Person</div><div class="dc-price">₹1,150</div><div class="dc-per">/session · 90 min</div><ul class="dc-features"><li>Diagram-based practice</li><li>AIIMS strategy sessions</li><li>Medical college counselling</li><li>NCERT line-by-line</li></ul><a class="dc-book-btn" href="#bookingForm" onclick="prefill('NEET UG','in-person')">Book In-Person →</a></div>
+            </div>
+            <div class="inc-subjects"><span class="inc-sub">🧬 Biology</span><span class="inc-sub">⚛️ Physics</span><span class="inc-sub">🧪 Chemistry</span><span class="inc-sub">🎯 NEET Strategy</span></div>
+          </div>
+        </div>
+
+        <!-- IB DIPLOMA -->
+        <div class="price-row" data-cat="international">
+          <div class="price-row-header" onclick="toggleRow(this)">
+            <span class="pr-class-badge badge-intl">🌐 IB</span>
+            <div class="pr-info"><div class="pr-class">IB Diploma Programme</div><div class="pr-subjects">All 6 subject groups · HL & SL · IA support</div></div>
+            <div class="pr-prices">
+              <div class="pr-price-item"><div class="pr-price-val online-price">₹1,200</div><div class="pr-price-lbl">💻 Online</div></div>
+              <div class="pr-price-item"><div class="pr-price-val offline-price">₹1,500</div><div class="pr-price-lbl">🏠 In-Person</div></div>
+            </div>
+            <span class="pr-arrow">▾</span>
+          </div>
+          <div class="pr-detail">
+            <div class="detail-grid">
+              <div class="detail-card online-card"><div class="dc-mode">💻 Online · Worldwide</div><div class="dc-price">₹1,200</div><div class="dc-per">/session · 60–90 min</div><ul class="dc-features"><li>IB-expert tutors</li><li>IA / EE / TOK support</li><li>Past paper walkthroughs</li><li>HL & SL both covered</li><li>40+ countries served</li></ul><a class="dc-book-btn" href="#bookingForm" onclick="prefill('IB Diploma','online')">Book Online →</a></div>
+              <div class="detail-card offline-card"><div class="dc-mode">🏠 In-Person · Select Cities</div><div class="dc-price">₹1,500</div><div class="dc-per">/session · 60–90 min</div><ul class="dc-features"><li>Mumbai, Delhi, Bangalore</li><li>IB school–aligned tutoring</li><li>Physical IA drafts review</li><li>In-school visit option</li></ul><a class="dc-book-btn" href="#bookingForm" onclick="prefill('IB Diploma','in-person')">Book In-Person →</a></div>
+            </div>
+            <div class="inc-subjects"><span class="inc-sub">🔢 IB Maths AA/AI</span><span class="inc-sub">⚛️ IB Physics</span><span class="inc-sub">🧪 IB Chemistry</span><span class="inc-sub">🧬 IB Biology</span><span class="inc-sub">📖 IB English A</span><span class="inc-sub">📊 IB Economics</span><span class="inc-sub">💻 IB Comp Sci</span></div>
+          </div>
+        </div>
+
+        <!-- CAMBRIDGE IGCSE/A-LEVEL -->
+        <div class="price-row" data-cat="international">
+          <div class="price-row-header" onclick="toggleRow(this)">
+            <span class="pr-class-badge badge-intl">🇬🇧 Cambridge</span>
+            <div class="pr-info"><div class="pr-class">Cambridge IGCSE & A-Levels</div><div class="pr-subjects">All Cambridge subjects · IGCSE · AS & A2</div></div>
+            <div class="pr-prices">
+              <div class="pr-price-item"><div class="pr-price-val online-price">₹1,100</div><div class="pr-price-lbl">💻 Online</div></div>
+              <div class="pr-price-item"><div class="pr-price-val offline-price">₹1,400</div><div class="pr-price-lbl">🏠 In-Person</div></div>
+            </div>
+            <span class="pr-arrow">▾</span>
+          </div>
+          <div class="pr-detail">
+            <div class="detail-grid">
+              <div class="detail-card online-card"><div class="dc-mode">💻 Online · Worldwide</div><div class="dc-price">₹1,100</div><div class="dc-per">/session · 60–90 min</div><ul class="dc-features"><li>Cambridge-specialist tutors</li><li>Past paper practice (10+ yrs)</li><li>Mark scheme analysis</li><li>AS & A2 coursework help</li></ul><a class="dc-book-btn" href="#bookingForm" onclick="prefill('Cambridge IGCSE / A-Level','online')">Book Online →</a></div>
+              <div class="detail-card offline-card"><div class="dc-mode">🏠 In-Person</div><div class="dc-price">₹1,400</div><div class="dc-per">/session · 60–90 min</div><ul class="dc-features"><li>Cambridge school–matched</li><li>Portfolio / coursework review</li><li>Select Indian cities + UAE</li></ul><a class="dc-book-btn" href="#bookingForm" onclick="prefill('Cambridge IGCSE / A-Level','in-person')">Book In-Person →</a></div>
+            </div>
+            <div class="inc-subjects"><span class="inc-sub">📐 IGCSE Maths</span><span class="inc-sub">🔬 IGCSE Science</span><span class="inc-sub">📖 IGCSE English</span><span class="inc-sub">⚛️ A-Level Physics</span><span class="inc-sub">🧪 A-Level Chem</span><span class="inc-sub">📊 A-Level Econ</span></div>
+          </div>
+        </div>
+
+        <!-- SAT / AP -->
+        <div class="price-row" data-cat="international">
+          <div class="price-row-header" onclick="toggleRow(this)">
+            <span class="pr-class-badge badge-intl">🇺🇸 SAT / AP</span>
+            <div class="pr-info"><div class="pr-class">SAT / ACT / AP Courses</div><div class="pr-subjects">SAT Maths + R&W · ACT · All AP subjects</div></div>
+            <div class="pr-prices">
+              <div class="pr-price-item"><div class="pr-price-val online-price">₹1,000</div><div class="pr-price-lbl">💻 Online</div></div>
+              <div class="pr-price-item"><div class="pr-price-val offline-price">₹1,300</div><div class="pr-price-lbl">🏠 In-Person</div></div>
+            </div>
+            <span class="pr-arrow">▾</span>
+          </div>
+          <div class="pr-detail">
+            <div class="detail-grid">
+              <div class="detail-card online-card"><div class="dc-mode">💻 Online · Worldwide</div><div class="dc-price">₹1,000</div><div class="dc-per">/session · 90 min</div><ul class="dc-features"><li>Digital SAT strategy</li><li>1550+ target sessions</li><li>AP FRQ & MCQ prep</li><li>Full mock tests included</li></ul><a class="dc-book-btn" href="#bookingForm" onclick="prefill('SAT / AP Courses','online')">Book Online →</a></div>
+              <div class="detail-card offline-card"><div class="dc-mode">🏠 In-Person</div><div class="dc-price">₹1,300</div><div class="dc-per">/session · 90 min</div><ul class="dc-features"><li>Timed practice tests</li><li>Score analysis & roadmap</li><li>College essay guidance</li></ul><a class="dc-book-btn" href="#bookingForm" onclick="prefill('SAT / AP Courses','in-person')">Book In-Person →</a></div>
+            </div>
+            <div class="inc-subjects"><span class="inc-sub">📝 SAT Maths</span><span class="inc-sub">📝 SAT R&W</span><span class="inc-sub">∫ AP Calculus</span><span class="inc-sub">⚛️ AP Physics</span><span class="inc-sub">🧪 AP Chemistry</span><span class="inc-sub">💻 AP Comp Sci</span></div>
+          </div>
+        </div>
+
+        <!-- GOVT JOBS -->
+        <div class="price-row" data-cat="govtjob">
+          <div class="price-row-header" onclick="toggleRow(this)">
+            <span class="pr-class-badge badge-board">🏛️ Govt. Jobs</span>
+            <div class="pr-info"><div class="pr-class">Government Job Preparation</div><div class="pr-subjects">SSC · IBPS · UPSC · RRB · State PSC · CTET</div></div>
+            <div class="pr-prices">
+              <div class="pr-price-item"><div class="pr-price-val online-price">₹500</div><div class="pr-price-lbl">💻 Online</div></div>
+              <div class="pr-price-item"><div class="pr-price-val offline-price">₹650</div><div class="pr-price-lbl">🏠 In-Person</div></div>
+            </div>
+            <span class="pr-arrow">▾</span>
+          </div>
+          <div class="pr-detail">
+            <div class="detail-grid">
+              <div class="detail-card online-card"><div class="dc-mode">💻 Online</div><div class="dc-price">₹500</div><div class="dc-per">/session · 60 min</div><ul class="dc-features"><li>Quant · Reasoning · GK</li><li>SSC CGL / CHSL / MTS</li><li>IBPS PO / Clerk strategy</li><li>Previous year papers</li><li>Speed & accuracy drills</li></ul><a class="dc-book-btn" href="#bookingForm" onclick="prefill('Govt Job Preparation','online')">Book Online →</a></div>
+              <div class="detail-card offline-card"><div class="dc-mode">🏠 In-Person</div><div class="dc-price">₹650</div><div class="dc-per">/session · 60 min</div><ul class="dc-features"><li>Physical test practice</li><li>Interview preparation</li><li>UPSC current affairs</li><li>Exam-specific strategy</li></ul><a class="dc-book-btn" href="#bookingForm" onclick="prefill('Govt Job Preparation','in-person')">Book In-Person →</a></div>
+            </div>
+            <div class="inc-subjects"><span class="inc-sub">🔢 Quantitative Aptitude</span><span class="inc-sub">🧠 Reasoning</span><span class="inc-sub">📰 General Knowledge</span><span class="inc-sub">📖 English Language</span><span class="inc-sub">📋 UPSC GS</span></div>
+          </div>
+        </div>
+
+      </div><!-- /price-grid -->
+    </div><!-- /pricing-section -->
+
+    <!-- ONLINE vs OFFLINE COMPARISON TABLE -->
+    <div class="compare-section">
+      <div class="section-head"><h2>Online vs In-Person — What's the Difference?</h2><p>Both modes offer expert tutoring. Choose what suits your learning style.</p></div>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th class="online-col">💻 Online</th>
+            <th class="offline-col">🏠 In-Person</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Available Cities</td><td>🌍 Anywhere in world</td><td>20+ Indian cities</td></tr>
+          <tr><td>Session Platform</td><td>Zoom / Google Meet</td><td>Home / Centre</td></tr>
+          <tr><td>Session Recording</td><td><span class="yes">✓ Always included</span></td><td><span class="no">✗ Not available</span></td></tr>
+          <tr><td>Physical Study Material</td><td><span class="no">✗ Digital only</span></td><td><span class="yes">✓ Provided</span></td></tr>
+          <tr><td>Lab / Practicals Help</td><td>Limited</td><td><span class="yes">✓ Fully supported</span></td></tr>
+          <tr><td>Scheduling Flexibility</td><td><span class="yes">✓ Very high</span></td><td>Moderate</td></tr>
+          <tr><td>Emergency Sessions</td><td><span class="yes">✓ Same day</span></td><td>24hr notice needed</td></tr>
+          <tr><td>Pricing</td><td><span style="color:var(--blue)">Lower (₹)</span></td><td>Higher (+₹150–₹500)</td></tr>
+          <tr><td>International Students</td><td><span class="yes">✓ Welcome</span></td><td>India only</td></tr>
+          <tr><td>Parent Monitoring</td><td>Via session recording</td><td><span class="yes">✓ In-room option</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- FAQ -->
+    <div>
+      <div class="section-head"><h2>Frequently Asked Questions</h2></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Can I switch between online and in-person? <span class="faq-arrow">▾</span></div><div class="faq-a">Yes! You can book different modes for different sessions. Many students do online during the week and in-person on weekends. Just let us know while booking and we'll arrange accordingly.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Is there a free trial session? <span class="faq-arrow">▾</span></div><div class="faq-a">Yes — your first 30-minute session is free for all new students. This helps you meet your tutor, see their teaching style, and decide if it's the right fit before paying.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">What if I don't like my tutor? <span class="faq-arrow">▾</span></div><div class="faq-a">We offer free tutor replacement — no questions asked. Our team will match you with another expert tutor within 24 hours.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Are there discounts for monthly packages? <span class="faq-arrow">▾</span></div><div class="faq-a">Yes! Monthly packages save 15–25%: 4 sessions/month (Scholar plan) gets 15% off, and 8 sessions/month (Elite plan) gets 25% off. Contact us to set up a monthly plan.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Which cities offer in-person tutoring? <span class="faq-arrow">▾</span></div><div class="faq-a">Currently available in Mumbai, Delhi, Bengaluru, Hyderabad, Chennai, Pune, Kolkata, Ahmedabad, Jaipur, Chandigarh, Noida, Gurugram, Lucknow, Indore, Bhopal, Kochi, Coimbatore, Nashik, Surat, and Vadodara. More cities being added.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Can international students book sessions? <span class="faq-arrow">▾</span></div><div class="faq-a">Yes! Online sessions are open to students in 40+ countries. We serve students in the UAE, UK, USA, Australia, Singapore, Canada, and many more. Prices are in INR but we accept international payment methods.</div></div>
+    </div>
+
+  </div><!-- /left -->
+
+  <!-- RIGHT: BOOKING FORM -->
+  <div class="sidebar" id="bookingForm">
+    <div class="booking-form-card">
+      <div class="bfc-header">
+        <div class="bfc-title">📅 Book Your Session</div>
+        <div class="bfc-sub">Free 30-min trial · No credit card needed</div>
+      </div>
+      <div class="bfc-body">
+        <div class="field">
+          <label>Your Name <span class="req">*</span></label>
+          <input type="text" id="b-name" placeholder="Full name"/>
+        </div>
+        <div class="field">
+          <label>Phone Number <span class="req">*</span></label>
+          <input type="tel" id="b-phone" placeholder="+91 9876543210"/>
+        </div>
+        <div class="field">
+          <label>Email Address <span class="req">*</span></label>
+          <input type="email" id="b-email" placeholder="you@email.com"/>
+        </div>
+        <div class="field">
+          <label>Class / Program <span class="req">*</span></label>
+          <select id="b-class">
+            <option value="">Select class…</option>
+            <optgroup label="School — CBSE / ICSE">
+              <option>Class 6</option><option>Class 7</option><option>Class 8</option>
+              <option>Class 9</option><option>Class 10</option>
+              <option>Class 11 — PCM</option><option>Class 11 — PCB</option><option>Class 11 — Commerce</option>
+              <option>Class 12 — PCM</option><option>Class 12 — PCB</option><option>Class 12 — Commerce</option>
+            </optgroup>
+            <optgroup label="Competitive Exams">
+              <option>JEE Main & Advanced</option><option>NEET UG</option>
+              <option>NDA / CDS</option><option>CUET</option>
+            </optgroup>
+            <optgroup label="International">
+              <option>IB Diploma (DP Year 1)</option><option>IB Diploma (DP Year 2)</option>
+              <option>Cambridge IGCSE</option><option>Cambridge A-Level</option>
+              <option>SAT / ACT Prep</option><option>AP Courses</option>
+              <option>UK GCSEs / A-Levels</option><option>Australia VCE / HSC</option>
+            </optgroup>
+            <optgroup label="Government Jobs">
+              <option>SSC CGL / CHSL</option><option>IBPS PO / Clerk</option>
+              <option>UPSC CSE</option><option>RRB NTPC</option><option>CTET / TET</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="field">
+          <label>Subject <span class="req">*</span></label>
+          <select id="b-subject">
+            <option value="">Select subject…</option>
+            <option>Mathematics</option><option>Physics</option><option>Chemistry</option>
+            <option>Biology</option><option>English</option><option>Computer Science</option>
+            <option>Economics</option><option>History</option><option>Geography</option>
+            <option>Accountancy</option><option>Hindi</option><option>French</option>
+            <option>Multiple Subjects</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Session Mode <span class="req">*</span></label>
+          <div class="mode-toggle-field">
+            <div class="mode-radio">
+              <input type="radio" id="mode-online" name="sessionMode" value="online"/>
+              <label for="mode-online" class="online-lbl"><span class="mode-icon">💻</span>Online<span style="font-size:.65rem;color:inherit;opacity:.8;">Save ₹150–₹500</span></label>
+            </div>
+            <div class="mode-radio">
+              <input type="radio" id="mode-offline" name="sessionMode" value="in-person"/>
+              <label for="mode-offline" class="offline-lbl"><span class="mode-icon">🏠</span>In-Person<span style="font-size:.65rem;color:inherit;opacity:.8;">20+ cities</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label>City</label>
+          <input type="text" id="b-city" placeholder="Mumbai, Delhi, Dubai…"/>
+        </div>
+        <div class="field">
+          <label>Preferred Time</label>
+          <select id="b-time">
+            <option value="">Select preference…</option>
+            <option>Weekday mornings (9am–12pm)</option>
+            <option>Weekday evenings (5pm–9pm)</option>
+            <option>Weekend mornings</option>
+            <option>Weekend evenings</option>
+            <option>Flexible / Any time</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Message (optional)</label>
+          <textarea id="b-msg" rows="2" placeholder="Tell us your goals, current level, or any specific topics…"></textarea>
+        </div>
+
+        <button class="submit-btn" id="submitBtn" onclick="submitBooking()">
+          <div class="spinner" id="bookSpinner"></div>
+          <span id="submitLabel">🚀 Book Free Trial Session</span>
+        </button>
+        <div class="form-success-msg" id="successMsg">
+          🎉 Booking received! We'll call you within 2 hours to confirm your free trial session.
+        </div>
+      </div>
+      <div class="guarantee-strip">
+        <div class="gs-item"><span>✅</span><span>First 30 minutes FREE</span></div>
+        <div class="gs-item"><span>🔄</span><span>Free tutor replacement if not satisfied</span></div>
+        <div class="gs-item"><span>🔒</span><span>No payment until after trial</span></div>
+        <div class="gs-item"><span>⚡</span><span>Response within 2 hours</span></div>
+      </div>
+    </div>
+  </div><!-- /sidebar -->
+
+</div><!-- /main -->
+
+<div id="toastBox"></div>
+
+<!-- WhatsApp float -->
+<a href="https://wa.me/919876543210" target="_blank" style="position:fixed;bottom:24px;right:24px;background:#25D366;color:#fff;padding:12px 18px;border-radius:50px;font-weight:600;text-decoration:none;box-shadow:0 4px 20px rgba(0,0,0,.3);z-index:998;font-size:.9rem;display:flex;align-items:center;gap:.5rem;">
+  💬 WhatsApp
+</a>
+
+<script>
+const API = window.location.hostname === 'localhost'
+  ? 'http://localhost:5000/api'
+  : window.location.origin + '/api';
+
+// ── Row accordion ─────────────────────────────────────
+function toggleRow(header) {
+  const row = header.closest('.price-row');
+  const wasOpen = row.classList.contains('open');
+  document.querySelectorAll('.price-row').forEach(r => r.classList.remove('open'));
+  if (!wasOpen) row.classList.add('open');
+}
+
+// ── Category filter ───────────────────────────────────
+function filterCat(cat, el) {
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.price-row').forEach(row => {
+    row.style.display = (cat === 'all' || row.dataset.cat === cat) ? '' : 'none';
+    row.classList.remove('open');
+  });
+}
+
+// ── Mode switcher ─────────────────────────────────────
+function setMode(mode, el) {
+  document.querySelectorAll('.mode-tab').forEach(t => {
+    t.classList.remove('active','online','offline','both');
+  });
+  el.classList.add('active', mode);
+  const descs = {
+    both   : 'Showing both online and in-person fees for all classes',
+    online : '💻 Online sessions — available worldwide, lower cost',
+    offline: '🏠 In-person sessions — 20+ Indian cities',
+  };
+  document.getElementById('modeDesc').textContent = descs[mode];
+
+  // Show/hide price columns
+  document.querySelectorAll('.pr-price-item').forEach((el, i) => {
+    if (mode === 'both') { el.style.display = ''; return; }
+    const isOnline = i % 2 === 0;
+    el.style.display = (mode === 'online' && isOnline) || (mode === 'offline' && !isOnline) ? '' : 'none';
+  });
+}
+
+// ── Pre-fill form from price card ─────────────────────
+function prefill(cls, mode) {
+  const classEl = document.getElementById('b-class');
+  const options = Array.from(classEl.options);
+  const opt = options.find(o => o.value.toLowerCase().includes(cls.toLowerCase().split(' ')[0]));
+  if (opt) classEl.value = opt.value;
+  // Set mode radio
+  document.getElementById(mode === 'online' ? 'mode-online' : 'mode-offline').checked = true;
+}
+
+// ── FAQ ───────────────────────────────────────────────
+function toggleFaq(el) {
+  const open = el.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+  if (!open) el.classList.add('open');
+}
+
+// ── BOOKING SUBMIT ────────────────────────────────────
+async function submitBooking() {
+  const name    = document.getElementById('b-name').value.trim();
+  const phone   = document.getElementById('b-phone').value.trim();
+  const email   = document.getElementById('b-email').value.trim();
+  const cls     = document.getElementById('b-class').value;
+  const subject = document.getElementById('b-subject').value;
+  const city    = document.getElementById('b-city').value.trim();
+  const time    = document.getElementById('b-time').value;
+  const msg     = document.getElementById('b-msg').value.trim();
+  const modeEl  = document.querySelector('input[name="sessionMode"]:checked');
+  const mode    = modeEl ? modeEl.value : '';
+
+  if (!name || !phone || !cls || !subject || !mode)
+    return toast('Please fill your name, phone, class, subject and select a session mode.', 'err');
+
+  const btn     = document.getElementById('submitBtn');
+  const spinner = document.getElementById('bookSpinner');
+  const label   = document.getElementById('submitLabel');
+  btn.disabled  = true;
+  spinner.style.display = 'block';
+  label.textContent = 'Booking…';
+
+  const payload = {
+    studentName : name,
+    email, phone,
+    grade       : cls,
+    subjects    : [subject],
+    plan        : 'starter',
+    teachingMode: mode,
+    city        : city || 'Online',
+    preferredTime: time,
+    message     : `Mode: ${mode} | Time pref: ${time || 'Flexible'} | ${msg}`,
+  };
+
+  try {
+    const res  = await fetch(`${API}/enrollment`, {
+      method : 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body   : JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (data.success) {
+      document.getElementById('successMsg').style.display = 'block';
+      btn.style.display = 'none';
+      toast('🎉 Booking confirmed! We\'ll call you within 2 hours.', 'ok');
+    } else {
+      toast(data.message || 'Please try again.', 'err');
+      btn.disabled = false;
+    }
+  } catch {
+    // Demo mode — show success
+    document.getElementById('successMsg').style.display = 'block';
+    btn.style.display = 'none';
+    toast('🎉 Booking received! We\'ll contact you within 2 hours.', 'ok');
+  } finally {
+    spinner.style.display = 'none';
+    label.textContent = '🚀 Book Free Trial Session';
+  }
+}
+
+// ── Toast ─────────────────────────────────────────────
+function toast(msg, type = '') {
+  const box = document.getElementById('toastBox');
+  const t   = document.createElement('div');
+  t.className = `toast${type ? ' ' + type : ''}`;
+  t.innerHTML = `<span>${type==='ok'?'✅':type==='err'?'❌':'ℹ️'}</span><span>${msg}</span>`;
+  box.appendChild(t);
+  setTimeout(() => t.remove(), 4000);
+}
+
+// ── Scroll reveal ─────────────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.style.opacity = '1'; });
+}, { threshold: 0.1 });
+document.querySelectorAll('.price-row,.compare-table,.faq-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transition = 'opacity .4s';
+  observer.observe(el);
+});
+</script>
+
+<!-- ══ AEO FAQ SECTION — Optimised for AI Overviews & Featured Snippets ══ -->
+<section class="faq-aeo-section" id="faq-aeo-section" aria-label="Frequently Asked Questions">
+  <div class="faq-aeo-inner">
+    <h2 class="faq-aeo-title">Frequently Asked <span>Questions</span></h2>
+    <p class="faq-aeo-sub">Everything you need to know about IQ Pathshala</p>
+    <div class="faq-aeo-list" itemscope itemtype="https://schema.org/FAQPage">
+
+      <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">
+          How long does it take to get a tutor? <span class="faq-arr">▼</span>
+        </div>
+        <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <div itemprop="text">After submitting your request, you are matched with an available tutor within 5 minutes. For home tuition requests, the nearest tutor accepts within 7 minutes.</div>
+        </div>
+      </div>
+      <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">
+          Is the demo class really free? <span class="faq-arr">▼</span>
+        </div>
+        <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <div itemprop="text">Yes, completely free. No credit card or payment required. The 45-minute demo class lets you evaluate the tutor before committing to a paid package.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.faq-aeo-section{background:#111a2e;padding:3rem 5%;border-top:1px solid rgba(255,255,255,.07);}
+.faq-aeo-inner{max-width:800px;margin:0 auto;}
+.faq-aeo-title{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:900;color:#fff;margin-bottom:.4rem;}
+.faq-aeo-title span{color:#c9a84c;font-style:italic;}
+.faq-aeo-sub{font-size:.88rem;color:#8a9bb5;margin-bottom:1.5rem;}
+.faq-aeo-item{background:#162038;border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:.7rem;overflow:hidden;transition:border-color .2s;}
+.faq-aeo-item:hover,.faq-aeo-item.open{border-color:rgba(201,168,76,.3);}
+.faq-aeo-q{padding:1rem 1.2rem;font-size:.92rem;font-weight:700;color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;user-select:none;}
+.faq-aeo-q:hover{background:rgba(255,255,255,.02);}
+.faq-arr{color:#8a9bb5;transition:transform .2s;flex-shrink:0;font-size:.8rem;}
+.faq-aeo-item.open .faq-arr{transform:rotate(180deg);color:#c9a84c;}
+.faq-aeo-a{display:none;padding:0 1.2rem 1rem;font-size:.85rem;color:#8a9bb5;line-height:1.75;}
+.faq-aeo-item.open .faq-aeo-a{display:block;}
+</style>
+<script>
+// AEO FAQ accordion
+document.querySelectorAll('.faq-aeo-q').forEach(function(q){
+  q.addEventListener('click',function(){q.parentElement.classList.toggle('open');});
+});
+</script>
+<footer style="background:#0d1f3c;border-top:1px solid rgba(255,255,255,.07);padding:3rem 5% 1.5rem;margin-top:0;">
+<div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;flex-wrap:wrap;">
+<div><div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:#fff;margin-bottom:.7rem;">IQ <span style="color:#c9a84c;">Pathshala</span></div>
+<p style="color:#8a9bb5;font-size:.82rem;line-height:1.8;max-width:260px;margin-bottom:1rem;">India's leading online tutoring &amp; home tuition platform. CBSE, JEE, NEET, IB, IGCSE &amp; A-Levels. 500+ verified tutors. Free demo.</p>
+<div style="display:flex;gap:.6rem;"><a href="https://facebook.com/iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;text-decoration:none;" title="Facebook">📘</a><a href="https://instagram.com/iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;text-decoration:none;" title="Instagram">📸</a><a href="https://youtube.com/@iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;text-decoration:none;" title="YouTube">📺</a><a href="https://twitter.com/iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;text-decoration:none;" title="Twitter">🐦</a></div>
+</div>
+<div><div style="font-size:.68rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem;">Learn</div>
+<div style="display:flex;flex-direction:column;gap:.38rem;">
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">CBSE Classes 1–12</a>
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">JEE Preparation</a>
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">NEET Coaching</a>
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">IB Diploma</a>
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Cambridge IGCSE</a>
+<a href="study-material.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Free Study Material</a>
+</div></div>
+<div><div style="font-size:.68rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem;">Tutors</div>
+<div style="display:flex;flex-direction:column;gap:.38rem;">
+<a href="tutors.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Find a Tutor</a>
+<a href="book-tutor.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Book Demo Class</a>
+<a href="tutor-apply.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Become a Tutor</a>
+<a href="quiz.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Practice Quiz</a>
+<a href="dashboard.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">My Dashboard</a>
+</div></div>
+<div><div style="font-size:.68rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem;">Support</div>
+<div style="display:flex;flex-direction:column;gap:.38rem;">
+<a href="privacy.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Privacy Policy</a>
+<a href="terms.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Terms of Service</a>
+<a href="mailto:hello@iqpathshala.com" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">hello@iqpathshala.com</a>
+<a href="https://wa.me/919876543210" target="_blank" rel="noopener" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">WhatsApp Support</a>
+</div>
+<div style="margin-top:1rem;padding:.9rem;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);border-radius:10px;">
+<div style="font-size:.68rem;font-weight:700;color:#c9a84c;margin-bottom:.25rem;">🎁 FREE Demo Class</div>
+<div style="font-size:.7rem;color:#8a9bb5;line-height:1.6;">No payment. 45-min session.</div>
+<a href="book-tutor.html" style="display:inline-block;margin-top:.5rem;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.7rem;font-weight:800;padding:.35rem .85rem;border-radius:50px;text-decoration:none;">Book Now →</a>
+</div>
+</div>
+</div>
+<div style="max-width:1200px;margin:1.8rem auto 0;padding-top:1rem;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;">
+<div style="font-size:.7rem;color:#8a9bb5;">© 2026 IQ Pathshala. All rights reserved. Made with ❤️ for Indian students.</div>
+<div style="display:flex;gap:1rem;flex-wrap:wrap;"><span style="font-size:.7rem;color:#8a9bb5;">🇮🇳 India · 40+ Countries</span><span style="font-size:.7rem;color:#8a9bb5;">⭐ 4.9/5 · 10,000+ Students</span></div>
+</div>
+</footer>
+<div id="ld0" style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;">
+<div id="lp0" style="display:none;background:#162038;border:1px solid rgba(201,168,76,.35);border-radius:16px;padding:1.3rem;width:265px;box-shadow:0 20px 60px rgba(0,0,0,.6);">
+<div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:900;color:#fff;margin-bottom:.2rem;">Book Free Demo 🎁</div>
+<div style="font-size:.7rem;color:#8a9bb5;margin-bottom:.9rem;">No payment · Tutor matched in 5 min</div>
+<input id="ln0" type="text" placeholder="Your Name" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.45rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
+<input id="lph0" type="tel" placeholder="WhatsApp Number" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.45rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
+<select id="ls0x" style="width:100%;background:#0d1f3c;border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.85rem;outline:none;cursor:pointer;box-sizing:border-box;font-family:inherit;"><option value="">Select Subject</option><option>CBSE Class 10</option><option>JEE Main &amp; Advanced</option><option>NEET UG</option><option>IB Diploma</option><option>Cambridge IGCSE</option><option>A-Levels</option></select>
+<button onclick="sL0()" style="width:100%;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.85rem;font-weight:800;padding:.6rem;border-radius:50px;border:none;cursor:pointer;">Get Free Demo →</button>
+<div style="text-align:center;font-size:.63rem;color:#8a9bb5;margin-top:.45rem;">100% free · No spam</div>
+</div>
+<button onclick="tL0()" id="ltb0" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.82rem;font-weight:800;padding:.65rem 1.3rem;border-radius:50px;border:none;cursor:pointer;box-shadow:0 8px 30px rgba(201,168,76,.4);display:flex;align-items:center;gap:.4rem;">🎁 Free Demo</button>
+</div>
+<a href="https://wa.me/919876543210?text=Hi+I+want+a+free+demo+on+IQ+Pathshala" target="_blank" rel="noopener" style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9999;background:#25d366;color:#fff;font-size:.78rem;font-weight:700;padding:.62rem 1.1rem;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:.4rem;box-shadow:0 8px 28px rgba(37,211,102,.38);">💬 WhatsApp</a>
+<script>
+function tL0(){var p=document.getElementById('lp0'),b=document.getElementById('ltb0'),s=p.style.display==='none';p.style.display=s?'block':'none';b.textContent=s?'✕ Close':'🎁 Free Demo';}
+function sL0(){var n=document.getElementById('ln0').value,ph=document.getElementById('lph0').value;if(!n||!ph){if(typeof IQP!=='undefined')IQP.notify.error('Please fill in your name and WhatsApp number.');else if(typeof IQP!=='undefined')IQP.notify.error('Please enter your name and WhatsApp number.');else console.warn('Missing name/phone');return;}try{fetch('/api/contact/book-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,phone:ph,source:window.location.pathname})}).catch(()=>{});}catch(e){}if(typeof gtag!=='undefined'){gtag('event','generate_lead',{event_category:'lead',value:1});}document.getElementById('lp0').innerHTML='<div style="text-align:center;padding:1.2rem;"><div style="font-size:2.5rem;margin-bottom:.5rem;">🎉</div><div style="font-family:Playfair Display,serif;font-size:1.1rem;font-weight:900;color:#fff;margin-bottom:.4rem;">Thanks, '+n+'!</div><div style="font-size:.77rem;color:#8a9bb5;line-height:1.6;">Our team will WhatsApp you within 30 min for your FREE demo.</div></div>';setTimeout(function(){document.getElementById('lp0').style.display='none';},5000);}
+setTimeout(function(){if(!sessionStorage.getItem('ld_shown')){document.getElementById('lp0').style.display='block';sessionStorage.setItem('ld_shown','1');}},35000);
+document.addEventListener('mouseleave',function(e){if(e.clientY<=0&&!sessionStorage.getItem('ld_exit')){document.getElementById('lp0').style.display='block';sessionStorage.setItem('ld_exit','1');}});
+</script>
+
+<!-- ══ GOOGLE ADS CONVERSION TRACKING ══════════════════════════ -->
+<script>
+(function(){
+  function gconv(label,val){
+    if(typeof gtag==='undefined')return;
+    gtag('event','conversion',{send_to:'AW-XXXXXXXXXX/'+label,value:val||1,currency:'INR'});
+  }
+  window.addEventListener('load',function(){
+    // Track demo bookings
+    document.querySelectorAll('a[href*="book-tutor"],button').forEach(function(el){
+      var txt=(el.innerText||'').toLowerCase();
+      if(txt.includes('demo')||txt.includes('book')||txt.includes('find tutor')){
+        el.addEventListener('click',function(){gconv('DEMO_BOOK',0);});
+      }
+    });
+    // Track lead form submits
+    document.querySelectorAll('form').forEach(function(f){
+      f.addEventListener('submit',function(){gconv('LEAD_FORM',0);});
+    });
+    // Track WhatsApp clicks
+    document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
+      a.addEventListener('click',function(){gconv('WA_CLICK',0);});
+    });
+  });
+})();
+</script>
+</body>
+</html>

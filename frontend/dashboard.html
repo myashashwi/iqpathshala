@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Student Dashboard — Streaks, Badges & Learning Progress | IQ Pathshala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#0a1628;--sf:#111a2e;--sf2:#162038;--br:rgba(255,255,255,.07);--br2:rgba(201,168,76,.25);--gold:#c9a84c;--gold-l:#e8c96a;--gold-d:rgba(201,168,76,.12);--cream:#f5f0e8;--muted:#8a9bb5;--green:#4ecb71;--green-d:rgba(78,203,113,.12);--blue:#4a9eff;--blue-d:rgba(74,158,255,.12);--purple:#a78bfa;--purple-d:rgba(167,139,250,.12);--orange:#fb923c;--orange-d:rgba(251,146,60,.12);--r:14px;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--navy);color:var(--cream);min-height:100vh;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.85rem 2rem;background:rgba(10,22,40,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--br);}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;}
+.logo-icon{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--gold),var(--gold-l));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.85rem;color:var(--navy);}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;}
+.logo-text span{color:var(--gold);}
+.nav-links{display:flex;align-items:center;gap:1.2rem;}
+.nav-link{color:var(--muted);font-size:.82rem;font-weight:500;text-decoration:none;transition:color .2s;}
+.nav-link:hover,.nav-link.active{color:var(--gold);}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-size:.8rem;font-weight:700;padding:.45rem 1.1rem;border-radius:50px;text-decoration:none;}
+.page{padding-top:58px;}
+.container{max-width:1200px;margin:0 auto;padding:2rem 1.5rem;}
+.greeting-banner{background:linear-gradient(135deg,var(--sf2) 0%,var(--navy) 60%,rgba(201,168,76,.06));border:1px solid var(--br);border-radius:20px;padding:2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;margin-bottom:2rem;position:relative;overflow:hidden;}
+.greeting-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(201,168,76,.07) 0%,transparent 60%);}
+.greeting-left h1{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:900;color:#fff;}
+.greeting-left h1 em{font-style:italic;color:var(--gold);}
+.greeting-left p{color:var(--muted);font-size:.9rem;margin-top:.4rem;}
+.banner-pills{display:flex;gap:.8rem;flex-wrap:wrap;position:relative;z-index:1;}
+.streak-pill{display:flex;align-items:center;gap:.7rem;background:rgba(251,146,60,.12);border:1px solid rgba(251,146,60,.3);border-radius:50px;padding:.6rem 1.2rem;}
+.streak-fire{font-size:1.5rem;animation:flicker 1.5s ease-in-out infinite alternate;}
+@keyframes flicker{from{transform:scale(1)}to{transform:scale(1.15) rotate(5deg)}}
+.xp-pill{display:flex;align-items:center;gap:.7rem;background:var(--gold-d);border:1px solid var(--br2);border-radius:50px;padding:.6rem 1.2rem;}
+.pill-num{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;}
+.pill-lbl{font-size:.72rem;color:var(--muted);}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem;margin-bottom:2rem;}
+.stat-card{background:var(--sf2);border:1px solid var(--br);border-radius:var(--r);padding:1.2rem;text-align:center;transition:all .2s;cursor:default;}
+.stat-card:hover{border-color:var(--gold);transform:translateY(-2px);}
+.stat-icon{font-size:1.8rem;margin-bottom:.5rem;}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--gold);}
+.stat-lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:.2rem;}
+.two-col{display:grid;grid-template-columns:1fr 330px;gap:1.5rem;margin-bottom:2rem;}
+.sh{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;color:#fff;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem;}
+.sh em{font-style:italic;color:var(--gold);}
+.sh-badge{font-size:.63rem;font-weight:700;padding:.18rem .5rem;background:var(--gold-d);color:var(--gold);border-radius:50px;font-family:'Plus Jakarta Sans',sans-serif;}
+.continue-list{display:flex;flex-direction:column;gap:.8rem;margin-bottom:2rem;}
+.continue-card{background:var(--sf2);border:1px solid var(--br);border-radius:12px;padding:1rem 1.2rem;display:flex;align-items:center;gap:1rem;cursor:pointer;transition:all .2s;text-decoration:none;}
+.continue-card:hover{border-color:var(--gold);transform:translateX(3px);}
+.cc-icon{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.cc-info{flex:1;min-width:0;}
+.cc-title{font-size:.88rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cc-sub{font-size:.73rem;color:var(--muted);margin-top:.15rem;}
+.cc-prog{width:90px;flex-shrink:0;}
+.cc-pct{font-size:.7rem;text-align:right;margin-bottom:.3rem;}
+.prog-bg{height:4px;background:rgba(255,255,255,.08);border-radius:50px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:50px;}
+.cc-btn{background:var(--gold-d);border:1px solid var(--br2);color:var(--gold);font-size:.73rem;font-weight:700;padding:.3rem .75rem;border-radius:50px;white-space:nowrap;flex-shrink:0;}
+.weekly-chart{background:var(--sf2);border:1px solid var(--br);border-radius:var(--r);padding:1.3rem;margin-bottom:1.5rem;}
+.chart-bars{display:flex;align-items:flex-end;gap:8px;height:90px;margin-top:.8rem;}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.bar{width:100%;border-radius:4px 4px 0 0;background:var(--gold-d);transition:height .6s ease;cursor:pointer;}
+.bar:hover{background:var(--gold);}
+.bar.today{background:linear-gradient(to top,var(--gold),var(--gold-l));}
+.bar-lbl{font-size:.6rem;color:var(--muted);}
+.bar-val{font-size:.58rem;color:var(--gold);font-weight:700;min-height:.7rem;}
+.mastery-list{display:flex;flex-direction:column;gap:.7rem;margin-bottom:2rem;}
+.mastery-row{background:var(--sf2);border:1px solid var(--br);border-radius:10px;padding:.9rem 1.1rem;}
+.mastery-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem;}
+.mastery-subject{font-size:.86rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:.5rem;}
+.mastery-pct{font-size:.86rem;font-weight:700;}
+.mastery-bars{display:flex;gap:.3rem;margin-top:.5rem;}
+.mb{height:5px;flex:1;border-radius:50px;background:rgba(255,255,255,.08);}
+.mb.done{background:var(--green);}
+.mb.partial{background:var(--gold);}
+.activity-cal{background:var(--sf2);border:1px solid var(--br);border-radius:var(--r);padding:1.2rem;}
+.cal-labels{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:3px;}
+.cal-lbl{font-size:.58rem;color:var(--muted);text-align:center;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.cal-day{aspect-ratio:1;border-radius:3px;cursor:pointer;transition:transform .15s;}
+.cal-day:hover{transform:scale(1.3);}
+.cal-legend{display:flex;align-items:center;gap:.5rem;margin-top:.8rem;font-size:.68rem;color:var(--muted);}
+.cal-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0;}
+.side-card{background:var(--sf2);border:1px solid var(--br);border-radius:var(--r);padding:1.2rem;margin-bottom:1rem;}
+.ring-wrap{display:flex;flex-direction:column;align-items:center;padding:1rem 0;}
+.ring-meta{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding:0 0 .5rem;}
+.ring-meta-item{text-align:center;padding:.6rem;background:rgba(255,255,255,.03);border-radius:8px;}
+.ring-meta-num{font-size:1.1rem;font-weight:800;}
+.ring-meta-lbl{font-size:.63rem;color:var(--muted);}
+.lb-list{display:flex;flex-direction:column;gap:.5rem;}
+.lb-row{display:flex;align-items:center;gap:.8rem;padding:.65rem .9rem;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.04);}
+.lb-row.me{background:var(--gold-d);border-color:var(--br2);}
+.lb-rank{width:22px;font-size:.82rem;font-weight:800;text-align:center;flex-shrink:0;}
+.lb-avatar{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;border:2px solid rgba(255,255,255,.1);flex-shrink:0;}
+.lb-name{flex:1;font-size:.82rem;font-weight:600;color:var(--cream);}
+.lb-xp{font-size:.78rem;font-weight:700;color:var(--gold);flex-shrink:0;}
+.lb-streak{font-size:.72rem;color:var(--muted);flex-shrink:0;}
+.upcoming-list{display:flex;flex-direction:column;gap:.6rem;}
+.upcoming-item{display:flex;align-items:center;gap:.8rem;padding:.75rem .9rem;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.04);}
+.ui-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.ui-info{flex:1;}
+.ui-title{font-size:.83rem;font-weight:600;color:#fff;}
+.ui-sub{font-size:.7rem;color:var(--muted);margin-top:.1rem;}
+.ui-time{font-size:.7rem;color:var(--gold);white-space:nowrap;flex-shrink:0;}
+.badges-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(95px,1fr));gap:.8rem;margin-bottom:2rem;}
+.badge-card{background:var(--sf2);border:1px solid var(--br);border-radius:12px;padding:.9rem .7rem;text-align:center;cursor:pointer;transition:all .2s;}
+.badge-card:hover{transform:translateY(-3px);}
+.badge-card.locked{opacity:.4;filter:grayscale(1);}
+.badge-card.unlocked{border-color:var(--gold);}
+.badge-emoji{font-size:1.9rem;margin-bottom:.35rem;}
+.badge-name{font-size:.68rem;font-weight:700;color:var(--cream);}
+.badge-sub{font-size:.58rem;color:var(--muted);margin-top:.12rem;}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-size:.83rem;font-weight:800;padding:.55rem 1.3rem;border-radius:50px;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;transition:all .2s;width:100%;margin-top:1rem;}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(201,168,76,.3);}
+@media(max-width:900px){.two-col{grid-template-columns:1fr;}.stats-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.container{padding:1rem;}.greeting-banner{padding:1.2rem;}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"IQ Pathshala Student Dashboard","url":"https://www.iqpathshala.com/dashboard.html","applicationCategory":"EducationApplication","description":"Track your learning progress, streaks, badges and mastery on IQ Pathshala.","provider":{"@type":"EducationalOrganization","name":"IQ Pathshala"}}</script>
+
+
+<!-- ══ SEO — Meta Tags ════════════════════════════════════════ -->
+<meta name="description" content="Your IQ Pathshala student dashboard. Track daily streaks, XP points, 24 achievement badges, leaderboard rank and subject-wise progress for CBSE, JEE, NEET and IB."/>
+<meta name="keywords" content="student learning dashboard India, CBSE student dashboard, learning progress tracker, education gamification India"/>
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"/>
+<meta name="revisit-after" content="3 days"/>
+<meta name="author" content="IQ Pathshala"/>
+<meta name="language" content="English"/>
+<meta name="geo.region" content="IN"/>
+<meta name="geo.placename" content="India"/>
+<meta name="geo.position" content="20.5937;78.9629"/>
+<meta name="ICBM" content="20.5937, 78.9629"/>
+<link rel="canonical" href="https://www.iqpathshala.com/dashboard.html"/>
+<link rel="alternate" hreflang="en-IN"      href="https://www.iqpathshala.com/dashboard.html"/>
+<link rel="alternate" hreflang="en"         href="https://www.iqpathshala.com/dashboard.html"/>
+<link rel="alternate" hreflang="x-default"  href="https://www.iqpathshala.com/dashboard.html"/>
+
+<!-- ══ Open Graph (Facebook, LinkedIn, WhatsApp previews) ═════ -->
+<meta property="og:type"         content="website"/>
+<meta property="og:url"          content="https://www.iqpathshala.com/dashboard.html"/>
+<meta property="og:title"        content="Student Dashboard — Streaks, Badges & Learning Progress"/>
+<meta property="og:description"  content="Your IQ Pathshala student dashboard. Track daily streaks, XP points, 24 achievement badges, leaderboard rank and subject-wise progress for CBSE, JEE, NEET and IB."/>
+<meta property="og:image"        content="https://www.iqpathshala.com/assets/og-image.png"/>
+<meta property="og:image:width"  content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt"    content="IQ Pathshala — India's Best Online Tutoring Platform"/>
+<meta property="og:locale"       content="en_IN"/>
+<meta property="og:site_name"    content="IQ Pathshala"/>
+
+<!-- ══ Twitter Card ════════════════════════════════════════════ -->
+<meta name="twitter:card"        content="summary_large_image"/>
+<meta name="twitter:site"        content="@iqpathshala"/>
+<meta name="twitter:creator"     content="@iqpathshala"/>
+<meta name="twitter:title"       content="Student Dashboard — Streaks, Badges & Learning Progress"/>
+<meta name="twitter:description" content="Your IQ Pathshala student dashboard. Track daily streaks, XP points, 24 achievement badges, leaderboard rank and subject-wise progress for CBSE, JEE, NEET and IB."/>
+<meta name="twitter:image"       content="https://www.iqpathshala.com/assets/og-image.png"/>
+
+<!-- ══ Google Analytics 4 + Google Ads ════════════════════════ -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-XXXXXXXXXX',{page_path:window.location.pathname,send_page_view:true});
+gtag('config','AW-XXXXXXXXXX');
+</script>
+
+<!-- ══ Microsoft Clarity (Heatmaps) ════════════════════════════ -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window,document,"clarity","script","CLARITY_PROJECT_ID");
+</script>
+
+<!-- ══ Facebook Pixel ══════════════════════════════════════════ -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','FB_PIXEL_ID');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=FB_PIXEL_ID&ev=PageView&noscript=1"/></noscript>
+
+<!-- ══ GEO — Generative Engine Optimization ════════════════════
+     Allows: GPTBot · ClaudeBot · PerplexityBot · Google-Extended
+     See robots.txt for full AI crawler allowlist
+     ══════════════════════════════════════════════════════════ -->
+<script src="/assets/js/api.js"></script>
+</head>
+<body>
+<nav>
+<a class="logo" href="index.html" style="display:flex;align-items:center;gap:10px;">
+<img src="logo.svg" style="height:40px;margin-right:10px;"/>
+<span class="logo-text"><span>IQ</span> Pathshala <span style="font-size:.65rem;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:400;letter-spacing:.05em;vertical-align:middle;">GLOBAL</span></span>
+</a>
+<ul>
+<li><a href="learn.html">🎓 Learn by Class</a></li>
+<li><a href="study-material.html">📚 Study Material</a></li>
+<li><a href="lesson.html">▶ Video Lessons</a></li>
+<li><a href="quiz.html">🧠 Practice & Quiz</a></li>
+<li><a href="tutors.html">👨‍🏫 Find Tutors</a></li>
+<li><a href="book-tutor.html" style="color:var(--blue);font-weight:600;">📅 Book Tutor</a></li>
+<li><a href="tutor-request.html" style="color:#fb923c;font-weight:700;">🚕 Find Home Tutor</a></li>
+<li><a href="tutor-apply.html" style="color:var(--gold);font-weight:600;">Teach With Us</a></li>
+<li><a href="kids-activities.html" style="color:#4ecb71;font-weight:600;">🎮 Kids Zone</a></li>
+<li>        <a href="ai-tutor.html" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-weight:700;padding:.4rem 1.1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;box-shadow:0 4px 10px rgba(201,168,76,.3)">🤖 AI Tutor</a>
+<a href="login.html" style="color:var(--cream);">Login</a></li>
+<li><a href="dashboard.html" style="color:var(--green);font-weight:600;">My Dashboard</a></li>
+<li><a class="nav-cta" href="book-tutor.html">Get Started</a></li>
+</ul>
+</nav>
+<div class="page">
+
+<div class="container">
+
+<div class="greeting-banner">
+  <div class="greeting-left">
+    <h1>Welcome back, <em>Arjun</em> 👋</h1>
+    <p>You're on a roll! 14-day streak — keep going, mastery is close.</p>
+  </div>
+  <div class="banner-pills">
+    <div class="streak-pill">
+      <div class="streak-fire">🔥</div>
+      <div><div class="pill-num" style="color:var(--orange);">14</div><div class="pill-lbl">Day Streak</div></div>
+    </div>
+    <div class="xp-pill">
+      <span style="font-size:1.3rem;">⚡</span>
+      <div><div class="pill-num" style="color:var(--gold);">2,840</div><div class="pill-lbl">Total XP</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card"><div class="stat-icon">📚</div><div class="stat-num">47</div><div class="stat-lbl">Lessons Done</div></div>
+  <div class="stat-card"><div class="stat-icon">✏️</div><div class="stat-num">312</div><div class="stat-lbl">Exercises</div></div>
+  <div class="stat-card"><div class="stat-icon">🎯</div><div class="stat-num">84%</div><div class="stat-lbl">Avg Score</div></div>
+  <div class="stat-card"><div class="stat-icon">⏱️</div><div class="stat-num">38h</div><div class="stat-lbl">Time Learned</div></div>
+  <div class="stat-card"><div class="stat-icon">🏆</div><div class="stat-num">9</div><div class="stat-lbl">Badges Earned</div></div>
+  <div class="stat-card"><div class="stat-icon">📅</div><div class="stat-num">3</div><div class="stat-lbl">Sessions Booked</div></div>
+</div>
+
+<div class="weekly-chart">
+  <div class="sh" style="margin-bottom:0;">This <em>Week</em> <span class="sh-badge">Minutes Studied</span></div>
+  <div class="chart-bars" id="weeklyBars"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.8rem;">
+    <span style="font-size:.78rem;color:var(--muted);">Total this week: <strong style="color:var(--gold);">4h 20m</strong></span>
+    <a href="learn.html" style="font-size:.75rem;color:var(--gold);text-decoration:none;">Study Now →</a>
+  </div>
+</div>
+
+<div class="two-col">
+<div>
+  <div class="sh">Continue <em>Learning</em></div>
+  <div class="continue-list">
+    <a class="continue-card" href="lesson.html">
+      <div class="cc-icon" style="background:var(--blue-d);color:var(--blue);">📐</div>
+      <div class="cc-info"><div class="cc-title">Class 10 — Quadratic Equations</div><div class="cc-sub">Unit 4 · Lesson 3 of 6 · Mathematics</div></div>
+      <div class="cc-prog"><div class="cc-pct" style="color:var(--blue);">48%</div><div class="prog-bg"><div class="prog-fill" style="width:48%;background:linear-gradient(90deg,var(--blue),#7ab8ff);"></div></div></div>
+      <div class="cc-btn">Resume</div>
+    </a>
+    <a class="continue-card" href="lesson.html">
+      <div class="cc-icon" style="background:var(--green-d);color:var(--green);">⚗️</div>
+      <div class="cc-info"><div class="cc-title">Acids, Bases &amp; Salts</div><div class="cc-sub">Unit 2 · Lesson 6 of 10 · Science</div></div>
+      <div class="cc-prog"><div class="cc-pct" style="color:var(--green);">60%</div><div class="prog-bg"><div class="prog-fill" style="width:60%;background:linear-gradient(90deg,var(--green),#7de098);"></div></div></div>
+      <div class="cc-btn">Resume</div>
+    </a>
+    <a class="continue-card" href="lesson.html">
+      <div class="cc-icon" style="background:var(--purple-d);color:var(--purple);">📖</div>
+      <div class="cc-info"><div class="cc-title">Nelson Mandela — Long Walk to Freedom</div><div class="cc-sub">Unit 1 · Lesson 1 of 4 · English</div></div>
+      <div class="cc-prog"><div class="cc-pct" style="color:var(--purple);">20%</div><div class="prog-bg"><div class="prog-fill" style="width:20%;background:linear-gradient(90deg,var(--purple),#c4b5fd);"></div></div></div>
+      <div class="cc-btn">Resume</div>
+    </a>
+  </div>
+
+  <div class="sh">Subject <em>Mastery</em></div>
+  <div class="mastery-list">
+    <div class="mastery-row">
+      <div class="mastery-top"><span class="mastery-subject">📐 Mathematics</span><span class="mastery-pct" style="color:var(--blue);">62%</span></div>
+      <div class="prog-bg"><div class="prog-fill" style="width:62%;background:linear-gradient(90deg,var(--blue),#7ab8ff);"></div></div>
+      <div class="mastery-bars"><div class="mb done"></div><div class="mb done"></div><div class="mb done"></div><div class="mb partial"></div><div class="mb"></div><div class="mb"></div><div class="mb"></div></div>
+    </div>
+    <div class="mastery-row">
+      <div class="mastery-top"><span class="mastery-subject">⚗️ Science</span><span class="mastery-pct" style="color:var(--green);">78%</span></div>
+      <div class="prog-bg"><div class="prog-fill" style="width:78%;background:linear-gradient(90deg,var(--green),#7de098);"></div></div>
+      <div class="mastery-bars"><div class="mb done"></div><div class="mb done"></div><div class="mb done"></div><div class="mb done"></div><div class="mb done"></div><div class="mb partial"></div><div class="mb"></div></div>
+    </div>
+    <div class="mastery-row">
+      <div class="mastery-top"><span class="mastery-subject">🌏 Social Science</span><span class="mastery-pct" style="color:var(--orange);">45%</span></div>
+      <div class="prog-bg"><div class="prog-fill" style="width:45%;background:linear-gradient(90deg,var(--orange),#fdb07a);"></div></div>
+      <div class="mastery-bars"><div class="mb done"></div><div class="mb done"></div><div class="mb partial"></div><div class="mb"></div><div class="mb"></div><div class="mb"></div><div class="mb"></div></div>
+    </div>
+    <div class="mastery-row">
+      <div class="mastery-top"><span class="mastery-subject">📖 English</span><span class="mastery-pct" style="color:var(--purple);">30%</span></div>
+      <div class="prog-bg"><div class="prog-fill" style="width:30%;background:linear-gradient(90deg,var(--purple),#c4b5fd);"></div></div>
+      <div class="mastery-bars"><div class="mb done"></div><div class="mb done"></div><div class="mb"></div><div class="mb"></div><div class="mb"></div><div class="mb"></div><div class="mb"></div></div>
+    </div>
+  </div>
+
+  <div class="activity-cal">
+    <div class="sh" style="margin-bottom:.6rem;">Learning <em>Activity</em> <span class="sh-badge">Last 12 Weeks</span></div>
+    <div class="cal-labels"><div class="cal-lbl">Su</div><div class="cal-lbl">Mo</div><div class="cal-lbl">Tu</div><div class="cal-lbl">We</div><div class="cal-lbl">Th</div><div class="cal-lbl">Fr</div><div class="cal-lbl">Sa</div></div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="cal-legend"><span>Less</span><div class="cal-dot" style="background:rgba(255,255,255,.05);"></div><div class="cal-dot" style="background:rgba(201,168,76,.2);"></div><div class="cal-dot" style="background:rgba(201,168,76,.55);"></div><div class="cal-dot" style="background:var(--gold);"></div><span>More</span></div>
+  </div>
+</div>
+
+<div>
+  <div class="side-card">
+    <div class="sh" style="margin-bottom:.4rem;">Course <em>Progress</em></div>
+    <div class="ring-wrap">
+      <svg width="130" height="130" viewBox="0 0 130 130" style="transform:rotate(-90deg);">
+        <circle cx="65" cy="65" r="52" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="11"/>
+        <circle cx="65" cy="65" r="52" fill="none" stroke="url(#gGrad)" stroke-width="11" stroke-dasharray="326.7" stroke-dashoffset="124" stroke-linecap="round"/>
+        <defs><linearGradient id="gGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#c9a84c"/><stop offset="100%" stop-color="#e8c96a"/></linearGradient></defs>
+        <text x="65" y="60" text-anchor="middle" dominant-baseline="middle" style="transform:rotate(90deg);transform-origin:65px 65px;" font-family="Playfair Display,serif" font-size="20" font-weight="900" fill="#fff">62%</text>
+        <text x="65" y="76" text-anchor="middle" dominant-baseline="middle" style="transform:rotate(90deg);transform-origin:65px 65px;" font-family="Plus Jakarta Sans,sans-serif" font-size="8" fill="#8a9bb5">Class 10 CBSE</text>
+      </svg>
+    </div>
+    <div class="ring-meta">
+      <div class="ring-meta-item"><div class="ring-meta-num" style="color:var(--gold);">9/15</div><div class="ring-meta-lbl">Chapters Done</div></div>
+      <div class="ring-meta-item"><div class="ring-meta-num" style="color:var(--green);">84%</div><div class="ring-meta-lbl">Quiz Average</div></div>
+    </div>
+  </div>
+
+  <div class="side-card">
+    <div class="sh">Upcoming <em>Sessions</em></div>
+    <div class="upcoming-list">
+      <div class="upcoming-item"><div class="ui-dot" style="background:var(--blue);"></div><div class="ui-info"><div class="ui-title">Maths — Quadratic Eq.</div><div class="ui-sub">with Mr. Ramesh Kumar</div></div><div class="ui-time">Today 5PM</div></div>
+      <div class="upcoming-item"><div class="ui-dot" style="background:var(--green);"></div><div class="ui-info"><div class="ui-title">Science — Electricity</div><div class="ui-sub">with Ms. Priya Singh</div></div><div class="ui-time">Tue 4PM</div></div>
+      <div class="upcoming-item"><div class="ui-dot" style="background:var(--gold);"></div><div class="ui-info"><div class="ui-title">Mock Test — Full Science</div><div class="ui-sub">Timed · 90 mins</div></div><div class="ui-time">Fri 10AM</div></div>
+    </div>
+    <a href="book-tutor.html" class="btn-primary">+ Book Session</a>
+  </div>
+
+  <div class="side-card">
+    <div class="sh">Class <em>Leaderboard</em> <span class="sh-badge">This Week</span></div>
+    <div class="lb-list">
+      <div class="lb-row"><div class="lb-rank" style="color:var(--gold);">🥇</div><div class="lb-avatar" style="background:rgba(251,146,60,.15);">🦁</div><div class="lb-name">Riya Sharma</div><div class="lb-xp">580 XP</div><div class="lb-streak">🔥18</div></div>
+      <div class="lb-row"><div class="lb-rank" style="color:#c0c0c0;">🥈</div><div class="lb-avatar" style="background:var(--blue-d);">🐯</div><div class="lb-name">Karan Mehta</div><div class="lb-xp">510 XP</div><div class="lb-streak">🔥12</div></div>
+      <div class="lb-row"><div class="lb-rank" style="color:#cd7f32;">🥉</div><div class="lb-avatar" style="background:var(--green-d);">🦊</div><div class="lb-name">Sneha Patel</div><div class="lb-xp">480 XP</div><div class="lb-streak">🔥9</div></div>
+      <div class="lb-row me"><div class="lb-rank" style="color:var(--gold);">4</div><div class="lb-avatar" style="background:var(--gold-d);border-color:var(--gold);">😎</div><div class="lb-name" style="color:var(--gold);">You (Arjun)</div><div class="lb-xp">420 XP</div><div class="lb-streak">🔥14</div></div>
+      <div class="lb-row"><div class="lb-rank" style="color:var(--muted);">5</div><div class="lb-avatar" style="background:var(--purple-d);">🐼</div><div class="lb-name">Ananya Raj</div><div class="lb-xp">390 XP</div><div class="lb-streak">🔥7</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="sh">Earned <em>Badges</em> <span class="sh-badge">9 / 24 Unlocked</span></div>
+<div class="badges-grid">
+  <div class="badge-card unlocked"><div class="badge-emoji">🔥</div><div class="badge-name">Streak Starter</div><div class="badge-sub">7-day streak</div></div>
+  <div class="badge-card unlocked"><div class="badge-emoji">⚡</div><div class="badge-name">Speed Learner</div><div class="badge-sub">5 lessons/day</div></div>
+  <div class="badge-card unlocked"><div class="badge-emoji">🎯</div><div class="badge-name">Quiz Ace</div><div class="badge-sub">90%+ on quiz</div></div>
+  <div class="badge-card unlocked"><div class="badge-emoji">📐</div><div class="badge-name">Math Wizard</div><div class="badge-sub">50 math lessons</div></div>
+  <div class="badge-card unlocked"><div class="badge-emoji">🧬</div><div class="badge-name">Science Buff</div><div class="badge-sub">25 science lessons</div></div>
+  <div class="badge-card unlocked"><div class="badge-emoji">🌅</div><div class="badge-name">Early Bird</div><div class="badge-sub">Study before 7am</div></div>
+  <div class="badge-card unlocked"><div class="badge-emoji">🌙</div><div class="badge-name">Night Owl</div><div class="badge-sub">Study after 10pm</div></div>
+  <div class="badge-card unlocked"><div class="badge-emoji">🏃</div><div class="badge-name">Consistent</div><div class="badge-sub">30 day journey</div></div>
+  <div class="badge-card unlocked"><div class="badge-emoji">💡</div><div class="badge-name">Curious Mind</div><div class="badge-sub">10 subjects explored</div></div>
+  <div class="badge-card locked"><div class="badge-emoji">🔮</div><div class="badge-name">Master Learner</div><div class="badge-sub">100 lessons</div></div>
+  <div class="badge-card locked"><div class="badge-emoji">🚀</div><div class="badge-name">Rocket Start</div><div class="badge-sub">Finish a course</div></div>
+  <div class="badge-card locked"><div class="badge-emoji">👑</div><div class="badge-name">Top of Class</div><div class="badge-sub">#1 leaderboard</div></div>
+  <div class="badge-card locked"><div class="badge-emoji">🏆</div><div class="badge-name">Board Ready</div><div class="badge-sub">80%+ mock test</div></div>
+  <div class="badge-card locked"><div class="badge-emoji">💯</div><div class="badge-name">Perfect Score</div><div class="badge-sub">100% on quiz</div></div>
+  <div class="badge-card locked"><div class="badge-emoji">🤝</div><div class="badge-name">Team Player</div><div class="badge-sub">Refer a friend</div></div>
+  <div class="badge-card locked"><div class="badge-emoji">🌍</div><div class="badge-name">Global Learner</div><div class="badge-sub">Try IB/IGCSE</div></div>
+</div>
+
+</div>
+</div>
+<script>
+const days=['Su','Mo','Tu','We','Th','Fr','Sa'],mins=[0,45,60,30,75,50,0],today=new Date().getDay(),b=document.getElementById('weeklyBars'),mx=Math.max(...mins)||1;
+mins.forEach((m,i)=>{const h=Math.round((m/mx)*80)||2;b.innerHTML+=`<div class="bar-wrap"><div class="bar-val">${m?m+'m':''}</div><div class="bar${i===today?' today':''}" style="height:${h}px;" title="${days[i]}: ${m}min"></div><div class="bar-lbl">${days[i]}</div></div>`;});
+const cl=document.getElementById('calGrid'),lvls=[0,0,1,2,3,2,1,3,2,1,0,2,3,1,0,2,1,3,2,0,1,2,3,1,2,0,1,3,2,1,0,1,2,3,1,2,0,3,2,1,0,2,1,3,2,0,1,2,3,1,2,0,1,3,2,1,0,1,2,3,1,2,0,3,2,1,0,2,1,3,2,0,1,2,3,1,2,0,1,3,2,1,0,0],clrs=['rgba(255,255,255,.05)','rgba(201,168,76,.2)','rgba(201,168,76,.55)','rgba(201,168,76,.9)'];
+lvls.forEach(l=>{cl.innerHTML+=`<div class="cal-day" style="background:${clrs[l]};" title="${['No activity','Light','Medium','Heavy'][l]}"></div>`;});
+</script>
+
+<!-- ══ AEO FAQ — Optimised for AI Overviews & Featured Snippets ══ -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the student dashboard on IQ Pathshala?","acceptedAnswer":{"@type":"Answer","text":"The student dashboard tracks your daily streaks, XP points, 24 achievement badges, subject-wise progress, quiz scores, lesson history and leaderboard rank — all in one place."}},{"@type":"Question","name":"How do streaks work on IQ Pathshala?","acceptedAnswer":{"@type":"Answer","text":"You earn a streak day each time you complete at least one lesson or activity. Maintaining streaks earns bonus XP points and unlocks special badges."}},{"@type":"Question","name":"What badges can I earn on IQ Pathshala?","acceptedAnswer":{"@type":"Answer","text":"There are 24 achievement badges including Streak Starter (7 days), Math Wizard, Science Buff, Quiz Ace, Speed Learner, Board Ready and Perfect Score — awarded based on activity and performance."}}]}</script>
+<section class="faq-aeo-section" id="faq-aeo-section" aria-label="Frequently Asked Questions">
+  <div class="faq-aeo-inner">
+    <h2 class="faq-aeo-title">Frequently Asked <span>Questions</span></h2>
+    <p class="faq-aeo-sub">Everything you need to know</p>
+    <div class="faq-aeo-list" itemscope itemtype="https://schema.org/FAQPage">
+
+    <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">What is the student dashboard on IQ Pathshala? <span class="faq-arr">▼</span></div>
+      <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">The student dashboard tracks your daily streaks, XP points, 24 achievement badges, subject-wise progress, quiz scores, lesson history and leaderboard rank — all in one place.</div></div>
+    </div>
+    <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">How do streaks work on IQ Pathshala? <span class="faq-arr">▼</span></div>
+      <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">You earn a streak day each time you complete at least one lesson or activity. Maintaining streaks earns bonus XP points and unlocks special badges.</div></div>
+    </div>
+    <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">What badges can I earn on IQ Pathshala? <span class="faq-arr">▼</span></div>
+      <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">There are 24 achievement badges including Streak Starter (7 days), Math Wizard, Science Buff, Quiz Ace, Speed Learner, Board Ready and Perfect Score — awarded based on activity and performance.</div></div>
+    </div>
+    </div>
+  </div>
+</section>
+<style>
+.faq-aeo-section{background:#111a2e;padding:3rem 5%;border-top:1px solid rgba(255,255,255,.07);}
+.faq-aeo-inner{max-width:800px;margin:0 auto;}
+.faq-aeo-title{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:900;color:#fff;margin-bottom:.4rem;}
+.faq-aeo-title span{color:#c9a84c;font-style:italic;}
+.faq-aeo-sub{font-size:.88rem;color:#8a9bb5;margin-bottom:1.5rem;}
+.faq-aeo-item{background:#162038;border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:.7rem;overflow:hidden;transition:border-color .2s;}
+.faq-aeo-item:hover,.faq-aeo-item.open{border-color:rgba(201,168,76,.3);}
+.faq-aeo-q{padding:1rem 1.2rem;font-size:.92rem;font-weight:700;color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;user-select:none;}
+.faq-aeo-q:hover{background:rgba(255,255,255,.02);}
+.faq-arr{color:#8a9bb5;transition:transform .2s;flex-shrink:0;font-size:.8rem;}
+.faq-aeo-item.open .faq-arr{transform:rotate(180deg);color:#c9a84c;}
+.faq-aeo-a{display:none;padding:0 1.2rem 1rem;font-size:.85rem;color:#8a9bb5;line-height:1.75;}
+.faq-aeo-item.open .faq-aeo-a{display:block;}
+</style>
+<script>
+document.querySelectorAll('.faq-aeo-q').forEach(function(q){
+  q.addEventListener('click',function(){q.parentElement.classList.toggle('open');});
+});
+</script>
+<footer>
+<div>
+<div class="footer-logo-text"><span>IQ</span> Pathshala <span style="font-size:.75rem;color:var(--muted);font-weight:400;">GLOBAL</span></div>
+<p style="color:var(--muted);font-size:.88rem;margin-top:.8rem;line-height:1.7;max-width:260px;">Empowering students worldwide through expert, personalised tutoring across 20+ international curricula in 40+ countries.</p>
+<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;">
+  <span style="font-size:1.1rem;">🇮🇳</span><span style="font-size:1.1rem;">🇬🇧</span><span style="font-size:1.1rem;">🇺🇸</span><span style="font-size:1.1rem;">🇦🇺</span><span style="font-size:1.1rem;">🇦🇪</span><span style="font-size:1.1rem;">🇸🇬</span><span style="font-size:1.1rem;">🇨🇦</span>
+</div>
+</div>
+<div>
+<h4>Curricula</h4>
+<ul>
+<li><a href="#international">🌐 IB Diploma</a></li>
+<li><a href="#international">🇬🇧 Cambridge IGCSE</a></li>
+<li><a href="#international">🇬🇧 A-Levels</a></li>
+<li><a href="#international">🇺🇸 AP Courses</a></li>
+<li><a href="#international">🇺🇸 SAT / ACT</a></li>
+<li><a href="#international">🇦🇺 VCE / HSC</a></li>
+<li><a href="#programs">🇮🇳 CBSE / ICSE / JEE</a></li>
+</ul>
+</div>
+<div>
+<h4>Resources</h4>
+<ul>
+<li><a href="study-material.html">📚 Free Study Material</a></li>
+<li><a href="#global-courses">Course Catalogue</a></li>
+<li><a href="#">Blog</a></li>
+<li><a href="tutor-apply.html">Teach With Us</a></li>
+<li><a href="tutor-dashboard.html">Tutor Dashboard</a></li>
+</ul>
+</div>
+<div>
+<h4>Support</h4>
+<ul>
+<li><a href="#contact">Contact Us</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="privacy.html">Privacy Policy</a></li>
+<li><a href="terms.html">Terms of Service</a></li>
+<li><a href="mailto:hello@iqpathshala.com">hello@iqpathshala.com</a></li>
+</ul>
+</div>
+</footer>
+<div id="ld0" style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;">
+<div id="lp0" style="display:none;background:#162038;border:1px solid rgba(201,168,76,.35);border-radius:16px;padding:1.3rem;width:265px;box-shadow:0 20px 60px rgba(0,0,0,.6);">
+<div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:900;color:#fff;margin-bottom:.2rem;">Book Free Demo 🎁</div>
+<div style="font-size:.7rem;color:#8a9bb5;margin-bottom:.9rem;">No payment · Tutor matched in 5 min</div>
+<input id="ln0" type="text" placeholder="Your Name" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.45rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
+<input id="lph0" type="tel" placeholder="WhatsApp Number" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.45rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
+<select id="ls0x" style="width:100%;background:#0d1f3c;border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.85rem;outline:none;cursor:pointer;box-sizing:border-box;font-family:inherit;"><option value="">Select Subject</option><option>CBSE Class 10</option><option>JEE Main &amp; Advanced</option><option>NEET UG</option><option>IB Diploma</option><option>Cambridge IGCSE</option><option>A-Levels</option></select>
+<button onclick="sL0()" style="width:100%;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.85rem;font-weight:800;padding:.6rem;border-radius:50px;border:none;cursor:pointer;">Get Free Demo →</button>
+<div style="text-align:center;font-size:.63rem;color:#8a9bb5;margin-top:.45rem;">100% free · No spam</div>
+</div>
+<button onclick="tL0()" id="ltb0" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.82rem;font-weight:800;padding:.65rem 1.3rem;border-radius:50px;border:none;cursor:pointer;box-shadow:0 8px 30px rgba(201,168,76,.4);display:flex;align-items:center;gap:.4rem;">🎁 Free Demo</button>
+</div>
+<a href="https://wa.me/919876543210?text=Hi+I+want+a+free+demo+on+IQ+Pathshala" target="_blank" rel="noopener" style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9999;background:#25d366;color:#fff;font-size:.78rem;font-weight:700;padding:.62rem 1.1rem;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:.4rem;box-shadow:0 8px 28px rgba(37,211,102,.38);">💬 WhatsApp</a>
+<script>
+function tL0(){var p=document.getElementById('lp0'),b=document.getElementById('ltb0'),s=p.style.display==='none';p.style.display=s?'block':'none';b.textContent=s?'✕ Close':'🎁 Free Demo';}
+function sL0(){var n=document.getElementById('ln0').value,ph=document.getElementById('lph0').value;if(!n||!ph){if(typeof IQP!=='undefined')IQP.notify.error('Please fill in your name and WhatsApp number.');else if(typeof IQP!=='undefined')IQP.notify.error('Please enter your name and WhatsApp number.');else console.warn('Missing name/phone');return;}try{fetch('/api/contact/book-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,phone:ph,source:window.location.pathname})}).catch(()=>{});}catch(e){}if(typeof gtag!=='undefined'){gtag('event','generate_lead',{event_category:'lead',value:1});}document.getElementById('lp0').innerHTML='<div style="text-align:center;padding:1.2rem;"><div style="font-size:2.5rem;margin-bottom:.5rem;">🎉</div><div style="font-family:Playfair Display,serif;font-size:1.1rem;font-weight:900;color:#fff;margin-bottom:.4rem;">Thanks, '+n+'!</div><div style="font-size:.77rem;color:#8a9bb5;line-height:1.6;">Our team will WhatsApp you within 30 min for your FREE demo.</div></div>';setTimeout(function(){document.getElementById('lp0').style.display='none';},5000);}
+setTimeout(function(){if(!sessionStorage.getItem('ld_shown')){document.getElementById('lp0').style.display='block';sessionStorage.setItem('ld_shown','1');}},35000);
+document.addEventListener('mouseleave',function(e){if(e.clientY<=0&&!sessionStorage.getItem('ld_exit')){document.getElementById('lp0').style.display='block';sessionStorage.setItem('ld_exit','1');}});
+</script>
+
+<!-- ══ GOOGLE ADS CONVERSION TRACKING ══════════════════════════ -->
+<script>
+(function(){
+  function gconv(label,val){
+    if(typeof gtag==='undefined')return;
+    gtag('event','conversion',{send_to:'AW-XXXXXXXXXX/'+label,value:val||1,currency:'INR'});
+  }
+  window.addEventListener('load',function(){
+    // Track demo bookings
+    document.querySelectorAll('a[href*="book-tutor"],button').forEach(function(el){
+      var txt=(el.innerText||'').toLowerCase();
+      if(txt.includes('demo')||txt.includes('book')||txt.includes('find tutor')){
+        el.addEventListener('click',function(){gconv('DEMO_BOOK',0);});
+      }
+    });
+    // Track lead form submits
+    document.querySelectorAll('form').forEach(function(f){
+      f.addEventListener('submit',function(){gconv('LEAD_FORM',0);});
+    });
+    // Track WhatsApp clicks
+    document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
+      a.addEventListener('click',function(){gconv('WA_CLICK',0);});
+    });
+  });
+})();
+</script>
+</body>
+</html>
+<script>
+// ── Real API data injection ─────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', async function(){
+  var user = IQP.auth.getUser();
+  if(!user) return;
+  try{
+    var data = await IQP.dashboard.getStudentData();
+    if(!data || !data.success) return;
+    var s = data.stats;
+    document.querySelectorAll('[data-stat="streak"]').forEach(function(el){ el.textContent = s.streak || 0; });
+    document.querySelectorAll('[data-stat="points"]').forEach(function(el){ el.textContent = (s.points||0).toLocaleString('en-IN'); });
+    document.querySelectorAll('[data-stat="sessions"]').forEach(function(el){ el.textContent = s.totalSessions || 0; });
+    document.querySelectorAll('[data-stat="score"]').forEach(function(el){ el.textContent = (s.avgScore||0)+'%'; });
+    document.querySelectorAll('[data-stat="rank"]').forEach(function(el){ el.textContent = s.rank ? '#'+s.rank : 'N/A'; });
+    if(data.leaderboard && data.leaderboard.length){
+      var lbEl = document.querySelector('[data-section="leaderboard"]');
+      if(lbEl){
+        var medals = ['🥇','🥈','🥉'];
+        lbEl.innerHTML = data.leaderboard.slice(0,5).map(function(u,i){
+          var isMe = u._id === user._id;
+          return '<div style="display:flex;align-items:center;gap:.5rem;padding:.3rem 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.82rem;'+(isMe?'color:#c9a84c;font-weight:700;':'')+'">'+
+            '<span>'+(medals[i]||((i+1)+'.'))+' </span><span style="flex:1;">'+u.name+'</span><span>'+(u.points||0)+' XP</span></div>';
+        }).join('');
+      }
+    }
+    if(data.upcoming && data.upcoming.length){
+      var sessEl = document.querySelector('[data-section="upcoming"]');
+      if(sessEl){
+        sessEl.innerHTML = data.upcoming.slice(0,3).map(function(s){
+          var d = new Date(s.scheduledAt);
+          return '<div style="background:#162038;border-radius:8px;padding:.7rem;border:1px solid rgba(255,255,255,.07);margin-bottom:.4rem;">'+
+            '<div style="font-weight:700;color:#fff;margin-bottom:.2rem;">'+s.subject+'</div>'+
+            '<div style="font-size:.75rem;color:#8a9bb5;">With '+s.tutor.name+' · '+d.toLocaleDateString('en-IN',{weekday:'short',month:'short',day:'numeric'})+' '+d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})+'</div>'+
+            (s.meetLink?'<a href="'+s.meetLink+'" target="_blank" style="display:inline-block;margin-top:.4rem;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.72rem;font-weight:800;padding:.25rem .7rem;border-radius:20px;text-decoration:none;">Join →</a>':'')+
+            '</div>';
+        }).join('');
+      }
+    }
+  }catch(e){ console.warn('Dashboard API:', e.message); }
+});
+</script>

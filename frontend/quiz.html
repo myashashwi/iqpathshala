@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Free CBSE, JEE, NEET MCQ Practice — 50,000+ Questions | IQ</title>
+<meta name="googlebot" content="index,follow"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#0a1628;--sf:#111a2e;--sf2:#162038;--sf3:#1a2640;--br:rgba(255,255,255,.07);--br2:rgba(201,168,76,.25);--gold:#c9a84c;--gold-l:#e8c96a;--gold-d:rgba(201,168,76,.12);--cream:#f5f0e8;--muted:#8a9bb5;--green:#4ecb71;--green-d:rgba(78,203,113,.12);--blue:#4a9eff;--blue-d:rgba(74,158,255,.12);--red:#e05c5c;--red-d:rgba(224,92,92,.12);--purple:#a78bfa;--purple-d:rgba(167,139,250,.12);--orange:#fb923c;--orange-d:rgba(251,146,60,.12);--r:14px;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--navy);color:var(--cream);min-height:100vh;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.85rem 2rem;background:rgba(10,22,40,.97);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07);}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;}.logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#c9a84c,#e8c96a);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.88rem;color:#0a1628;}.logo-text{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;}.logo-text span{color:#c9a84c;}
+.hamburger{display:none;flex-direction:column;gap:4px;background:none;border:none;cursor:pointer;padding:.4rem;}.hamburger span{display:block;width:20px;height:2px;background:#f5f0e8;border-radius:2px;transition:all .2s;}
+.nav-menu{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;}.nav-link{color:#8a9bb5;font-size:.8rem;font-weight:500;text-decoration:none;transition:color .2s;white-space:nowrap;}.nav-link:hover,.nav-link.active{color:#c9a84c;}.nav-teach{color:#c9a84c!important;font-weight:700!important;}.nav-cta{background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.78rem;font-weight:800;padding:.48rem 1.1rem;border-radius:50px;text-decoration:none;white-space:nowrap;}
+@media(max-width:820px){.hamburger{display:flex;}.nav-menu{display:none;position:fixed;top:54px;left:0;right:0;background:rgba(10,22,40,.99);flex-direction:column;align-items:flex-start;padding:1rem 1.5rem;gap:.5rem;border-bottom:1px solid rgba(255,255,255,.08);}.nav-menu.open{display:flex;}.nav-cta{margin-top:.3rem;}}
+
+.page{padding-top:58px;}.container{max-width:1100px;margin:0 auto;padding:2rem 1.5rem;}
+.sh{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:#fff;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;}.sh em{font-style:italic;color:var(--gold);}.sh-badge{font-size:.63rem;font-weight:700;padding:.18rem .5rem;background:var(--gold-d);color:var(--gold);border-radius:50px;font-family:'Plus Jakarta Sans',sans-serif;}
+.quiz-hero{background:linear-gradient(135deg,var(--sf2),var(--navy),rgba(201,168,76,.05));border:1px solid var(--br);border-radius:20px;padding:2.2rem 2.5rem;margin-bottom:2rem;position:relative;overflow:hidden;}
+.quiz-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(201,168,76,.07),transparent 65%);}
+.qh-title{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;color:#fff;position:relative;z-index:1;}.qh-title em{color:var(--gold);font-style:italic;}
+.qh-sub{color:var(--muted);font-size:.88rem;margin-top:.4rem;position:relative;z-index:1;}
+.qh-stats{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1.2rem;position:relative;z-index:1;}
+.qh-sn{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--gold);}.qh-sl{font-size:.67rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+.filter-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.2rem;}
+.fsel{background:var(--sf2);border:1px solid var(--br);color:var(--cream);font-size:.82rem;padding:.52rem 1rem;border-radius:50px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;outline:none;transition:border-color .2s;}.fsel:focus,.fsel:hover{border-color:var(--gold);}
+.topic-pills{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1.4rem;}
+.tp{padding:.32rem .85rem;border-radius:50px;font-size:.74rem;font-weight:600;border:1px solid var(--br);color:var(--muted);cursor:pointer;transition:all .18s;background:transparent;}.tp.active,.tp:hover{background:var(--gold-d);border-color:var(--br2);color:var(--gold);}
+.quiz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:1rem;margin-bottom:2rem;}
+.qcard{background:var(--sf2);border:1px solid var(--br);border-radius:var(--r);padding:1.3rem;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+.qcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--qc,var(--gold));border-radius:var(--r) var(--r) 0 0;}
+.qcard:hover{transform:translateY(-3px);border-color:var(--qc,var(--gold));box-shadow:0 10px 35px rgba(0,0,0,.3);}
+.qc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem;}
+.qc-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;}
+.qc-badge{font-size:.62rem;font-weight:700;padding:.2rem .55rem;border-radius:50px;}
+.qc-title{font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.25rem;}.qc-sub{font-size:.74rem;color:var(--muted);}
+.qc-meta{display:flex;gap:.7rem;margin:.7rem 0;flex-wrap:wrap;}
+.qc-mi{display:flex;align-items:center;gap:.3rem;font-size:.71rem;color:var(--muted);}
+.qc-footer{display:flex;align-items:center;justify-content:space-between;margin-top:.9rem;padding-top:.8rem;border-top:1px solid rgba(255,255,255,.05);}
+.qc-prog{flex:1;margin-right:.8rem;}.qc-pl{font-size:.63rem;color:var(--muted);margin-bottom:.22rem;}
+.prog-bg{height:4px;background:rgba(255,255,255,.08);border-radius:50px;overflow:hidden;}.prog-fill{height:100%;border-radius:50px;}
+.start-btn{color:#0a1628;font-size:.74rem;font-weight:800;padding:.4rem .9rem;border-radius:50px;border:none;cursor:pointer;white-space:nowrap;}
+
+/* QUIZ MODAL */
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.87);backdrop-filter:blur(12px);z-index:500;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .25s;}
+.mo.open{opacity:1;pointer-events:all;}
+.qm{background:var(--sf);border:1px solid var(--br);border-radius:20px;width:100%;max-width:700px;max-height:90vh;overflow-y:auto;transform:scale(.96) translateY(16px);transition:transform .25s;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.08) transparent;}
+.mo.open .qm{transform:scale(1) translateY(0);}
+.qmh{padding:1.2rem 1.5rem;border-bottom:1px solid var(--br);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--sf);z-index:10;}
+.qmt{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:900;color:#fff;}
+.qmc{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.07);border:none;color:var(--muted);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}.qmc:hover{background:rgba(255,255,255,.12);color:#fff;}
+.qmpw{padding:.7rem 1.5rem;border-bottom:1px solid var(--br);display:flex;align-items:center;gap:1rem;}
+.qmpb{flex:1;height:6px;background:rgba(255,255,255,.08);border-radius:50px;overflow:hidden;}
+.qmpf{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-l));border-radius:50px;transition:width .4s;}
+.qminfo{display:flex;gap:1.1rem;font-size:.73rem;color:var(--muted);flex-shrink:0;}
+.qmtimer{font-size:.85rem;font-weight:700;color:var(--gold);}
+.qmbody{padding:1.5rem;}
+.qnum{font-size:.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.45rem;}
+.qtext{font-size:.97rem;font-weight:600;color:#fff;line-height:1.7;margin-bottom:1.1rem;}
+.qformula{background:rgba(201,168,76,.08);border:1px solid var(--br2);border-radius:8px;padding:.6rem 1rem;font-family:'Playfair Display',serif;font-size:.95rem;color:var(--gold);text-align:center;margin-bottom:.9rem;}
+.opts{display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.1rem;}
+.opt{display:flex;align-items:center;gap:.8rem;padding:.85rem 1rem;border-radius:12px;border:1.5px solid rgba(255,255,255,.07);cursor:pointer;transition:all .18s;background:rgba(255,255,255,.02);}
+.opt:hover:not(.sel){background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.15);}
+.opt.correct{background:var(--green-d);border-color:rgba(78,203,113,.5);}.opt.wrong{background:var(--red-d);border-color:rgba(224,92,92,.5);}
+.ol{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;background:rgba(255,255,255,.07);flex-shrink:0;}
+.opt.correct .ol{background:var(--green);color:#fff;}.opt.wrong .ol{background:var(--red);color:#fff;}
+.ot{font-size:.87rem;color:var(--cream);}
+.expbox{background:rgba(78,203,113,.07);border:1px solid rgba(78,203,113,.2);border-radius:10px;padding:.9rem;margin-bottom:.9rem;display:none;}.expbox.show{display:block;}
+.expt{font-size:.72rem;font-weight:700;color:var(--green);margin-bottom:.35rem;}.exptxt{font-size:.82rem;color:var(--muted);line-height:1.7;}
+.qmfooter{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem;border-top:1px solid var(--br);flex-wrap:wrap;gap:.5rem;}
+.btn-p{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#0a1628;font-size:.83rem;font-weight:800;padding:.58rem 1.3rem;border-radius:50px;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;transition:all .2s;text-decoration:none;}.btn-p:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,168,76,.3);}
+.btn-o{background:transparent;color:var(--cream);font-size:.83rem;font-weight:600;padding:.58rem 1.1rem;border-radius:50px;border:1px solid var(--br);cursor:pointer;transition:all .2s;text-decoration:none;}.btn-o:hover{border-color:var(--gold);color:var(--gold);}
+
+/* AEO SECTION */
+.aeo-section{background:var(--sf2);border:1px solid var(--br);border-radius:var(--r);padding:1.5rem;margin-top:2rem;}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.05);padding:.9rem 0;}
+.faq-item:last-child{border-bottom:none;padding-bottom:0;}
+.faq-q{font-size:.9rem;font-weight:700;color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;user-select:none;}
+.faq-a{font-size:.83rem;color:var(--muted);line-height:1.7;margin-top:.5rem;display:none;}
+.faq-item.open .faq-a{display:block;}.faq-item.open .faq-arr{transform:rotate(180deg);color:var(--gold);}
+.faq-arr{transition:transform .2s;color:var(--muted);font-size:.8rem;flex-shrink:0;}
+
+@media(max-width:600px){.container{padding:1rem;}.quiz-hero{padding:1.4rem;}.quiz-grid{grid-template-columns:1fr;}}
+</style>
+
+<!-- ══ SEO — Meta Tags ════════════════════════════════════════ -->
+<meta name="description" content="Practice 50,000+ MCQs free. CBSE Class 6–12, JEE Mains & Advanced, NEET UG, IB Diploma. Timed quizzes, instant explanations. India's largest question bank."/>
+<meta name="keywords" content="CBSE MCQ practice free, JEE mock test free, NEET practice questions, IB MCQ online, CBSE quiz Class 10 12, free online test India"/>
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"/>
+<meta name="revisit-after" content="3 days"/>
+<meta name="author" content="IQ Pathshala"/>
+<meta name="language" content="English"/>
+<meta name="geo.region" content="IN"/>
+<meta name="geo.placename" content="India"/>
+<meta name="geo.position" content="20.5937;78.9629"/>
+<meta name="ICBM" content="20.5937, 78.9629"/>
+<link rel="canonical" href="https://www.iqpathshala.com/quiz.html"/>
+<link rel="alternate" hreflang="en-IN"      href="https://www.iqpathshala.com/quiz.html"/>
+<link rel="alternate" hreflang="en"         href="https://www.iqpathshala.com/quiz.html"/>
+<link rel="alternate" hreflang="x-default"  href="https://www.iqpathshala.com/quiz.html"/>
+
+<!-- ══ Open Graph (Facebook, LinkedIn, WhatsApp previews) ═════ -->
+<meta property="og:type"         content="website"/>
+<meta property="og:url"          content="https://www.iqpathshala.com/quiz.html"/>
+<meta property="og:title"        content="Free CBSE, JEE, NEET MCQ Practice — 50,000+ Questions | IQ"/>
+<meta property="og:description"  content="Practice 50,000+ MCQs free. CBSE Class 6–12, JEE Mains & Advanced, NEET UG, IB Diploma. Timed quizzes, instant explanations. India's largest question bank."/>
+<meta property="og:image"        content="https://www.iqpathshala.com/assets/og-image.png"/>
+<meta property="og:image:width"  content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt"    content="IQ Pathshala — India's Best Online Tutoring Platform"/>
+<meta property="og:locale"       content="en_IN"/>
+<meta property="og:site_name"    content="IQ Pathshala"/>
+
+<!-- ══ Twitter Card ════════════════════════════════════════════ -->
+<meta name="twitter:card"        content="summary_large_image"/>
+<meta name="twitter:site"        content="@iqpathshala"/>
+<meta name="twitter:creator"     content="@iqpathshala"/>
+<meta name="twitter:title"       content="Free CBSE, JEE, NEET MCQ Practice — 50,000+ Questions | IQ"/>
+<meta name="twitter:description" content="Practice 50,000+ MCQs free. CBSE Class 6–12, JEE Mains & Advanced, NEET UG, IB Diploma. Timed quizzes, instant explanations. India's largest question bank."/>
+<meta name="twitter:image"       content="https://www.iqpathshala.com/assets/og-image.png"/>
+
+<!-- ══ Google Analytics 4 + Google Ads ════════════════════════ -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-XXXXXXXXXX',{page_path:window.location.pathname,send_page_view:true});
+gtag('config','AW-XXXXXXXXXX');
+</script>
+
+<!-- ══ Microsoft Clarity (Heatmaps) ════════════════════════════ -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window,document,"clarity","script","CLARITY_PROJECT_ID");
+</script>
+
+<!-- ══ Facebook Pixel ══════════════════════════════════════════ -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','FB_PIXEL_ID');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=FB_PIXEL_ID&ev=PageView&noscript=1"/></noscript>
+
+<!-- ══ GEO — Generative Engine Optimization ════════════════════
+     Allows: GPTBot · ClaudeBot · PerplexityBot · Google-Extended
+     See robots.txt for full AI crawler allowlist
+     ══════════════════════════════════════════════════════════ -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"IQ Pathshala MCQ Practice","description":"50,000+ MCQs for CBSE, JEE, NEET, IB","educationalLevel":["Class 6","Class 7","Class 8","Class 9","Class 10","Class 11","Class 12","JEE","NEET","IB Diploma"],"assesses":["Mathematics","Physics","Chemistry","Biology","Science","English"],"provider":{"@type":"EducationalOrganization","name":"IQ Pathshala"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many questions are on IQ Pathshala quiz?","acceptedAnswer":{"@type":"Answer","text":"IQ Pathshala has 50,000+ MCQs covering CBSE Class 6–12, JEE Mains and Advanced, NEET UG and IB Diploma — with instant explanations and difficulty levels."}},{"@type":"Question","name":"Are the JEE mock tests free?","acceptedAnswer":{"@type":"Answer","text":"Yes, all quizzes and practice tests on IQ Pathshala are free. This includes CBSE, JEE, NEET and IB MCQ practice with timed test mode and performance analytics."}}]}</script>
+<script src="/assets/js/api.js"></script>
+</head>
+<body>
+<nav><a class="logo" href="index.html"><div class="logo-icon">IQ</div><div class="logo-text">IQ <span>Pathshala</span></div></a><button class="hamburger" onclick="document.getElementById('nm').classList.toggle('open')"><span></span><span></span><span></span></button><div class="nav-menu" id="nm"><a class="nav-link" href="index.html">🏠 Home</a><a class="nav-link" href="learn.html">🎓 Learn</a><a class="nav-link" href="lesson.html">▶ Lessons</a><a class="nav-link active" href="quiz.html">🧠 Quiz</a><a class="nav-link" href="tutors.html">👨‍🏫 Tutors</a><a class="nav-link" href="study-material.html">📚 Material</a><a class="nav-link" href="dashboard.html">📊 Dashboard</a><a class="nav-link nav-teach" href="tutor-apply.html">Teach With Us</a><a class="nav-link" href="teacher-community.html" style="color:#c9a84c;border:1px solid rgba(201,168,76,0.3);padding:.3rem .8rem;border-radius:50px;">👨‍🏫 Teacher Hub</a><a class="nav-cta" href="book-tutor.html">Free Demo</a></div>        <a href="ai-tutor.html" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-weight:700;padding:.4rem 1.1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;box-shadow:0 4px 10px rgba(201,168,76,.3)">🤖 AI Tutor</a>
+      </nav>
+<div class="page">
+<div class="container">
+
+<!-- HERO -->
+<div class="quiz-hero">
+  <div style="font-size:.68rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem;position:relative;z-index:1;">🧠 Smart Practice Centre</div>
+  <div class="qh-title">Master Every Topic with <em>Smart MCQ Practice</em></div>
+  <div class="qh-sub">50,000+ questions · CBSE Class 6–12 · JEE · NEET · IB · IGCSE · Instant explanations · Timed tests</div>
+  <div class="qh-stats">
+    <div><div class="qh-sn">50K+</div><div class="qh-sl">Questions</div></div>
+    <div><div class="qh-sn">4.9 ★</div><div class="qh-sl">Rated</div></div>
+    <div><div class="qh-sn">98%</div><div class="qh-sl">Board Coverage</div></div>
+    <div><div class="qh-sn">Free</div><div class="qh-sl">Forever</div></div>
+  </div>
+</div>
+
+<!-- FILTERS -->
+<div class="filter-row">
+  <select class="fsel" id="bF" onchange="renderQG()"><option value="">All Boards</option><option>CBSE</option><option>JEE</option><option>NEET</option><option>IB</option><option>IGCSE</option><option>A-Level</option></select>
+  <select class="fsel" id="cF" onchange="renderQG()"><option value="">All Classes</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select>
+  <select class="fsel" id="sF" onchange="renderQG()"><option value="">All Subjects</option><option>Mathematics</option><option>Science</option><option>Chemistry</option><option>Biology</option><option>Physics</option><option>English</option><option>Social Science</option></select>
+  <select class="fsel" id="dF" onchange="renderQG()"><option value="">All Levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select>
+</div>
+<div class="topic-pills">
+  <div class="tp active" onclick="setTopic(this,'')">All Topics</div>
+  <div class="tp" onclick="setTopic(this,'Quadratic Equations')">Quadratic Equations</div>
+  <div class="tp" onclick="setTopic(this,'Trigonometry')">Trigonometry</div>
+  <div class="tp" onclick="setTopic(this,'Electricity')">Electricity</div>
+  <div class="tp" onclick="setTopic(this,'Carbon Compounds')">Carbon Compounds</div>
+  <div class="tp" onclick="setTopic(this,'Nationalism')">Nationalism in India</div>
+  <div class="tp" onclick="setTopic(this,'Genetics')">Genetics</div>
+  <div class="tp" onclick="setTopic(this,'Calculus')">Calculus</div>
+  <div class="tp" onclick="setTopic(this,'Thermodynamics')">Thermodynamics</div>
+  <div class="tp" onclick="setTopic(this,'Kinematics')">Kinematics</div>
+</div>
+
+<div class="sh">Available <em>Quizzes</em> <span class="sh-badge" id="qCount">Loading...</span></div>
+<div class="quiz-grid" id="qGrid"></div>
+
+<!-- AEO FAQ SECTION -->
+<div class="aeo-section">
+  <div class="sh" style="margin-bottom:1rem;">Frequently Asked <em>Questions</em></div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Which subjects are covered in the quiz section? <span class="faq-arr">▼</span></div>
+    <div class="faq-a">IQ Pathshala covers 50,000+ MCQs across CBSE Class 6–12 (Mathematics, Science, Social Science, English, Hindi), JEE (Physics, Chemistry, Maths), NEET (Biology, Physics, Chemistry), IB Diploma, Cambridge IGCSE, and A-Levels — all with instant explanations.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Are the explanations free? <span class="faq-arr">▼</span></div>
+    <div class="faq-a">Yes, 100% free. Every MCQ shows a detailed step-by-step explanation after you answer. Wrong answers show the correct solution with full working, so you learn from every mistake.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Can I take timed mock tests? <span class="faq-arr">▼</span></div>
+    <div class="faq-a">Yes. Each quiz has a built-in timer to simulate actual board exam conditions. You can see your time taken, score percentage, and correct/wrong breakdown at the end of every test.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Are JEE and NEET previous year questions (PYQs) available? <span class="faq-arr">▼</span></div>
+    <div class="faq-a">Yes. IQ Pathshala includes JEE Main, JEE Advanced, and NEET PYQs from 2010–2024, chapter-tagged with full explanations. These are the most important practice material for competitive exam prep.</div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- ══ AEO FAQ SECTION — Optimised for AI Overviews & Featured Snippets ══ -->
+<section class="faq-aeo-section" id="faq-aeo-section" aria-label="Frequently Asked Questions">
+  <div class="faq-aeo-inner">
+    <h2 class="faq-aeo-title">Frequently Asked <span>Questions</span></h2>
+    <p class="faq-aeo-sub">Everything you need to know about IQ Pathshala</p>
+    <div class="faq-aeo-list" itemscope itemtype="https://schema.org/FAQPage">
+
+      <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">
+          How many questions are on IQ Pathshala quiz? <span class="faq-arr">▼</span>
+        </div>
+        <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <div itemprop="text">IQ Pathshala has 50,000+ MCQs covering CBSE Class 6–12, JEE Mains and Advanced, NEET UG and IB Diploma — with instant explanations and difficulty levels.</div>
+        </div>
+      </div>
+      <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">
+          Are the JEE mock tests free? <span class="faq-arr">▼</span>
+        </div>
+        <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <div itemprop="text">Yes, all quizzes and practice tests on IQ Pathshala are free. This includes CBSE, JEE, NEET and IB MCQ practice with timed test mode and performance analytics.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.faq-aeo-section{background:#111a2e;padding:3rem 5%;border-top:1px solid rgba(255,255,255,.07);}
+.faq-aeo-inner{max-width:800px;margin:0 auto;}
+.faq-aeo-title{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:900;color:#fff;margin-bottom:.4rem;}
+.faq-aeo-title span{color:#c9a84c;font-style:italic;}
+.faq-aeo-sub{font-size:.88rem;color:#8a9bb5;margin-bottom:1.5rem;}
+.faq-aeo-item{background:#162038;border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:.7rem;overflow:hidden;transition:border-color .2s;}
+.faq-aeo-item:hover,.faq-aeo-item.open{border-color:rgba(201,168,76,.3);}
+.faq-aeo-q{padding:1rem 1.2rem;font-size:.92rem;font-weight:700;color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;user-select:none;}
+.faq-aeo-q:hover{background:rgba(255,255,255,.02);}
+.faq-arr{color:#8a9bb5;transition:transform .2s;flex-shrink:0;font-size:.8rem;}
+.faq-aeo-item.open .faq-arr{transform:rotate(180deg);color:#c9a84c;}
+.faq-aeo-a{display:none;padding:0 1.2rem 1rem;font-size:.85rem;color:#8a9bb5;line-height:1.75;}
+.faq-aeo-item.open .faq-aeo-a{display:block;}
+</style>
+<script>
+// AEO FAQ accordion
+document.querySelectorAll('.faq-aeo-q').forEach(function(q){
+  q.addEventListener('click',function(){q.parentElement.classList.toggle('open');});
+});
+</script>
+<footer style="background:#0d1f3c;border-top:1px solid rgba(255,255,255,.07);padding:3rem 5% 1.5rem;margin-top:0;">
+<div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;">
+<div><div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:#fff;margin-bottom:.7rem;">IQ <span style="color:#c9a84c;">Pathshala</span></div>
+<p style="color:#8a9bb5;font-size:.82rem;line-height:1.8;max-width:260px;margin-bottom:1rem;">India's leading online tutoring &amp; home tuition platform. CBSE, JEE, NEET, IB, IGCSE &amp; A-Levels. 500+ verified tutors. Free demo.</p>
+<div style="display:flex;gap:.6rem;">
+<a href="https://facebook.com/iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;font-size:1rem;text-decoration:none;">📘</a>
+<a href="https://instagram.com/iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;font-size:1rem;text-decoration:none;">📸</a>
+<a href="https://youtube.com/@iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;font-size:1rem;text-decoration:none;">📺</a>
+<a href="https://twitter.com/iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;font-size:1rem;text-decoration:none;">🐦</a>
+</div></div>
+<div><div style="font-size:.68rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem;">Learn</div>
+<div style="display:flex;flex-direction:column;gap:.38rem;">
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">CBSE Classes 1–12</a>
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">JEE Preparation</a>
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">NEET Coaching</a>
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">IB Diploma</a>
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Cambridge IGCSE</a>
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">A-Levels</a>
+<a href="study-material.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Free Study Material</a>
+</div></div>
+<div><div style="font-size:.68rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem;">Tutors</div>
+<div style="display:flex;flex-direction:column;gap:.38rem;">
+<a href="tutors.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Find a Tutor</a>
+<a href="book-tutor.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Book Demo Class</a>
+<a href="tutor-apply.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Become a Tutor</a>
+<a href="quiz.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Practice Quiz</a>
+<a href="dashboard.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">My Dashboard</a>
+</div></div>
+<div><div style="font-size:.68rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem;">Support</div>
+<div style="display:flex;flex-direction:column;gap:.38rem;">
+<a href="privacy.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Privacy Policy</a>
+<a href="terms.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Terms of Service</a>
+<a href="mailto:hello@iqpathshala.com" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">hello@iqpathshala.com</a>
+<a href="https://wa.me/919876543210" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">WhatsApp Support</a>
+</div>
+<div style="margin-top:1rem;padding:.9rem;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);border-radius:10px;">
+<div style="font-size:.68rem;font-weight:700;color:#c9a84c;margin-bottom:.25rem;">🎁 FREE Demo Class</div>
+<div style="font-size:.7rem;color:#8a9bb5;line-height:1.6;">No payment needed. 45-min session.</div>
+<a href="book-tutor.html" style="display:inline-block;margin-top:.5rem;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.7rem;font-weight:800;padding:.35rem .85rem;border-radius:50px;text-decoration:none;">Book Now →</a>
+</div>
+</div>
+</div>
+<div style="max-width:1200px;margin:1.8rem auto 0;padding-top:1rem;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;">
+<div style="font-size:.7rem;color:#8a9bb5;">© 2026 IQ Pathshala. All rights reserved.</div>
+<div style="display:flex;gap:1rem;flex-wrap:wrap;">
+<span style="font-size:.7rem;color:#8a9bb5;">🇮🇳 India · 40+ Countries</span>
+<span style="font-size:.7rem;color:#8a9bb5;">⭐ 4.9/5 · 10,000+ Students</span>
+</div>
+</div>
+</footer>
+
+<!-- MODAL -->
+<div class="mo" id="mo" onclick="if(event.target===this)closeQ()">
+<div class="qm">
+  <div class="qmh">
+    <div>
+      <div style="font-size:.67rem;color:var(--muted);margin-bottom:.18rem;" id="qmBc">CBSE · Class 10 · Mathematics</div>
+      <div class="qmt" id="qmTt">Quiz</div>
+    </div>
+    <button class="qmc" onclick="closeQ()">✕</button>
+  </div>
+  <div class="qmpw">
+    <div class="qmpb"><div class="qmpf" id="qmPf" style="width:0%"></div></div>
+    <div class="qminfo">
+      <span id="qmQn">Q 1/10</span>
+      <span class="qmtimer" id="qmTm">⏱ 00:00</span>
+    </div>
+  </div>
+  <div class="qmbody" id="qmBody"></div>
+  <div class="qmfooter">
+    <button class="btn-o" id="qmSkip" onclick="nextQ()">Skip →</button>
+    <div style="display:flex;gap:.5rem;">
+      <button class="btn-o" id="qmHint" onclick="showHint()">💡 Hint</button>
+      <button class="btn-p" id="qmNext" onclick="nextQ()" style="display:none;">Next →</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<div id="ld" style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;">
+<div id="lp" style="display:none;background:#162038;border:1px solid rgba(201,168,76,.35);border-radius:16px;padding:1.3rem;width:265px;box-shadow:0 20px 60px rgba(0,0,0,.6);">
+<div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:900;color:#fff;margin-bottom:.2rem;">Book Free Demo 🎁</div>
+<div style="font-size:.7rem;color:#8a9bb5;margin-bottom:.9rem;">No payment · Tutor matched in 5 min</div>
+<input id="ln" type="text" placeholder="Your Name" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.45rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
+<input id="lph" type="tel" placeholder="WhatsApp Number" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.45rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
+<select id="ls" style="width:100%;background:#0d1f3c;border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.85rem;outline:none;cursor:pointer;box-sizing:border-box;font-family:inherit;">
+<option value="">Select Subject / Board</option>
+<option>CBSE Class 10 — Maths</option><option>CBSE Class 12 — Physics</option><option>CBSE Class 12 — Chemistry</option>
+<option>JEE Main &amp; Advanced</option><option>NEET UG</option><option>IB Diploma</option><option>Cambridge IGCSE</option><option>A-Levels</option><option>Other</option>
+</select>
+<button onclick="subLead()" style="width:100%;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.85rem;font-weight:800;padding:.6rem;border-radius:50px;border:none;cursor:pointer;">Get Free Demo →</button>
+<div style="text-align:center;font-size:.63rem;color:#8a9bb5;margin-top:.45rem;">100% free · No spam</div>
+</div>
+<button onclick="togLead()" id="ltb" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.82rem;font-weight:800;padding:.65rem 1.3rem;border-radius:50px;border:none;cursor:pointer;box-shadow:0 8px 30px rgba(201,168,76,.4);display:flex;align-items:center;gap:.4rem;">🎁 Free Demo</button>
+</div>
+<a href="https://wa.me/919876543210?text=Hi+I+want+to+book+a+free+demo+class+on+IQ+Pathshala" target="_blank" rel="noopener" style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9999;background:#25d366;color:#fff;font-size:.78rem;font-weight:700;padding:.62rem 1.1rem;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:.4rem;box-shadow:0 8px 28px rgba(37,211,102,.38);">💬 WhatsApp</a>
+<script>
+function togLead(){var p=document.getElementById('lp'),b=document.getElementById('ltb'),s=p.style.display==='none';p.style.display=s?'block':'none';b.textContent=s?'✕ Close':'🎁 Free Demo';}
+function subLead(){var n=document.getElementById('ln').value,ph=document.getElementById('lph').value,s=document.getElementById('ls').value;
+if(!n||!ph){if(typeof IQP!=='undefined')IQP.notify.error('Please enter your name and WhatsApp number.');else console.warn('Missing name/phone');return;}
+if(typeof gtag!=='undefined'){gtag('event','generate_lead',{event_category:'lead',event_label:s,value:1});}
+document.getElementById('lp').innerHTML='<div style="text-align:center;padding:1.2rem;"><div style="font-size:2.5rem;margin-bottom:.5rem;">🎉</div><div style="font-family:Playfair Display,serif;font-size:1.1rem;font-weight:900;color:#fff;margin-bottom:.4rem;">Thanks, '+n+'!</div><div style="font-size:.77rem;color:#8a9bb5;line-height:1.6;">Our team will WhatsApp you within 30 minutes to schedule your FREE demo class.</div></div>';
+setTimeout(function(){document.getElementById('lp').style.display='none';},5000);}
+setTimeout(function(){if(!sessionStorage.getItem('ls0')){document.getElementById('lp').style.display='block';sessionStorage.setItem('ls0','1');}},35000);
+document.addEventListener('mouseleave',function(e){if(e.clientY<=0&&!sessionStorage.getItem('ex0')){document.getElementById('lp').style.display='block';sessionStorage.setItem('ex0','1');}});
+</script>
+
+<script>
+var QUIZZES=[
+  {id:'q1',title:'Quadratic Equations',sub:'Mathematics',board:'CBSE',cls:'10',diff:'Medium',icon:'📐',qc:'#4a9eff',bg:'rgba(74,158,255,.12)',qn:10,time:15,score:0,topic:'Quadratic Equations',
+   qs:[
+    {q:'For 2x² − 5x + 3 = 0, the discriminant is:',f:'D = b² − 4ac',o:['D = 1','D = −19','D = 25','D = 49'],a:0,e:'D = (−5)² − 4(2)(3) = 25 − 24 = 1. Since D > 0, two distinct real roots exist.'},
+    {q:'If roots of x² + px + q = 0 are equal, then:',o:['p² = 4q','p² = q','p = 4q','p² + 4q = 0'],a:0,e:'For equal roots, D = 0 → p² − 4q = 0 → p² = 4q.'},
+    {q:'Sum of roots of 3x² − 7x + 4 = 0:',o:['7/3','4/3','−7/3','3/7'],a:0,e:'Sum of roots α+β = −b/a = 7/3.'},
+    {q:'Which is NOT a quadratic equation?',o:['x³ + 2x = 0','x² − 3x + 2 = 0','(x+1)² = x²+1','2x²+7=0'],a:0,e:'x³ + 2x = 0 is degree 3 (cubic), not quadratic.'},
+    {q:'If x = 2 is a root of x² − 6x + k = 0, then k =',o:['8','4','12','6'],a:0,e:'4 − 12 + k = 0 → k = 8.'},
+    {q:'For x² + 1 = 0, the nature of roots is:',o:['No real roots','Two equal roots','Two distinct real roots','One real root'],a:0,e:'D = 0 − 4(1)(1) = −4 < 0 → no real roots.'},
+    {q:'Product of roots of 5x² − 3x − 2 = 0:',o:['−2/5','2/5','−3/5','3/5'],a:0,e:'Product αβ = c/a = −2/5.'},
+    {q:'Roots of x² − 5x + 6 = 0:',o:['2 and 3','1 and 6','−2 and −3','2 and −3'],a:0,e:'(x−2)(x−3) = 0 → x = 2, 3.'},
+    {q:'If α, β are roots of x² − 3x + 2 = 0, then α² + β²:',o:['5','9','4','7'],a:0,e:'(α+β)² − 2αβ = 9 − 4 = 5.'},
+    {q:'A train travels 360 km. If 5 km/h faster, takes 1hr less. Speed:',o:['40 km/h','45 km/h','36 km/h','60 km/h'],a:0,e:'360/x − 360/(x+5) = 1 → x² + 5x − 1800 = 0 → x = 40 km/h.'},
+   ]},
+  {id:'q2',title:'Acids, Bases & Salts',sub:'Science',board:'CBSE',cls:'10',diff:'Easy',icon:'⚗️',qc:'#4ecb71',bg:'rgba(78,203,113,.12)',qn:8,time:10,score:72,topic:'',
+   qs:[
+    {q:'pH of a neutral solution:',o:['7','0','14','10'],a:0,e:'pH 7 = neutral. < 7 = acidic. > 7 = basic.'},
+    {q:'Which is a strong acid?',o:['HCl','CH₃COOH','H₂CO₃','H₂SO₃'],a:0,e:'HCl completely dissociates — strong acid. Acetic acid is weak.'},
+    {q:'Litmus is obtained from:',o:['Lichens','Rose','Turmeric','Hibiscus'],a:0,e:'Litmus is a natural dye extracted from lichens.'},
+    {q:'Acid + Base →',o:['Salt + Water','Salt + H₂','H₂O + CO₂','Base + H₂O'],a:0,e:'Neutralisation: Acid + Base → Salt + Water.'},
+    {q:'NaHCO₃ in water gives a solution that is:',o:['Basic','Acidic','Neutral','Amphoteric'],a:0,e:'Salt of weak acid + strong base → basic solution.'},
+    {q:'pH of lemon juice is approximately:',o:['2','7','11','14'],a:0,e:'Lemon juice is acidic with pH around 2–3.'},
+    {q:'Which gas is released when metals react with acids?',o:['H₂','CO₂','O₂','Cl₂'],a:0,e:'Metal + Acid → Salt + Hydrogen gas (H₂).'},
+    {q:'Universal indicator shows colours from:',o:['Red to Violet','Blue to Red','Green to Yellow','White to Black'],a:0,e:'Universal indicator shows red (acidic) → green (neutral) → violet (alkaline).'},
+   ]},
+  {id:'q3',title:'JEE — Kinematics',sub:'Physics',board:'JEE',cls:'11',diff:'Hard',icon:'⚡',qc:'#60a5fa',bg:'rgba(96,165,250,.12)',qn:8,time:20,score:0,topic:'Kinematics',
+   qs:[
+    {q:'Ball thrown up at 20 m/s. Max height (g=10 m/s²):',o:['20 m','10 m','40 m','30 m'],a:0,e:'H = u²/2g = 400/20 = 20 m.'},
+    {q:'Horizontal s-t graph means:',o:['Body at rest','Uniform velocity','Acceleration','Deceleration'],a:0,e:'Constant displacement = body at rest.'},
+    {q:'Relative velocity of two trains (100 km/h, 80 km/h, same direction):',o:['20 km/h','180 km/h','100 km/h','80 km/h'],a:0,e:'Same direction: v_rel = 100 − 80 = 20 km/h.'},
+    {q:'Area under v-t graph gives:',o:['Displacement','Acceleration','Speed','Distance'],a:0,e:'Area under velocity-time graph = displacement.'},
+    {q:'For uniform circular motion, acceleration is:',o:['Centripetal','Centrifugal','Zero','Tangential'],a:0,e:'Centripetal acceleration directed toward centre.'},
+    {q:'Slope of position-time graph gives:',o:['Velocity','Acceleration','Displacement','Force'],a:0,e:'dx/dt = velocity.'},
+    {q:'A car accelerates from 0 to 60 m/s in 10s. Acceleration:',o:['6 m/s²','60 m/s²','0.6 m/s²','600 m/s²'],a:0,e:'a = Δv/Δt = 60/10 = 6 m/s².'},
+    {q:'Projectile range is maximum at angle:',o:['45°','30°','60°','90°'],a:0,e:'Maximum range R = u²/g when θ = 45°.'},
+   ]},
+  {id:'q4',title:'NEET — Cell Division',sub:'Biology',board:'NEET',cls:'12',diff:'Medium',icon:'🧬',qc:'#4ecb71',bg:'rgba(78,203,113,.12)',qn:8,time:15,score:0,topic:'Genetics',
+   qs:[
+    {q:'Crossing over occurs during which phase?',o:['Pachytene','Leptotene','Zygotene','Diplotene'],a:0,e:'Crossing over (chiasma formation) occurs during pachytene of prophase I.'},
+    {q:'Human chromosomes at metaphase II:',o:['23','46','92','44'],a:0,e:'After meiosis I: 23 chromosomes (haploid) align at metaphase II.'},
+    {q:'Somatic cells of humans have how many chromosomes?',o:['46','23','48','44'],a:0,e:'Human somatic (body) cells are diploid with 46 chromosomes (23 pairs).'},
+    {q:'DNA replication occurs in which phase?',o:['S phase','G1 phase','G2 phase','M phase'],a:0,e:'DNA synthesis/replication occurs during the S (Synthesis) phase of interphase.'},
+    {q:'Spindle fibres are made of:',o:['Tubulin','Actin','Myosin','Keratin'],a:0,e:'Spindle fibres are made of tubulin protein forming microtubules.'},
+    {q:'Meiosis occurs in:',o:['Germinal cells','Somatic cells','Nerve cells','Muscle cells'],a:0,e:'Meiosis occurs in germ cells (gonads) to produce gametes.'},
+    {q:'Synapsis occurs between:',o:['Homologous chromosomes','Sister chromatids','Non-homologous chromosomes','DNA strands'],a:0,e:'Synapsis = pairing of homologous chromosomes during zygotene of meiosis I.'},
+    {q:'Which doesn't occur in mitosis?',o:['Crossing over','Chromosome condensation','Spindle formation','Cytokinesis'],a:0,e:'Crossing over is a feature of meiosis I (pachytene), NOT mitosis.'},
+   ]},
+  {id:'q5',title:'IB Maths AA — Calculus',sub:'Mathematics',board:'IB',cls:'12',diff:'Hard',icon:'∫',qc:'#a78bfa',bg:'rgba(167,139,250,.12)',qn:6,time:25,score:0,topic:'Calculus',
+   qs:[
+    {q:'Find dy/dx if y = x³ sin(x):',o:['3x²sin(x)+x³cos(x)','3x²cos(x)','x³cos(x)','3x²sin(x)'],a:0,e:'Product rule: dy/dx = 3x²·sin(x) + x³·cos(x).'},
+    {q:'∫ eˣ sin(x) dx =',o:['eˣ(sinx−cosx)/2+C','eˣsinx+C','eˣcosx+C','eˣ(sinx+cosx)/2+C'],a:0,e:'By parts twice: ∫eˣsinx dx = eˣ(sinx−cosx)/2+C.'},
+    {q:'d/dx[ln(x²+1)] =',o:['2x/(x²+1)','1/(x²+1)','2x·ln(x²+1)','x/(x²+1)'],a:0,e:'Chain rule: d/dx[ln(u)] = u'/u = 2x/(x²+1).'},
+    {q:'∫₀¹ x² dx =',o:['1/3','1/2','1','2/3'],a:0,e:'[x³/3]₀¹ = 1/3 − 0 = 1/3.'},
+    {q:'f(x) = x³−3x. Local minimum at:',o:['x=1','x=−1','x=0','x=3'],a:0,e:"f'(x)=3x²−3=0→x=±1. f''(x)=6x. At x=1, f''=6>0 → local min."},
+    {q:'Rate of change of volume V=4/3πr³ when r=3:',o:['36π','12π','108π','4π'],a:0,e:'dV/dr = 4πr². At r=3: dV/dr = 36π.'},
+   ]},
+  {id:'q6',title:'Nationalism in India',sub:'Social Science',board:'CBSE',cls:'10',diff:'Medium',icon:'🌏',qc:'#fb923c',bg:'rgba(251,146,60,.12)',qn:8,time:10,score:55,topic:'Nationalism',
+   qs:[
+    {q:'Non-Cooperation Movement launched in:',o:['1920','1919','1921','1922'],a:0,e:'Gandhi launched NCM in 1920 after Jallianwala Bagh massacre and Khilafat issue.'},
+    {q:'Simon Commission boycotted because:',o:['No Indian members','Favoured partition','Opposed self-rule','Raised taxes'],a:0,e:'Simon Commission (1928) had no Indian members, causing nationwide boycott.'},
+    {q:'Civil Disobedience Movement started with:',o:['Dandi March','Salt Law break','Quit India','Khilafat'],a:0,e:'Gandhi's 241-mile Dandi March (1930) to make salt launched Civil Disobedience.'},
+    {q:'Jallianwala Bagh massacre year:',o:['1919','1920','1921','1918'],a:0,e:'On 13 April 1919, General Dyer opened fire on unarmed crowd at Jallianwala Bagh, Amritsar.'},
+    {q:'Gandhi-Irwin Pact (1931) led to:',o:['Suspension of CDM','Start of NCM','Partition','Salt boycott'],a:0,e:'Gandhi-Irwin Pact → Gandhi agreed to suspend CDM and attend Round Table Conference.'},
+    {q:'Rowlatt Act (1919) was:',o:['No appeal, no lawyer law','Tax law','Press censorship','Land acquisition law'],a:0,e:'Rowlatt Act allowed detention without trial — triggered mass protests across India.'},
+    {q:'Khilafat issue concerned:',o:['Ottoman Caliph','Land rights','Language rights','Untouchability'],a:0,e:'Khilafat Movement (1919) was to support the Ottoman Caliph after WW1.'},
+    {q:'Poona Pact (1932) related to:',o:['Dalits/Depressed classes','Muslims','Women','Tribals'],a:0,e:'Poona Pact between Gandhi and Ambedkar on reserved seats for Depressed Classes.'},
+   ]},
+  {id:'q7',title:'Electricity — Chapter Test',sub:'Science',board:'CBSE',cls:'10',diff:'Medium',icon:'💡',qc:'#4a9eff',bg:'rgba(74,158,255,.12)',qn:8,time:12,score:0,topic:'Electricity',
+   qs:[
+    {q:"Ohm's Law (constant temperature):",o:['V ∝ I','V ∝ 1/I','I ∝ R','V ∝ R²'],a:0,e:"V = IR. At constant R and T, V is directly proportional to I."},
+    {q:'4Ω and 6Ω in parallel. Equivalent:',o:['2.4Ω','10Ω','1Ω','5Ω'],a:0,e:'1/R = 1/4 + 1/6 = 5/12 → R = 2.4Ω.'},
+    {q:'SI unit of resistance:',o:['Ohm (Ω)','Ampere','Volt','Watt'],a:0,e:'Resistance is measured in Ohms (Ω).'},
+    {q:'Power in a resistor: P =',o:['I²R','IR','V/I','IR²'],a:0,e:'P = I²R = V²/R = VI — all equivalent forms.'},
+    {q:'In series circuit, current is:',o:['Same throughout','Different','Zero','Maximum at source'],a:0,e:'In series, same current flows through all components.'},
+    {q:'Fuse wire should have:',o:['High R, low melting point','Low R, high mp','High R, high mp','Low R, low mp'],a:0,e:'Fuse: high resistance (generates heat) + low melting point (melts to break circuit).'},
+    {q:'1 kWh =',o:['3.6 × 10⁶ J','3.6 × 10³ J','3.6 × 10⁸ J','3600 kJ'],a:0,e:'1 kWh = 1000 W × 3600 s = 3.6 × 10⁶ J.'},
+    {q:'Heating element is made of:',o:['Nichrome','Copper','Iron','Tungsten'],a:0,e:'Nichrome (Ni+Cr alloy): high resistivity, high melting point — ideal for heaters.'},
+   ]},
+  {id:'q8',title:'Carbon & Its Compounds',sub:'Science',board:'CBSE',cls:'10',diff:'Easy',icon:'🧪',qc:'#fb923c',bg:'rgba(251,146,60,.12)',qn:8,time:10,score:88,topic:'Carbon Compounds',
+   qs:[
+    {q:'General formula for alkanes:',o:['CₙH₂ₙ₊₂','CₙH₂ₙ','CₙH₂ₙ₋₂','CₙH₂ₙ₋₆'],a:0,e:'Alkanes (saturated): CₙH₂ₙ₊₂. E.g. CH₄, C₂H₆.'},
+    {q:'IUPAC name of CH₃CH₂OH:',o:['Ethanol','Methanol','Propanol','Ethanal'],a:0,e:'2-carbon chain + OH group = Ethanol.'},
+    {q:'Functional group −COOH:',o:['Carboxylic acid','Alcohol','Aldehyde','Ketone'],a:0,e:'−COOH is the carboxylic acid functional group. e.g. Acetic acid.'},
+    {q:'Saponification is:',o:['Soap making','Fermentation','Hydrogenation','Esterification'],a:0,e:'Saponification = alkaline hydrolysis of ester to make soap.'},
+    {q:'Carbon has valency:',o:['4','2','3','1'],a:0,e:'Carbon has 4 valence electrons, so valency = 4.'},
+    {q:'Ethanol + Acetic acid → (in presence of H₂SO₄):',o:['Ethyl acetate','Acetaldehyde','Ethylene','Acetone'],a:0,e:'Alcohol + Carboxylic acid → Ester (esterification). Product: Ethyl acetate.'},
+    {q:'Full form of CNG:',o:['Compressed Natural Gas','Carbon Natural Gas','Compound Natural Gas','Cracked Natural Gas'],a:0,e:'CNG = Compressed Natural Gas (mainly methane).'},
+    {q:'Diamond is hard because:',o:['3D covalent network','Ionic bonds','Metallic bonds','Weak VdW forces'],a:0,e:'Diamond: each C bonded to 4 others in 3D tetrahedral lattice — extremely hard.'},
+   ]},
+];
+
+var curQ=null,curIdx=0,score=0,answered=false,timerIv=null,elapsed=0,curTopic='';
+
+function renderQG(){
+  var board=document.getElementById('bF').value,cls=document.getElementById('cF').value,subj=document.getElementById('sF').value,diff=document.getElementById('dF').value;
+  var list=QUIZZES.filter(function(q){
+    return(!board||q.board===board)&&(!cls||q.cls===cls)&&(!subj||q.sub===subj)&&(!diff||q.diff===diff)&&(!curTopic||q.topic===curTopic||q.title.includes(curTopic));
+  });
+  document.getElementById('qCount').textContent=list.length+' Quizzes';
+  var g=document.getElementById('qGrid');
+  g.innerHTML=list.map(function(q){return '<div class="qcard" style="--qc:'+q.qc+';" onclick="startQ(''+q.id+'')"><div class="qc-top"><div class="qc-icon" style="background:'+q.bg+';color:'+q.qc+';">'+q.icon+'</div><span class="qc-badge" style="background:'+q.bg+';color:'+q.qc+';">'+q.board+(q.cls?' · Class '+q.cls:'')+'</span></div><div class="qc-title">'+q.title+'</div><div class="qc-sub">'+q.sub+'</div><div class="qc-meta"><span class="qc-mi">📝 '+q.qn+' Qs</span><span class="qc-mi">⏱ '+q.time+'min</span><span class="qc-mi" style="color:'+(q.diff==='Hard'?'#e05c5c':q.diff==='Medium'?'#fb923c':'#4ecb71')+';">● '+q.diff+'</span></div><div class="qc-footer"><div class="qc-prog"><div class="qc-pl">'+(q.score?'Last: '+q.score+'%':'Not attempted yet')+'</div><div class="prog-bg"><div class="prog-fill" style="width:'+q.score+'%;background:'+q.qc+';"></div></div></div><button class="start-btn" style="background:'+q.qc+';" onclick="event.stopPropagation();startQ(''+q.id+'')">'+(q.score?'↺ Retry':'▶ Start')+'</button></div></div>';
+  }).join('');
+}
+
+function setTopic(el,t){curTopic=t;document.querySelectorAll('.tp').forEach(function(p){p.classList.remove('active');});el.classList.add('active');renderQG();}
+
+function startQ(id){
+  curQ=QUIZZES.find(function(q){return q.id===id;});curIdx=0;score=0;elapsed=0;answered=false;
+  document.getElementById('qmBc').textContent=curQ.board+(curQ.cls?' · Class '+curQ.cls:'')+' · '+curQ.sub;
+  document.getElementById('qmTt').textContent=curQ.title;
+  document.getElementById('mo').classList.add('open');document.body.style.overflow='hidden';
+  clearInterval(timerIv);timerIv=setInterval(function(){elapsed++;var m=String(Math.floor(elapsed/60)).padStart(2,'0'),s=String(elapsed%60).padStart(2,'0');document.getElementById('qmTm').textContent='⏱ '+m+':'+s;},1000);
+  renderQuestion();
+}
+
+function renderQuestion(){
+  if(!curQ||curIdx>=curQ.qs.length){showRes();return;}
+  var q=curQ.qs[curIdx];answered=false;
+  document.getElementById('qmPf').style.width=Math.round((curIdx/curQ.qs.length)*100)+'%';
+  document.getElementById('qmQn').textContent='Q '+(curIdx+1)+'/'+curQ.qs.length;
+  document.getElementById('qmNext').style.display='none';document.getElementById('qmSkip').style.display='';
+  document.getElementById('qmbody'||'qmBody').innerHTML='<div class="qnum">Question '+(curIdx+1)+' of '+curQ.qs.length+'</div><div class="qtext">'+q.q+'</div>'+(q.f?'<div class="qformula">'+q.f+'</div>':'')+'<div class="opts">'+q.o.map(function(o,i){return '<div class="opt" onclick="selAns('+i+')" id="opt'+i+'"><span class="ol">'+'ABCD'[i]+'</span><span class="ot">'+o+'</span></div>';}).join('')+'</div><div class="expbox" id="expB"><div class="expt">✓ Explanation</div><div class="exptxt">'+q.e+'</div></div>';
+}
+
+function selAns(idx){
+  if(answered)return;answered=true;var q=curQ.qs[curIdx],ok=idx===q.a;if(ok)score++;
+  document.querySelectorAll('.opt').forEach(function(el,i){if(i===q.a)el.classList.add('correct');else if(i===idx&&!ok)el.classList.add('wrong');el.style.pointerEvents='none';});
+  document.getElementById('expB').classList.add('show');
+  document.getElementById('qmNext').style.display='flex';document.getElementById('qmSkip').style.display='none';
+  if(typeof gtag!=='undefined')gtag('event','quiz_answer',{event_category:'quiz',event_label:curQ.title,value:ok?1:0});
+}
+
+function nextQ(){curIdx++;renderQuestion();}
+function showHint(){var q=curQ.qs[curIdx]; if(typeof IQP!=='undefined') IQP.notify.info('💡 Hint: '+(q.f?'Use formula: '+q.f:'Think about the key concept from NCERT chapter.')); else console.log('Hint:', q.f||'NCERT concept');}
+
+async function showRes(){
+  clearInterval(timerIv);var pct=Math.round((score/curQ.qs.length)*100),mins=Math.floor(elapsed/60),secs=elapsed%60;
+  document.getElementById('qmPf').style.width='100%';document.getElementById('qmQn').textContent='Complete!';
+  document.getElementById('qmSkip').style.display='none';document.getElementById('qmHint'||'qmNext').style.display='none';
+  document.getElementById('qmBody').innerHTML='<div style="text-align:center;padding:1.5rem 0;"><div style="font-size:3.5rem;margin-bottom:.5rem;">'+(pct>=80?'🏆':pct>=60?'🎯':'📚')+'</div><div style="font-family:Playfair Display,serif;font-size:3rem;font-weight:900;color:#c9a84c;">'+pct+'%</div><div style="color:#8a9bb5;font-size:.88rem;margin-bottom:1.4rem;">'+(pct>=80?'Excellent! Outstanding performance!':pct>=60?'Good effort! Review the explanations.':'Keep practising — you will get there!')+'</div><div style="display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-bottom:1.5rem;"><div><div style="font-size:1.5rem;font-weight:800;color:#4ecb71;">'+score+'</div><div style="font-size:.68rem;color:#8a9bb5;">Correct</div></div><div><div style="font-size:1.5rem;font-weight:800;color:#e05c5c;">'+(curQ.qs.length-score)+'</div><div style="font-size:.68rem;color:#8a9bb5;">Wrong</div></div><div><div style="font-size:1.5rem;font-weight:800;color:#c9a84c;">'+mins+':'+String(secs).padStart(2,'0')+'</div><div style="font-size:.68rem;color:#8a9bb5;">Time</div></div></div><div style="display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;"><button onclick="startQ(\''+curQ.id+'\')" class="btn-p">🔄 Retry</button><a href="lesson.html" class="btn-o">📖 Review Lesson</a><a href="book-tutor.html" class="btn-o" style="border-color:rgba(201,168,76,.3);color:#c9a84c;">👨‍🏫 Book Tutor</a></div></div>';
+  if(typeof gtag!=='undefined')gtag('event','quiz_complete',{event_category:'quiz',event_label:curQ.title,value:pct});
+  // Save result to API if logged in
+  if(typeof IQP!=='undefined' && IQP.auth.isLoggedIn()){
+    try{
+      await IQP.api('POST','/quiz/submit',{
+        quizId: curQ.id, title: curQ.title,
+        subject: curQ.subject||curQ.id,
+        score: pct, correct: score, total: curQ.qs.length,
+        timeTaken: elapsed, board: curQ.board||'CBSE',
+      });
+    }catch(e){ console.warn('Quiz save:', e.message); }
+  }
+}
+
+function showRes(){
+  clearInterval(timerIv);var pct=Math.round((score/curQ.qs.length)*100),mins=Math.floor(elapsed/60),secs=elapsed%60;
+  document.getElementById('qmPf').style.width='100%';document.getElementById('qmQn').textContent='Complete!';
+  document.getElementById('qmSkip').style.display='none';document.getElementById('qmHint'||'qmNext').style.display='none';
+  document.getElementById('qmBody').innerHTML='<div style="text-align:center;padding:1.5rem 0;"><div style="font-size:3.5rem;margin-bottom:.5rem;">'+(pct>=80?'🏆':pct>=60?'🎯':'📚')+'</div><div style="font-family:Playfair Display,serif;font-size:3rem;font-weight:900;color:#c9a84c;">'+pct+'%</div><div style="color:#8a9bb5;font-size:.88rem;margin-bottom:1.4rem;">'+(pct>=80?'Excellent! Outstanding performance!':pct>=60?'Good effort! Review the explanations.':'Keep practising — you will get there!')+'</div><div style="display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-bottom:1.5rem;"><div><div style="font-size:1.5rem;font-weight:800;color:#4ecb71;">'+score+'</div><div style="font-size:.68rem;color:#8a9bb5;">Correct</div></div><div><div style="font-size:1.5rem;font-weight:800;color:#e05c5c;">'+(curQ.qs.length-score)+'</div><div style="font-size:.68rem;color:#8a9bb5;">Wrong</div></div><div><div style="font-size:1.5rem;font-weight:800;color:#c9a84c;">'+mins+':'+String(secs).padStart(2,'0')+'</div><div style="font-size:.68rem;color:#8a9bb5;">Time</div></div></div><div style="display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;"><button onclick="startQ(''+curQ.id+'')" class="btn-p">🔄 Retry</button><a href="lesson.html" class="btn-o">📖 Review Lesson</a><a href="book-tutor.html" class="btn-o" style="border-color:rgba(201,168,76,.3);color:#c9a84c;">👨‍🏫 Book Tutor</a></div></div>';
+  if(typeof gtag!=='undefined')gtag('event','quiz_complete',{event_category:'quiz',event_label:curQ.title,value:pct});
+}
+
+function closeQ(){document.getElementById('mo').classList.remove('open');document.body.style.overflow='';clearInterval(timerIv);}
+
+renderQG();
+</script>
+<div id="ld0" style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;"><div id="lp0" style="display:none;background:#162038;border:1px solid rgba(201,168,76,.35);border-radius:16px;padding:1.3rem;width:265px;box-shadow:0 20px 60px rgba(0,0,0,.6);"><div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:900;color:#fff;margin-bottom:.2rem;">Book Free Demo 🎁</div><div style="font-size:.7rem;color:#8a9bb5;margin-bottom:.9rem;">No payment · Tutor matched in 5 min</div><input id="ln0" type="text" placeholder="Your Name" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.45rem;outline:none;box-sizing:border-box;font-family:inherit;"/><input id="lph0" type="tel" placeholder="WhatsApp Number" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.85rem;outline:none;box-sizing:border-box;font-family:inherit;"/><button onclick="sL0()" style="width:100%;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.85rem;font-weight:800;padding:.6rem;border-radius:50px;border:none;cursor:pointer;">Get Free Demo →</button></div><button onclick="tL0()" id="ltb0" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.82rem;font-weight:800;padding:.65rem 1.3rem;border-radius:50px;border:none;cursor:pointer;box-shadow:0 8px 30px rgba(201,168,76,.4);display:flex;align-items:center;gap:.4rem;">🎁 Free Demo</button></div><a href="https://wa.me/919876543210?text=Hi+I+want+a+free+demo+on+IQ+Pathshala" target="_blank" rel="noopener" style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9999;background:#25d366;color:#fff;font-size:.78rem;font-weight:700;padding:.62rem 1.1rem;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:.4rem;box-shadow:0 8px 28px rgba(37,211,102,.38);">💬 WhatsApp</a><script>function tL0(){var p=document.getElementById('lp0'),b=document.getElementById('ltb0'),s=p.style.display==='none';p.style.display=s?'block':'none';b.textContent=s?'✕ Close':'🎁 Free Demo';}function sL0(){var n=document.getElementById('ln0').value,ph=document.getElementById('lph0').value;if(!n||!ph){if(typeof IQP!=='undefined')IQP.notify.error('Please fill in your name and WhatsApp number.');else if(typeof IQP!=='undefined')IQP.notify.error('Please enter your name and WhatsApp number.');else console.warn('Missing name/phone');return;}try{fetch('/api/contact/book-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,phone:ph,source:window.location.pathname})}).catch(()=>{});}catch(e){}if(typeof gtag!=='undefined'){gtag('event','generate_lead',{event_category:'lead',value:1});}document.getElementById('lp0').innerHTML='<div style="text-align:center;padding:1.2rem;"><div style="font-size:2.5rem;margin-bottom:.5rem;">🎉</div><div style="font-family:Playfair Display,serif;font-size:1.1rem;font-weight:900;color:#fff;margin-bottom:.4rem;">Thanks, '+n+'!</div><div style="font-size:.77rem;color:#8a9bb5;line-height:1.6;">Our team will WhatsApp you within 30 min for your FREE demo.</div></div>';setTimeout(function(){document.getElementById('lp0').style.display='none';},5000);}setTimeout(function(){if(!sessionStorage.getItem('ld_shown')){document.getElementById('lp0').style.display='block';sessionStorage.setItem('ld_shown','1');}},35000);</script>
+
+<!-- ══ GOOGLE ADS CONVERSION TRACKING ══════════════════════════ -->
+<script>
+(function(){
+  function gconv(label,val){
+    if(typeof gtag==='undefined')return;
+    gtag('event','conversion',{send_to:'AW-XXXXXXXXXX/'+label,value:val||1,currency:'INR'});
+  }
+  window.addEventListener('load',function(){
+    // Track demo bookings
+    document.querySelectorAll('a[href*="book-tutor"],button').forEach(function(el){
+      var txt=(el.innerText||'').toLowerCase();
+      if(txt.includes('demo')||txt.includes('book')||txt.includes('find tutor')){
+        el.addEventListener('click',function(){gconv('DEMO_BOOK',0);});
+      }
+    });
+    // Track lead form submits
+    document.querySelectorAll('form').forEach(function(f){
+      f.addEventListener('submit',function(){gconv('LEAD_FORM',0);});
+    });
+    // Track WhatsApp clicks
+    document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
+      a.addEventListener('click',function(){gconv('WA_CLICK',0);});
+    });
+  });
+})();
+</script>
+</body>
+</html>

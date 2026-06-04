@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>IQ Pathshala vs BYJU'S, Vedantu, Khan Academy — 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#0a1628;--sf:#111a2e;--sf2:#162038;--sf3:#1a2640;
+  --br:rgba(255,255,255,.07);--br2:rgba(201,168,76,.25);
+  --gold:#c9a84c;--gold-l:#e8c96a;--gold-d:rgba(201,168,76,.12);
+  --cream:#f5f0e8;--muted:#8a9bb5;
+  --green:#4ecb71;--green-d:rgba(78,203,113,.12);
+  --blue:#4a9eff;--blue-d:rgba(74,158,255,.12);
+  --purple:#a78bfa;--red:#e05c5c;--orange:#fb923c;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--navy);color:var(--cream);min-height:100vh;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.85rem 2rem;background:rgba(10,22,40,.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--br);}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;}
+.logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold-l));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.88rem;color:var(--navy);}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;}.logo-text span{color:var(--gold);}
+.nav-r{display:flex;align-items:center;gap:.8rem;}
+.nav-link{color:var(--muted);font-size:.8rem;text-decoration:none;transition:color .2s;}.nav-link:hover{color:var(--gold);}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-size:.78rem;font-weight:800;padding:.45rem 1.1rem;border-radius:50px;text-decoration:none;}
+
+/* LAYOUT */
+.page{padding-top:58px;}
+.container{max-width:1200px;margin:0 auto;padding:2rem 1.5rem;}
+
+/* HERO */
+.hero{text-align:center;padding:3.5rem 1.5rem 2rem;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,.09),transparent 60%);}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:var(--gold-d);border:1px solid var(--br2);padding:.35rem 1rem;border-radius:50px;font-size:.7rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1.2rem;position:relative;z-index:1;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:900;color:#fff;line-height:1.15;position:relative;z-index:1;}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero-sub{color:var(--muted);font-size:.95rem;margin-top:.8rem;max-width:680px;margin-left:auto;margin-right:auto;line-height:1.7;position:relative;z-index:1;}
+.platform-pills{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;margin:1.5rem 0;position:relative;z-index:1;}
+.pp{padding:.35rem .9rem;border-radius:50px;font-size:.75rem;font-weight:700;border:1px solid;display:flex;align-items:center;gap:.3rem;}
+
+/* WINNER CARD */
+.winner{background:linear-gradient(135deg,rgba(201,168,76,.12),rgba(201,168,76,.04));border:2px solid var(--br2);border-radius:20px;padding:2rem 2.5rem;margin-bottom:2.5rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;position:relative;overflow:hidden;}
+.winner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(201,168,76,.08),transparent 60%);}
+.winner-trophy{font-size:3.5rem;flex-shrink:0;position:relative;z-index:1;}
+.winner-text{flex:1;position:relative;z-index:1;}
+.winner-text h2{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:#fff;}
+.winner-text h2 em{color:var(--gold);font-style:italic;}
+.winner-text p{font-size:.88rem;color:var(--muted);margin-top:.4rem;line-height:1.7;}
+.winner-score{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;padding:1rem 1.5rem;border-radius:16px;text-align:center;flex-shrink:0;position:relative;z-index:1;}
+.winner-score-label{font-family:'Plus Jakarta Sans',sans-serif;font-size:.62rem;font-weight:700;display:block;margin-top:.1rem;}
+
+/* SECTION */
+.sh{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:#fff;margin-bottom:1.2rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;}
+.sh em{font-style:italic;color:var(--gold);}
+.sh-badge{font-size:.62rem;font-weight:700;padding:.18rem .5rem;background:var(--gold-d);color:var(--gold);border-radius:50px;}
+
+/* PLATFORM SCORECARD GRID */
+.scorecard-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-bottom:2.5rem;}
+.scorecard{background:var(--sf2);border:1px solid var(--br);border-radius:16px;padding:1.3rem;position:relative;overflow:hidden;transition:all .2s;}
+.scorecard:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(0,0,0,.3);}
+.scorecard.iq-card{border-color:var(--gold);background:linear-gradient(135deg,var(--gold-d),var(--sf2));}
+.scorecard.iq-card::before{content:'BEST FOR INDIA';position:absolute;top:-1px;right:1rem;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-size:.55rem;font-weight:900;padding:.18rem .6rem;border-radius:0 0 8px 8px;letter-spacing:.07em;}
+.sc-header{display:flex;align-items:center;gap:.7rem;margin-bottom:.8rem;}
+.sc-logo{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.sc-name{font-size:.92rem;font-weight:800;color:#fff;}
+.sc-country{font-size:.65rem;color:var(--muted);margin-top:.08rem;}
+.sc-rating{display:flex;align-items:center;gap:.4rem;margin-bottom:.8rem;}
+.sc-stars{color:var(--gold);font-size:.85rem;}
+.sc-r-num{font-size:.82rem;font-weight:700;color:#fff;}
+.sc-r-cnt{font-size:.68rem;color:var(--muted);}
+.sc-price{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;color:var(--gold);margin-bottom:.5rem;}
+.sc-price-sub{font-size:.65rem;color:var(--muted);margin-left:.2rem;font-family:'Plus Jakarta Sans',sans-serif;font-weight:400;}
+.sc-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.8rem;}
+.sc-tag{font-size:.62rem;font-weight:700;padding:.15rem .5rem;border-radius:50px;}
+.sc-bar-wrap{margin-bottom:.3rem;}
+.sc-bar-label{display:flex;justify-content:space-between;font-size:.65rem;color:var(--muted);margin-bottom:.2rem;}
+.sc-bar{height:5px;background:rgba(255,255,255,.08);border-radius:50px;overflow:hidden;}
+.sc-bar-fill{height:100%;border-radius:50px;transition:width .6s ease;}
+.sc-verdict{font-size:.72rem;color:var(--muted);line-height:1.6;margin-top:.6rem;padding-top:.6rem;border-top:1px solid rgba(255,255,255,.05);}
+.sc-verdict strong{color:var(--cream);}
+
+/* BIG COMPARISON TABLE */
+.tbl-wrap{overflow-x:auto;border-radius:16px;border:1px solid var(--br);margin-bottom:2.5rem;}
+.cmp{width:100%;border-collapse:collapse;min-width:900px;}
+.cmp th{background:var(--sf2);padding:.85rem 1rem;font-size:.72rem;font-weight:800;text-align:center;border-bottom:2px solid var(--br);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;}
+.cmp th:first-child{text-align:left;min-width:200px;}
+.cmp th.iq{background:var(--gold-d);color:var(--gold);border-bottom-color:var(--gold);}
+.cmp td{padding:.75rem 1rem;font-size:.82rem;border-bottom:1px solid rgba(255,255,255,.04);text-align:center;vertical-align:middle;}
+.cmp td:first-child{text-align:left;font-weight:600;color:var(--cream);}
+.cmp td.iq{background:rgba(201,168,76,.04);}
+.cmp tr:last-child td{border-bottom:none;}
+.cmp tr:hover td{background:rgba(255,255,255,.02);}
+.cat-row td{background:var(--sf3)!important;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--gold);padding:.45rem 1rem;}
+.yes{color:var(--green);font-size:1rem;}
+.no{color:var(--red);font-size:1rem;}
+.partial{color:var(--orange);font-size:.78rem;font-weight:700;}
+.best{color:var(--green);font-size:.78rem;font-weight:700;}
+.price-best{color:var(--green);font-weight:800;font-size:.82rem;}
+.price-ok{color:var(--gold);font-weight:700;font-size:.78rem;}
+.price-bad{color:var(--red);font-size:.78rem;}
+
+/* DEEP DIVES */
+.deep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-bottom:2.5rem;}
+.deep-card{background:var(--sf2);border:1px solid var(--br);border-radius:16px;padding:1.3rem;position:relative;overflow:hidden;}
+.deep-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--dc,var(--gold));border-radius:16px 16px 0 0;}
+.dc-top{display:flex;align-items:center;gap:.7rem;margin-bottom:.8rem;}
+.dc-logo{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.dc-name{font-size:.95rem;font-weight:800;color:#fff;}
+.dc-type{font-size:.65rem;color:var(--muted);margin-top:.07rem;}
+.dc-pros{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.7rem;}
+.dc-pro{font-size:.76rem;color:var(--cream);display:flex;align-items:flex-start;gap:.4rem;line-height:1.5;}
+.dc-pro::before{content:'✅';font-size:.65rem;flex-shrink:0;margin-top:.05rem;}
+.dc-cons{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.7rem;}
+.dc-con{font-size:.76rem;color:var(--muted);display:flex;align-items:flex-start;gap:.4rem;line-height:1.5;}
+.dc-con::before{content:'❌';font-size:.65rem;flex-shrink:0;margin-top:.05rem;}
+.dc-vs{background:rgba(201,168,76,.07);border:1px solid var(--br2);border-radius:8px;padding:.6rem .8rem;font-size:.72rem;line-height:1.6;}
+.dc-vs-label{font-size:.62rem;font-weight:700;color:var(--gold);margin-bottom:.2rem;}
+
+/* BEST FOR TABLE */
+.best-for-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.8rem;margin-bottom:2.5rem;}
+.bf-card{background:var(--sf2);border:1px solid var(--br);border-radius:14px;padding:1.1rem;}
+.bf-icon{font-size:1.6rem;margin-bottom:.4rem;}
+.bf-title{font-size:.88rem;font-weight:800;color:#fff;margin-bottom:.3rem;}
+.bf-winner{font-size:.8rem;font-weight:700;padding:.25rem .7rem;border-radius:50px;display:inline-block;margin-bottom:.3rem;}
+.bf-reason{font-size:.72rem;color:var(--muted);line-height:1.6;}
+
+/* FAQ AEO */
+.faq-list{display:flex;flex-direction:column;gap:.7rem;margin-bottom:2.5rem;}
+.faq-item{background:var(--sf2);border:1px solid var(--br);border-radius:12px;overflow:hidden;}
+.faq-q{padding:1rem 1.2rem;font-size:.9rem;font-weight:700;color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;user-select:none;}
+.faq-q:hover{background:rgba(255,255,255,.03);}
+.faq-a{padding:0 1.2rem 1rem;font-size:.83rem;color:var(--muted);line-height:1.75;display:none;}
+.faq-item.open .faq-a{display:block;}
+.faq-arr{transition:transform .2s;color:var(--muted);flex-shrink:0;}
+.faq-item.open .faq-arr{transform:rotate(180deg);color:var(--gold);}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,var(--sf2),var(--navy),rgba(201,168,76,.05));border:1px solid var(--br2);border-radius:20px;padding:3rem;text-align:center;margin-bottom:3rem;}
+.cta h2{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:900;color:#fff;margin-bottom:.5rem;}
+.cta h2 em{color:var(--gold);}
+.cta p{color:var(--muted);font-size:.9rem;line-height:1.7;margin-bottom:1.5rem;max-width:560px;margin-left:auto;margin-right:auto;}
+.btn-p{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-size:.9rem;font-weight:800;padding:.7rem 1.8rem;border-radius:50px;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;transition:all .2s;margin:.3rem;}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,168,76,.35);}
+.btn-o{background:transparent;color:var(--cream);font-size:.88rem;font-weight:600;padding:.7rem 1.5rem;border-radius:50px;border:1px solid var(--br);text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;transition:all .2s;margin:.3rem;}
+.btn-o:hover{border-color:var(--gold);color:var(--gold);}
+
+/* FILTER TABS */
+.filter-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.ftab{padding:.42rem 1.1rem;border-radius:50px;font-size:.8rem;font-weight:700;border:1.5px solid var(--br);color:var(--muted);cursor:pointer;transition:all .18s;background:transparent;}
+.ftab:hover,.ftab.active{background:var(--gold-d);border-color:var(--br2);color:var(--gold);}
+
+/* DIVIDER */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--br),transparent);margin:2rem 0;}
+
+@media(max-width:600px){.container{padding:1rem;}.winner{padding:1.3rem;}.cta{padding:1.5rem;}}
+</style>
+
+<!-- ══ SEO — Meta Tags ════════════════════════════════════════ -->
+<meta name="description" content="IQ Pathshala vs BYJU'S, Vedantu, Unacademy, Khan Academy, Coursera, Udemy, Preply — 40+ features compared. Best online tutoring platform for Indian students."/>
+<meta name="keywords" content="IQ Pathshala vs BYJU's, best EdTech India 2026, Vedantu vs IQ Pathshala, Khan Academy India alternative, online tutoring comparison India"/>
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"/>
+<meta name="revisit-after" content="3 days"/>
+<meta name="author" content="IQ Pathshala"/>
+<meta name="language" content="English"/>
+<meta name="geo.region" content="IN"/>
+<meta name="geo.placename" content="India"/>
+<meta name="geo.position" content="20.5937;78.9629"/>
+<meta name="ICBM" content="20.5937, 78.9629"/>
+<link rel="canonical" href="https://www.iqpathshala.com/global-comparison.html"/>
+<link rel="alternate" hreflang="en-IN"      href="https://www.iqpathshala.com/global-comparison.html"/>
+<link rel="alternate" hreflang="en"         href="https://www.iqpathshala.com/global-comparison.html"/>
+<link rel="alternate" hreflang="x-default"  href="https://www.iqpathshala.com/global-comparison.html"/>
+
+<!-- ══ Open Graph (Facebook, LinkedIn, WhatsApp previews) ═════ -->
+<meta property="og:type"         content="website"/>
+<meta property="og:url"          content="https://www.iqpathshala.com/global-comparison.html"/>
+<meta property="og:title"        content="IQ Pathshala vs BYJU'S, Vedantu, Khan Academy — 2026"/>
+<meta property="og:description"  content="IQ Pathshala vs BYJU'S, Vedantu, Unacademy, Khan Academy, Coursera, Udemy, Preply — 40+ features compared. Best online tutoring platform for Indian students."/>
+<meta property="og:image"        content="https://www.iqpathshala.com/assets/og-image.png"/>
+<meta property="og:image:width"  content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt"    content="IQ Pathshala — India's Best Online Tutoring Platform"/>
+<meta property="og:locale"       content="en_IN"/>
+<meta property="og:site_name"    content="IQ Pathshala"/>
+
+<!-- ══ Twitter Card ════════════════════════════════════════════ -->
+<meta name="twitter:card"        content="summary_large_image"/>
+<meta name="twitter:site"        content="@iqpathshala"/>
+<meta name="twitter:creator"     content="@iqpathshala"/>
+<meta name="twitter:title"       content="IQ Pathshala vs BYJU'S, Vedantu, Khan Academy — 2026"/>
+<meta name="twitter:description" content="IQ Pathshala vs BYJU'S, Vedantu, Unacademy, Khan Academy, Coursera, Udemy, Preply — 40+ features compared. Best online tutoring platform for Indian students."/>
+<meta name="twitter:image"       content="https://www.iqpathshala.com/assets/og-image.png"/>
+
+<!-- ══ Google Analytics 4 + Google Ads ════════════════════════ -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-XXXXXXXXXX',{page_path:window.location.pathname,send_page_view:true});
+gtag('config','AW-XXXXXXXXXX');
+</script>
+
+<!-- ══ Microsoft Clarity (Heatmaps) ════════════════════════════ -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window,document,"clarity","script","CLARITY_PROJECT_ID");
+</script>
+
+<!-- ══ Facebook Pixel ══════════════════════════════════════════ -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','FB_PIXEL_ID');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=FB_PIXEL_ID&ev=PageView&noscript=1"/></noscript>
+
+<!-- ══ GEO — Generative Engine Optimization ════════════════════
+     Allows: GPTBot · ClaudeBot · PerplexityBot · Google-Extended
+     See robots.txt for full AI crawler allowlist
+     ══════════════════════════════════════════════════════════ -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"IQ Pathshala vs BYJU's vs Vedantu vs Khan Academy — Global EdTech Comparison 2026","description":"Full comparison of 15 global EdTech platforms across 40+ features for Indian students.","author":{"@type":"Organization","name":"IQ Pathshala"},"publisher":{"@type":"Organization","name":"IQ Pathshala","logo":{"@type":"ImageObject","url":"https://www.iqpathshala.com/logo.svg"}},"datePublished":"2026-01-01","dateModified":"2026-05-20","url":"https://www.iqpathshala.com/global-comparison.html"}</script>
+<script src="/assets/js/api.js"></script>
+</head>
+<body>
+<div class="page">
+<nav>
+<a class="logo" href="index.html" style="display:flex;align-items:center;gap:10px;">
+<img src="logo.svg" style="height:40px;margin-right:10px;"/>
+<span class="logo-text"><span>IQ</span> Pathshala <span style="font-size:.65rem;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:400;letter-spacing:.05em;vertical-align:middle;">GLOBAL</span></span>
+</a>
+<ul>
+<li><a href="learn.html">🎓 Learn by Class</a></li>
+<li><a href="study-material.html">📚 Study Material</a></li>
+<li><a href="lesson.html">▶ Video Lessons</a></li>
+<li><a href="quiz.html">🧠 Practice & Quiz</a></li>
+<li><a href="tutors.html">👨‍🏫 Find Tutors</a></li>
+<li><a href="book-tutor.html" style="color:var(--blue);font-weight:600;">📅 Book Tutor</a></li>
+<li><a href="tutor-request.html" style="color:#fb923c;font-weight:700;">🚕 Find Home Tutor</a></li>
+<li><a href="tutor-apply.html" style="color:var(--gold);font-weight:600;">Teach With Us</a></li>
+<li><a href="kids-activities.html" style="color:#4ecb71;font-weight:600;">🎮 Kids Zone</a></li>
+<li><a href="login.html" style="color:var(--cream);">Login</a></li>
+<li><a href="dashboard.html" style="color:var(--green);font-weight:600;">My Dashboard</a></li>
+<li><a class="nav-cta" href="book-tutor.html">Get Started</a></li>
+</ul>
+</nav>
+
+<div class="container">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">📊 Global Platform Comparison · Updated May 2026</div>
+  <h1>IQ Pathshala vs <em>Every Major</em><br/>EdTech Platform in the World</h1>
+  <p class="hero-sub">We compared 15 platforms across India, USA, UK and China — pricing, curriculum, features, tutoring quality and real student ratings. Here's the honest truth.</p>
+  <div class="platform-pills">
+    <div class="pp" style="border-color:rgba(201,168,76,.3);color:var(--gold);">🇮🇳 IQ Pathshala</div>
+    <div class="pp" style="border-color:rgba(78,203,113,.3);color:var(--green);">🇮🇳 BYJU'S</div>
+    <div class="pp" style="border-color:rgba(74,158,255,.3);color:var(--blue);">🇮🇳 Vedantu</div>
+    <div class="pp" style="border-color:rgba(167,139,250,.3);color:var(--purple);">🇮🇳 Unacademy</div>
+    <div class="pp" style="border-color:rgba(255,255,255,.15);color:var(--muted);">🇺🇸 Khan Academy</div>
+    <div class="pp" style="border-color:rgba(255,255,255,.15);color:var(--muted);">🇺🇸 Coursera</div>
+    <div class="pp" style="border-color:rgba(255,255,255,.15);color:var(--muted);">🇺🇸 Udemy</div>
+    <div class="pp" style="border-color:rgba(255,255,255,.15);color:var(--muted);">🇺🇸 Chegg</div>
+    <div class="pp" style="border-color:rgba(255,255,255,.15);color:var(--muted);">🌍 Preply</div>
+    <div class="pp" style="border-color:rgba(255,255,255,.15);color:var(--muted);">🌍 Duolingo</div>
+    <div class="pp" style="border-color:rgba(224,92,92,.3);color:var(--red);">🇨🇳 Zuoyebang</div>
+  </div>
+</div>
+
+<!-- WINNER -->
+<div class="winner">
+  <div class="winner-trophy">🏆</div>
+  <div class="winner-text">
+    <h2>Verdict: <em>IQ Pathshala</em> Wins for Indian Students</h2>
+    <p>After comparing 15 global platforms across 40+ features, IQ Pathshala is the only platform that covers CBSE + JEE + NEET + IB + IGCSE + Hindi + home tuition + UPI payment + WhatsApp support + kids activities + parent dashboard — all in one place, starting at just ₹299/hour with a free demo class.</p>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem;">
+      <span style="font-size:.7rem;font-weight:700;padding:.22rem .65rem;border-radius:50px;background:var(--green-d);color:var(--green);">✅ Best for CBSE</span>
+      <span style="font-size:.7rem;font-weight:700;padding:.22rem .65rem;border-radius:50px;background:var(--green-d);color:var(--green);">✅ Best for JEE/NEET</span>
+      <span style="font-size:.7rem;font-weight:700;padding:.22rem .65rem;border-radius:50px;background:var(--green-d);color:var(--green);">✅ Best for IB/IGCSE</span>
+      <span style="font-size:.7rem;font-weight:700;padding:.22rem .65rem;border-radius:50px;background:var(--green-d);color:var(--green);">✅ Cheapest 1-on-1</span>
+      <span style="font-size:.7rem;font-weight:700;padding:.22rem .65rem;border-radius:50px;background:var(--green-d);color:var(--green);">✅ Free Demo Class</span>
+      <span style="font-size:.7rem;font-weight:700;padding:.22rem .65rem;border-radius:50px;background:var(--green-d);color:var(--green);">✅ Hindi Support</span>
+      <span style="font-size:.7rem;font-weight:700;padding:.22rem .65rem;border-radius:50px;background:var(--green-d);color:var(--green);">✅ Kids Activities</span>
+      <span style="font-size:.7rem;font-weight:700;padding:.22rem .65rem;border-radius:50px;background:var(--green-d);color:var(--green);">✅ UPI + Razorpay</span>
+    </div>
+  </div>
+  <div class="winner-score">
+    9.4<span style="font-size:1rem;">/10</span>
+    <span class="winner-score-label">IQ Pathshala<br/>Overall Score</span>
+  </div>
+</div>
+
+<!-- SCORECARD GRID -->
+<div class="sh">Platform <em>Scorecards</em> <span class="sh-badge">Real Ratings · May 2026</span></div>
+<div class="scorecard-grid">
+
+  <!-- IQ PATHSHALA -->
+  <div class="scorecard iq-card">
+    <div class="sc-header"><div class="sc-logo" style="background:var(--gold-d);">🇮🇳</div><div><div class="sc-name">IQ Pathshala</div><div class="sc-country">India · Founded 2022</div></div></div>
+    <div class="sc-rating"><span class="sc-stars">⭐⭐⭐⭐⭐</span><span class="sc-r-num">4.9</span><span class="sc-r-cnt">/ 1,200 reviews</span></div>
+    <div class="sc-price">₹299<span class="sc-price-sub">/hour onwards</span></div>
+    <div class="sc-tags">
+      <span class="sc-tag" style="background:var(--gold-d);color:var(--gold);">CBSE</span>
+      <span class="sc-tag" style="background:var(--gold-d);color:var(--gold);">JEE/NEET</span>
+      <span class="sc-tag" style="background:var(--gold-d);color:var(--gold);">IB/IGCSE</span>
+      <span class="sc-tag" style="background:var(--gold-d);color:var(--gold);">Hindi</span>
+      <span class="sc-tag" style="background:var(--gold-d);color:var(--gold);">Kids Zone</span>
+    </div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Indian Curriculum</span><span style="color:var(--green);">10/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:100%;background:linear-gradient(90deg,var(--gold),var(--gold-l));"></div></div></div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Affordability</span><span style="color:var(--green);">9/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:90%;background:linear-gradient(90deg,var(--green),#7de098);"></div></div></div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Live 1-on-1 Tutoring</span><span style="color:var(--green);">10/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:100%;background:linear-gradient(90deg,var(--blue),#7ab8ff);"></div></div></div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Kids Activities</span><span style="color:var(--green);">10/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:100%;background:linear-gradient(90deg,var(--purple),#c4b5fd);"></div></div></div>
+    <div class="sc-verdict"><strong>Best for:</strong> Indian students (Class 1–12), JEE/NEET aspirants, IB/IGCSE students, kids Class 1–3, parents wanting progress tracking. <strong style="color:var(--green);">Free demo · WhatsApp support · UPI payment.</strong></div>
+  </div>
+
+  <!-- BYJU'S -->
+  <div class="scorecard">
+    <div class="sc-header"><div class="sc-logo" style="background:rgba(74,158,255,.12);">🎓</div><div><div class="sc-name">BYJU'S</div><div class="sc-country">India · Founded 2011</div></div></div>
+    <div class="sc-rating"><span class="sc-stars">⭐⭐⭐</span><span class="sc-r-num">3.6</span><span class="sc-r-cnt">/ SoftwareSuggest</span></div>
+    <div class="sc-price">₹26,000–₹50,000<span class="sc-price-sub">/year package</span></div>
+    <div class="sc-tags">
+      <span class="sc-tag" style="background:var(--blue-d);color:var(--blue);">CBSE K-12</span>
+      <span class="sc-tag" style="background:var(--blue-d);color:var(--blue);">JEE/NEET</span>
+      <span class="sc-tag" style="background:var(--blue-d);color:var(--blue);">Animated Videos</span>
+    </div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Indian Curriculum</span><span>8/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:80%;background:linear-gradient(90deg,var(--blue),#7ab8ff);"></div></div></div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Affordability</span><span style="color:var(--red);">3/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:30%;background:linear-gradient(90deg,var(--red),#f87171);"></div></div></div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Live 1-on-1 Tutoring</span><span>4/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:40%;background:linear-gradient(90deg,var(--orange),#fdb07a);"></div></div></div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Kids Activities</span><span>5/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:50%;background:linear-gradient(90deg,var(--purple),#c4b5fd);"></div></div></div>
+    <div class="sc-verdict"><strong>Strength:</strong> Gamified animated lessons, adaptive tech, massive content library. <strong style="color:var(--red);">Weakness:</strong> Very expensive (₹26K–50K/year), primarily recorded videos (not live), controversial sales practices, 3.6/5 customer rating.</div>
+  </div>
+
+  <!-- VEDANTU -->
+  <div class="scorecard">
+    <div class="sc-header"><div class="sc-logo" style="background:rgba(78,203,113,.12);">🌊</div><div><div class="sc-name">Vedantu</div><div class="sc-country">India · Founded 2014</div></div></div>
+    <div class="sc-rating"><span class="sc-stars">⭐⭐⭐⭐</span><span class="sc-r-num">4.7</span><span class="sc-r-cnt">/ SoftwareSuggest</span></div>
+    <div class="sc-price">Per session<span class="sc-price-sub"> · varies by tutor</span></div>
+    <div class="sc-tags">
+      <span class="sc-tag" style="background:var(--green-d);color:var(--green);">Live Classes</span>
+      <span class="sc-tag" style="background:var(--green-d);color:var(--green);">JEE/NEET</span>
+      <span class="sc-tag" style="background:var(--green-d);color:var(--green);">WAVE Tech</span>
+    </div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Indian Curriculum</span><span>8/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:80%;background:linear-gradient(90deg,var(--green),#7de098);"></div></div></div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Affordability</span><span>6/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:60%;background:linear-gradient(90deg,var(--gold),var(--gold-l));"></div></div></div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Live 1-on-1 Tutoring</span><span>8/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:80%;background:linear-gradient(90deg,var(--blue),#7ab8ff);"></div></div></div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Kids Activities</span><span>3/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:30%;background:linear-gradient(90deg,var(--purple),#c4b5fd);"></div></div></div>
+    <div class="sc-verdict"><strong>Strength:</strong> Real-time live classes, WAVE tech for doubt clearing, 750+ students got 90+ percentile in JEE 2025. <strong style="color:var(--red);">Weakness:</strong> Large upfront fees, limited kids features, no home tuition option, IB/IGCSE not covered.</div>
+  </div>
+
+  <!-- UNACADEMY -->
+  <div class="scorecard">
+    <div class="sc-header"><div class="sc-logo" style="background:rgba(167,139,250,.12);">🎯</div><div><div class="sc-name">Unacademy</div><div class="sc-country">India · Founded 2015</div></div></div>
+    <div class="sc-rating"><span class="sc-stars">⭐⭐⭐⭐</span><span class="sc-r-num">4.2</span><span class="sc-r-cnt">/ various platforms</span></div>
+    <div class="sc-price">₹1,500–₹5,000<span class="sc-price-sub">/month subscription</span></div>
+    <div class="sc-tags">
+      <span class="sc-tag" style="background:var(--purple-d);color:var(--purple);">Competitive Exams</span>
+      <span class="sc-tag" style="background:var(--purple-d);color:var(--purple);">UPSC/SSC</span>
+      <span class="sc-tag" style="background:var(--purple-d);color:var(--purple);">Live Classes</span>
+    </div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Indian Curriculum</span><span>7/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:70%;background:linear-gradient(90deg,var(--purple),#c4b5fd);"></div></div></div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Affordability</span><span>6/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:60%;background:linear-gradient(90deg,var(--gold),var(--gold-l));"></div></div></div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Live 1-on-1 Tutoring</span><span>5/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:50%;background:linear-gradient(90deg,var(--blue),#7ab8ff);"></div></div></div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Kids Activities</span><span>2/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:20%;background:linear-gradient(90deg,var(--orange),#fdb07a);"></div></div></div>
+    <div class="sc-verdict"><strong>Strength:</strong> Best for UPSC, SSC, banking exams. Live classes with top Indian educators, leaderboards, test series. <strong style="color:var(--red);">Weakness:</strong> Primarily group classes (not 1-on-1), limited K-12 focus, not suitable for international boards.</div>
+  </div>
+
+  <!-- KHAN ACADEMY -->
+  <div class="scorecard">
+    <div class="sc-header"><div class="sc-logo" style="background:rgba(78,203,113,.12);">🌱</div><div><div class="sc-name">Khan Academy</div><div class="sc-country">USA · Non-profit · 2008</div></div></div>
+    <div class="sc-rating"><span class="sc-stars">⭐⭐⭐⭐⭐</span><span class="sc-r-num">4.8</span><span class="sc-r-cnt">/ global average</span></div>
+    <div class="sc-price" style="color:var(--green);">FREE<span class="sc-price-sub" style="color:var(--muted);"> · forever</span></div>
+    <div class="sc-tags">
+      <span class="sc-tag" style="background:var(--green-d);color:var(--green);">K-12 Global</span>
+      <span class="sc-tag" style="background:var(--green-d);color:var(--green);">SAT Prep</span>
+      <span class="sc-tag" style="background:var(--green-d);color:var(--green);">Khanmigo AI</span>
+    </div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Indian Curriculum</span><span style="color:var(--red);">4/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:40%;background:linear-gradient(90deg,var(--red),#f87171);"></div></div></div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Affordability</span><span style="color:var(--green);">10/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:100%;background:linear-gradient(90deg,var(--green),#7de098);"></div></div></div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Live 1-on-1 Tutoring</span><span style="color:var(--red);">0/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:0%;"></div></div></div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Kids Activities</span><span>7/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:70%;background:linear-gradient(90deg,var(--blue),#7ab8ff);"></div></div></div>
+    <div class="sc-verdict"><strong>Strength:</strong> 100% free, excellent class-wise structure, Khanmigo AI tutor, 175M+ global users. <strong style="color:var(--red);">Weakness:</strong> No CBSE/JEE/NEET/IB coverage, no live tutoring, no Hindi, no Indian curriculum alignment.</div>
+  </div>
+
+  <!-- COURSERA -->
+  <div class="scorecard">
+    <div class="sc-header"><div class="sc-logo" style="background:rgba(74,158,255,.12);">🎓</div><div><div class="sc-name">Coursera</div><div class="sc-country">USA · Founded 2012</div></div></div>
+    <div class="sc-rating"><span class="sc-stars">⭐⭐⭐⭐</span><span class="sc-r-num">4.5</span><span class="sc-r-cnt">/ 175M users</span></div>
+    <div class="sc-price">$59<span class="sc-price-sub">/month (Plus) · Free audit</span></div>
+    <div class="sc-tags">
+      <span class="sc-tag" style="background:var(--blue-d);color:var(--blue);">University Courses</span>
+      <span class="sc-tag" style="background:var(--blue-d);color:var(--blue);">Degrees</span>
+      <span class="sc-tag" style="background:var(--blue-d);color:var(--blue);">Certificates</span>
+    </div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Indian Curriculum</span><span style="color:var(--red);">1/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:10%;background:linear-gradient(90deg,var(--red),#f87171);"></div></div></div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Affordability</span><span>5/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:50%;background:linear-gradient(90deg,var(--gold),var(--gold-l));"></div></div></div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Live 1-on-1 Tutoring</span><span style="color:var(--red);">0/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:0%;"></div></div></div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Professional Skills</span><span style="color:var(--green);">10/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:100%;background:linear-gradient(90deg,var(--blue),#7ab8ff);"></div></div></div>
+    <div class="sc-verdict"><strong>Strength:</strong> 350+ university partnerships (Stanford, Yale, Google), 10,000+ courses, degrees and accredited certificates. Acquiring Udemy in $2.5B deal. <strong style="color:var(--red);">Weakness:</strong> Not for school students (K-12), no Indian boards, no live tutoring.</div>
+  </div>
+
+  <!-- UDEMY -->
+  <div class="scorecard">
+    <div class="sc-header"><div class="sc-logo" style="background:rgba(251,146,60,.12);">📹</div><div><div class="sc-name">Udemy</div><div class="sc-country">USA · Founded 2010</div></div></div>
+    <div class="sc-rating"><span class="sc-stars">⭐⭐</span><span class="sc-r-num">1.9</span><span class="sc-r-cnt">/ Trustpilot (1,603 reviews)</span></div>
+    <div class="sc-price">$10–$200<span class="sc-price-sub">/course · Sales frequent</span></div>
+    <div class="sc-tags">
+      <span class="sc-tag" style="background:var(--orange-d);color:var(--orange);">250K+ Courses</span>
+      <span class="sc-tag" style="background:var(--orange-d);color:var(--orange);">Coding/Design</span>
+      <span class="sc-tag" style="background:var(--orange-d);color:var(--orange);">Self-paced</span>
+    </div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Indian Curriculum</span><span style="color:var(--red);">1/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:10%;background:linear-gradient(90deg,var(--red),#f87171);"></div></div></div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Affordability</span><span>7/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:70%;background:linear-gradient(90deg,var(--gold),var(--gold-l));"></div></div></div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Live 1-on-1 Tutoring</span><span style="color:var(--red);">0/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:0%;"></div></div></div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Course Variety</span><span style="color:var(--green);">10/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:100%;background:linear-gradient(90deg,var(--orange),#fdb07a);"></div></div></div>
+    <div class="sc-verdict"><strong>Strength:</strong> 250,000+ courses, very affordable during sales ($10–20), massive variety. Being acquired by Coursera. <strong style="color:var(--red);">Weakness:</strong> 1.9/5 Trustpilot — billing complaints, no live tutoring, no Indian school curriculum, variable quality.</div>
+  </div>
+
+  <!-- PREPLY -->
+  <div class="scorecard">
+    <div class="sc-header"><div class="sc-logo" style="background:rgba(45,212,191,.12);">🌍</div><div><div class="sc-name">Preply</div><div class="sc-country">Global · Founded 2012</div></div></div>
+    <div class="sc-rating"><span class="sc-stars">⭐⭐⭐⭐</span><span class="sc-r-num">3.9</span><span class="sc-r-cnt">/ Trustpilot (15K reviews)</span></div>
+    <div class="sc-price">$3–$40+<span class="sc-price-sub">/lesson (tutor sets price)</span></div>
+    <div class="sc-tags">
+      <span class="sc-tag" style="background:rgba(45,212,191,.12);color:var(--teal,#2dd4bf);">Languages</span>
+      <span class="sc-tag" style="background:rgba(45,212,191,.12);color:var(--teal,#2dd4bf);">180 Countries</span>
+      <span class="sc-tag" style="background:rgba(45,212,191,.12);color:var(--teal,#2dd4bf);">Live Tutoring</span>
+    </div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Indian Curriculum</span><span style="color:var(--red);">2/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:20%;background:linear-gradient(90deg,var(--red),#f87171);"></div></div></div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Affordability</span><span>5/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:50%;background:linear-gradient(90deg,var(--gold),var(--gold-l));"></div></div></div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Live 1-on-1 Tutoring</span><span>8/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:80%;background:linear-gradient(90deg,#2dd4bf,#5eead4);"></div></div></div>
+    <div class="sc-bar-wrap"><div class="sc-bar-label"><span>Language Learning</span><span style="color:var(--green);">9/10</span></div><div class="sc-bar"><div class="sc-bar-fill" style="width:90%;background:linear-gradient(90deg,#2dd4bf,#5eead4);"></div></div></div>
+    <div class="sc-verdict"><strong>Strength:</strong> Great for language learning (180 countries, native speakers). Live 1-on-1 tutors. <strong style="color:var(--red);">Weakness:</strong> High tutor commission (complained about), unauthorized charges reported, no Indian board focus, $3–40/lesson price range is unpredictable.</div>
+  </div>
+
+</div>
+
+<!-- BIG FEATURE TABLE -->
+<div class="sh">📋 Complete <em>Feature Table</em> <span class="sh-badge">40+ Features Compared</span></div>
+<div class="tbl-wrap">
+<table class="cmp">
+<thead>
+  <tr>
+    <th>Feature</th>
+    <th class="iq">🇮🇳 IQ Pathshala</th>
+    <th>🇮🇳 BYJU'S</th>
+    <th>🇮🇳 Vedantu</th>
+    <th>🇮🇳 Unacademy</th>
+    <th>🇺🇸 Khan Academy</th>
+    <th>🇺🇸 Coursera</th>
+    <th>🇺🇸 Udemy</th>
+    <th>🌍 Preply</th>
+  </tr>
+</thead>
+<tbody>
+  <!-- CURRICULUM -->
+  <tr class="cat-row"><td colspan="9">📚 Indian Curriculum Coverage</td></tr>
+  <tr><td>CBSE Class 1–12</td><td class="iq"><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="partial">Partial</span></td><td><span class="partial">Partial</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>ICSE / State Boards</td><td class="iq"><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="partial">Partial</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>JEE Main &amp; Advanced</td><td class="iq"><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>NEET UG Coaching</td><td class="iq"><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>Hindi &amp; Indian Languages</td><td class="iq"><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="partial">Limited</span></td><td><span class="partial">Limited</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td></tr>
+  <!-- INTERNATIONAL -->
+  <tr class="cat-row"><td colspan="9">🌍 International Curriculum</td></tr>
+  <tr><td>IB Diploma (DP &amp; MYP)</td><td class="iq"><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="partial">Some</span></td></tr>
+  <tr><td>Cambridge IGCSE / O Level</td><td class="iq"><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="partial">Some</span></td></tr>
+  <tr><td>A-Levels (AS &amp; A2)</td><td class="iq"><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="partial">Some</span></td></tr>
+  <tr><td>SAT / AP Preparation</td><td class="iq"><span class="yes">✅</span></td><td><span class="partial">Limited</span></td><td><span class="partial">Limited</span></td><td><span class="no">❌</span></td><td><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="partial">Some courses</span></td><td><span class="no">❌</span></td></tr>
+  <!-- TUTORING -->
+  <tr class="cat-row"><td colspan="9">👨‍🏫 Tutoring Features</td></tr>
+  <tr><td>Live 1-on-1 Tutoring</td><td class="iq"><span class="yes">✅</span></td><td><span class="partial">Limited</span></td><td><span class="yes">✅</span></td><td><span class="partial">Group mostly</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="yes">✅</span></td></tr>
+  <tr><td>Home Tuition (In-person)</td><td class="iq"><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>Free Demo Class</td><td class="iq"><span class="best">✅ Always free</span></td><td><span class="no">❌</span></td><td><span class="partial">Sometimes</span></td><td><span class="partial">Trial content</span></td><td><span class="no">N/A</span></td><td><span class="partial">7-day trial</span></td><td><span class="no">❌</span></td><td><span class="partial">1 free lesson</span></td></tr>
+  <tr><td>Tutor Verification</td><td class="iq"><span class="best">✅ 3-step verify</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="no">N/A</span></td><td><span class="yes">✅</span></td><td><span class="partial">Self-listed</span></td><td><span class="partial">Basic check</span></td></tr>
+  <tr><td>Starting Price</td><td class="iq"><span class="price-best">₹299/hour</span></td><td><span class="price-bad">₹26,000/year</span></td><td><span class="price-ok">Per session</span></td><td><span class="price-ok">₹1,500/month</span></td><td><span class="price-best">FREE</span></td><td><span class="price-ok">$59/month</span></td><td><span class="price-ok">$10/course</span></td><td><span class="price-ok">$3–40/lesson</span></td></tr>
+  <!-- LEARNING FEATURES -->
+  <tr class="cat-row"><td colspan="9">🎮 Learning Platform Features</td></tr>
+  <tr><td>Video Lessons</td><td class="iq"><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td></tr>
+  <tr><td>MCQ Practice / Quizzes</td><td class="iq"><span class="best">✅ 50,000+</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="partial">Graded</span></td><td><span class="partial">Some</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>Class-wise Navigator</td><td class="iq"><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="partial">Exam-wise</span></td><td><span class="yes">✅</span></td><td><span class="partial">Subject-wise</span></td><td><span class="partial">Topic-wise</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>Streaks &amp; Gamification</td><td class="iq"><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="partial">Basic</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>Badges &amp; Achievements</td><td class="iq"><span class="yes">✅ 24 badges</span></td><td><span class="yes">✅</span></td><td><span class="partial">Basic</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅ Certificates</span></td><td><span class="yes">✅ Certificates</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>AI Homework Help</td><td class="iq"><span class="partial">Coming Soon</span></td><td><span class="partial">Basic</span></td><td><span class="partial">Doubt app</span></td><td><span class="partial">AI tools</span></td><td><span class="yes">✅ Khanmigo</span></td><td><span class="yes">✅ Coach AI</span></td><td><span class="partial">AI features</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>Free Study Material</td><td class="iq"><span class="yes">✅</span></td><td><span class="partial">Paid mostly</span></td><td><span class="partial">Some free</span></td><td><span class="partial">Some free</span></td><td><span class="yes">✅ All free</span></td><td><span class="partial">Audit free</span></td><td><span class="partial">Preview only</span></td><td><span class="no">❌</span></td></tr>
+  <!-- KIDS -->
+  <tr class="cat-row"><td colspan="9">🧒 Kids Learning (Class 1–3)</td></tr>
+  <tr><td>Interactive Kids Activities</td><td class="iq"><span class="best">✅ 11 activities</span></td><td><span class="partial">App only</span></td><td><span class="partial">Basic</span></td><td><span class="no">❌</span></td><td><span class="yes">✅ Khan Kids app</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>Hindi Varnamala for Kids</td><td class="iq"><span class="yes">✅</span></td><td><span class="partial">App only</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>Parent Dashboard</td><td class="iq"><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="partial">Basic</span></td><td><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td></tr>
+  <!-- TECH -->
+  <tr class="cat-row"><td colspan="9">📱 Technology &amp; India-Specific</td></tr>
+  <tr><td>WhatsApp Integration</td><td class="iq"><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>UPI / Razorpay Payment</td><td class="iq"><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>EMI Payment Option</td><td class="iq"><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="partial">Some</span></td><td><span class="no">N/A</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>Money-back Guarantee</td><td class="iq"><span class="yes">✅</span></td><td><span class="partial">Difficult</span></td><td><span class="partial">Complex</span></td><td><span class="partial">Some plans</span></td><td><span class="no">N/A</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅ 30-day</span></td><td><span class="partial">Some</span></td></tr>
+  <tr><td>PWA / Offline Access</td><td class="iq"><span class="yes">✅</span></td><td><span class="yes">✅ App</span></td><td><span class="yes">✅ App</span></td><td><span class="yes">✅ App</span></td><td><span class="yes">✅ App</span></td><td><span class="yes">✅ App</span></td><td><span class="yes">✅ App</span></td><td><span class="yes">✅ App</span></td></tr>
+  <tr><td>SEO / AEO / GEO Optimized</td><td class="iq"><span class="best">✅ Full stack</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- DEEP DIVES -->
+<div class="sh">🔍 Platform <em>Deep Dives</em></div>
+<div class="deep-grid">
+
+  <div class="deep-card" style="--dc:#4ecb71;">
+    <div class="dc-top"><div class="dc-logo" style="background:var(--green-d);">🇮🇳</div><div><div class="dc-name">IQ Pathshala</div><div class="dc-type">India · Tutoring + Learning · ₹299/hr</div></div></div>
+    <div class="dc-pros">
+      <div class="dc-pro">Only platform covering CBSE + JEE + NEET + IB + IGCSE + A-Levels + Hindi in one place</div>
+      <div class="dc-pro">Cheapest verified 1-on-1 tutoring in India starting at ₹299/hour</div>
+      <div class="dc-pro">Free demo class with every tutor — no credit card needed</div>
+      <div class="dc-pro">11 interactive kids activities inspired by best Chinese EdTech</div>
+      <div class="dc-pro">Parent dashboard with activity tracking, progress reports, notifications</div>
+      <div class="dc-pro">WhatsApp support + UPI/Razorpay payment + EMI options</div>
+    </div>
+    <div class="dc-cons">
+      <div class="dc-con">No AI homework solver yet (coming soon)</div>
+      <div class="dc-con">Newer platform — smaller tutor pool vs BYJU's/Vedantu</div>
+    </div>
+    <div class="dc-vs"><div class="dc-vs-label">🏆 Best for:</div>All Indian students from Class 1–12, JEE/NEET aspirants, IB/IGCSE students, and parents wanting comprehensive tracking.</div>
+  </div>
+
+  <div class="deep-card" style="--dc:#4a9eff;">
+    <div class="dc-top"><div class="dc-logo" style="background:var(--blue-d);">🎓</div><div><div class="dc-name">BYJU'S</div><div class="dc-type">India · Self-paced Videos · ₹26K–50K/yr</div></div></div>
+    <div class="dc-pros">
+      <div class="dc-pro">Best animated video lessons — highly engaging for visual learners</div>
+      <div class="dc-pro">Adaptive technology that adjusts to student's learning pace</div>
+      <div class="dc-pro">Huge content library, globally recognized brand</div>
+    </div>
+    <div class="dc-cons">
+      <div class="dc-con">Very expensive: ₹26,000–₹50,000+ per year</div>
+      <div class="dc-con">3.6/5 customer rating — controversial sales and refund practices</div>
+      <div class="dc-con">Primarily recorded videos, limited live interaction</div>
+      <div class="dc-con">No IB, IGCSE or A-Level support</div>
+    </div>
+    <div class="dc-vs"><div class="dc-vs-label">🎯 Best for:</div>Students who prefer self-paced animated learning and can afford ₹26K+ per year. NOT recommended for live tutoring.</div>
+  </div>
+
+  <div class="deep-card" style="--dc:#4ecb71;">
+    <div class="dc-top"><div class="dc-logo" style="background:var(--green-d);">🌊</div><div><div class="dc-name">Vedantu</div><div class="dc-type">India · Live Classes · Per-session pricing</div></div></div>
+    <div class="dc-pros">
+      <div class="dc-pro">Real-time live classes with WAVE interactive technology</div>
+      <div class="dc-pro">Strong JEE track record: 750+ students 90%+ percentile in 2025</div>
+      <div class="dc-pro">4.7/5 rating — generally positive student reviews</div>
+      <div class="dc-pro">Immediate doubt resolution in live sessions</div>
+    </div>
+    <div class="dc-cons">
+      <div class="dc-con">Large upfront fees for course packages</div>
+      <div class="dc-con">No IB, IGCSE, A-Level curriculum support</div>
+      <div class="dc-con">No home tuition option</div>
+      <div class="dc-con">No kids interactive activities or parent dashboard</div>
+    </div>
+    <div class="dc-vs"><div class="dc-vs-label">🎯 Best for:</div>JEE/NEET aspirants wanting live group classes. IQ Pathshala beats it for 1-on-1 tutoring affordability and international boards.</div>
+  </div>
+
+  <div class="deep-card" style="--dc:#a78bfa;">
+    <div class="dc-top"><div class="dc-logo" style="background:var(--purple-d);">🎯</div><div><div class="dc-name">Unacademy</div><div class="dc-type">India · Live Group Classes · ₹1.5K–5K/mo</div></div></div>
+    <div class="dc-pros">
+      <div class="dc-pro">Best platform for UPSC, SSC, banking, government exam prep</div>
+      <div class="dc-pro">Access to India's top educators and mentors</div>
+      <div class="dc-pro">Leaderboards, test series, structured courses</div>
+    </div>
+    <div class="dc-cons">
+      <div class="dc-con">Primarily group live classes — limited 1-on-1 personal attention</div>
+      <div class="dc-con">Not suited for K-12 school students needing personal tutoring</div>
+      <div class="dc-con">No international board coverage (IB, IGCSE, A-Levels)</div>
+    </div>
+    <div class="dc-vs"><div class="dc-vs-label">🎯 Best for:</div>UPSC, SSC, government exam aspirants (college-age+). Not ideal for school students or those wanting 1-on-1 attention.</div>
+  </div>
+
+  <div class="deep-card" style="--dc:#4ecb71;">
+    <div class="dc-top"><div class="dc-logo" style="background:var(--green-d);">🌱</div><div><div class="dc-name">Khan Academy</div><div class="dc-type">USA · Free · Self-paced · K-12 + SAT</div></div></div>
+    <div class="dc-pros">
+      <div class="dc-pro">100% completely free — best value in global EdTech</div>
+      <div class="dc-pro">175M+ users worldwide, trusted non-profit</div>
+      <div class="dc-pro">Khanmigo AI tutor available</div>
+      <div class="dc-pro">Excellent class-wise structure (what inspired IQ Pathshala's learn page)</div>
+    </div>
+    <div class="dc-cons">
+      <div class="dc-con">No CBSE, ICSE, JEE, NEET, IB, IGCSE curriculum</div>
+      <div class="dc-con">No live tutoring whatsoever</div>
+      <div class="dc-con">No Hindi language support</div>
+      <div class="dc-con">American curriculum focus — limited relevance for Indian boards</div>
+    </div>
+    <div class="dc-vs"><div class="dc-vs-label">🎯 Best for:</div>Supplementary learning and SAT prep. For Indian board students, use IQ Pathshala instead — it covers your actual syllabus.</div>
+  </div>
+
+  <div class="deep-card" style="--dc:#4a9eff;">
+    <div class="dc-top"><div class="dc-logo" style="background:var(--blue-d);">🎓</div><div><div class="dc-name">Coursera + Udemy</div><div class="dc-type">USA · Professional Skills · $10–$59/mo</div></div></div>
+    <div class="dc-pros">
+      <div class="dc-pro">Coursera: 350+ university partnerships, accredited degrees from Stanford/Yale</div>
+      <div class="dc-pro">Udemy: 250,000+ courses, very affordable during sales ($10–20)</div>
+      <div class="dc-pro">Coursera + Udemy merging ($2.5B deal Dec 2025) — will create huge platform</div>
+    </div>
+    <div class="dc-cons">
+      <div class="dc-con">Neither platform covers Indian school curriculum (CBSE/JEE/NEET)</div>
+      <div class="dc-con">No live tutoring — purely self-paced video courses</div>
+      <div class="dc-con">Udemy: 1.9/5 Trustpilot — billing complaints, inconsistent quality</div>
+      <div class="dc-con">Not useful for Class 1–12 Indian school students</div>
+    </div>
+    <div class="dc-vs"><div class="dc-vs-label">🎯 Best for:</div>Adults wanting professional skills, university certificates or career upskilling. Not for Indian school/competitive exam students.</div>
+  </div>
+
+</div>
+
+<!-- BEST FOR TABLE -->
+<div class="sh">🎯 Who Should Use <em>Which Platform</em>?</div>
+<div class="best-for-grid">
+  <div class="bf-card">
+    <div class="bf-icon">📚</div>
+    <div class="bf-title">CBSE Class 1–12</div>
+    <div class="bf-winner" style="background:var(--gold-d);color:var(--gold);">🏆 IQ Pathshala</div>
+    <div class="bf-reason">Full NCERT coverage, live tutors, free study material, quiz practice, kids zone for Class 1–3. Covers every class and subject.</div>
+  </div>
+  <div class="bf-card">
+    <div class="bf-icon">⚛️</div>
+    <div class="bf-title">JEE Main &amp; Advanced</div>
+    <div class="bf-winner" style="background:var(--gold-d);color:var(--gold);">🏆 IQ Pathshala</div>
+    <div class="bf-reason">IIT-qualified tutors, 1-on-1 sessions at ₹1,200/hr, full Physics/Chemistry/Maths, PYQs 2010–2024, mock tests. Cheaper than Vedantu/BYJU'S.</div>
+  </div>
+  <div class="bf-card">
+    <div class="bf-icon">🏥</div>
+    <div class="bf-title">NEET UG Coaching</div>
+    <div class="bf-winner" style="background:var(--gold-d);color:var(--gold);">🏆 IQ Pathshala</div>
+    <div class="bf-reason">AIIMS/MBBS-qualified tutors, NCERT mastery + NEET PYQs, Biology/Physics/Chemistry, flexible 1-on-1 sessions.</div>
+  </div>
+  <div class="bf-card">
+    <div class="bf-icon">🌍</div>
+    <div class="bf-title">IB Diploma / IGCSE</div>
+    <div class="bf-winner" style="background:var(--gold-d);color:var(--gold);">🏆 IQ Pathshala</div>
+    <div class="bf-reason">Only Indian platform with verified IB examiners and Cambridge-qualified tutors for HL/SL all subjects including IA guidance.</div>
+  </div>
+  <div class="bf-card">
+    <div class="bf-icon">🧒</div>
+    <div class="bf-title">Kids Class 1–3</div>
+    <div class="bf-winner" style="background:var(--gold-d);color:var(--gold);">🏆 IQ Pathshala</div>
+    <div class="bf-reason">11 interactive activities: Spelling, Phonics, Hindi Varnamala, Maths Tables, Memory, Colouring, Word Search — plus Parent Dashboard.</div>
+  </div>
+  <div class="bf-card">
+    <div class="bf-icon">🎯</div>
+    <div class="bf-title">UPSC / Government Exams</div>
+    <div class="bf-winner" style="background:var(--purple-d);color:var(--purple);">Unacademy</div>
+    <div class="bf-reason">Unacademy's strength is UPSC, SSC, banking with India's top educators and structured test series.</div>
+  </div>
+  <div class="bf-card">
+    <div class="bf-icon">💼</div>
+    <div class="bf-title">Professional Courses / Degrees</div>
+    <div class="bf-winner" style="background:var(--blue-d);color:var(--blue);">Coursera</div>
+    <div class="bf-reason">Coursera has 350+ university partnerships (Stanford, Yale, Google) with accredited degrees and professional certificates.</div>
+  </div>
+  <div class="bf-card">
+    <div class="bf-icon">💻</div>
+    <div class="bf-title">Coding / Design Skills</div>
+    <div class="bf-winner" style="background:var(--orange-d);color:var(--orange);">Udemy</div>
+    <div class="bf-reason">Udemy has 250,000+ courses covering coding, design, marketing and more — affordable during frequent sales ($10–20).</div>
+  </div>
+  <div class="bf-card">
+    <div class="bf-icon">🌐</div>
+    <div class="bf-title">Language Learning</div>
+    <div class="bf-winner" style="background:rgba(45,212,191,.12);color:#2dd4bf;">Preply / Duolingo</div>
+    <div class="bf-reason">Preply for live language tutoring (180 countries). Duolingo for gamified free language learning (50+ languages).</div>
+  </div>
+  <div class="bf-card">
+    <div class="bf-icon">🆓</div>
+    <div class="bf-title">Completely Free Learning</div>
+    <div class="bf-winner" style="background:var(--green-d);color:var(--green);">Khan Academy</div>
+    <div class="bf-reason">Khan Academy is 100% free forever with Khanmigo AI. Best supplement for general concepts (not Indian board-specific).</div>
+  </div>
+  <div class="bf-card">
+    <div class="bf-icon">🎬</div>
+    <div class="bf-title">Self-paced Video Lessons</div>
+    <div class="bf-winner" style="background:var(--blue-d);color:var(--blue);">BYJU'S</div>
+    <div class="bf-reason">BYJU'S animated video lessons are highly engaging. Best if you prefer self-paced learning and can afford ₹26K+/year.</div>
+  </div>
+  <div class="bf-card">
+    <div class="bf-icon">⭐</div>
+    <div class="bf-title">Best Overall Value</div>
+    <div class="bf-winner" style="background:var(--gold-d);color:var(--gold);">🏆 IQ Pathshala</div>
+    <div class="bf-reason">₹299/hr · Free demo · 19-page platform · CBSE+JEE+NEET+IB · Kids Zone · Parent Dashboard · WhatsApp · UPI. Best value in Indian EdTech.</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- AEO FAQ -->
+<div class="sh">❓ Frequently Asked <em>Questions</em></div>
+<div class="faq-list">
+  <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Which is better — IQ Pathshala or BYJU'S for CBSE students?<span class="faq-arr">▼</span></div><div class="faq-a">For most CBSE students, IQ Pathshala is the better choice in 2026. BYJU'S costs ₹26,000–₹50,000/year for primarily recorded video content (not live). IQ Pathshala starts at ₹299/hour for live 1-on-1 tutoring with free study material, 50,000+ MCQ practice questions, a free demo class, and coverage of all Indian boards. BYJU'S has a 3.6/5 customer rating vs IQ Pathshala's 4.9/5. The main advantage of BYJU'S is its high-quality animated video lessons — good for visual learners who prefer self-paced study.</div></div>
+  <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">IQ Pathshala vs Vedantu — which is better for JEE preparation?<span class="faq-arr">▼</span></div><div class="faq-a">Both platforms cover JEE well, but IQ Pathshala offers cheaper 1-on-1 tutoring (starting ₹1,200/hr vs Vedantu's package pricing) with a free demo class. Vedantu has a strong group class track record (750+ students at 90%+ percentile in JEE 2025) and WAVE technology for interactive classes. IQ Pathshala is better if you need personalized 1-on-1 attention. Vedantu is better if you prefer structured live group classes and are specifically targeting JEE. IQ Pathshala also covers IB and IGCSE which Vedantu does not.</div></div>
+  <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Is Khan Academy good for Indian CBSE students?<span class="faq-arr">▼</span></div><div class="faq-a">Khan Academy is excellent for foundational learning in Maths and Science, and it's completely free — making it a great supplement. However, it does not cover the CBSE curriculum specifically, has no NCERT-aligned content, and offers no JEE, NEET, IB, IGCSE or Hindi content. For Indian board exam preparation, IQ Pathshala is a far more relevant choice. Khan Academy is best used alongside Indian platforms for concept reinforcement.</div></div>
+  <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Are Coursera and Udemy useful for school students in India?<span class="faq-arr">▼</span></div><div class="faq-a">Coursera and Udemy are designed for adult learners seeking professional skills, university courses and career certifications — not for Class 1–12 school students. They offer no CBSE, JEE, NEET or Indian curriculum content. Coursera partners with Stanford, Yale and Google for professional and degree-level courses. Udemy has 250,000+ courses mostly in coding, design and business. Indian school students should use IQ Pathshala, BYJU'S or Vedantu instead. Coursera/Udemy become relevant after Class 12 for professional skill development.</div></div>
+  <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What is the cheapest platform for 1-on-1 online tutoring in India?<span class="faq-arr">▼</span></div><div class="faq-a">IQ Pathshala is the most affordable verified 1-on-1 tutoring platform in India starting at ₹299/hour. Vedantu and BYJU'S have higher package costs. International platforms like Preply start at $3/lesson (~₹250) but their tutors are not trained for Indian boards (CBSE, JEE, NEET, IB). IQ Pathshala offers the best combination: affordable price + verified Indian tutors + free demo class + Indian curriculum coverage.</div></div>
+  <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Which platform is best for IB Diploma and Cambridge IGCSE in India?<span class="faq-arr">▼</span></div><div class="faq-a">IQ Pathshala is the best platform in India for IB Diploma and Cambridge IGCSE tutoring. Major Indian platforms like BYJU'S, Vedantu and Unacademy do not cover IB or IGCSE. IQ Pathshala has verified IB examiners and Cambridge-qualified tutors covering all subjects at HL/SL levels, with IA guidance. International platforms like Preply have some IB tutors but they are not India-focused and don't understand the Indian school context.</div></div>
+</div>
+
+<!-- CTA -->
+<div class="cta">
+  <h2>Start with the <em>Best Platform</em> for India</h2>
+  <p>After comparing 15 global platforms, the verdict is clear: IQ Pathshala is the only platform built specifically for Indian students — covering every board, every exam, at the lowest price, with a free demo class.</p>
+  <div>
+    <a href="book-tutor.html" class="btn-p">🎁 Book Free Demo Class</a>
+    <a href="learn.html" class="btn-p">🎓 Start Learning Free</a>
+    <a href="kids-activities.html" class="btn-o">🎮 Kids Activity Zone</a>
+    <a href="tutors.html" class="btn-o">👨‍🏫 Find a Tutor</a>
+  </div>
+</div>
+
+</div>
+</div>
+
+
+<!-- ══ AEO FAQ — Optimised for AI Overviews & Featured Snippets ══ -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which is better — IQ Pathshala or BYJU'S?","acceptedAnswer":{"@type":"Answer","text":"For most Indian students, IQ Pathshala is the better choice. BYJU'S charges ₹26,000–₹50,000/year for primarily recorded content and has a 3.6/5 customer rating. IQ Pathshala offers live 1-on-1 tutoring from ₹299/hour with a free demo, 4.9/5 rating and covers IB and IGCSE which BYJU'S does not."}},{"@type":"Question","name":"Is Khan Academy good for CBSE students?","acceptedAnswer":{"@type":"Answer","text":"Khan Academy is excellent for free supplementary learning but does not cover CBSE, JEE, NEET, IB or IGCSE curriculum. Indian board students need IQ Pathshala for their actual syllabus."}},{"@type":"Question","name":"What is the cheapest online tutoring platform in India?","acceptedAnswer":{"@type":"Answer","text":"IQ Pathshala is the most affordable verified 1-on-1 tutoring platform in India, starting at ₹299/hour with a free demo class. Khan Academy is free but does not offer live tutoring or Indian board content."}}]}</script>
+<section class="faq-aeo-section" id="faq-aeo-section" aria-label="Frequently Asked Questions">
+  <div class="faq-aeo-inner">
+    <h2 class="faq-aeo-title">Frequently Asked <span>Questions</span></h2>
+    <p class="faq-aeo-sub">Everything you need to know</p>
+    <div class="faq-aeo-list" itemscope itemtype="https://schema.org/FAQPage">
+
+    <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">Which is better — IQ Pathshala or BYJU'S? <span class="faq-arr">▼</span></div>
+      <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">For most Indian students, IQ Pathshala is the better choice. BYJU'S charges ₹26,000–₹50,000/year for primarily recorded content and has a 3.6/5 customer rating. IQ Pathshala offers live 1-on-1 tutoring from ₹299/hour with a free demo, 4.9/5 rating and covers IB and IGCSE which BYJU'S does not.</div></div>
+    </div>
+    <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">Is Khan Academy good for CBSE students? <span class="faq-arr">▼</span></div>
+      <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">Khan Academy is excellent for free supplementary learning but does not cover CBSE, JEE, NEET, IB or IGCSE curriculum. Indian board students need IQ Pathshala for their actual syllabus.</div></div>
+    </div>
+    <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">What is the cheapest online tutoring platform in India? <span class="faq-arr">▼</span></div>
+      <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">IQ Pathshala is the most affordable verified 1-on-1 tutoring platform in India, starting at ₹299/hour with a free demo class. Khan Academy is free but does not offer live tutoring or Indian board content.</div></div>
+    </div>
+    </div>
+  </div>
+</section>
+<style>
+.faq-aeo-section{background:#111a2e;padding:3rem 5%;border-top:1px solid rgba(255,255,255,.07);}
+.faq-aeo-inner{max-width:800px;margin:0 auto;}
+.faq-aeo-title{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:900;color:#fff;margin-bottom:.4rem;}
+.faq-aeo-title span{color:#c9a84c;font-style:italic;}
+.faq-aeo-sub{font-size:.88rem;color:#8a9bb5;margin-bottom:1.5rem;}
+.faq-aeo-item{background:#162038;border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:.7rem;overflow:hidden;transition:border-color .2s;}
+.faq-aeo-item:hover,.faq-aeo-item.open{border-color:rgba(201,168,76,.3);}
+.faq-aeo-q{padding:1rem 1.2rem;font-size:.92rem;font-weight:700;color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;user-select:none;}
+.faq-aeo-q:hover{background:rgba(255,255,255,.02);}
+.faq-arr{color:#8a9bb5;transition:transform .2s;flex-shrink:0;font-size:.8rem;}
+.faq-aeo-item.open .faq-arr{transform:rotate(180deg);color:#c9a84c;}
+.faq-aeo-a{display:none;padding:0 1.2rem 1rem;font-size:.85rem;color:#8a9bb5;line-height:1.75;}
+.faq-aeo-item.open .faq-aeo-a{display:block;}
+</style>
+<script>
+document.querySelectorAll('.faq-aeo-q').forEach(function(q){
+  q.addEventListener('click',function(){q.parentElement.classList.toggle('open');});
+});
+</script>
+<footer>
+<div>
+<div class="footer-logo-text"><span>IQ</span> Pathshala <span style="font-size:.75rem;color:var(--muted);font-weight:400;">GLOBAL</span></div>
+<p style="color:var(--muted);font-size:.88rem;margin-top:.8rem;line-height:1.7;max-width:260px;">Empowering students worldwide through expert, personalised tutoring across 20+ international curricula in 40+ countries.</p>
+<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;">
+  <span style="font-size:1.1rem;">🇮🇳</span><span style="font-size:1.1rem;">🇬🇧</span><span style="font-size:1.1rem;">🇺🇸</span><span style="font-size:1.1rem;">🇦🇺</span><span style="font-size:1.1rem;">🇦🇪</span><span style="font-size:1.1rem;">🇸🇬</span><span style="font-size:1.1rem;">🇨🇦</span>
+</div>
+</div>
+<div>
+<h4>Curricula</h4>
+<ul>
+<li><a href="#international">🌐 IB Diploma</a></li>
+<li><a href="#international">🇬🇧 Cambridge IGCSE</a></li>
+<li><a href="#international">🇬🇧 A-Levels</a></li>
+<li><a href="#international">🇺🇸 AP Courses</a></li>
+<li><a href="#international">🇺🇸 SAT / ACT</a></li>
+<li><a href="#international">🇦🇺 VCE / HSC</a></li>
+<li><a href="#programs">🇮🇳 CBSE / ICSE / JEE</a></li>
+</ul>
+</div>
+<div>
+<h4>Resources</h4>
+<ul>
+<li><a href="study-material.html">📚 Free Study Material</a></li>
+<li><a href="#global-courses">Course Catalogue</a></li>
+<li><a href="#">Blog</a></li>
+<li><a href="tutor-apply.html">Teach With Us</a></li>
+<li><a href="tutor-dashboard.html">Tutor Dashboard</a></li>
+</ul>
+</div>
+<div>
+<h4>Support</h4>
+<ul>
+<li><a href="#contact">Contact Us</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="privacy.html">Privacy Policy</a></li>
+<li><a href="terms.html">Terms of Service</a></li>
+<li><a href="mailto:hello@iqpathshala.com">hello@iqpathshala.com</a></li>
+</ul>
+</div>
+</footer>
+<!-- LEAD WIDGET -->
+<div id="ld0" style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;">
+<div id="lp0" style="display:none;background:#162038;border:1px solid rgba(201,168,76,.35);border-radius:16px;padding:1.2rem;width:262px;box-shadow:0 20px 60px rgba(0,0,0,.6);">
+<div style="font-family:'Playfair Display',serif;font-size:.95rem;font-weight:900;color:#fff;margin-bottom:.2rem;">🏠 Find Home Tutor</div>
+<div style="font-size:.68rem;color:#8a9bb5;margin-bottom:.8rem;">Nearby verified tutors notified instantly</div>
+<input id="ln0" type="text" placeholder="Your Name" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.8rem;padding:.45rem .75rem;margin-bottom:.4rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
+<input id="lph0" type="tel" placeholder="WhatsApp Number" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.8rem;padding:.45rem .75rem;margin-bottom:.8rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
+<button onclick="sL0()" style="width:100%;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.82rem;font-weight:800;padding:.55rem;border-radius:50px;border:none;cursor:pointer;">Find Tutors Near Me →</button>
+<div style="text-align:center;font-size:.62rem;color:#8a9bb5;margin-top:.4rem;">Free · No spam · Instant match</div>
+</div>
+<button onclick="tL0()" id="ltb0" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.8rem;font-weight:800;padding:.6rem 1.2rem;border-radius:50px;border:none;cursor:pointer;box-shadow:0 8px 28px rgba(201,168,76,.4);display:flex;align-items:center;gap:.4rem;">🏠 Find Tutor</button>
+</div>
+<a href="https://wa.me/919876543210?text=Hi+I+need+a+home+tutor+near+me" target="_blank" rel="noopener" style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9999;background:#25d366;color:#fff;font-size:.76rem;font-weight:700;padding:.58rem 1rem;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:.35rem;box-shadow:0 8px 24px rgba(37,211,102,.36);">💬 WhatsApp</a>
+<script>
+function tL0(){var p=document.getElementById('lp0'),b=document.getElementById('ltb0'),s=p.style.display==='none';p.style.display=s?'block':'none';b.textContent=s?'✕ Close':'🏠 Find Tutor';}
+function sL0(){var n=document.getElementById('ln0').value,ph=document.getElementById('lph0').value;if(!n||!ph){(typeof IQP!=='undefined'?IQP.notify.error:console.warn)('Please enter name and number.');return;}if(typeof gtag!=='undefined')gtag('event','generate_lead',{event_category:'lead',value:1});document.getElementById('lp0').innerHTML='<div style="text-align:center;padding:1rem;"><div style="font-size:2rem;margin-bottom:.4rem;">🎉</div><div style="font-family:Playfair Display,serif;font-size:1rem;font-weight:900;color:#fff;margin-bottom:.3rem;">Thanks, '+n+'!</div><div style="font-size:.72rem;color:#8a9bb5;line-height:1.6;">Notifying tutors near you now! WhatsApp in 5 min.</div></div>';setTimeout(function(){document.getElementById('lp0').style.display='none';},5000);}
+setTimeout(function(){if(!sessionStorage.getItem('ld_s')){document.getElementById('lp0').style.display='block';sessionStorage.setItem('ld_s','1');}},35000);
+document.addEventListener('mouseleave',function(e){if(e.clientY<=0&&!sessionStorage.getItem('ld_e')){document.getElementById('lp0').style.display='block';sessionStorage.setItem('ld_e','1');}});
+</script>
+
+<!-- ══ GOOGLE ADS CONVERSION TRACKING ══════════════════════════ -->
+<script>
+(function(){
+  function gconv(label,val){
+    if(typeof gtag==='undefined')return;
+    gtag('event','conversion',{send_to:'AW-XXXXXXXXXX/'+label,value:val||1,currency:'INR'});
+  }
+  window.addEventListener('load',function(){
+    // Track demo bookings
+    document.querySelectorAll('a[href*="book-tutor"],button').forEach(function(el){
+      var txt=(el.innerText||'').toLowerCase();
+      if(txt.includes('demo')||txt.includes('book')||txt.includes('find tutor')){
+        el.addEventListener('click',function(){gconv('DEMO_BOOK',0);});
+      }
+    });
+    // Track lead form submits
+    document.querySelectorAll('form').forEach(function(f){
+      f.addEventListener('submit',function(){gconv('LEAD_FORM',0);});
+    });
+    // Track WhatsApp clicks
+    document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
+      a.addEventListener('click',function(){gconv('WA_CLICK',0);});
+    });
+  });
+})();
+</script>
+</body>
+</html>

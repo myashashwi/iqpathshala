@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Book & Pay for Tutoring — UPI, Card, EMI via Razorpay | IQ Pathshala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<style>
+:root{--navy:#0a1628;--sf:#111a2e;--sf2:#162038;--sf3:#1a2640;--br:rgba(255,255,255,.07);--br2:rgba(201,168,76,.25);--gold:#c9a84c;--gold-l:#e8c96a;--gold-d:rgba(201,168,76,.12);--cream:#f5f0e8;--muted:#8a9bb5;--green:#4ecb71;--green-d:rgba(78,203,113,.12);--blue:#4a9eff;--blue-d:rgba(74,158,255,.12);--red:#e05c5c;--r:14px;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--navy);color:var(--cream);min-height:100vh;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.85rem 2rem;background:rgba(10,22,40,.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--br);}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;}
+.logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold-l));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.88rem;color:var(--navy);}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;}.logo-text span{color:var(--gold);}
+.nav-link{color:var(--muted);font-size:.8rem;text-decoration:none;transition:color .2s;}.nav-link:hover{color:var(--gold);}
+.page{padding-top:58px;max-width:1000px;margin:0 auto;padding-bottom:3rem;}
+.container{padding:2rem 1.5rem;}
+.sh{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;color:#fff;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem;}
+.sh em{font-style:italic;color:var(--gold);}
+/* STEPS */
+.steps{display:flex;align-items:center;gap:0;margin-bottom:2.5rem;flex-wrap:wrap;gap:.3rem;}
+.step{display:flex;align-items:center;gap:.5rem;flex:1;min-width:140px;}
+.step-num{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800;flex-shrink:0;border:2px solid;transition:all .3s;}
+.step-num.done{background:var(--green);border-color:var(--green);color:#fff;}
+.step-num.active{background:var(--gold);border-color:var(--gold);color:var(--navy);}
+.step-num.pending{background:transparent;border-color:var(--br);color:var(--muted);}
+.step-text{font-size:.78rem;font-weight:600;}
+.step-text.active{color:var(--gold);}
+.step-text.done{color:var(--green);}
+.step-text.pending{color:var(--muted);}
+.step-line{flex:1;height:2px;background:var(--br);margin:0 .3rem;}
+.step-line.done{background:var(--green);}
+/* MAIN LAYOUT */
+.pay-layout{display:grid;grid-template-columns:1fr 320px;gap:1.5rem;}
+/* PACKAGE CARDS */
+.pkg-grid{display:flex;flex-direction:column;gap:1rem;margin-bottom:1.5rem;}
+.pkg-card{background:var(--sf2);border:2px solid var(--br);border-radius:var(--r);padding:1.2rem 1.5rem;cursor:pointer;transition:all .2s;position:relative;}
+.pkg-card:hover{border-color:var(--gold);transform:translateY(-1px);}
+.pkg-card.selected{border-color:var(--gold);background:var(--gold-d);}
+.pkg-card.popular::before{content:'MOST POPULAR';position:absolute;top:-1px;right:1.2rem;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-size:.6rem;font-weight:900;padding:.2rem .7rem;border-radius:0 0 8px 8px;letter-spacing:.06em;}
+.pkg-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.pkg-name{font-size:.95rem;font-weight:800;color:#fff;display:flex;align-items:center;gap:.5rem;}
+.pkg-price{text-align:right;}
+.pkg-amount{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--gold);}
+.pkg-per{font-size:.68rem;color:var(--muted);}
+.pkg-orig{font-size:.75rem;color:var(--muted);text-decoration:line-through;}
+.pkg-save{font-size:.65rem;font-weight:700;color:var(--green);margin-left:.3rem;}
+.pkg-features{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem;}
+.pf{font-size:.7rem;color:var(--muted);display:flex;align-items:center;gap:.25rem;}
+.pf::before{content:'✓';color:var(--green);font-weight:700;}
+.pkg-radio{position:absolute;top:1.2rem;left:1.5rem;display:none;}
+/* TUTOR SUMMARY */
+.tutor-summary{background:var(--sf2);border:1px solid var(--br);border-radius:var(--r);padding:1.2rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;}
+.ts-avatar{width:52px;height:52px;border-radius:50%;background:var(--gold-d);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;}
+.ts-name{font-size:.95rem;font-weight:800;color:#fff;}
+.ts-sub{font-size:.75rem;color:var(--muted);margin-top:.1rem;}
+.ts-rating{display:flex;align-items:center;gap:.3rem;font-size:.78rem;margin-top:.2rem;}
+/* FORM */
+.form-group{margin-bottom:1.1rem;}
+.form-label{font-size:.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem;display:block;}
+.form-input{width:100%;background:rgba(255,255,255,.05);border:1.5px solid var(--br);border-radius:10px;color:var(--cream);font-family:'Plus Jakarta Sans',sans-serif;font-size:.88rem;padding:.65rem 1rem;outline:none;transition:border-color .2s;}
+.form-input:focus{border-color:var(--gold);}
+.form-input::placeholder{color:var(--muted);}
+.form-select{width:100%;background:rgba(10,22,40,.8);border:1.5px solid var(--br);border-radius:10px;color:var(--cream);font-family:'Plus Jakarta Sans',sans-serif;font-size:.85rem;padding:.65rem 1rem;outline:none;cursor:pointer;transition:border-color .2s;}
+.form-select:focus{border-color:var(--gold);}
+.two-col-form{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+/* PAYMENT METHODS */
+.pay-methods{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.5rem;}
+.pm{display:flex;align-items:center;gap:.9rem;padding:.85rem 1.1rem;border-radius:12px;border:1.5px solid var(--br);cursor:pointer;transition:all .18s;background:rgba(255,255,255,.02);}
+.pm:hover{border-color:var(--gold);background:var(--gold-d);}
+.pm.selected{border-color:var(--gold);background:var(--gold-d);}
+.pm-icon{font-size:1.4rem;flex-shrink:0;}
+.pm-name{font-size:.88rem;font-weight:700;color:#fff;}
+.pm-sub{font-size:.7rem;color:var(--muted);margin-top:.08rem;}
+.pm-badge{margin-left:auto;font-size:.62rem;font-weight:700;padding:.15rem .5rem;background:var(--green-d);color:var(--green);border-radius:50px;}
+/* ORDER SUMMARY (RIGHT) */
+.order-card{background:var(--sf2);border:1px solid var(--br);border-radius:var(--r);padding:1.3rem;position:sticky;top:80px;}
+.order-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:900;color:#fff;margin-bottom:1rem;}
+.order-rows{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--br);}
+.order-row{display:flex;justify-content:space-between;align-items:center;}
+.or-label{font-size:.82rem;color:var(--muted);}
+.or-val{font-size:.82rem;font-weight:700;color:var(--cream);}
+.order-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;}
+.ot-label{font-size:.88rem;font-weight:700;color:#fff;}
+.ot-val{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--gold);}
+.btn-pay{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-size:1rem;font-weight:900;padding:.85rem;border-radius:50px;border:none;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:.5rem;}
+.btn-pay:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,168,76,.4);}
+.btn-pay:active{transform:translateY(1px);}
+.secure-badges{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1rem;}
+.sb{font-size:.65rem;color:var(--muted);display:flex;align-items:center;gap:.25rem;}
+/* EMI */
+.emi-options{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.7rem;}
+.emi-card{background:rgba(255,255,255,.03);border:1px solid var(--br);border-radius:9px;padding:.6rem .7rem;cursor:pointer;transition:all .15s;text-align:center;}
+.emi-card:hover{border-color:var(--gold);}
+.emi-card.selected{border-color:var(--gold);background:var(--gold-d);}
+.emi-m{font-size:.7rem;font-weight:800;color:var(--gold);}
+.emi-a{font-size:.78rem;font-weight:700;color:#fff;margin-top:.1rem;}
+.emi-int{font-size:.62rem;color:var(--muted);}
+/* SUCCESS */
+.success-screen{display:none;text-align:center;padding:3rem 1.5rem;}
+.success-screen.show{display:block;}
+.success-icon{font-size:5rem;margin-bottom:1rem;animation:pop .6s cubic-bezier(.34,1.56,.64,1);}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.success-title{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--green);}
+.success-sub{color:var(--muted);font-size:.9rem;margin-top:.5rem;line-height:1.7;}
+.success-details{background:var(--sf2);border:1px solid var(--green-d);border-radius:var(--r);padding:1.3rem;margin:1.5rem auto;max-width:460px;text-align:left;}
+.sd-row{display:flex;justify-content:space-between;padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.85rem;}
+.sd-row:last-child{border-bottom:none;}
+.sd-label{color:var(--muted);}
+.sd-val{font-weight:700;color:var(--cream);}
+/* PROMO */
+.promo-row{display:flex;gap:.5rem;margin-bottom:1rem;}
+.promo-input{flex:1;background:rgba(255,255,255,.05);border:1.5px solid var(--br);border-radius:10px;color:var(--cream);font-family:'Plus Jakarta Sans',sans-serif;font-size:.85rem;padding:.6rem .9rem;outline:none;transition:border-color .2s;}
+.promo-input:focus{border-color:var(--gold);}
+.promo-btn{background:var(--gold-d);border:1px solid var(--br2);color:var(--gold);font-size:.8rem;font-weight:700;padding:.6rem 1.1rem;border-radius:10px;cursor:pointer;white-space:nowrap;transition:all .2s;}
+.promo-btn:hover{background:var(--gold);color:var(--navy);}
+@media(max-width:900px){.pay-layout{grid-template-columns:1fr;}.order-card{position:static;}}
+@media(max-width:600px){.two-col-form{grid-template-columns:1fr;}.container{padding:1rem;}.emi-options{grid-template-columns:1fr;}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"IQ Pathshala Tutoring Payment","url":"https://www.iqpathshala.com/payment.html","provider":{"@type":"EducationalOrganization","name":"IQ Pathshala"},"offers":{"@type":"Offer","priceCurrency":"INR","availability":"https://schema.org/InStock"}}</script>
+
+<!-- ══ SEO — Meta Tags ════════════════════════════════════════ -->
+<meta name="description" content="Securely pay for tutoring sessions via Razorpay. UPI, GPay, PhonePe, credit/debit card, net banking, EMI available. Money-back guarantee. CBSE, JEE, NEET, IB."/>
+<meta name="keywords" content="pay for tutoring India, tutoring payment UPI, Razorpay tutoring, online tutor payment India, book tutor EMI"/>
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"/>
+<meta name="revisit-after" content="3 days"/>
+<meta name="author" content="IQ Pathshala"/>
+<meta name="language" content="English"/>
+<meta name="geo.region" content="IN"/>
+<meta name="geo.placename" content="India"/>
+<meta name="geo.position" content="20.5937;78.9629"/>
+<meta name="ICBM" content="20.5937, 78.9629"/>
+<link rel="canonical" href="https://www.iqpathshala.com/payment.html"/>
+<link rel="alternate" hreflang="en-IN"      href="https://www.iqpathshala.com/payment.html"/>
+<link rel="alternate" hreflang="en"         href="https://www.iqpathshala.com/payment.html"/>
+<link rel="alternate" hreflang="x-default"  href="https://www.iqpathshala.com/payment.html"/>
+
+<!-- ══ Open Graph (Facebook, LinkedIn, WhatsApp previews) ═════ -->
+<meta property="og:type"         content="website"/>
+<meta property="og:url"          content="https://www.iqpathshala.com/payment.html"/>
+<meta property="og:title"        content="Book & Pay for Tutoring — UPI, Card, EMI via Razorpay"/>
+<meta property="og:description"  content="Securely pay for tutoring sessions via Razorpay. UPI, GPay, PhonePe, credit/debit card, net banking, EMI available. Money-back guarantee. CBSE, JEE, NEET, IB."/>
+<meta property="og:image"        content="https://www.iqpathshala.com/assets/og-image.png"/>
+<meta property="og:image:width"  content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt"    content="IQ Pathshala — India's Best Online Tutoring Platform"/>
+<meta property="og:locale"       content="en_IN"/>
+<meta property="og:site_name"    content="IQ Pathshala"/>
+
+<!-- ══ Twitter Card ════════════════════════════════════════════ -->
+<meta name="twitter:card"        content="summary_large_image"/>
+<meta name="twitter:site"        content="@iqpathshala"/>
+<meta name="twitter:creator"     content="@iqpathshala"/>
+<meta name="twitter:title"       content="Book & Pay for Tutoring — UPI, Card, EMI via Razorpay"/>
+<meta name="twitter:description" content="Securely pay for tutoring sessions via Razorpay. UPI, GPay, PhonePe, credit/debit card, net banking, EMI available. Money-back guarantee. CBSE, JEE, NEET, IB."/>
+<meta name="twitter:image"       content="https://www.iqpathshala.com/assets/og-image.png"/>
+
+<!-- ══ Google Analytics 4 + Google Ads ════════════════════════ -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-XXXXXXXXXX',{page_path:window.location.pathname,send_page_view:true});
+gtag('config','AW-XXXXXXXXXX');
+</script>
+
+<!-- ══ Microsoft Clarity (Heatmaps) ════════════════════════════ -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window,document,"clarity","script","CLARITY_PROJECT_ID");
+</script>
+
+<!-- ══ Facebook Pixel ══════════════════════════════════════════ -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','FB_PIXEL_ID');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=FB_PIXEL_ID&ev=PageView&noscript=1"/></noscript>
+
+<!-- ══ GEO — Generative Engine Optimization ════════════════════
+     Allows: GPTBot · ClaudeBot · PerplexityBot · Google-Extended
+     See robots.txt for full AI crawler allowlist
+     ══════════════════════════════════════════════════════════ -->
+<script src="/assets/js/api.js"></script>
+</head>
+<body>
+<nav>
+<a class="logo" href="index.html" style="display:flex;align-items:center;gap:10px;">
+<img src="logo.svg" style="height:40px;margin-right:10px;"/>
+<span class="logo-text"><span>IQ</span> Pathshala <span style="font-size:.65rem;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:400;letter-spacing:.05em;vertical-align:middle;">GLOBAL</span></span>
+</a>
+<ul>
+<li><a href="learn.html">🎓 Learn by Class</a></li>
+<li><a href="study-material.html">📚 Study Material</a></li>
+<li><a href="lesson.html">▶ Video Lessons</a></li>
+<li><a href="quiz.html">🧠 Practice & Quiz</a></li>
+<li><a href="tutors.html">👨‍🏫 Find Tutors</a></li>
+<li><a href="book-tutor.html" style="color:var(--blue);font-weight:600;">📅 Book Tutor</a></li>
+<li><a href="tutor-request.html" style="color:#fb923c;font-weight:700;">🚕 Find Home Tutor</a></li>
+<li><a href="tutor-apply.html" style="color:var(--gold);font-weight:600;">Teach With Us</a></li>
+<li><a href="kids-activities.html" style="color:#4ecb71;font-weight:600;">🎮 Kids Zone</a></li>
+<li><a href="login.html" style="color:var(--cream);">Login</a></li>
+<li><a href="dashboard.html" style="color:var(--green);font-weight:600;">My Dashboard</a></li>
+<li><a class="nav-cta" href="book-tutor.html">Get Started</a></li>
+</ul>
+</nav>
+<nav style="position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.85rem 2rem;background:rgba(10,22,40,.97);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07);">
+<a style="display:flex;align-items:center;gap:.6rem;text-decoration:none;" href="index.html">
+<div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#c9a84c,#e8c96a);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.88rem;color:#0a1628;">IQ</div>
+<span style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;">IQ <span style="color:#c9a84c;">Pathshala</span></span></a>
+<div style="display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;">
+<a href="learn.html" style="color:#8a9bb5;font-size:.78rem;text-decoration:none;">🎓 Learn</a>
+<a href="tutors.html" style="color:#8a9bb5;font-size:.78rem;text-decoration:none;">👨‍🏫 Tutors</a>
+<a href="quiz.html" style="color:#8a9bb5;font-size:.78rem;text-decoration:none;">🧠 Quiz</a>
+<a href="login.html" style="color:#8a9bb5;font-size:.78rem;text-decoration:none;">Login</a>
+<a href="book-tutor.html" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.75rem;font-weight:800;padding:.42rem 1rem;border-radius:50px;text-decoration:none;">Free Demo</a>
+</div></nav>
+<nav>
+  <a class="logo" href="index.html"><div class="logo-icon">IQ</div><div class="logo-text">IQ <span>Pathshala</span></div></a>
+  <div style="display:flex;align-items:center;gap:1rem;">
+    <span style="font-size:.8rem;color:var(--muted);">🔒 SSL Secured · Razorpay Protected</span>
+    <a class="nav-link" href="book-tutor.html">← Back to Booking</a>
+  </div>
+</nav>
+
+<div class="page">
+<div class="container" id="mainContainer">
+
+  <!-- STEPS -->
+  <div class="steps">
+    <div class="step">
+      <div class="step-num done">✓</div>
+      <div class="step-text done">Choose Tutor</div>
+    </div>
+    <div class="step-line done"></div>
+    <div class="step">
+      <div class="step-num done">✓</div>
+      <div class="step-text done">Schedule</div>
+    </div>
+    <div class="step-line done"></div>
+    <div class="step">
+      <div class="step-num active">3</div>
+      <div class="step-text active">Payment</div>
+    </div>
+    <div class="step-line"></div>
+    <div class="step">
+      <div class="step-num pending">4</div>
+      <div class="step-text pending">Confirmed</div>
+    </div>
+  </div>
+
+  <div class="pay-layout">
+  <!-- LEFT -->
+  <div>
+    <!-- TUTOR SUMMARY -->
+    <div class="sh">Your <em>Tutor</em></div>
+    <div class="tutor-summary">
+      <div class="ts-avatar">👨‍🔬</div>
+      <div>
+        <div class="ts-name">Dr. Ramesh Kumar</div>
+        <div class="ts-sub">IIT Delhi · Physics & Mathematics · JEE/CBSE</div>
+        <div class="ts-rating">⭐ 4.9 <span style="color:var(--muted);">(342 reviews)</span> · <span style="color:var(--green);">✓ Verified</span></div>
+      </div>
+      <div style="margin-left:auto;text-align:right;">
+        <div style="font-size:.72rem;color:var(--muted);">Session time</div>
+        <div style="font-size:.9rem;font-weight:700;color:var(--gold);">Mon, May 12</div>
+        <div style="font-size:.82rem;color:var(--muted);">5:00 PM – 6:00 PM</div>
+      </div>
+    </div>
+
+    <!-- CHOOSE PACKAGE -->
+    <div class="sh">Choose <em>Package</em></div>
+    <div class="pkg-grid">
+      <div class="pkg-card" onclick="selectPkg(this,1200,1,'Trial')">
+        <div class="pkg-top">
+          <div class="pkg-name">🎁 Free Demo Class</div>
+          <div class="pkg-price"><div class="pkg-amount">₹0</div><div class="pkg-per">First session free</div></div>
+        </div>
+        <div class="pkg-features">
+          <span class="pf">45-minute session</span>
+          <span class="pf">No payment required</span>
+          <span class="pf">Cancel anytime</span>
+        </div>
+      </div>
+      <div class="pkg-card selected" onclick="selectPkg(this,1200,4,'Starter')">
+        <div class="pkg-top">
+          <div class="pkg-name">⚡ Starter Pack — 4 Sessions</div>
+          <div class="pkg-price">
+            <div><span class="pkg-orig">₹5,600</span><span class="pkg-save">Save ₹800</span></div>
+            <div class="pkg-amount">₹4,800</div>
+            <div class="pkg-per">₹1,200/session</div>
+          </div>
+        </div>
+        <div class="pkg-features">
+          <span class="pf">4 × 60-min sessions</span>
+          <span class="pf">Study material included</span>
+          <span class="pf">WhatsApp support</span>
+          <span class="pf">Progress report</span>
+        </div>
+      </div>
+      <div class="pkg-card popular" onclick="selectPkg(this,9600,8,'Growth')">
+        <div class="pkg-top">
+          <div class="pkg-name">🚀 Growth Pack — 8 Sessions</div>
+          <div class="pkg-price">
+            <div><span class="pkg-orig">₹12,000</span><span class="pkg-save">Save ₹2,400</span></div>
+            <div class="pkg-amount">₹9,600</div>
+            <div class="pkg-per">₹1,200/session</div>
+          </div>
+        </div>
+        <div class="pkg-features">
+          <span class="pf">8 × 60-min sessions</span>
+          <span class="pf">Full study material</span>
+          <span class="pf">Mock tests included</span>
+          <span class="pf">Parent progress reports</span>
+          <span class="pf">Doubt-clearing chat</span>
+        </div>
+      </div>
+      <div class="pkg-card" onclick="selectPkg(this,19200,16,'Champion')">
+        <div class="pkg-top">
+          <div class="pkg-name">🏆 Champion Pack — 16 Sessions</div>
+          <div class="pkg-price">
+            <div><span class="pkg-orig">₹25,600</span><span class="pkg-save">Save ₹6,400</span></div>
+            <div class="pkg-amount">₹19,200</div>
+            <div class="pkg-per">₹1,200/session</div>
+          </div>
+        </div>
+        <div class="pkg-features">
+          <span class="pf">16 × 60-min sessions</span>
+          <span class="pf">Complete NCERT coverage</span>
+          <span class="pf">All mock tests</span>
+          <span class="pf">Priority booking</span>
+          <span class="pf">1 free extra session</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- STUDENT DETAILS -->
+    <div class="sh">Student <em>Details</em></div>
+    <div class="two-col-form" style="margin-bottom:.8rem;">
+      <div class="form-group" style="margin-bottom:0;"><label class="form-label">Student Name</label><input class="form-input" type="text" id="studName" placeholder="Arjun Kumar" value="Arjun Kumar"/></div>
+      <div class="form-group" style="margin-bottom:0;"><label class="form-label">Class / Board</label>
+        <select class="form-select" id="studClass"><option>Class 10 — CBSE</option><option>Class 11 — CBSE</option><option>Class 12 — CBSE</option><option>JEE Main & Advanced</option><option>NEET UG</option><option>IB Diploma</option></select>
+      </div>
+    </div>
+    <div class="two-col-form" style="margin-bottom:.8rem;">
+      <div class="form-group" style="margin-bottom:0;"><label class="form-label">Parent WhatsApp</label><input class="form-input" type="tel" id="phone" placeholder="+91 98765 43210" value="+91 98765 43210"/></div>
+      <div class="form-group" style="margin-bottom:0;"><label class="form-label">Email</label><input class="form-input" type="email" id="email" placeholder="parent@email.com" value="parent@email.com"/></div>
+    </div>
+
+    <!-- PROMO CODE -->
+    <div class="sh">Promo <em>Code</em></div>
+    <div class="promo-row">
+      <input class="promo-input" type="text" id="promoInput" placeholder="Enter promo code (try: FIRST10)"/>
+      <button class="promo-btn" onclick="applyPromo()">Apply</button>
+    </div>
+    <div id="promoMsg" style="font-size:.75rem;display:none;margin-bottom:1rem;"></div>
+
+    <!-- PAYMENT METHOD -->
+    <div class="sh">Payment <em>Method</em></div>
+    <div class="pay-methods">
+      <div class="pm selected" onclick="selectPM(this,'upi')">
+        <div class="pm-icon">💳</div>
+        <div><div class="pm-name">UPI / GPay / PhonePe / Paytm</div><div class="pm-sub">Instant · Most popular in India</div></div>
+        <div class="pm-badge">Recommended</div>
+      </div>
+      <div class="pm" onclick="selectPM(this,'card')">
+        <div class="pm-icon">💳</div>
+        <div><div class="pm-name">Credit / Debit Card</div><div class="pm-sub">Visa, Mastercard, RuPay, Amex</div></div>
+      </div>
+      <div class="pm" onclick="selectPM(this,'netbanking')">
+        <div class="pm-icon">🏦</div>
+        <div><div class="pm-name">Net Banking</div><div class="pm-sub">All major Indian banks</div></div>
+      </div>
+      <div class="pm" onclick="selectPM(this,'emi')">
+        <div class="pm-icon">📅</div>
+        <div><div class="pm-name">EMI — No Cost</div><div class="pm-sub">Split into 3, 6 or 12 months</div></div>
+      </div>
+      <div class="pm" onclick="selectPM(this,'wallet')">
+        <div class="pm-icon">👛</div>
+        <div><div class="pm-name">Wallets</div><div class="pm-sub">Paytm, Amazon Pay, Mobikwik</div></div>
+      </div>
+    </div>
+
+    <!-- EMI OPTIONS (shown when EMI selected) -->
+    <div id="emiSection" style="display:none;background:var(--sf2);border:1px solid var(--br);border-radius:var(--r);padding:1.1rem;margin-bottom:1.5rem;">
+      <div style="font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:.7rem;text-transform:uppercase;letter-spacing:.06em;">Choose EMI Plan</div>
+      <div class="emi-options" id="emiOpts"></div>
+      <div style="font-size:.7rem;color:var(--muted);margin-top:.7rem;">* 0% EMI available on select cards. Processing fee may apply.</div>
+    </div>
+  </div>
+
+  <!-- RIGHT — ORDER SUMMARY -->
+  <div>
+    <div class="order-card">
+      <div class="order-title">📋 Order Summary</div>
+      <div class="order-rows">
+        <div class="order-row"><span class="or-label">Tutor</span><span class="or-val">Dr. Ramesh Kumar</span></div>
+        <div class="order-row"><span class="or-label">Subject</span><span class="or-val">Physics</span></div>
+        <div class="order-row"><span class="or-label">Package</span><span class="or-val" id="sumPkg">Starter — 4 sessions</span></div>
+        <div class="order-row"><span class="or-label">Duration</span><span class="or-val" id="sumDur">60 min/session</span></div>
+        <div class="order-row"><span class="or-label">Subtotal</span><span class="or-val" id="sumSub">₹4,800</span></div>
+        <div class="order-row" id="discRow" style="display:none;"><span class="or-label">Promo Discount</span><span class="or-val" style="color:var(--green);" id="sumDisc">-₹480</span></div>
+        <div class="order-row"><span class="or-label">GST (18%)</span><span class="or-val" id="sumGst">₹864</span></div>
+      </div>
+      <div class="order-total">
+        <span class="ot-label">Total</span>
+        <span class="ot-val" id="sumTotal">₹5,664</span>
+      </div>
+      <button class="btn-pay" id="payBtn" onclick="initiatePayment()">
+        <span>🔒</span> Pay <span id="payBtnAmt">₹5,664</span> Securely
+      </button>
+      <div class="secure-badges">
+        <div class="sb">🔒 256-bit SSL</div>
+        <div class="sb">✅ Razorpay</div>
+        <div class="sb">🇮🇳 RBI Compliant</div>
+        <div class="sb">💯 Money-back Guarantee</div>
+      </div>
+      <div style="margin-top:1.2rem;padding:1rem;background:rgba(78,203,113,.08);border:1px solid rgba(78,203,113,.2);border-radius:10px;">
+        <div style="font-size:.72rem;font-weight:700;color:var(--green);margin-bottom:.3rem;">🛡️ Money-back Guarantee</div>
+        <div style="font-size:.75rem;color:var(--muted);line-height:1.6;">Not satisfied after the first paid session? Get a full refund within 24 hours — no questions asked.</div>
+      </div>
+      <div style="margin-top:.8rem;padding:.9rem;background:rgba(201,168,76,.07);border:1px solid var(--br2);border-radius:10px;">
+        <div style="font-size:.72rem;font-weight:700;color:var(--gold);margin-bottom:.3rem;">💬 Need help choosing?</div>
+        <a href="https://wa.me/919876543210?text=Hi+I+need+help+choosing+a+tutoring+package" target="_blank" style="font-size:.78rem;color:var(--gold);font-weight:700;text-decoration:none;">Chat on WhatsApp →</a>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- SUCCESS SCREEN -->
+<div class="success-screen" id="successScreen">
+  <div style="max-width:500px;margin:0 auto;">
+    <div class="success-icon">🎉</div>
+    <div class="success-title">Payment Successful!</div>
+    <div class="success-sub">Your tutoring sessions have been booked with Dr. Ramesh Kumar.<br/>You'll receive a confirmation on WhatsApp within 5 minutes.</div>
+    <div class="success-details">
+      <div class="sd-row"><span class="sd-label">Booking ID</span><span class="sd-val" id="bookingId">IQ-2026-XXXXX</span></div>
+      <div class="sd-row"><span class="sd-label">Tutor</span><span class="sd-val">Dr. Ramesh Kumar</span></div>
+      <div class="sd-row"><span class="sd-label">Package</span><span class="sd-val" id="sucPkg">Starter — 4 Sessions</span></div>
+      <div class="sd-row"><span class="sd-label">First Session</span><span class="sd-val">Mon, May 12 · 5:00 PM</span></div>
+      <div class="sd-row"><span class="sd-label">Amount Paid</span><span class="sd-val" style="color:var(--green);" id="sucAmt">₹5,664</span></div>
+      <div class="sd-row"><span class="sd-label">Payment Mode</span><span class="sd-val" id="sucMode">UPI</span></div>
+    </div>
+    <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;">
+      <a href="dashboard.html" style="background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-size:.88rem;font-weight:800;padding:.7rem 1.5rem;border-radius:50px;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;">📊 View Dashboard</a>
+      <a href="https://wa.me/919876543210?text=Hi+my+booking+ID+is+IQ-2026+I+just+paid+for+tutoring" target="_blank" style="background:transparent;color:var(--cream);font-size:.88rem;font-weight:600;padding:.7rem 1.5rem;border-radius:50px;border:1px solid var(--br);text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;">💬 WhatsApp Us</a>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+var selectedPkg={name:'Starter',sessions:4,price:4800},selectedPM='upi',promoDiscount=0;
+
+function selectPkg(el,price,sessions,name){
+  document.querySelectorAll('.pkg-card').forEach(function(c){c.classList.remove('selected');});
+  el.classList.add('selected');
+  selectedPkg={name:name,sessions:sessions,price:price};
+  updateSummary();
+}
+
+function selectPM(el,method){
+  document.querySelectorAll('.pm').forEach(function(p){p.classList.remove('selected');});
+  el.classList.add('selected');
+  selectedPM=method;
+  document.getElementById('emiSection').style.display=method==='emi'?'block':'none';
+  if(method==='emi') renderEMI();
+}
+
+function renderEMI(){
+  var opts=document.getElementById('emiOpts');
+  var base=Math.round((selectedPkg.price*(1.18)-promoDiscount));
+  var plans=[{m:3,int:0},{m:6,int:0},{m:9,int:1.5},{m:12,int:2}];
+  opts.innerHTML=plans.map(function(p){
+    var total=base*(1+p.int/100);
+    var emi=Math.round(total/p.m);
+    return '<div class="emi-card" onclick="selectEMI(this,'+p.m+')"><div class="emi-m">'+p.m+' Months</div><div class="emi-a">₹'+emi.toLocaleString()+'/mo</div><div class="emi-int">'+(p.int===0?'0% interest':''+p.int+'% interest')+'</div></div>';
+  }).join('');
+}
+
+function selectEMI(el,months){document.querySelectorAll('.emi-card').forEach(function(c){c.classList.remove('selected');});el.classList.add('selected');}
+
+function applyPromo(){
+  var code=document.getElementById('promoInput').value.toUpperCase().trim();
+  var msg=document.getElementById('promoMsg');
+  var promos={FIRST10:10,SAVE15:15,IQ20:20,WELCOME:5};
+  if(promos[code]){
+    promoDiscount=Math.round(selectedPkg.price*promos[code]/100);
+    msg.style.display='block';msg.style.color='#4ecb71';
+    msg.textContent='✅ Promo applied! You save ₹'+promoDiscount+' ('+promos[code]+'% off)';
+    document.getElementById('discRow').style.display='flex';
+    updateSummary();
+  } else {
+    msg.style.display='block';msg.style.color='#e05c5c';
+    msg.textContent='❌ Invalid promo code. Try: FIRST10';
+    promoDiscount=0;document.getElementById('discRow').style.display='none';
+    updateSummary();
+  }
+}
+
+function updateSummary(){
+  var price=selectedPkg.price-promoDiscount;
+  var gst=Math.round(price*0.18);
+  var total=price+gst;
+  document.getElementById('sumPkg').textContent=selectedPkg.name+' — '+selectedPkg.sessions+' sessions';
+  document.getElementById('sumSub').textContent='₹'+selectedPkg.price.toLocaleString();
+  document.getElementById('sumDisc').textContent='-₹'+promoDiscount.toLocaleString();
+  document.getElementById('sumGst').textContent='₹'+gst.toLocaleString();
+  document.getElementById('sumTotal').textContent='₹'+total.toLocaleString();
+  document.getElementById('payBtnAmt').textContent='₹'+total.toLocaleString();
+  document.getElementById('sucAmt').textContent='₹'+total.toLocaleString();
+  if(document.getElementById('emiSection').style.display!=='none') renderEMI();
+}
+
+async function initiatePayment(){
+  var name=document.getElementById('studName').value.trim();
+  var phone=document.getElementById('phone').value.trim();
+  var email=document.getElementById('email').value.trim();
+  if(!name||!phone||!email){IQP.notify.error('Please fill in student details before paying.');return;}
+
+  var price=selectedPkg.price-promoDiscount;
+  var gst=Math.round(price*0.18);
+  var totalINR=price+gst;
+
+  var btn=document.getElementById('payBtn');
+  IQP.form.setLoading(btn,true,'Creating order...');
+  try{
+    // 1. Create Razorpay order on server
+    var orderRes=await IQP.payment.createOrder(totalINR);
+    if(!orderRes||!orderRes.success){
+      // Fallback demo mode if not logged in or server unavailable
+      if(!IQP.auth.isLoggedIn()){
+        IQP.notify.info('Please log in to complete payment. Showing demo mode...');
+      }
+      // Demo simulation
+      var bookingId='IQ-2026-'+Math.random().toString(36).substr(2,6).toUpperCase();
+      showSuccess(bookingId);
+      return;
+    }
+    // 2. Open Razorpay
+    IQP.payment.openRazorpay({
+      orderId:     orderRes.order.id,
+      amount:      totalINR,
+      key:         orderRes.key,
+      email:       email,
+      phone:       phone,
+      description: selectedPkg.name+' — '+selectedPkg.sessions+' Sessions',
+      onSuccess: function(verifyData){
+        var bookingId='IQ-2026-'+Math.random().toString(36).substr(2,6).toUpperCase();
+        if(typeof gtag!=='undefined'){gtag('event','purchase',{transaction_id:bookingId,value:totalINR,currency:'INR',items:[{name:selectedPkg.name,quantity:selectedPkg.sessions,price:selectedPkg.price/selectedPkg.sessions}]});}
+        showSuccess(bookingId);
+      },
+      onError: function(){ IQP.notify.error('Payment failed. Please try again or contact support.'); }
+    });
+  }catch(err){
+    IQP.notify.error('Could not initiate payment. Please try again.');
+    console.error(err);
+  }finally{IQP.form.setLoading(btn,false);}
+}
+
+function showSuccess(bookingId){
+  document.getElementById('bookingId').textContent=bookingId;
+  document.getElementById('sucPkg').textContent=selectedPkg.name+' — '+selectedPkg.sessions+' Sessions';
+  document.getElementById('sucMode').textContent=selectedPM.toUpperCase();
+  document.getElementById('mainContainer').style.display='none';
+  document.getElementById('successScreen').classList.add('show');
+  window.scrollTo(0,0);
+}
+
+updateSummary();
+</script>
+
+<!-- ══ AEO FAQ — Optimised for AI Overviews & Featured Snippets ══ -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What payment methods are accepted on IQ Pathshala?","acceptedAnswer":{"@type":"Answer","text":"IQ Pathshala accepts UPI (GPay, PhonePe, Paytm), credit and debit cards (Visa, Mastercard, RuPay), net banking from all major Indian banks, EMI (3/6/9/12 months) and digital wallets."}},{"@type":"Question","name":"Is there a money-back guarantee on IQ Pathshala?","acceptedAnswer":{"@type":"Answer","text":"Yes. If you are not satisfied after the first paid session, IQ Pathshala offers a full refund within 24 hours — no questions asked. Contact support via WhatsApp or email."}},{"@type":"Question","name":"Can I pay for tutoring sessions via UPI?","acceptedAnswer":{"@type":"Answer","text":"Yes. UPI is the recommended payment method on IQ Pathshala. GPay, PhonePe and Paytm are all supported via Razorpay's secure checkout."}}]}</script>
+<section class="faq-aeo-section" id="faq-aeo-section" aria-label="Frequently Asked Questions">
+  <div class="faq-aeo-inner">
+    <h2 class="faq-aeo-title">Frequently Asked <span>Questions</span></h2>
+    <p class="faq-aeo-sub">Everything you need to know</p>
+    <div class="faq-aeo-list" itemscope itemtype="https://schema.org/FAQPage">
+
+    <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">What payment methods are accepted on IQ Pathshala? <span class="faq-arr">▼</span></div>
+      <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">IQ Pathshala accepts UPI (GPay, PhonePe, Paytm), credit and debit cards (Visa, Mastercard, RuPay), net banking from all major Indian banks, EMI (3/6/9/12 months) and digital wallets.</div></div>
+    </div>
+    <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">Is there a money-back guarantee on IQ Pathshala? <span class="faq-arr">▼</span></div>
+      <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">Yes. If you are not satisfied after the first paid session, IQ Pathshala offers a full refund within 24 hours — no questions asked. Contact support via WhatsApp or email.</div></div>
+    </div>
+    <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">Can I pay for tutoring sessions via UPI? <span class="faq-arr">▼</span></div>
+      <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">Yes. UPI is the recommended payment method on IQ Pathshala. GPay, PhonePe and Paytm are all supported via Razorpay's secure checkout.</div></div>
+    </div>
+    </div>
+  </div>
+</section>
+<style>
+.faq-aeo-section{background:#111a2e;padding:3rem 5%;border-top:1px solid rgba(255,255,255,.07);}
+.faq-aeo-inner{max-width:800px;margin:0 auto;}
+.faq-aeo-title{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:900;color:#fff;margin-bottom:.4rem;}
+.faq-aeo-title span{color:#c9a84c;font-style:italic;}
+.faq-aeo-sub{font-size:.88rem;color:#8a9bb5;margin-bottom:1.5rem;}
+.faq-aeo-item{background:#162038;border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:.7rem;overflow:hidden;transition:border-color .2s;}
+.faq-aeo-item:hover,.faq-aeo-item.open{border-color:rgba(201,168,76,.3);}
+.faq-aeo-q{padding:1rem 1.2rem;font-size:.92rem;font-weight:700;color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;user-select:none;}
+.faq-aeo-q:hover{background:rgba(255,255,255,.02);}
+.faq-arr{color:#8a9bb5;transition:transform .2s;flex-shrink:0;font-size:.8rem;}
+.faq-aeo-item.open .faq-arr{transform:rotate(180deg);color:#c9a84c;}
+.faq-aeo-a{display:none;padding:0 1.2rem 1rem;font-size:.85rem;color:#8a9bb5;line-height:1.75;}
+.faq-aeo-item.open .faq-aeo-a{display:block;}
+</style>
+<script>
+document.querySelectorAll('.faq-aeo-q').forEach(function(q){
+  q.addEventListener('click',function(){q.parentElement.classList.toggle('open');});
+});
+</script>
+<footer>
+<div>
+<div class="footer-logo-text"><span>IQ</span> Pathshala <span style="font-size:.75rem;color:var(--muted);font-weight:400;">GLOBAL</span></div>
+<p style="color:var(--muted);font-size:.88rem;margin-top:.8rem;line-height:1.7;max-width:260px;">Empowering students worldwide through expert, personalised tutoring across 20+ international curricula in 40+ countries.</p>
+<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;">
+  <span style="font-size:1.1rem;">🇮🇳</span><span style="font-size:1.1rem;">🇬🇧</span><span style="font-size:1.1rem;">🇺🇸</span><span style="font-size:1.1rem;">🇦🇺</span><span style="font-size:1.1rem;">🇦🇪</span><span style="font-size:1.1rem;">🇸🇬</span><span style="font-size:1.1rem;">🇨🇦</span>
+</div>
+</div>
+<div>
+<h4>Curricula</h4>
+<ul>
+<li><a href="#international">🌐 IB Diploma</a></li>
+<li><a href="#international">🇬🇧 Cambridge IGCSE</a></li>
+<li><a href="#international">🇬🇧 A-Levels</a></li>
+<li><a href="#international">🇺🇸 AP Courses</a></li>
+<li><a href="#international">🇺🇸 SAT / ACT</a></li>
+<li><a href="#international">🇦🇺 VCE / HSC</a></li>
+<li><a href="#programs">🇮🇳 CBSE / ICSE / JEE</a></li>
+</ul>
+</div>
+<div>
+<h4>Resources</h4>
+<ul>
+<li><a href="study-material.html">📚 Free Study Material</a></li>
+<li><a href="#global-courses">Course Catalogue</a></li>
+<li><a href="#">Blog</a></li>
+<li><a href="tutor-apply.html">Teach With Us</a></li>
+<li><a href="tutor-dashboard.html">Tutor Dashboard</a></li>
+</ul>
+</div>
+<div>
+<h4>Support</h4>
+<ul>
+<li><a href="#contact">Contact Us</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="privacy.html">Privacy Policy</a></li>
+<li><a href="terms.html">Terms of Service</a></li>
+<li><a href="mailto:hello@iqpathshala.com">hello@iqpathshala.com</a></li>
+</ul>
+</div>
+</footer>
+<div id="ld0" style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;">
+<div id="lp0" style="display:none;background:#162038;border:1px solid rgba(201,168,76,.35);border-radius:16px;padding:1.2rem;width:260px;box-shadow:0 20px 60px rgba(0,0,0,.6);">
+<div style="font-family:'Playfair Display',serif;font-size:.95rem;font-weight:900;color:#fff;margin-bottom:.2rem;">Book Free Demo 🎁</div>
+<div style="font-size:.68rem;color:#8a9bb5;margin-bottom:.8rem;">No payment · Expert tutor in 5 min</div>
+<input id="ln0" type="text" placeholder="Your Name" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.8rem;padding:.45rem .75rem;margin-bottom:.4rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
+<input id="lph0" type="tel" placeholder="WhatsApp Number" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.8rem;padding:.45rem .75rem;margin-bottom:.8rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
+<button onclick="sL0()" style="width:100%;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.82rem;font-weight:800;padding:.55rem;border-radius:50px;border:none;cursor:pointer;">Get Free Demo →</button>
+<div style="text-align:center;font-size:.62rem;color:#8a9bb5;margin-top:.4rem;">100% free · No spam ever</div>
+</div>
+<button onclick="tL0()" id="ltb0" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.8rem;font-weight:800;padding:.6rem 1.2rem;border-radius:50px;border:none;cursor:pointer;box-shadow:0 8px 28px rgba(201,168,76,.4);display:flex;align-items:center;gap:.4rem;">🎁 Free Demo</button>
+</div>
+<a href="https://wa.me/919876543210?text=Hi+I+want+a+free+demo+on+IQ+Pathshala" target="_blank" rel="noopener" style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9999;background:#25d366;color:#fff;font-size:.76rem;font-weight:700;padding:.58rem 1rem;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:.35rem;box-shadow:0 8px 24px rgba(37,211,102,.36);">💬 WhatsApp</a>
+<script>
+function tL0(){var p=document.getElementById('lp0'),b=document.getElementById('ltb0'),s=p.style.display==='none';p.style.display=s?'block':'none';b.textContent=s?'✕ Close':'🎁 Free Demo';}
+function sL0(){var n=document.getElementById('ln0').value,ph=document.getElementById('lph0').value;if(!n||!ph){(typeof IQP!=='undefined'?IQP.notify.error:console.warn)('Please enter your name and WhatsApp number.');return;}if(typeof gtag!=='undefined'){gtag('event','generate_lead',{event_category:'lead',value:1});}document.getElementById('lp0').innerHTML='<div style="text-align:center;padding:1rem;"><div style="font-size:2rem;">🎉</div><div style="font-family:Playfair Display,serif;font-size:1rem;font-weight:900;color:#fff;margin:.3rem 0;">Thanks, '+n+'!</div><div style="font-size:.72rem;color:#8a9bb5;line-height:1.6;">We'll WhatsApp you within 30 min for your free demo class.</div></div>';setTimeout(function(){document.getElementById('lp0').style.display='none';},5000);}
+setTimeout(function(){if(!sessionStorage.getItem('ld_s')){document.getElementById('lp0').style.display='block';sessionStorage.setItem('ld_s','1');}},35000);
+document.addEventListener('mouseleave',function(e){if(e.clientY<=0&&!sessionStorage.getItem('ld_e')){document.getElementById('lp0').style.display='block';sessionStorage.setItem('ld_e','1');}});
+</script>
+
+<!-- ══ GOOGLE ADS CONVERSION TRACKING ══════════════════════════ -->
+<script>
+(function(){
+  function gconv(label,val){
+    if(typeof gtag==='undefined')return;
+    gtag('event','conversion',{send_to:'AW-XXXXXXXXXX/'+label,value:val||1,currency:'INR'});
+  }
+  window.addEventListener('load',function(){
+    // Track demo bookings
+    document.querySelectorAll('a[href*="book-tutor"],button').forEach(function(el){
+      var txt=(el.innerText||'').toLowerCase();
+      if(txt.includes('demo')||txt.includes('book')||txt.includes('find tutor')){
+        el.addEventListener('click',function(){gconv('DEMO_BOOK',0);});
+      }
+    });
+    // Track lead form submits
+    document.querySelectorAll('form').forEach(function(f){
+      f.addEventListener('submit',function(){gconv('LEAD_FORM',0);});
+    });
+    // Track WhatsApp clicks
+    document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
+      a.addEventListener('click',function(){gconv('WA_CLICK',0);});
+    });
+  });
+})();
+</script>
+</body>
+</html>

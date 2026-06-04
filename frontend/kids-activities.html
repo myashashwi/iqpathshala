@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no"/>
+<title>Kids Learning Zone — Class 1, 2, 3 Activities | IQ Pathshala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Baloo+2:wght@400;600;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1e3a5f;--gold:#c9a84c;--r:18px;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;}
+html{scroll-behavior:smooth;}
+body{font-family:'Baloo 2',cursive;background:linear-gradient(180deg,#c8e6ff 0%,#e8f7ff 45%,#d4f5c4 100%);min-height:100vh;overflow-x:hidden;}
+.bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.star{position:absolute;animation:twinkle 3s ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}
+nav{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,#1e3a5f,#2563eb);padding:.7rem 1.5rem;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 20px rgba(30,58,95,.3);}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;}
+.logo-icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#fbbf24,#f59e0b);display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:900;color:#1e3a5f;font-family:'Nunito',sans-serif;box-shadow:0 4px 12px rgba(251,191,36,.4);}
+.logo-text{font-family:'Nunito',sans-serif;font-weight:900;font-size:1.1rem;color:#fff;line-height:1;}
+.logo-sub{font-size:.62rem;color:#93c5fd;font-weight:600;}
+.nav-r{display:flex;align-items:center;gap:.7rem;}
+.stars-pill{display:flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.15);padding:.32rem .8rem;border-radius:50px;}
+.stars-n{font-family:'Nunito',sans-serif;font-weight:900;font-size:1rem;color:#fbbf24;}
+.nbtn{color:#fff;font-size:.75rem;font-weight:700;padding:.38rem .9rem;border-radius:50px;text-decoration:none;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);transition:all .2s;}
+.hero{text-align:center;padding:1.8rem 1rem .8rem;position:relative;z-index:1;}
+.hero h1{font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(1.8rem,6vw,3rem);color:#1e3a5f;text-shadow:0 3px 0 rgba(30,58,95,.1);line-height:1.1;}
+.hero h1 span{color:#2563eb;}
+.hero p{font-size:clamp(.82rem,2.5vw,1rem);color:#374151;margin-top:.35rem;opacity:.85;}
+.lv-bar{display:flex;justify-content:center;gap:.5rem;padding:.7rem 1rem;position:relative;z-index:1;}
+.lv{padding:.38rem 1rem;border-radius:50px;font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:800;border:2px solid;cursor:pointer;transition:all .18s;background:#fff;}
+.lv.active{color:#fff!important;transform:translateY(-2px);box-shadow:0 5px 14px rgba(0,0,0,.18);}
+.lv1{color:#2563eb;border-color:#93c5fd;}.lv1.active{background:linear-gradient(135deg,#2563eb,#60a5fa);border-color:transparent;}
+.lv2{color:#d97706;border-color:#fcd34d;}.lv2.active{background:linear-gradient(135deg,#d97706,#fbbf24);border-color:transparent;}
+.lv3{color:#7c3aed;border-color:#c4b5fd;}.lv3.active{background:linear-gradient(135deg,#7c3aed,#a78bfa);border-color:transparent;}
+.tabs{display:flex;justify-content:center;gap:.4rem;flex-wrap:wrap;padding:.7rem 1rem .3rem;position:relative;z-index:1;}
+.tab{padding:.45rem 1rem;border-radius:50px;font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:800;border:2px solid transparent;cursor:pointer;transition:all .2s;background:#fff;color:#374151;box-shadow:0 3px 10px rgba(0,0,0,.09);}
+.tab:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.13);}
+.tab.active{color:#fff;transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.18);}
+.tab[data-t="spell"].active{background:linear-gradient(135deg,#2563eb,#60a5fa);}
+.tab[data-t="phonics"].active{background:linear-gradient(135deg,#7c3aed,#a78bfa);}
+.tab[data-t="numbers"].active{background:linear-gradient(135deg,#d97706,#fbbf24);}
+.tab[data-t="shapes"].active{background:linear-gradient(135deg,#059669,#4ade80);}
+.tab[data-t="memory"].active{background:linear-gradient(135deg,#dc2626,#f87171);}
+.tab[data-t="trace"].active{background:linear-gradient(135deg,#db2777,#f472b6);}
+.tab[data-t="wordsearch"].active{background:linear-gradient(135deg,#0891b2,#22d3ee);}
+.tab[data-t="sentence"].active{background:linear-gradient(135deg,#65a30d,#a3e635);}
+.tab[data-t="hindi"].active{background:linear-gradient(135deg,#b45309,#fbbf24);}
+.tab[data-t="maths"].active{background:linear-gradient(135deg,#4f46e5,#818cf8);}
+.tab[data-t="colour"].active{background:linear-gradient(135deg,#c026d3,#e879f9);}
+.ac{max-width:860px;margin:.8rem auto 2rem;padding:0 .8rem;position:relative;z-index:1;}
+.panel{display:none;}.panel.active{display:block;animation:pop .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+.card{background:#fff;border-radius:24px;padding:1.5rem;box-shadow:0 8px 32px rgba(30,58,95,.12);border:3px solid rgba(30,58,95,.05);}
+.ah{text-align:center;margin-bottom:1.2rem;}
+.ae{font-size:2.3rem;display:block;margin-bottom:.2rem;}
+.at{font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(1.15rem,4vw,1.7rem);color:#1e3a5f;}
+.as{font-size:.83rem;color:#6b7280;margin-top:.2rem;}
+.prog-row{display:flex;align-items:center;gap:.7rem;margin-bottom:.9rem;}
+.prog-bg{flex:1;height:10px;background:#e5e7eb;border-radius:50px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:50px;transition:width .5s ease;}
+.prog-txt{font-family:'Nunito',sans-serif;font-weight:800;font-size:.78rem;color:#374151;white-space:nowrap;}
+.slots{display:flex;justify-content:center;gap:.45rem;margin:.9rem 0 1.3rem;flex-wrap:wrap;}
+.slot{width:clamp(40px,10vw,56px);height:clamp(40px,10vw,56px);border-radius:12px;border:3px dashed #d1d5db;display:flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(1.1rem,5vw,1.8rem);color:#1e3a5f;transition:all .25s;background:#f9fafb;}
+.slot.filled{border-style:solid;border-color:#2563eb;background:#eff6ff;transform:scale(1.05);}
+.slot.ok{border-color:#10b981;background:#ecfdf5;color:#10b981;animation:bonce .4s cubic-bezier(.34,1.56,.64,1);}
+.slot.no{border-color:#ef4444;background:#fef2f2;animation:shk .3s ease;}
+@keyframes bonce{0%{transform:scale(1)}50%{transform:scale(1.22)}100%{transform:scale(1.05)}}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pool{display:flex;justify-content:center;gap:.45rem;flex-wrap:wrap;margin-bottom:.7rem;}
+.tile{width:clamp(38px,9vw,54px);height:clamp(38px,9vw,54px);border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(1rem,4vw,1.7rem);cursor:pointer;transition:all .18s;border:none;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.2);animation:tIn .4s cubic-bezier(.34,1.56,.64,1) backwards;}
+.tile:active{transform:scale(.9) translateY(3px);}
+.tile:hover{transform:translateY(-4px) scale(1.08);}
+.tile.used{opacity:.2;pointer-events:none;}
+@keyframes tIn{from{opacity:0;transform:translateY(20px) scale(.8)}to{opacity:1;transform:translateY(0) scale(1)}}
+.res{text-align:center;padding:.85rem 1.1rem;border-radius:14px;margin:.7rem 0;font-family:'Nunito',sans-serif;font-weight:900;font-size:1.1rem;animation:pop .4s cubic-bezier(.34,1.56,.64,1);display:none;}
+.res.ok{background:linear-gradient(135deg,#ecfdf5,#d1fae5);color:#065f46;border:3px solid #10b981;}
+.res.no{background:linear-gradient(135deg,#fef2f2,#fee2e2);color:#7f1d1d;border:3px solid #ef4444;}
+.btns{display:flex;justify-content:center;gap:.6rem;margin-top:.8rem;flex-wrap:wrap;}
+.btn{padding:.55rem 1.3rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:900;font-size:.85rem;border:none;cursor:pointer;transition:all .2s;box-shadow:0 5px 0 rgba(0,0,0,.13);display:inline-flex;align-items:center;gap:.3rem;}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.13);}
+.bb{background:linear-gradient(135deg,#2563eb,#60a5fa);color:#fff;}
+.bg{background:linear-gradient(135deg,#059669,#4ade80);color:#fff;}
+.bo{background:linear-gradient(135deg,#d97706,#fbbf24);color:#fff;}
+.bp{background:linear-gradient(135deg,#7c3aed,#a78bfa);color:#fff;}
+.bpk{background:linear-gradient(135deg,#db2777,#f472b6);color:#fff;}
+.spell-em{font-size:clamp(3rem,12vw,6.5rem);text-align:center;animation:wob 3s ease-in-out infinite;display:block;}
+@keyframes wob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.ph-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin:1rem 0;}
+.pc{border-radius:16px;padding:.9rem .7rem;text-align:center;cursor:pointer;transition:all .2s;border:3px solid transparent;background:#f8faff;box-shadow:0 4px 12px rgba(0,0,0,.07);}
+.pc:hover{transform:translateY(-4px) scale(1.03);}
+.pc.ok{border-color:#10b981;background:#ecfdf5;pointer-events:none;}
+.pc.no{border-color:#ef4444;background:#fef2f2;animation:shk .3s ease;}
+.pce{font-size:2.4rem;display:block;margin-bottom:.35rem;}
+.pcw{font-family:'Nunito',sans-serif;font-weight:900;font-size:.95rem;color:#1e3a5f;}
+.snd-btn{display:flex;align-items:center;gap:.6rem;background:linear-gradient(135deg,#7c3aed,#a78bfa);color:#fff;font-family:'Nunito',sans-serif;font-weight:900;font-size:1.05rem;padding:.75rem 1.7rem;border-radius:50px;border:none;cursor:pointer;margin:0 auto .9rem;box-shadow:0 6px 0 rgba(124,58,237,.28);transition:all .18s;animation:pls 2s ease-in-out infinite;}
+@keyframes pls{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.snd-btn:active{transform:scale(.95) translateY(4px);}
+.cnt-box{text-align:center;padding:1.2rem;background:linear-gradient(135deg,#fffbeb,#fef3c7);border-radius:18px;margin-bottom:1.2rem;border:3px solid #fbbf24;}
+.cnt-items{font-size:clamp(1.8rem,7vw,3.5rem);line-height:1.5;margin-bottom:.55rem;min-height:70px;word-break:break-all;}
+.cnt-q{font-family:'Nunito',sans-serif;font-weight:900;font-size:1.1rem;color:#1e3a5f;}
+.num-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;margin:1rem 0;}
+.num-btn{border-radius:14px;padding:.85rem .35rem;font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(1.2rem,5vw,1.9rem);border:3px solid #e5e7eb;cursor:pointer;background:#fff;color:#1e3a5f;transition:all .2s;box-shadow:0 4px 0 rgba(0,0,0,.08);}
+.num-btn:hover{transform:translateY(-3px) scale(1.05);}
+.num-btn.ok{background:linear-gradient(135deg,#059669,#4ade80);color:#fff;border-color:#059669;transform:scale(1.1);}
+.num-btn.no{background:linear-gradient(135deg,#dc2626,#f87171);color:#fff;animation:shk .3s ease;}
+.sh-wrap{display:flex;gap:1.1rem;flex-wrap:wrap;justify-content:center;}
+.sh-col{flex:1;min-width:170px;}
+.sh-col-h{font-family:'Nunito',sans-serif;font-weight:900;font-size:.77rem;color:#6b7280;text-align:center;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.6rem;}
+.si{display:flex;align-items:center;gap:.65rem;padding:.7rem .85rem;border-radius:13px;margin-bottom:.5rem;cursor:pointer;border:3px solid transparent;transition:all .2s;background:#f9fafb;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+.si:hover{transform:translateX(4px);}
+.si.sel{border-color:#f59e0b;background:#fffbeb;}
+.si.ok{border-color:#10b981;background:#ecfdf5;pointer-events:none;}
+.si.no{border-color:#ef4444;animation:shk .3s ease;}
+.si-name{font-family:'Nunito',sans-serif;font-weight:900;font-size:.95rem;color:#1e3a5f;}
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;max-width:460px;margin:0 auto;}
+.mc{aspect-ratio:1;border-radius:13px;cursor:pointer;perspective:600px;position:relative;}
+.mc-in{width:100%;height:100%;transition:transform .5s cubic-bezier(.34,1.2,.64,1);transform-style:preserve-3d;position:relative;}
+.mc.flip .mc-in{transform:rotateY(180deg);}
+.mc.done .mc-in{transform:rotateY(180deg);}
+.mc.done .mc-b{border-color:#10b981;background:linear-gradient(135deg,#ecfdf5,#d1fae5);}
+.mc-f,.mc-b{position:absolute;inset:0;border-radius:11px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid;font-size:clamp(1.2rem,5vw,1.8rem);}
+.mc-f{background:linear-gradient(135deg,#1e3a5f,#2563eb);border-color:#1e3a5f;font-family:'Nunito',sans-serif;font-weight:900;color:rgba(255,255,255,.4);}
+.mc-f::after{content:'?';}
+.mc-b{transform:rotateY(180deg);background:#fff;border-color:#e5e7eb;}
+.ms{display:flex;justify-content:center;gap:2rem;margin:.6rem 0;}
+.ms-i{text-align:center;}.ms-n{font-family:'Nunito',sans-serif;font-weight:900;font-size:1.4rem;color:#1e3a5f;}.ms-l{font-size:.68rem;color:#6b7280;font-weight:700;}
+.cv-wrap{position:relative;display:inline-block;border-radius:18px;overflow:hidden;border:3px solid #e5e7eb;background:#fafafa;box-shadow:0 6px 24px rgba(0,0,0,.09);touch-action:none;max-width:100%;}
+.tr-bg{font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(3rem,12vw,6rem);color:#e5e7eb;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;line-height:1;}
+.ltr-pk{display:flex;justify-content:center;gap:.3rem;flex-wrap:wrap;margin-bottom:.8rem;}
+.lp-b{width:36px;height:36px;border-radius:9px;font-family:'Nunito',sans-serif;font-weight:900;font-size:.95rem;background:#f3f4f6;border:2px solid #e5e7eb;cursor:pointer;transition:all .2s;color:#374151;}
+.lp-b:hover,.lp-b.active{background:linear-gradient(135deg,#f472b6,#fb7185);color:#fff;border-color:transparent;transform:scale(1.1);}
+.cdots{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;}
+.cdot{width:32px;height:32px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:all .2s;box-shadow:0 3px 8px rgba(0,0,0,.13);}
+.cdot.active{border-color:#fff;transform:scale(1.22);box-shadow:0 0 0 3px rgba(0,0,0,.18);}
+.ws-words{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.7rem;}
+.ws-w{padding:.28rem .75rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.8rem;background:#f3f4f6;border:2px solid #e5e7eb;color:#374151;}
+.ws-w.done{background:#ecfdf5;border-color:#10b981;color:#065f46;text-decoration:line-through;}
+.ws-wrap{overflow-x:auto;margin:.7rem 0;text-align:center;}
+.ws-grid{display:inline-grid;gap:2px;}
+.ws-cell{width:clamp(26px,7vw,34px);height:clamp(26px,7vw,34px);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(.75rem,2.5vw,1rem);cursor:pointer;border:2px solid #e5e7eb;background:#f9fafb;transition:all .15s;color:#1e3a5f;}
+.ws-cell:hover{background:#dbeafe;border-color:#93c5fd;}
+.ws-cell.sel{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#fff;border-color:#d97706;transform:scale(1.08);}
+.ws-cell.found{background:linear-gradient(135deg,#10b981,#4ade80);color:#fff;border-color:#059669;pointer-events:none;}
+.sent-target{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:3px solid #93c5fd;border-radius:16px;padding:1rem 1.2rem;margin-bottom:1.1rem;font-family:'Nunito',sans-serif;font-weight:900;font-size:1.05rem;color:#1e3a5f;text-align:center;}
+.sent-pic{font-size:clamp(2.2rem,9vw,4.5rem);text-align:center;margin-bottom:.7rem;}
+.sent-slots{display:flex;justify-content:center;gap:.4rem;flex-wrap:wrap;min-height:52px;border:3px dashed #d1d5db;border-radius:14px;padding:.55rem .7rem;margin-bottom:.8rem;background:#f9fafb;align-items:center;}
+.ss{padding:.32rem .85rem;border-radius:9px;font-family:'Nunito',sans-serif;font-weight:900;font-size:.88rem;color:#fff;cursor:pointer;transition:all .18s;animation:tIn .3s ease backwards;}
+.ss:hover{transform:scale(1.05) translateY(-2px);}
+.wb{display:flex;justify-content:center;gap:.45rem;flex-wrap:wrap;margin-bottom:.7rem;}
+.wbw{padding:.4rem .95rem;border-radius:11px;font-family:'Nunito',sans-serif;font-weight:900;font-size:.85rem;cursor:pointer;transition:all .2s;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.14);}
+.wbw:hover{transform:translateY(-3px);}
+.wbw.used{opacity:.2;pointer-events:none;}
+.hindi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:.65rem;margin:1rem 0;}
+.hc{border-radius:14px;padding:.8rem .4rem;text-align:center;cursor:pointer;transition:all .2s;border:3px solid transparent;background:#f9fafb;box-shadow:0 4px 12px rgba(0,0,0,.06);}
+.hc:hover{transform:translateY(-4px) scale(1.05);}
+.hc.act{background:linear-gradient(135deg,#b45309,#fbbf24);color:#fff;border-color:transparent;transform:scale(1.08);}
+.hchar{font-size:2rem;display:block;margin-bottom:.15rem;font-family:'Baloo 2',cursive;}
+.hrom{font-size:.65rem;color:#6b7280;font-weight:700;font-family:'Nunito',sans-serif;}
+.hc.act .hrom{color:rgba(255,255,255,.8);}
+.h-disp{text-align:center;background:linear-gradient(135deg,#fffbeb,#fef3c7);border:3px solid #fbbf24;border-radius:16px;padding:1.2rem;margin-bottom:1rem;}
+.h-big{font-size:clamp(2.8rem,12vw,5.5rem);color:#1e3a5f;display:block;font-family:'Baloo 2',cursive;}
+.h-ex{font-family:'Nunito',sans-serif;font-weight:700;font-size:.85rem;color:#6b7280;margin-top:.2rem;}
+.mt-tabs{display:flex;justify-content:center;gap:.45rem;flex-wrap:wrap;margin-bottom:1rem;}
+.mtb{padding:.4rem .95rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.78rem;border:2px solid #e5e7eb;cursor:pointer;background:#fff;color:#374151;transition:all .18s;}
+.mtb.active{background:linear-gradient(135deg,#4f46e5,#818cf8);color:#fff;border-color:transparent;}
+.math-q{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:3px solid #93c5fd;border-radius:18px;padding:1.4rem;text-align:center;margin-bottom:1.1rem;}
+.math-eq{font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(1.7rem,7vw,2.8rem);color:#1e3a5f;}
+.math-eq span{color:#7c3aed;}
+.math-choices{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;margin-bottom:.7rem;}
+.mch{border-radius:13px;padding:.8rem .35rem;font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(1.1rem,4vw,1.7rem);border:3px solid #e5e7eb;cursor:pointer;background:#fff;color:#1e3a5f;transition:all .2s;box-shadow:0 4px 0 rgba(0,0,0,.07);}
+.mch:hover{transform:translateY(-3px) scale(1.05);}
+.mch.ok{background:linear-gradient(135deg,#059669,#4ade80);color:#fff;border-color:#059669;transform:scale(1.1);}
+.mch.no{background:linear-gradient(135deg,#dc2626,#f87171);color:#fff;animation:shk .3s ease;}
+.times-tbl{background:#f9fafb;border-radius:16px;padding:1rem;margin:.7rem 0;}
+.tt-row{display:flex;align-items:center;gap:.5rem;padding:.42rem .65rem;border-radius:9px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.95rem;color:#1e3a5f;}
+.tt-row:nth-child(odd){background:rgba(99,102,241,.06);}
+.tt-n{width:26px;text-align:right;color:#7c3aed;font-size:1rem;}
+.tt-e{flex:1;color:#374151;}
+.tt-a{color:#059669;font-weight:900;}
+.sc-btns{display:flex;justify-content:center;gap:.45rem;flex-wrap:wrap;margin-bottom:.8rem;}
+.scb{padding:.4rem .95rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.77rem;border:2px solid #e5e7eb;cursor:pointer;background:#fff;color:#374151;transition:all .18s;}
+.scb.active{background:linear-gradient(135deg,#c026d3,#e879f9);color:#fff;border-color:transparent;}
+.col-sw{width:34px;height:34px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:all .2s;box-shadow:0 3px 8px rgba(0,0,0,.14);}
+.col-sw.active{border-color:#1e3a5f;transform:scale(1.25);box-shadow:0 0 0 3px rgba(30,58,95,.2);}
+.cf{position:fixed;top:-10px;border-radius:3px;animation:fall linear forwards;pointer-events:none;z-index:9999;}
+@keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(110vh) rotate(720deg)}}
+.toast{position:fixed;top:78px;left:50%;transform:translateX(-50%) scale(0);background:#fff;border-radius:18px;padding:.8rem 1.6rem;box-shadow:0 12px 40px rgba(0,0,0,.2);z-index:9000;font-family:'Nunito',sans-serif;font-weight:900;font-size:1rem;transition:transform .35s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;}
+.toast.show{transform:translateX(-50%) scale(1);}
+.par-link{display:flex;align-items:center;gap:.7rem;background:linear-gradient(135deg,#1e3a5f,#2563eb);border-radius:16px;padding:.95rem 1.4rem;text-decoration:none;margin:1rem auto;max-width:400px;box-shadow:0 6px 24px rgba(30,58,95,.22);transition:all .2s;}
+.par-link:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(30,58,95,.28);}
+.par-link-t{font-family:'Nunito',sans-serif;font-weight:900;color:#fff;font-size:.9rem;}
+.par-link-s{font-size:.7rem;color:#93c5fd;font-weight:600;}
+@media(max-width:600px){.card{padding:1rem;border-radius:18px;}.mem-grid{gap:.42rem;}.math-choices{grid-template-columns:repeat(2,1fr);}.num-grid{grid-template-columns:repeat(2,1fr);}}
+</style>
+<!-- ══ SEO — Meta Tags ════════════════════════════════════════ -->
+<meta name="description" content="Fun interactive learning activities for kids Class 1–3. Spelling games, phonics, Hindi Varnamala, counting, maths tables, memory match, word search and colouring."/>
+<meta name="keywords" content="kids learning activities Class 1 2 3, kids spelling game, Hindi Varnamala online, maths games for kids, phonics games India, CBSE Class 1 activities free"/>
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"/>
+<meta name="revisit-after" content="3 days"/>
+<meta name="author" content="IQ Pathshala"/>
+<meta name="language" content="English"/>
+<meta name="geo.region" content="IN"/>
+<meta name="geo.placename" content="India"/>
+<meta name="geo.position" content="20.5937;78.9629"/>
+<meta name="ICBM" content="20.5937, 78.9629"/>
+<link rel="canonical" href="https://www.iqpathshala.com/kids-activities.html"/>
+<link rel="alternate" hreflang="en-IN"      href="https://www.iqpathshala.com/kids-activities.html"/>
+<link rel="alternate" hreflang="en"         href="https://www.iqpathshala.com/kids-activities.html"/>
+<link rel="alternate" hreflang="x-default"  href="https://www.iqpathshala.com/kids-activities.html"/>
+
+<!-- ══ Open Graph (Facebook, LinkedIn, WhatsApp previews) ═════ -->
+<meta property="og:type"         content="website"/>
+<meta property="og:url"          content="https://www.iqpathshala.com/kids-activities.html"/>
+<meta property="og:title"        content="Kids Learning Zone — Class 1, 2, 3 Activities | IQ Pathshala"/>
+<meta property="og:description"  content="Fun interactive learning activities for kids Class 1–3. Spelling games, phonics, Hindi Varnamala, counting, maths tables, memory match, word search and colouring."/>
+<meta property="og:image"        content="https://www.iqpathshala.com/assets/og-image.png"/>
+<meta property="og:image:width"  content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt"    content="IQ Pathshala — India's Best Online Tutoring Platform"/>
+<meta property="og:locale"       content="en_IN"/>
+<meta property="og:site_name"    content="IQ Pathshala"/>
+
+<!-- ══ Twitter Card ════════════════════════════════════════════ -->
+<meta name="twitter:card"        content="summary_large_image"/>
+<meta name="twitter:site"        content="@iqpathshala"/>
+<meta name="twitter:creator"     content="@iqpathshala"/>
+<meta name="twitter:title"       content="Kids Learning Zone — Class 1, 2, 3 Activities | IQ Pathshala"/>
+<meta name="twitter:description" content="Fun interactive learning activities for kids Class 1–3. Spelling games, phonics, Hindi Varnamala, counting, maths tables, memory match, word search and colouring."/>
+<meta name="twitter:image"       content="https://www.iqpathshala.com/assets/og-image.png"/>
+
+<!-- ══ Google Analytics 4 + Google Ads ════════════════════════ -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-XXXXXXXXXX',{page_path:window.location.pathname,send_page_view:true});
+gtag('config','AW-XXXXXXXXXX');
+</script>
+
+<!-- ══ Microsoft Clarity (Heatmaps) ════════════════════════════ -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window,document,"clarity","script","CLARITY_PROJECT_ID");
+</script>
+
+<!-- ══ Facebook Pixel ══════════════════════════════════════════ -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','FB_PIXEL_ID');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=FB_PIXEL_ID&ev=PageView&noscript=1"/></noscript>
+
+<!-- ══ GEO — Generative Engine Optimization ════════════════════
+     Allows: GPTBot · ClaudeBot · PerplexityBot · Google-Extended
+     See robots.txt for full AI crawler allowlist
+     ══════════════════════════════════════════════════════════ -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"IQ Pathshala Kids Activity Zone","description":"11 interactive learning activities for kids Class 1–3. Spelling, phonics, Hindi, maths, memory, colouring.","applicationCategory":"EducationApplication","operatingSystem":"Web","audience":{"@type":"Audience","audienceType":"Children","suggestedMinAge":4,"suggestedMaxAge":10},"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"provider":{"@type":"EducationalOrganization","name":"IQ Pathshala"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What age group are the kids activities for?","acceptedAnswer":{"@type":"Answer","text":"IQ Pathshala Kids Activity Zone is designed for children aged 4–10, covering Class 1, 2 and 3 curricula. Activities include spelling, phonics, Hindi Varnamala, counting and maths tables."}},{"@type":"Question","name":"Is Hindi taught in the kids activities?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Hindi Varnamala activity teaches all 52 Hindi letters — Swar (vowels), Vyanjan (consonants) and Hindi numbers 1–10 — with audio pronunciation."}}]}</script>
+<script src="/assets/js/api.js"></script>
+</head>
+<body>
+<div class="bg" id="bg"></div>
+<div class="toast" id="toast">⭐ Great job!</div>
+
+<nav>
+  <a class="logo" href="index.html">
+    <div class="logo-icon">IQ</div>
+    <div><div class="logo-text">IQ Pathshala</div><div class="logo-sub">🎉 Kids Activity Zone</div></div>
+  </a>
+  <div class="nav-r">
+    <div class="stars-pill">⭐ <span class="stars-n" id="starN">0</span></div>
+    <a class="nbtn" href="parent-dashboard.html">👨‍👩‍👧 Parent</a>
+    <a class="nbtn" href="learn.html">← Back</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>🌟 Kids <span>Activity</span> Zone</h1>
+  <p>Tap, spell, count, colour and learn — just like the smartest kids! 🚀</p>
+</div>
+
+<div class="lv-bar">
+  <button class="lv lv1 active" onclick="setLv(1,this)">⭐ Class 1</button>
+  <button class="lv lv2" onclick="setLv(2,this)">⭐⭐ Class 2</button>
+  <button class="lv lv3" onclick="setLv(3,this)">⭐⭐⭐ Class 3</button>
+</div>
+
+<div class="tabs">
+  <button class="tab active" data-t="spell" onclick="sw('spell')">🔤 Spell</button>
+  <button class="tab" data-t="phonics" onclick="sw('phonics')">🔊 Phonics</button>
+  <button class="tab" data-t="numbers" onclick="sw('numbers')">🔢 Count</button>
+  <button class="tab" data-t="shapes" onclick="sw('shapes')">🔷 Shapes</button>
+  <button class="tab" data-t="memory" onclick="sw('memory')">🃏 Memory</button>
+  <button class="tab" data-t="trace" onclick="sw('trace')">✏️ Trace</button>
+  <button class="tab" data-t="wordsearch" onclick="sw('wordsearch')">🔍 Word Search</button>
+  <button class="tab" data-t="sentence" onclick="sw('sentence')">📝 Sentences</button>
+  <button class="tab" data-t="hindi" onclick="sw('hindi')">ह Hindi</button>
+  <button class="tab" data-t="maths" onclick="sw('maths')">➕ Maths</button>
+  <button class="tab" data-t="colour" onclick="sw('colour')">🎨 Colour</button>
+</div>
+
+<div class="ac">
+
+<!-- SPELL -->
+<div class="panel active" id="p-spell">
+<div class="card">
+  <div class="ah"><span class="ae">🔤</span><div class="at">Spell the Word!</div><div class="as">Tap letters in the right order</div></div>
+  <div class="prog-row"><div class="prog-bg"><div class="prog-fill" id="spP" style="width:0%;background:linear-gradient(90deg,#2563eb,#60a5fa)"></div></div><span class="prog-txt" id="spT">0/10</span></div>
+  <div style="text-align:center;margin-bottom:.7rem;"><span class="spell-em" id="spEm">🐱</span><div style="font-family:'Nunito',sans-serif;font-size:.85rem;color:#6b7280;font-weight:700;margin-top:.2rem;letter-spacing:.1em;" id="spH">_ _ _</div></div>
+  <div class="slots" id="spSl"></div>
+  <div class="pool" id="spPo"></div>
+  <div class="res" id="spR"></div>
+  <div class="btns">
+    <button class="btn bp" onclick="spkW()">🔊 Hear</button>
+    <button class="btn bo" onclick="clrSp()">🔄 Clear</button>
+    <button class="btn bb" onclick="chkSp()">✅ Check</button>
+    <button class="btn bgo" id="spNx" onclick="nxSp()" style="display:none">➡️ Next</button>
+  </div>
+</div></div>
+
+<!-- PHONICS -->
+<div class="panel" id="p-phonics">
+<div class="card">
+  <div class="ah"><span class="ae">🔊</span><div class="at">Phonics Match!</div><div class="as">Hear the sound — find the matching picture</div></div>
+  <div style="text-align:center;">
+    <button class="snd-btn" onclick="plPh()">🔊 Play Sound &nbsp;<span id="phL" style="font-size:1.4rem;">A</span></button>
+  </div>
+  <div style="font-family:'Nunito',sans-serif;font-weight:700;font-size:.83rem;color:#6b7280;text-align:center;margin-bottom:.6rem;">Which picture starts with this letter?</div>
+  <div class="ph-grid" id="phG"></div>
+  <div class="res" id="phR"></div>
+  <div class="btns"><button class="btn bp" onclick="nxPh()">➡️ Next Sound</button></div>
+</div></div>
+
+<!-- NUMBERS -->
+<div class="panel" id="p-numbers">
+<div class="card">
+  <div class="ah"><span class="ae">🔢</span><div class="at">Count &amp; Choose!</div><div class="as">Count the objects and tap the right number</div></div>
+  <div class="prog-row"><div class="prog-bg"><div class="prog-fill" id="nuP" style="width:0%;background:linear-gradient(90deg,#d97706,#fbbf24)"></div></div><span class="prog-txt" id="nuT">0/10</span></div>
+  <div class="cnt-box"><div class="cnt-items" id="cI">🍎🍎🍎</div><div class="cnt-q" id="cQ">How many apples?</div></div>
+  <div class="num-grid" id="cC"></div>
+  <div class="res" id="nuR"></div>
+</div></div>
+
+<!-- SHAPES -->
+<div class="panel" id="p-shapes">
+<div class="card">
+  <div class="ah"><span class="ae">🔷</span><div class="at">Shape Match!</div><div class="as">Match each shape with its name</div></div>
+  <div class="sh-wrap" id="shW"></div>
+  <div class="res" id="shR"></div>
+  <div class="btns"><button class="btn bg" onclick="initSh()">🔄 New Shapes</button></div>
+</div></div>
+
+<!-- MEMORY -->
+<div class="panel" id="p-memory">
+<div class="card">
+  <div class="ah"><span class="ae">🃏</span><div class="at">Memory Match!</div><div class="as">Find matching pairs — train your brain!</div></div>
+  <div class="ms">
+    <div class="ms-i"><div class="ms-n" id="mmM">0</div><div class="ms-l">Moves</div></div>
+    <div class="ms-i"><div class="ms-n" id="mmP">0/8</div><div class="ms-l">Pairs</div></div>
+    <div class="ms-i"><div class="ms-n" id="mmT">0s</div><div class="ms-l">Time</div></div>
+  </div>
+  <div class="mem-grid" id="mG"></div>
+  <div class="btns" style="margin-top:1rem;"><button class="btn bo" onclick="initMem()">🔄 New Game</button></div>
+</div></div>
+
+<!-- TRACE -->
+<div class="panel" id="p-trace">
+<div class="card">
+  <div class="ah"><span class="ae">✏️</span><div class="at">Trace the Letter!</div><div class="as">Draw over the letter with your finger</div></div>
+  <div class="ltr-pk" id="lPk"></div>
+  <div style="text-align:center;">
+    <div class="cv-wrap" id="cvW">
+      <div class="tr-bg" id="trB">A</div>
+      <canvas id="trC" width="320" height="270"></canvas>
+    </div>
+  </div>
+  <div class="btns" style="margin-top:.7rem;flex-wrap:wrap;gap:.45rem;">
+    <div class="cdots" id="cDs"></div>
+    <button class="btn bo" onclick="clrCv()">🗑️ Clear</button>
+    <button class="btn bg" onclick="trDone()">✅ Done!</button>
+  </div>
+</div></div>
+
+<!-- WORD SEARCH -->
+<div class="panel" id="p-wordsearch">
+<div class="card">
+  <div class="ah"><span class="ae">🔍</span><div class="at">Word Search!</div><div class="as">Find all hidden words in the grid</div></div>
+  <div class="ws-words" id="wsW"></div>
+  <div class="ws-wrap"><div class="ws-grid" id="wsG"></div></div>
+  <div class="res" id="wsR"></div>
+  <div class="btns"><button class="btn bb" onclick="initWS()">🔄 New Puzzle</button></div>
+</div></div>
+
+<!-- SENTENCE -->
+<div class="panel" id="p-sentence">
+<div class="card">
+  <div class="ah"><span class="ae">📝</span><div class="at">Build a Sentence!</div><div class="as">Tap words in the right order</div></div>
+  <div class="prog-row"><div class="prog-bg"><div class="prog-fill" id="seP" style="width:0%;background:linear-gradient(90deg,#65a30d,#a3e635)"></div></div><span class="prog-txt" id="seT">0/8</span></div>
+  <div class="sent-pic" id="sePic">🐶</div>
+  <div class="sent-target" id="seTg">The dog is big.</div>
+  <div style="font-family:'Nunito',sans-serif;font-size:.78rem;color:#6b7280;font-weight:700;text-align:center;margin-bottom:.4rem;">Your sentence:</div>
+  <div class="sent-slots" id="seS"></div>
+  <div class="wb" id="wB"></div>
+  <div class="res" id="seR"></div>
+  <div class="btns">
+    <button class="btn bo" onclick="clrSe()">🔄 Clear</button>
+    <button class="btn bb" onclick="chkSe()">✅ Check</button>
+    <button class="btn bg" id="seNx" onclick="nxSe()" style="display:none">➡️ Next</button>
+  </div>
+</div></div>
+
+<!-- HINDI -->
+<div class="panel" id="p-hindi">
+<div class="card">
+  <div class="ah"><span class="ae">🇮🇳</span><div class="at">हिंदी वर्णमाला</div><div class="as">Tap any letter to hear it!</div></div>
+  <div class="h-disp"><span class="h-big" id="hBig">अ</span><div class="h-ex" id="hEx">अ — अनार (Pomegranate)</div></div>
+  <div id="hMbar" style="display:flex;justify-content:center;gap:.45rem;margin-bottom:.7rem;flex-wrap:wrap;">
+    <button class="mtb active" onclick="setHM('swar',this)">स्वर (Vowels)</button>
+    <button class="mtb" onclick="setHM('vyanjan',this)">व्यंजन (Consonants)</button>
+    <button class="mtb" onclick="setHM('numbers',this)">संख्या (1-10)</button>
+  </div>
+  <div class="hindi-grid" id="hG"></div>
+  <div class="res" id="hR"></div>
+  <div class="btns"><button class="btn bo" onclick="hQuiz()">🧠 Quiz Me!</button></div>
+</div></div>
+
+<!-- MATHS -->
+<div class="panel" id="p-maths">
+<div class="card">
+  <div class="ah"><span class="ae">➕</span><div class="at">Fun Maths!</div><div class="as">Addition, subtraction, multiplication &amp; times tables</div></div>
+  <div class="mt-tabs">
+    <button class="mtb active" onclick="setMM('add',this)">➕ Add</button>
+    <button class="mtb" onclick="setMM('sub',this)">➖ Subtract</button>
+    <button class="mtb" onclick="setMM('mul',this)">✖️ Multiply</button>
+    <button class="mtb" onclick="setMM('table',this)">📋 Tables</button>
+  </div>
+  <div class="prog-row"><div class="prog-bg"><div class="prog-fill" id="maP" style="width:0%;background:linear-gradient(90deg,#4f46e5,#818cf8)"></div></div><span class="prog-txt" id="maT">0/10</span></div>
+  <div id="maQ"></div>
+  <div class="res" id="maR"></div>
+</div></div>
+
+<!-- COLOUR -->
+<div class="panel" id="p-colour">
+<div class="card">
+  <div class="ah"><span class="ae">🎨</span><div class="at">Colour &amp; Create!</div><div class="as">Pick a colour and paint the picture!</div></div>
+  <div class="sc-btns" id="scB"></div>
+  <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:.8rem;" id="colPk"></div>
+  <div style="text-align:center;">
+    <canvas id="colC" width="480" height="320" style="border-radius:16px;border:3px solid #e5e7eb;cursor:crosshair;touch-action:none;max-width:100%;box-shadow:0 6px 24px rgba(0,0,0,.09);"></canvas>
+  </div>
+  <div class="btns" style="margin-top:.7rem;">
+    <button class="btn bo" onclick="clrCol()">🗑️ Clear</button>
+    <button class="btn bb" onclick="dlCol()">💾 Save</button>
+    <button class="btn bg" onclick="colDone()">✅ Done!</button>
+  </div>
+</div></div>
+
+<div style="text-align:center;margin-top:1.3rem;">
+  <a class="par-link" href="parent-dashboard.html">
+    <span style="font-size:1.9rem;">👨‍👩‍👧</span>
+    <div><div class="par-link-t">Parent Dashboard</div><div class="par-link-s">Track your child's progress, stars &amp; activities</div></div>
+    <span style="color:#93c5fd;font-size:1.1rem;margin-left:auto;">→</span>
+  </a>
+</div>
+</div>
+
+<script>
+/* GLOBALS */
+var G={stars:0,lv:1,spIdx:0,spIn:[],phIdx:0,nuDone:0,seIdx:0,seIn:[],mMd:'add',maDone:0,hMd:'swar',mmFl:[],mmDone:0,mmMv:0,mmSec:0,mmTmr:null,mmLk:false,wsSt:null,wsFound:[],colC:'#ef4444',trC:'#2563eb',trDr:false,trL:'A',colSc:0};
+var TC=['#f87171','#fb923c','#fbbf24','#4ade80','#60a5fa','#a78bfa','#f472b6','#2dd4bf','#34d399','#38bdf8','#818cf8','#fb7185'];
+function addStars(n,m){G.stars+=n;document.getElementById('starN').textContent=G.stars;showToast(m||'⭐ +'+n+' Stars! Amazing!');boom(n>=15?60:28);}
+function showToast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2100);}
+function boom(n){var cl=['#f87171','#60a5fa','#4ade80','#fbbf24','#a78bfa','#f472b6','#2dd4bf'];for(var i=0;i<n;i++){(function(i){setTimeout(function(){var e=document.createElement('div');e.className='cf';e.style.cssText='left:'+Math.random()*100+'vw;width:'+(6+Math.random()*8)+'px;height:'+(6+Math.random()*8)+'px;background:'+cl[Math.floor(Math.random()*cl.length)]+';animation-duration:'+(1.5+Math.random()*2)+'s;';document.body.appendChild(e);setTimeout(function(){e.remove();},4000);},i*30);})(i);}}
+function speak(t){if('speechSynthesis'in window){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=0.82;u.pitch=1.15;window.speechSynthesis.speak(u);}}
+function sw(t){document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('active');});document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});document.querySelector('[data-t="'+t+'"]').classList.add('active');document.getElementById('p-'+t).classList.add('active');}
+function setLv(lv,el){G.lv=lv;document.querySelectorAll('.lv').forEach(function(b){b.classList.remove('active');});el.classList.add('active');initSp();initNu();initMa();}
+// BG stars
+(function(){var bg=document.getElementById('bg');for(var i=0;i<10;i++){var s=document.createElement('div');s.className='star';s.textContent=['⭐','🌟','✨'][i%3];s.style.cssText='top:'+(5+Math.random()*85)+'%;left:'+(2+Math.random()*95)+'%;animation-delay:'+Math.random()*3+'s;font-size:'+(0.8+Math.random()*0.9)+'rem;';bg.appendChild(s);}})();
+
+/* ====== SPELL ====== */
+var WD={1:[{w:'CAT',e:'🐱'},{w:'DOG',e:'🐶'},{w:'SUN',e:'☀️'},{w:'BUS',e:'🚌'},{w:'CUP',e:'☕'},{w:'HEN',e:'🐔'},{w:'PIG',e:'🐷'},{w:'ANT',e:'🐜'},{w:'FAN',e:'💨'},{w:'POT',e:'🪴'}],
+2:[{w:'FROG',e:'🐸'},{w:'SHIP',e:'🚢'},{w:'DRUM',e:'🥁'},{w:'FISH',e:'🐟'},{w:'KITE',e:'🪁'},{w:'LAMP',e:'💡'},{w:'STAR',e:'⭐'},{w:'DUCK',e:'🦆'},{w:'BOOK',e:'📚'},{w:'BIRD',e:'🐦'}],
+3:[{w:'APPLE',e:'🍎'},{w:'TIGER',e:'🐯'},{w:'PLANE',e:'✈️'},{w:'GLOBE',e:'🌍'},{w:'CLOUD',e:'☁️'},{w:'GRAPE',e:'🍇'},{w:'SHARK',e:'🦈'},{w:'SNAIL',e:'🐌'},{w:'FLAME',e:'🔥'},{w:'EAGLE',e:'🦅'}]};
+function initSp(){var list=WD[G.lv],item=list[G.spIdx%list.length];G.spIn=[];document.getElementById('spEm').textContent=item.e;document.getElementById('spH').textContent=item.w.split('').map(function(){return '_';}).join(' ');var sl=document.getElementById('spSl');sl.innerHTML='';item.w.split('').forEach(function(_,i){var d=document.createElement('div');d.className='slot';d.id='ss'+i;sl.appendChild(d);});var lts=item.w.split('');while(lts.length<Math.max(6,item.w.length+3))lts.push('BCDEFGHJKLMNOPQRSTVWXYZ'[Math.floor(Math.random()*23)]);lts=lts.sort(function(){return Math.random()-.5;});var po=document.getElementById('spPo');po.innerHTML='';lts.forEach(function(l,i){var b=document.createElement('button');b.className='tile';b.textContent=l;b.style.background='linear-gradient(135deg,'+TC[i%TC.length]+','+TC[(i+3)%TC.length]+')';b.style.animationDelay=(i*.06)+'s';b.dataset.l=l;b.dataset.i=i;b.onclick=function(){tapTile(b);};po.appendChild(b);});document.getElementById('spR').style.display='none';document.getElementById('spNx').style.display='none';updSp();}
+function tapTile(b){if(b.classList.contains('used'))return;var w=WD[G.lv][G.spIdx%WD[G.lv].length].w;if(G.spIn.length>=w.length)return;G.spIn.push({l:b.dataset.l,i:b.dataset.i});b.classList.add('used');var s=document.getElementById('ss'+(G.spIn.length-1));if(s){s.textContent=b.dataset.l;s.classList.add('filled');speak(b.dataset.l.toLowerCase());}}
+function clrSp(){G.spIn=[];document.querySelectorAll('.slot').forEach(function(s){s.textContent='';s.className='slot';});document.querySelectorAll('.tile').forEach(function(t){t.classList.remove('used');});document.getElementById('spR').style.display='none';document.getElementById('spNx').style.display='none';}
+function chkSp(){var w=WD[G.lv][G.spIdx%WD[G.lv].length].w,typed=G.spIn.map(function(x){return x.l;}).join(''),r=document.getElementById('spR');r.style.display='block';if(typed===w){r.className='res ok';r.innerHTML='🎉 Amazing! <b>'+w+'</b> is correct!';document.querySelectorAll('.slot').forEach(function(s){s.classList.add('ok');});document.getElementById('spNx').style.display='inline-flex';addStars(G.lv*10);speak(w.toLowerCase());}else{r.className='res no';r.innerHTML='❌ Try again! You typed: <b>'+(typed||'...')+'</b>';document.querySelectorAll('.slot').forEach(function(s){if(s.textContent)s.classList.add('no');});setTimeout(clrSp,900);}}
+function nxSp(){G.spIdx++;initSp();}
+function spkW(){speak(WD[G.lv][G.spIdx%WD[G.lv].length].w.toLowerCase());}
+function updSp(){var t=WD[G.lv].length,p=Math.round((G.spIdx%t)/t*100);document.getElementById('spP').style.width=p+'%';document.getElementById('spT').textContent=(G.spIdx%t)+'/'+t;}
+initSp();
+
+/* ====== PHONICS ====== */
+var PH=[{l:'A',items:[{e:'🍎',w:'Apple',m:true},{e:'🐝',w:'Bee',m:false},{e:'🐟',w:'Fish',m:false},{e:'🦁',w:'Lion',m:false}]},
+{l:'B',items:[{e:'🎈',w:'Balloon',m:true},{e:'🐱',w:'Cat',m:false},{e:'🦆',w:'Duck',m:false},{e:'🐘',w:'Elephant',m:false}]},
+{l:'C',items:[{e:'🐱',w:'Cat',m:true},{e:'🐶',w:'Dog',m:false},{e:'🍌',w:'Banana',m:false},{e:'🐸',w:'Frog',m:false}]},
+{l:'D',items:[{e:'🦆',w:'Duck',m:true},{e:'🍎',w:'Apple',m:false},{e:'🐢',w:'Turtle',m:false},{e:'🐱',w:'Cat',m:false}]},
+{l:'E',items:[{e:'🐘',w:'Elephant',m:true},{e:'🐟',w:'Fish',m:false},{e:'🍇',w:'Grape',m:false},{e:'🐹',w:'Hamster',m:false}]},
+{l:'F',items:[{e:'🐟',w:'Fish',m:true},{e:'🍎',w:'Apple',m:false},{e:'🐶',w:'Dog',m:false},{e:'🌙',w:'Moon',m:false}]},
+{l:'G',items:[{e:'🍇',w:'Grape',m:true},{e:'🦋',w:'Butterfly',m:false},{e:'🐢',w:'Turtle',m:false},{e:'🌸',w:'Flower',m:false}]},
+{l:'H',items:[{e:'🐴',w:'Horse',m:true},{e:'🦁',w:'Lion',m:false},{e:'🍊',w:'Orange',m:false},{e:'🐧',w:'Penguin',m:false}]},
+{l:'I',items:[{e:'🍦',w:'Ice Cream',m:true},{e:'🐸',w:'Frog',m:false},{e:'🎸',w:'Guitar',m:false},{e:'🦅',w:'Eagle',m:false}]},
+{l:'J',items:[{e:'🃏',w:'Joker',m:true},{e:'🍋',w:'Lemon',m:false},{e:'🐠',w:'Fish',m:false},{e:'🌺',w:'Flower',m:false}]},
+{l:'K',items:[{e:'🦘',w:'Kangaroo',m:true},{e:'🍉',w:'Watermelon',m:false},{e:'🐦',w:'Bird',m:false},{e:'🌴',w:'Palm',m:false}]},
+{l:'L',items:[{e:'🦁',w:'Lion',m:true},{e:'🐸',w:'Frog',m:false},{e:'🍇',w:'Grape',m:false},{e:'🐧',w:'Penguin',m:false}]},
+{l:'M',items:[{e:'🐒',w:'Monkey',m:true},{e:'🦆',w:'Duck',m:false},{e:'🍓',w:'Strawberry',m:false},{e:'🐸',w:'Frog',m:false}]},
+{l:'N',items:[{e:'🐦',w:'Nightingale',m:true},{e:'🍎',w:'Apple',m:false},{e:'🐝',w:'Bee',m:false},{e:'🐠',w:'Fish',m:false}]},
+{l:'O',items:[{e:'🐙',w:'Octopus',m:true},{e:'🍇',w:'Grape',m:false},{e:'🐱',w:'Cat',m:false},{e:'🦋',w:'Butterfly',m:false}]},
+];
+function initPh(){var item=PH[G.phIdx%PH.length];document.getElementById('phL').textContent=item.l;var grid=document.getElementById('phG');grid.innerHTML='';var sh=item.items.slice().sort(function(){return Math.random()-.5;});sh.forEach(function(c){var d=document.createElement('div');d.className='pc';d.innerHTML='<span class="pce">'+c.e+'</span><div class="pcw">'+c.w+'</div>';d.onclick=function(){pickPh(d,c.m,c.w,item.l);};grid.appendChild(d);});document.getElementById('phR').style.display='none';plPh();}
+function plPh(){var item=PH[G.phIdx%PH.length];speak('The letter '+item.l+' says '+item.l.toLowerCase()+'. Find the picture that starts with '+item.l);}
+function pickPh(el,isM,word,letter){if(el.classList.contains('ok'))return;var r=document.getElementById('phR');r.style.display='block';el.classList.add(isM?'ok':'no');if(isM){r.className='res ok';r.innerHTML='🎉 Yes! <b>'+word+'</b> starts with <b>'+letter+'</b>!';speak('Correct! '+word+' starts with '+letter);addStars(15);}else{r.className='res no';r.innerHTML='❌ Try again!';setTimeout(function(){el.classList.remove('no');r.style.display='none';},800);}}
+function nxPh(){G.phIdx++;initPh();}
+initPh();
+
+/* ====== NUMBERS ====== */
+var CNT=[{e:'🍎',n:'apples'},{e:'⭐',n:'stars'},{e:'🐝',n:'bees'},{e:'🌸',n:'flowers'},{e:'🦋',n:'butterflies'},{e:'🍪',n:'cookies'},{e:'🎈',n:'balloons'},{e:'🐸',n:'frogs'},{e:'🍭',n:'lollipops'},{e:'🚀',n:'rockets'}];
+var cntIdx=0;
+function initNu(){var item=CNT[cntIdx%CNT.length];var mx=G.lv===1?5:G.lv===2?10:20;var count=1+Math.floor(Math.random()*mx);document.getElementById('cI').textContent=item.e.repeat(count);document.getElementById('cQ').textContent='How many '+item.n+'? '+item.e;var ch=[count];while(ch.length<4){var r=1+Math.floor(Math.random()*mx);if(!ch.includes(r))ch.push(r);}ch=ch.sort(function(){return Math.random()-.5;});var g=document.getElementById('cC');g.innerHTML='';var bgC=['#eff6ff','#ecfdf5','#fef3c7','#fdf4ff'];ch.forEach(function(n,i){var b=document.createElement('button');b.className='num-btn';b.style.background=bgC[i];b.textContent=n;b.onclick=function(){pickNu(b,n,count);};g.appendChild(b);});document.getElementById('nuR').style.display='none';}
+function pickNu(btn,ch,co){document.querySelectorAll('.num-btn').forEach(function(b){b.onclick=null;});var r=document.getElementById('nuR');r.style.display='block';if(ch===co){btn.classList.add('ok');r.className='res ok';r.innerHTML='🎉 Correct! There are <b>'+co+'</b>!';speak('Correct! '+co);G.nuDone++;addStars(10);var p=Math.round(G.nuDone/10*100);document.getElementById('nuP').style.width=Math.min(p,100)+'%';document.getElementById('nuT').textContent=Math.min(G.nuDone,10)+'/10';setTimeout(function(){cntIdx++;initNu();},1400);}else{btn.classList.add('no');r.className='res no';r.innerHTML='❌ Count carefully!';speak('Try again!');setTimeout(function(){btn.classList.remove('no');r.style.display='none';document.querySelectorAll('.num-btn').forEach(function(b){b.onclick=function(){pickNu(b,parseInt(b.textContent),co);};});},900);}}
+initNu();
+
+/* ====== SHAPES ====== */
+var SH={Circle:'<svg viewBox="0 0 48 48" width="42" height="42"><circle cx="24" cy="24" r="20" fill="#60a5fa" stroke="#2563eb" stroke-width="3"/></svg>',Square:'<svg viewBox="0 0 48 48" width="42" height="42"><rect x="6" y="6" width="36" height="36" rx="3" fill="#4ade80" stroke="#16a34a" stroke-width="3"/></svg>',Triangle:'<svg viewBox="0 0 48 48" width="42" height="42"><polygon points="24,5 44,43 4,43" fill="#fbbf24" stroke="#d97706" stroke-width="3"/></svg>',Star:'<svg viewBox="0 0 48 48" width="42" height="42"><polygon points="24,4 29,18 44,18 32,27 37,42 24,33 11,42 16,27 4,18 19,18" fill="#f87171" stroke="#dc2626" stroke-width="2"/></svg>',Heart:'<svg viewBox="0 0 48 48" width="42" height="42"><path d="M24,40C24,40,4,28,4,16c0-6,4.5-10,10-10c4,0,8,2.5,10,6c2-3.5,6-6,10-6c5.5,0,10,4,10,10C44,28,24,40,24,40Z" fill="#f472b6" stroke="#be185d" stroke-width="2"/></svg>',Diamond:'<svg viewBox="0 0 48 48" width="42" height="42"><polygon points="24,4 44,24 24,44 4,24" fill="#a78bfa" stroke="#7c3aed" stroke-width="3"/></svg>',Rectangle:'<svg viewBox="0 0 48 48" width="42" height="42"><rect x="4" y="12" width="40" height="24" rx="3" fill="#2dd4bf" stroke="#0d9488" stroke-width="3"/></svg>',Pentagon:'<svg viewBox="0 0 48 48" width="42" height="42"><polygon points="24,4 44,18 37,40 11,40 4,18" fill="#fb923c" stroke="#ea580c" stroke-width="3"/></svg>'};
+var shSel=null,shM=0,shSet=[];
+function initSh(){var names=Object.keys(SH).sort(function(){return Math.random()-.5;}).slice(0,4);shSet=names;shSel=null;shM=0;document.getElementById('shR').style.display='none';var w=document.getElementById('shW');w.innerHTML='';var lc=document.createElement('div');lc.className='sh-col';lc.innerHTML='<div class="sh-col-h">🔷 Shapes</div>';var rc=document.createElement('div');rc.className='sh-col';rc.innerHTML='<div class="sh-col-h">📝 Names</div>';var ls=names.slice().sort(function(){return Math.random()-.5;}),rs=names.slice().sort(function(){return Math.random()-.5;});ls.forEach(function(n){var d=document.createElement('div');d.className='si';d.dataset.type='shape';d.dataset.name=n;d.innerHTML=SH[n];d.onclick=function(){pickSh(d);};lc.appendChild(d);});rs.forEach(function(n){var d=document.createElement('div');d.className='si';d.dataset.type='name';d.dataset.name=n;d.innerHTML='<span class="si-name">'+n+'</span>';d.onclick=function(){pickSh(d);};rc.appendChild(d);});w.appendChild(lc);w.appendChild(rc);}
+function pickSh(el){if(el.classList.contains('ok'))return;var r=document.getElementById('shR');if(!shSel){shSel=el;el.classList.add('sel');}else{if(shSel===el){el.classList.remove('sel');shSel=null;return;}if(shSel.dataset.name===el.dataset.name&&shSel.dataset.type!==el.dataset.type){shSel.classList.remove('sel');shSel.classList.add('ok');el.classList.add('ok');shM++;speak(el.dataset.name);r.style.display='block';r.className='res ok';r.innerHTML='✅ <b>'+el.dataset.name+'</b> matched!';addStars(15);shSel=null;if(shM===shSet.length)setTimeout(function(){r.innerHTML='🏆 All shapes matched!';boom(50);},600);}else{shSel.classList.remove('sel');shSel.classList.add('no');el.classList.add('no');setTimeout(function(){if(shSel)shSel.classList.remove('no');el.classList.remove('no');shSel=null;},700);r.style.display='block';r.className='res no';r.innerHTML='❌ No match! Try again!';}}}
+initSh();
+
+/* ====== MEMORY ====== */
+var ME=['🍎','🐶','⭐','🚀','🌈','🦁','🎸','🐸','🦋','🍕','🎃','🌟'];
+function initMem(){clearInterval(G.mmTmr);G.mmSec=0;G.mmMv=0;G.mmDone=0;G.mmLk=false;G.mmFl=[];document.getElementById('mmM').textContent=0;document.getElementById('mmP').textContent='0/8';document.getElementById('mmT').textContent='0s';var ch=ME.slice().sort(function(){return Math.random()-.5;}).slice(0,8);var cards=ch.concat(ch).sort(function(){return Math.random()-.5;});var g=document.getElementById('mG');g.innerHTML='';cards.forEach(function(e){var c=document.createElement('div');c.className='mc';c.dataset.e=e;c.innerHTML='<div class="mc-in"><div class="mc-f"></div><div class="mc-b">'+e+'</div></div>';c.onclick=function(){flipM(c);};g.appendChild(c);});G.mmTmr=setInterval(function(){G.mmSec++;document.getElementById('mmT').textContent=G.mmSec+'s';},1000);}
+function flipM(card){if(G.mmLk||card.classList.contains('flip')||card.classList.contains('done'))return;card.classList.add('flip');G.mmFl.push(card);if(G.mmFl.length===2){G.mmMv++;document.getElementById('mmM').textContent=G.mmMv;G.mmLk=true;setTimeout(chkMem,750);}}
+function chkMem(){var a=G.mmFl[0],b=G.mmFl[1];if(a.dataset.e===b.dataset.e){a.classList.add('done');b.classList.add('done');G.mmDone++;document.getElementById('mmP').textContent=G.mmDone+'/8';addStars(20);if(G.mmDone===8){clearInterval(G.mmTmr);showToast('🏆 All pairs! '+G.mmMv+' moves in '+G.mmSec+'s!');boom(80);}}else{a.classList.remove('flip');b.classList.remove('flip');}G.mmFl=[];G.mmLk=false;}
+initMem();
+
+/* ====== TRACE ====== */
+var trC=document.getElementById('trC'),trX=trC.getContext('2d');
+function resizeTr(){var w=document.getElementById('cvW');var mw=Math.min(320,w.parentElement.offsetWidth-40);trC.width=mw;trC.height=Math.round(mw*.85);trX.lineWidth=8;trX.lineCap='round';trX.lineJoin='round';trX.strokeStyle=G.trC;}
+resizeTr();window.addEventListener('resize',resizeTr);
+var TLTRS='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'.split('');
+var lPk=document.getElementById('lPk');
+TLTRS.forEach(function(l){var b=document.createElement('button');b.className='lp-b'+(l==='A'?' active':'');b.textContent=l;b.onclick=function(){G.trL=l;document.querySelectorAll('.lp-b').forEach(function(x){x.classList.remove('active');});b.classList.add('active');document.getElementById('trB').textContent=l;clrCv();speak(l.toLowerCase());};lPk.appendChild(b);});
+var TCOLS=['#2563eb','#ef4444','#10b981','#f59e0b','#7c3aed','#f472b6','#000000'];
+var cDs=document.getElementById('cDs');
+TCOLS.forEach(function(c){var d=document.createElement('div');d.className='cdot'+(c==='#2563eb'?' active':'');d.style.background=c;d.onclick=function(){G.trC=c;trX.strokeStyle=c;document.querySelectorAll('.cdot').forEach(function(x){x.classList.remove('active');});d.classList.add('active');};cDs.appendChild(d);});
+function gPos(e,cv){var r=cv.getBoundingClientRect();var s=e.touches?e.touches[0]:e;return{x:(s.clientX-r.left)*(cv.width/r.width),y:(s.clientY-r.top)*(cv.height/r.height)};}
+trC.addEventListener('mousedown',function(e){G.trDr=true;trX.beginPath();var p=gPos(e,trC);trX.moveTo(p.x,p.y);});
+trC.addEventListener('mousemove',function(e){if(!G.trDr)return;var p=gPos(e,trC);trX.lineTo(p.x,p.y);trX.stroke();});
+trC.addEventListener('mouseup',function(){G.trDr=false;});
+trC.addEventListener('touchstart',function(e){e.preventDefault();G.trDr=true;trX.beginPath();var p=gPos(e,trC);trX.moveTo(p.x,p.y);},{passive:false});
+trC.addEventListener('touchmove',function(e){e.preventDefault();if(!G.trDr)return;var p=gPos(e,trC);trX.strokeStyle=G.trC;trX.lineTo(p.x,p.y);trX.stroke();},{passive:false});
+trC.addEventListener('touchend',function(){G.trDr=false;});
+function clrCv(){trX.clearRect(0,0,trC.width,trC.height);}
+function trDone(){addStars(10);speak('Great job tracing the letter '+G.trL+'!');boom(40);}
+
+/* ====== WORD SEARCH ====== */
+var WSB={1:['CAT','DOG','SUN','BUS','HEN'],2:['FROG','SHIP','FISH','KITE','DRUM'],3:['APPLE','TIGER','PLANE','GRAPE','CLOUD']};
+var wsGrid=[],wsWords=[],wsFound=[],wsStart=null,wsSel=[];var WSZ=10;
+function initWS(){wsGrid=[];wsWords=WSB[G.lv].slice();wsFound=[];var g=[];for(var r=0;r<WSZ;r++){g.push([]);for(var c=0;c<WSZ;c++)g[r].push('');}
+var dirs=[[0,1],[1,0],[1,1],[0,-1],[-1,0]];
+wsWords.forEach(function(word){var placed=false,tries=0;while(!placed&&tries<200){tries++;var d=dirs[Math.floor(Math.random()*dirs.length)];var r=Math.floor(Math.random()*WSZ),c=Math.floor(Math.random()*WSZ);var ok=true;for(var i=0;i<word.length;i++){var nr=r+d[0]*i,nc=c+d[1]*i;if(nr<0||nr>=WSZ||nc<0||nc>=WSZ||g[nr][nc]&&g[nr][nc]!==word[i]){ok=false;break;}}if(ok){for(var i=0;i<word.length;i++)g[r+d[0]*i][c+d[1]*i]=word[i];placed=true;}}});
+var al='ABCDEFGHIJKLMNOPQRSTUVWXYZ';for(var r=0;r<WSZ;r++)for(var c=0;c<WSZ;c++)if(!g[r][c])g[r][c]=al[Math.floor(Math.random()*26)];wsGrid=g;
+var wl=document.getElementById('wsW');wl.innerHTML='';wsWords.forEach(function(w){var s=document.createElement('span');s.className='ws-w';s.id='wsw-'+w;s.textContent=w;wl.appendChild(s);});
+var gr=document.getElementById('wsG');gr.style.gridTemplateColumns='repeat('+WSZ+',1fr)';gr.innerHTML='';for(var r=0;r<WSZ;r++)for(var c=0;c<WSZ;c++){var cell=document.createElement('div');cell.className='ws-cell';cell.textContent=wsGrid[r][c];cell.dataset.r=r;cell.dataset.c=c;cell.onclick=function(e){wsClick(e.target);};gr.appendChild(cell);}
+document.getElementById('wsR').style.display='none';}
+function wsClick(cell){if(cell.classList.contains('found'))return;if(!wsStart){wsStart=cell;cell.classList.add('sel');wsSel=[cell];}else{document.querySelectorAll('.ws-cell.sel').forEach(function(x){x.classList.remove('sel');});var r1=parseInt(wsStart.dataset.r),c1=parseInt(wsStart.dataset.c),r2=parseInt(cell.dataset.r),c2=parseInt(cell.dataset.c);var dr=r2>r1?1:r2<r1?-1:0,dc=c2>c1?1:c2<c1?-1:0;var str='',cells=[];var r=r1,c=c1;while(r!==r2||c!==c2){cells.push({r:r,c:c});str+=wsGrid[r][c];r+=dr;c+=dc;}cells.push({r:r2,c:c2});str+=wsGrid[r2][c2];var found=wsWords.find(function(w){return w===str||w===str.split('').reverse().join('');});if(found&&!wsFound.includes(found)){wsFound.push(found);cells.forEach(function(pos){document.querySelectorAll('.ws-cell').forEach(function(el){if(parseInt(el.dataset.r)===pos.r&&parseInt(el.dataset.c)===pos.c)el.classList.add('found');});});var sp=document.getElementById('wsw-'+found);if(sp)sp.classList.add('done');speak(found.toLowerCase());addStars(15);var re=document.getElementById('wsR');re.style.display='block';re.className='res ok';re.innerHTML='🎉 Found <b>'+found+'</b>!';if(wsFound.length===wsWords.length)setTimeout(function(){re.innerHTML='🏆 All words found!';boom(60);},500);}wsStart=null;wsSel=[];}}
+initWS();
+
+/* ====== SENTENCE ====== */
+var SE={1:[{p:'🐶',t:'The dog is big.',w:['The','dog','is','big.']},{p:'🐱',t:'I like cats.',w:['I','like','cats.']},{p:'☀️',t:'The sun is hot.',w:['The','sun','is','hot.']},{p:'🍎',t:'I eat an apple.',w:['I','eat','an','apple.']},{p:'🐟',t:'Fish can swim.',w:['Fish','can','swim.']},{p:'🌸',t:'Flowers are pretty.',w:['Flowers','are','pretty.']},{p:'🚌',t:'The bus is red.',w:['The','bus','is','red.']},{p:'🎈',t:'I love balloons.',w:['I','love','balloons.']}],
+2:[{p:'🐸',t:'The frog can jump high.',w:['The','frog','can','jump','high.']},{p:'🦁',t:'A lion is very strong.',w:['A','lion','is','very','strong.']},{p:'📚',t:'I read books every day.',w:['I','read','books','every','day.']},{p:'🚀',t:'The rocket flies into space.',w:['The','rocket','flies','into','space.']},{p:'🍕',t:'We ate pizza for lunch.',w:['We','ate','pizza','for','lunch.']},{p:'🐠',t:'Fish live in the ocean.',w:['Fish','live','in','the','ocean.']},{p:'🎵',t:'She sings a sweet song.',w:['She','sings','a','sweet','song.']},{p:'🌧️',t:'It is raining outside today.',w:['It','is','raining','outside','today.']}],
+3:[{p:'🌍',t:'Our planet Earth is very beautiful.',w:['Our','planet','Earth','is','very','beautiful.']},{p:'🦋',t:'Butterflies drink nectar from flowers.',w:['Butterflies','drink','nectar','from','flowers.']},{p:'🏫',t:'Children go to school every morning.',w:['Children','go','to','school','every','morning.']},{p:'🌊',t:'Waves crash on the sandy beach.',w:['Waves','crash','on','the','sandy','beach.']},{p:'🌳',t:'Trees give us fresh clean air.',w:['Trees','give','us','fresh','clean','air.']},{p:'🐘',t:'Elephants are the largest land animals.',w:['Elephants','are','the','largest','land','animals.']},{p:'⭐',t:'Stars shine brightly in the night sky.',w:['Stars','shine','brightly','in','the','night','sky.']},{p:'🌈',t:'Rainbows appear after it stops raining.',w:['Rainbows','appear','after','it','stops','raining.']}]};
+var seIn=[];
+function initSe(){var item=SE[G.lv][G.seIdx%SE[G.lv].length];seIn=[];document.getElementById('sePic').textContent=item.p;document.getElementById('seTg').textContent=item.t;var wb=document.getElementById('wB');wb.innerHTML='';var ws=item.w.slice().sort(function(){return Math.random()-.5;});ws.forEach(function(w,i){var b=document.createElement('div');b.className='wbw';b.style.background='linear-gradient(135deg,'+TC[i%TC.length]+','+TC[(i+4)%TC.length]+')';b.style.boxShadow='0 4px 0 rgba(0,0,0,.17)';b.textContent=w;b.dataset.w=w;b.dataset.i=i;b.onclick=function(){tapW(b);};wb.appendChild(b);});document.getElementById('seS').innerHTML='';document.getElementById('seR').style.display='none';document.getElementById('seNx').style.display='none';updSe();}
+function tapW(b){if(b.classList.contains('used'))return;b.classList.add('used');seIn.push({w:b.dataset.w,i:b.dataset.i});var ss=document.getElementById('seS');var sp=document.createElement('span');sp.className='ss';sp.style.background='linear-gradient(135deg,'+TC[parseInt(b.dataset.i)%TC.length]+','+TC[(parseInt(b.dataset.i)+4)%TC.length]+')';sp.style.animationDelay=(seIn.length*.08)+'s';sp.textContent=b.dataset.w;sp.onclick=function(){b.classList.remove('used');seIn=seIn.filter(function(x){return x.i!==b.dataset.i;});ss.removeChild(sp);};ss.appendChild(sp);}
+function clrSe(){seIn=[];document.getElementById('seS').innerHTML='';document.querySelectorAll('.wbw').forEach(function(b){b.classList.remove('used');});document.getElementById('seR').style.display='none';document.getElementById('seNx').style.display='none';}
+function chkSe(){var item=SE[G.lv][G.seIdx%SE[G.lv].length],typed=seIn.map(function(x){return x.w;}).join(' '),r=document.getElementById('seR');r.style.display='block';if(typed===item.t){r.className='res ok';r.innerHTML='🎉 Perfect sentence!';document.getElementById('seNx').style.display='inline-flex';addStars(G.lv*15);speak(item.t);}else{r.className='res no';r.innerHTML='❌ Not quite! Try again!';setTimeout(clrSe,800);}}
+function nxSe(){G.seIdx++;initSe();}
+function updSe(){var t=SE[G.lv].length,p=Math.round((G.seIdx%t)/t*100);document.getElementById('seP').style.width=p+'%';document.getElementById('seT').textContent=(G.seIdx%t)+'/'+t;}
+initSe();
+
+/* ====== HINDI ====== */
+var HD={swar:[{h:'अ',r:'a',ex:'अनार (Pomegranate)'},{h:'आ',r:'aa',ex:'आम (Mango)'},{h:'इ',r:'i',ex:'इमली (Tamarind)'},{h:'ई',r:'ee',ex:'ईख (Sugarcane)'},{h:'उ',r:'u',ex:'उल्लू (Owl)'},{h:'ऊ',r:'oo',ex:'ऊन (Wool)'},{h:'ए',r:'e',ex:'एड़ी (Heel)'},{h:'ऐ',r:'ai',ex:'ऐनक (Spectacles)'},{h:'ओ',r:'o',ex:'ओखली (Mortar)'},{h:'औ',r:'au',ex:'औरत (Woman)'},{h:'अं',r:'an',ex:'अंगूर (Grape)'},{h:'अः',r:'ah',ex:'अः (Blessing)'}],
+vyanjan:[{h:'क',r:'ka',ex:'कबूतर (Pigeon)'},{h:'ख',r:'kha',ex:'खरगोश (Rabbit)'},{h:'ग',r:'ga',ex:'गाय (Cow)'},{h:'घ',r:'gha',ex:'घड़ी (Clock)'},{h:'च',r:'cha',ex:'चाँद (Moon)'},{h:'छ',r:'chha',ex:'छाता (Umbrella)'},{h:'ज',r:'ja',ex:'जहाज (Ship)'},{h:'झ',r:'jha',ex:'झंडा (Flag)'},{h:'ट',r:'ta',ex:'टमाटर (Tomato)'},{h:'ठ',r:'tha',ex:'ठंड (Cold)'},{h:'ड',r:'da',ex:'डमरू (Drum)'},{h:'ढ',r:'dha',ex:'ढोल (Dhol)'},{h:'त',r:'ta',ex:'तरबूज (Watermelon)'},{h:'थ',r:'tha',ex:'थाली (Plate)'},{h:'द',r:'da',ex:'दरवाजा (Door)'},{h:'ध',r:'dha',ex:'धनुष (Bow)'},{h:'न',r:'na',ex:'नल (Tap)'},{h:'प',r:'pa',ex:'पतंग (Kite)'},{h:'फ',r:'pha',ex:'फूल (Flower)'},{h:'ब',r:'ba',ex:'बकरी (Goat)'},{h:'भ',r:'bha',ex:'भालू (Bear)'},{h:'म',r:'ma',ex:'मछली (Fish)'},{h:'य',r:'ya',ex:'यात्रा (Journey)'},{h:'र',r:'ra',ex:'रथ (Chariot)'},{h:'ल',r:'la',ex:'लड्डू (Laddu)'},{h:'व',r:'va',ex:'वायु (Air)'},{h:'श',r:'sha',ex:'शेर (Lion)'},{h:'स',r:'sa',ex:'सूरज (Sun)'},{h:'ह',r:'ha',ex:'हाथी (Elephant)'}],
+numbers:[{h:'१',r:'1 Ek',ex:'एक (One)'},{h:'२',r:'2 Do',ex:'दो (Two)'},{h:'३',r:'3 Teen',ex:'तीन (Three)'},{h:'४',r:'4 Char',ex:'चार (Four)'},{h:'५',r:'5 Paanch',ex:'पाँच (Five)'},{h:'६',r:'6 Chhe',ex:'छः (Six)'},{h:'७',r:'7 Saat',ex:'सात (Seven)'},{h:'८',r:'8 Aath',ex:'आठ (Eight)'},{h:'९',r:'9 Nau',ex:'नौ (Nine)'},{h:'१०',r:'10 Das',ex:'दस (Ten)'}]};
+function setHM(m,el){G.hMd=m;document.querySelectorAll('#hMbar .mtb').forEach(function(b){b.classList.remove('active');});el.classList.add('active');renderH();}
+function renderH(){var data=HD[G.hMd],g=document.getElementById('hG');g.innerHTML='';data.forEach(function(item){var d=document.createElement('div');d.className='hc';d.innerHTML='<span class="hchar">'+item.h+'</span><span class="hrom">'+item.r+'</span>';d.onclick=function(){document.getElementById('hBig').textContent=item.h;document.getElementById('hEx').textContent=item.h+' — '+item.ex;document.querySelectorAll('.hc').forEach(function(x){x.classList.remove('act');});d.classList.add('act');speak(item.ex.split('(')[0].trim());addStars(5,'⭐ +5 Stars! Well done!');};g.appendChild(d);});}
+function hQuiz(){var d=HD[G.hMd],item=d[Math.floor(Math.random()*d.length)];speak('What is this letter? '+item.h+'. It says '+item.r);showToast('🔊 '+item.h+' = '+item.r);}
+renderH();
+
+/* ====== MATHS ====== */
+var maDone=0;
+function setMM(m,el){G.mMd=m;document.querySelectorAll('.mt-tabs .mtb').forEach(function(b){b.classList.remove('active');});el.classList.add('active');initMa();}
+function initMa(){var area=document.getElementById('maQ');if(G.mMd==='table'){renderTbl();return;}var mx=G.lv===1?10:G.lv===2?20:50;var a=1+Math.floor(Math.random()*mx),b=1+Math.floor(Math.random()*(G.mMd==='sub'?a:G.mMd==='mul'?12:mx));if(G.mMd==='mul'){a=Math.floor(Math.random()*12)+1;b=Math.floor(Math.random()*12)+1;}var ans,sym;if(G.mMd==='add'){ans=a+b;sym='+';}else if(G.mMd==='sub'){ans=a-b;sym='-';}else{ans=a*b;sym='×';}var ch=[ans];while(ch.length<4){var r=ans+Math.floor(Math.random()*6)-3;if(r>0&&!ch.includes(r))ch.push(r);}ch=ch.sort(function(){return Math.random()-.5;});area.innerHTML='<div class="math-q"><div class="math-eq">'+a+' <span>'+sym+'</span> '+b+' = <span>?</span></div></div><div class="math-choices">'+ch.map(function(n){return'<button class="mch" onclick="pickMa(this,'+n+','+ans+')">'+n+'</button>';}).join('')+'</div>';document.getElementById('maR').style.display='none';}
+function renderTbl(){var n=G.lv===1?2:G.lv===2?Math.floor(Math.random()*6)+2:Math.floor(Math.random()*10)+2;var rows='';for(var i=1;i<=12;i++)rows+='<div class="tt-row"><span class="tt-n">'+n+'</span><span class="tt-e"> × '+i+' =</span><span class="tt-a"> '+(n*i)+'</span></div>';document.getElementById('maQ').innerHTML='<div style="font-family:Nunito,sans-serif;font-weight:900;font-size:1.05rem;color:#1e3a5f;text-align:center;margin-bottom:.6rem;">📋 '+n+' Times Table</div><div class="times-tbl">'+rows+'</div>';speak(n+' times table');document.getElementById('maR').style.display='none';}
+function pickMa(btn,ch,co){document.querySelectorAll('.mch').forEach(function(b){b.onclick=null;});var r=document.getElementById('maR');r.style.display='block';if(ch===co){btn.classList.add('ok');r.className='res ok';r.innerHTML='🎉 Correct! The answer is <b>'+co+'</b>!';speak('Correct! '+co);maDone++;addStars(10);var p=Math.round(maDone/10*100);document.getElementById('maP').style.width=Math.min(p,100)+'%';document.getElementById('maT').textContent=Math.min(maDone,10)+'/10';setTimeout(initMa,1400);}else{btn.classList.add('no');r.className='res no';r.innerHTML='❌ Try again!';speak('Try again!');setTimeout(function(){btn.classList.remove('no');r.style.display='none';document.querySelectorAll('.mch').forEach(function(b){b.onclick=function(){pickMa(b,parseInt(b.textContent),co);};});},900);}}
+initMa();
+
+/* ====== COLOURING ====== */
+var colC=document.getElementById('colC'),colX=colC.getContext('2d');
+var SCENES=['🌅 Sunrise','🏡 House','🌳 Tree','🦁 Lion','🚀 Rocket'];
+var COLS=['#ef4444','#f97316','#fbbf24','#4ade80','#22d3ee','#60a5fa','#a78bfa','#f472b6','#1e3a5f','#000000','#ffffff','#6b7280'];
+function initColPk(){var cp=document.getElementById('colPk');cp.innerHTML='';COLS.forEach(function(c){var s=document.createElement('div');s.className='col-sw'+(c===G.colC?' active':'');s.style.background=c;s.onclick=function(){G.colC=c;document.querySelectorAll('.col-sw').forEach(function(x){x.classList.remove('active');});s.classList.add('active');};cp.appendChild(s);});}
+function initScB(){var sb=document.getElementById('scB');sb.innerHTML='';SCENES.forEach(function(sc,i){var b=document.createElement('button');b.className='scb'+(i===G.colSc?' active':'');b.textContent=sc;b.onclick=function(){G.colSc=i;document.querySelectorAll('.scb').forEach(function(x){x.classList.remove('active');});b.classList.add('active');drawSc(i);};sb.appendChild(b);});}
+function oc(x,y,r,cl,lw){colX.beginPath();colX.arc(x,y,r,0,Math.PI*2);colX.strokeStyle=cl;colX.lineWidth=lw;colX.stroke();}
+function or(x,y,w,h,cl,lw){colX.strokeStyle=cl;colX.lineWidth=lw;colX.strokeRect(x,y,w,h);}
+function drawSc(i){var w=colC.width,h=colC.height;colX.clearRect(0,0,w,h);colX.fillStyle='#fff';colX.fillRect(0,0,w,h);
+if(i===0){colX.fillStyle='#fef3c7';colX.fillRect(0,0,w,h/2);colX.fillStyle='#d1fae5';colX.fillRect(0,h/2,w,h/2);oc(w/2,h/2,75,'#fbbf24',7);or(w/2-55,h/2+18,110,90,'#dc2626',6);or(w/2-35,h/2+65,28,43,'#854d0e',4);or(w/2+7,h/2+65,28,43,'#854d0e',4);or(w/2-9,h/2+38,18,27,'#60a5fa',4);for(var j=0;j<8;j++){colX.beginPath();colX.moveTo(w/2,h/2);colX.lineTo(w/2+Math.cos(j*Math.PI/4)*100,h/2+Math.sin(j*Math.PI/4)*100);colX.strokeStyle='#fbbf24';colX.lineWidth=3;colX.stroke();}}
+else if(i===1){colX.fillStyle='#e0f2fe';colX.fillRect(0,0,w,h);or(w/2-95,h/2,190,120,'#dc2626',5);var rp=new Path2D();rp.moveTo(w/2-115,h/2);rp.lineTo(w/2,h/2-85);rp.lineTo(w/2+115,h/2);colX.strokeStyle='#7c3aed';colX.lineWidth=5;colX.stroke(rp);or(w/2-18,h/2+48,36,72,'#854d0e',4);or(w/2-65,h/2+18,48,48,'#60a5fa',4);or(w/2+18,h/2+18,48,48,'#60a5fa',4);}
+else if(i===2){colX.fillStyle='#f0fdf4';colX.fillRect(0,0,w,h);or(w/2-18,h*.5,36,h*.4,'#854d0e',5);oc(w/2,h*.34,85,'#16a34a',6);oc(w/2-55,h*.44,55,'#16a34a',5);oc(w/2+55,h*.44,55,'#16a34a',5);oc(w/2,h*.22,55,'#16a34a',5);for(var j=0;j<8;j++){oc(80+Math.random()*(w-160),h*.6+Math.random()*(h*.3),9,'#fbbf24',2);}}
+else if(i===3){colX.fillStyle='#fffbeb';colX.fillRect(0,0,w,h);oc(w/2,h/2,95,'#f59e0b',6);oc(w/2,h/2,66,'#fbbf24',5);for(var j=0;j<12;j++){oc(w/2+Math.cos(j*Math.PI/6)*95,h/2+Math.sin(j*Math.PI/6)*95,20,'#f59e0b',3);}oc(w/2-22,h/2-18,11,'#1e3a5f',3);oc(w/2+22,h/2-18,11,'#1e3a5f',3);colX.beginPath();colX.moveTo(w/2-13,h/2+18);colX.quadraticCurveTo(w/2,h/2+36,w/2+13,h/2+18);colX.strokeStyle='#dc2626';colX.lineWidth=4;colX.stroke();colX.beginPath();colX.arc(w/2,h/2+18,5,0,Math.PI*2);colX.fillStyle='#f472b6';colX.fill();}
+else{colX.fillStyle='#0f172a';colX.fillRect(0,0,w,h);for(var j=0;j<80;j++){colX.beginPath();colX.arc(Math.random()*w,Math.random()*h,Math.random()*2,0,Math.PI*2);colX.fillStyle='#fff';colX.fill();}var rk=new Path2D();rk.moveTo(w/2,h*.1);rk.lineTo(w/2-45,h*.58);rk.lineTo(w/2+45,h*.58);rk.closePath();colX.strokeStyle='#60a5fa';colX.lineWidth=5;colX.stroke(rk);oc(w/2,h*.33,18,'#60a5fa',4);or(w/2-45,h*.58,90,36,'#a78bfa',4);colX.beginPath();colX.moveTo(w/2-45,h*.48);colX.lineTo(w/2-75,h*.68);colX.lineTo(w/2-45,h*.68);colX.strokeStyle='#f87171';colX.lineWidth=4;colX.stroke();colX.beginPath();colX.moveTo(w/2+45,h*.48);colX.lineTo(w/2+75,h*.68);colX.lineTo(w/2+45,h*.68);colX.stroke();}}
+function gColPos(e,cv){var r=cv.getBoundingClientRect();var s=e.touches?e.touches[0]:e;return{x:Math.round((s.clientX-r.left)*(cv.width/r.width)),y:Math.round((s.clientY-r.top)*(cv.height/r.height))};}
+function hx2rgb(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
+function colMatch(a,b,t){return Math.abs(a[0]-b[0])<t&&Math.abs(a[1]-b[1])<t&&Math.abs(a[2]-b[2])<t&&Math.abs(a[3]-b[3])<t;}
+function floodFill(sx,sy,fh){var w=colC.width,h=colC.height,d=colX.getImageData(0,0,w,h).data;var id=colX.getImageData(0,0,w,h);var data=id.data;function idx(x,y){return(y*w+x)*4;}var si=idx(sx,sy),tc=[data[si],data[si+1],data[si+2],data[si+3]],fc=hx2rgb(fh),fc4=[fc[0],fc[1],fc[2],255];if(colMatch(tc,fc4,8))return;var stack=[[sx,sy]],vis=new Uint8Array(w*h);while(stack.length){var p=stack.pop(),x=p[0],y=p[1];if(x<0||x>=w||y<0||y>=h)continue;var vi=y*w+x;if(vis[vi])continue;vis[vi]=1;var i=idx(x,y);if(!colMatch([data[i],data[i+1],data[i+2],data[i+3]],tc,45))continue;data[i]=fc4[0];data[i+1]=fc4[1];data[i+2]=fc4[2];data[i+3]=255;stack.push([x+1,y],[x-1,y],[x,y+1],[x,y-1]);}colX.putImageData(id,0,0);}
+colC.addEventListener('click',function(e){var p=gColPos(e,colC);floodFill(p.x,p.y,G.colC);});
+colC.addEventListener('touchend',function(e){e.preventDefault();var p=gColPos(e,colC);floodFill(p.x,p.y,G.colC);},{passive:false});
+function clrCol(){drawSc(G.colSc);}
+function colDone(){addStars(20,'🎨 +20 Stars! Beautiful!');speak('Beautiful colouring! Amazing job!');boom(60);}
+function dlCol(){var a=document.createElement('a');a.href=colC.toDataURL('image/png');a.download='my-art-'+Date.now()+'.png';a.click();}
+function resizeColC(){var mw=Math.min(480,colC.parentElement.offsetWidth-20);colC.style.width=mw+'px';colC.style.height=Math.round(mw*.67)+'px';}
+resizeColC();window.addEventListener('resize',resizeColC);
+initColPk();initScB();drawSc(0);
+
+speak('Welcome to IQ Pathshala Kids Zone! Let us learn and have fun together!');
+</script>
+
+<!-- ══ AEO FAQ SECTION — Optimised for AI Overviews & Featured Snippets ══ -->
+<section class="faq-aeo-section" id="faq-aeo-section" aria-label="Frequently Asked Questions">
+  <div class="faq-aeo-inner">
+    <h2 class="faq-aeo-title">Frequently Asked <span>Questions</span></h2>
+    <p class="faq-aeo-sub">Everything you need to know about IQ Pathshala</p>
+    <div class="faq-aeo-list" itemscope itemtype="https://schema.org/FAQPage">
+
+      <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">
+          What age group are the kids activities for? <span class="faq-arr">▼</span>
+        </div>
+        <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <div itemprop="text">IQ Pathshala Kids Activity Zone is designed for children aged 4–10, covering Class 1, 2 and 3 curricula. Activities include spelling, phonics, Hindi Varnamala, counting and maths tables.</div>
+        </div>
+      </div>
+      <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">
+          Is Hindi taught in the kids activities? <span class="faq-arr">▼</span>
+        </div>
+        <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <div itemprop="text">Yes. The Hindi Varnamala activity teaches all 52 Hindi letters — Swar (vowels), Vyanjan (consonants) and Hindi numbers 1–10 — with audio pronunciation.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.faq-aeo-section{background:#111a2e;padding:3rem 5%;border-top:1px solid rgba(255,255,255,.07);}
+.faq-aeo-inner{max-width:800px;margin:0 auto;}
+.faq-aeo-title{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:900;color:#fff;margin-bottom:.4rem;}
+.faq-aeo-title span{color:#c9a84c;font-style:italic;}
+.faq-aeo-sub{font-size:.88rem;color:#8a9bb5;margin-bottom:1.5rem;}
+.faq-aeo-item{background:#162038;border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:.7rem;overflow:hidden;transition:border-color .2s;}
+.faq-aeo-item:hover,.faq-aeo-item.open{border-color:rgba(201,168,76,.3);}
+.faq-aeo-q{padding:1rem 1.2rem;font-size:.92rem;font-weight:700;color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;user-select:none;}
+.faq-aeo-q:hover{background:rgba(255,255,255,.02);}
+.faq-arr{color:#8a9bb5;transition:transform .2s;flex-shrink:0;font-size:.8rem;}
+.faq-aeo-item.open .faq-arr{transform:rotate(180deg);color:#c9a84c;}
+.faq-aeo-a{display:none;padding:0 1.2rem 1rem;font-size:.85rem;color:#8a9bb5;line-height:1.75;}
+.faq-aeo-item.open .faq-aeo-a{display:block;}
+</style>
+<script>
+// AEO FAQ accordion
+document.querySelectorAll('.faq-aeo-q').forEach(function(q){
+  q.addEventListener('click',function(){q.parentElement.classList.toggle('open');});
+});
+</script>
+<footer style="background:#0d1f3c;border-top:1px solid rgba(255,255,255,.07);padding:2.5rem 5% 1.5rem;">
+<div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:1.8rem;flex-wrap:wrap;">
+<div><div style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:#fff;margin-bottom:.6rem;">IQ <span style="color:#c9a84c;">Pathshala</span></div>
+<p style="color:#8a9bb5;font-size:.8rem;line-height:1.8;max-width:240px;margin-bottom:.8rem;">India's #1 online tutoring & home tuition. CBSE, JEE, NEET, IB, IGCSE. 500+ verified tutors.</p>
+<div style="display:flex;gap:.5rem;"><a href="https://facebook.com/iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;text-decoration:none;" title="Facebook">📘</a><a href="https://instagram.com/iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;text-decoration:none;" title="Instagram">📸</a><a href="https://youtube.com/@iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;text-decoration:none;" title="YouTube">📺</a><a href="https://twitter.com/iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;text-decoration:none;" title="Twitter">🐦</a></div></div>
+<div><div style="font-size:.65rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.7rem;">Learn</div>
+<div style="display:flex;flex-direction:column;gap:.35rem;"><a href="learn.html" style="color:#8a9bb5;font-size:.78rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Class 1–12 (CBSE)</a><a href="learn.html" style="color:#8a9bb5;font-size:.78rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">JEE / NEET</a><a href="learn.html" style="color:#8a9bb5;font-size:.78rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">IB / IGCSE</a><a href="kids-activities.html" style="color:#8a9bb5;font-size:.78rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Kids Activities</a><a href="study-material.html" style="color:#8a9bb5;font-size:.78rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Study Material</a></div></div>
+<div><div style="font-size:.65rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.7rem;">Tutors</div>
+<div style="display:flex;flex-direction:column;gap:.35rem;"><a href="tutors.html" style="color:#8a9bb5;font-size:.78rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Find a Tutor</a><a href="book-tutor.html" style="color:#8a9bb5;font-size:.78rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Book Demo</a><a href="tutor-apply.html" style="color:#8a9bb5;font-size:.78rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Become a Tutor</a><a href="payment.html" style="color:#8a9bb5;font-size:.78rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Pay for Sessions</a></div></div>
+<div><div style="font-size:.65rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.7rem;">Support</div>
+<div style="display:flex;flex-direction:column;gap:.35rem;"><a href="privacy.html" style="color:#8a9bb5;font-size:.78rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Privacy Policy</a><a href="terms.html" style="color:#8a9bb5;font-size:.78rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Terms of Service</a><a href="login.html" style="color:#8a9bb5;font-size:.78rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Login</a><a href="signup.html" style="color:#8a9bb5;font-size:.78rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Sign Up Free</a><a href="mailto:hello@iqpathshala.com" style="color:#8a9bb5;font-size:.78rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">hello@iqpathshala.com</a></div></div>
+</div>
+<div style="max-width:1100px;margin:1.5rem auto 0;padding-top:.9rem;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;">
+<div style="font-size:.68rem;color:#8a9bb5;">© 2026 IQ Pathshala. All rights reserved. Made with ❤️ for Indian students.</div>
+<div style="display:flex;gap:1rem;flex-wrap:wrap;"><span style="font-size:.68rem;color:#8a9bb5;">🇮🇳 India · 40+ Countries</span><span style="font-size:.68rem;color:#8a9bb5;">⭐ 4.9/5 · 10,000+ Students</span></div>
+</div>
+</footer>
+<div id="ld0" style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;">
+<div id="lp0" style="display:none;background:#162038;border:1px solid rgba(201,168,76,.35);border-radius:16px;padding:1.2rem;width:260px;box-shadow:0 20px 60px rgba(0,0,0,.6);">
+<div style="font-family:'Playfair Display',serif;font-size:.95rem;font-weight:900;color:#fff;margin-bottom:.2rem;">Book Free Demo 🎁</div>
+<div style="font-size:.68rem;color:#8a9bb5;margin-bottom:.8rem;">No payment · Expert tutor in 5 min</div>
+<input id="ln0" type="text" placeholder="Your Name" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.8rem;padding:.45rem .75rem;margin-bottom:.4rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
+<input id="lph0" type="tel" placeholder="WhatsApp Number" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.8rem;padding:.45rem .75rem;margin-bottom:.8rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
+<button onclick="sL0()" style="width:100%;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.82rem;font-weight:800;padding:.55rem;border-radius:50px;border:none;cursor:pointer;">Get Free Demo →</button></div>
+<button onclick="tL0()" id="ltb0" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.8rem;font-weight:800;padding:.6rem 1.2rem;border-radius:50px;border:none;cursor:pointer;box-shadow:0 8px 28px rgba(201,168,76,.4);display:flex;align-items:center;gap:.4rem;">🎁 Free Demo</button>
+</div>
+<a href="https://wa.me/919876543210?text=Hi+I+want+a+free+demo+on+IQ+Pathshala" target="_blank" rel="noopener" style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9999;background:#25d366;color:#fff;font-size:.76rem;font-weight:700;padding:.58rem 1rem;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:.35rem;box-shadow:0 8px 24px rgba(37,211,102,.36);">💬 WhatsApp</a>
+<script>
+function tL0(){var p=document.getElementById('lp0'),b=document.getElementById('ltb0'),s=p.style.display==='none';p.style.display=s?'block':'none';b.textContent=s?'✕ Close':'🎁 Free Demo';}
+function sL0(){var n=document.getElementById('ln0').value,ph=document.getElementById('lph0').value;if(!n||!ph){if(typeof IQP!=='undefined')IQP.notify.error('Please fill in your name and WhatsApp number.');else if(typeof IQP!=='undefined')IQP.notify.error('Please enter your name and WhatsApp number.');else console.warn('Missing name/phone');return;}try{fetch('/api/contact/book-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,phone:ph,source:window.location.pathname})}).catch(()=>{});}catch(e){}if(typeof gtag!=='undefined'){gtag('event','generate_lead',{event_category:'lead',value:1});}document.getElementById('lp0').innerHTML='<div style="text-align:center;padding:1rem;"><div style="font-size:2rem;margin-bottom:.4rem;">🎉</div><div style="font-family:Playfair Display,serif;font-size:1rem;font-weight:900;color:#fff;margin-bottom:.3rem;">Thanks, '+n+'!</div><div style="font-size:.72rem;color:#8a9bb5;line-height:1.6;">We'll WhatsApp you within 30 min for your free demo.</div></div>';setTimeout(function(){document.getElementById('lp0').style.display='none';},5000);}
+setTimeout(function(){if(!sessionStorage.getItem('ld_s')){document.getElementById('lp0').style.display='block';sessionStorage.setItem('ld_s','1');}},35000);
+document.addEventListener('mouseleave',function(e){if(e.clientY<=0&&!sessionStorage.getItem('ld_e')){document.getElementById('lp0').style.display='block';sessionStorage.setItem('ld_e','1');}});
+</script>
+
+<!-- ══ GOOGLE ADS CONVERSION TRACKING ══════════════════════════ -->
+<script>
+(function(){
+  function gconv(label,val){
+    if(typeof gtag==='undefined')return;
+    gtag('event','conversion',{send_to:'AW-XXXXXXXXXX/'+label,value:val||1,currency:'INR'});
+  }
+  window.addEventListener('load',function(){
+    // Track demo bookings
+    document.querySelectorAll('a[href*="book-tutor"],button').forEach(function(el){
+      var txt=(el.innerText||'').toLowerCase();
+      if(txt.includes('demo')||txt.includes('book')||txt.includes('find tutor')){
+        el.addEventListener('click',function(){gconv('DEMO_BOOK',0);});
+      }
+    });
+    // Track lead form submits
+    document.querySelectorAll('form').forEach(function(f){
+      f.addEventListener('submit',function(){gconv('LEAD_FORM',0);});
+    });
+    // Track WhatsApp clicks
+    document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
+      a.addEventListener('click',function(){gconv('WA_CLICK',0);});
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "IQ Pathshala — Online Tutoring & Home Tuition",
+  "short_name": "IQ Pathshala",
+  "description": "India's leading online tutoring platform. CBSE, JEE, NEET, IB, IGCSE. 500+ verified tutors. Free demo class.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a1628",
+  "theme_color": "#c9a84c",
+  "orientation": "portrait-primary",
+  "lang": "en-IN",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable any"},
+    {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable any"}
+  ],
+  "screenshots": [
+    {"src": "/assets/og-image.png", "sizes": "1200x630", "type": "image/png", "label": "IQ Pathshala Homepage"}
+  ],
+  "shortcuts": [
+    {"name": "Book Free Demo", "url": "/book-tutor.html", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Learn by Class", "url": "/learn.html", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Find Tutors", "url": "/tutors.html", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Practice Quiz", "url": "/quiz.html", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192"}]}
+  ],
+  "related_applications": [
+    {"platform": "play", "url": "https://play.google.com/store/apps/details?id=com.iqpathshala"},
+    {"platform": "itunes", "url": "https://apps.apple.com/app/iq-pathshala"}
+  ]
+}

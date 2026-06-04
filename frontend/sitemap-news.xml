@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://www.iqpathshala.com/</loc>
+    <news:news>
+      <news:publication><news:name>IQ Pathshala</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-05-11</news:publication_date>
+      <news:title>IQ Pathshala — India's Best Online Tutoring Platform | CBSE, JEE, NEET, IB</news:title>
+      <news:keywords>online tutoring India, CBSE tutor, JEE coaching, NEET coaching, IB tutor, home tuition</news:keywords>
+    </news:news>
+  </url>
+</urlset>

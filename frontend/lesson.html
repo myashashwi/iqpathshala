@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CBSE Video Lessons — Class 10 Maths, Science & More | IQ Pathshala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#0a1628;--sf:#111a2e;--sf2:#162038;--sf3:#1a2640;--br:rgba(255,255,255,.07);--br2:rgba(201,168,76,.25);--gold:#c9a84c;--gold-l:#e8c96a;--gold-d:rgba(201,168,76,.12);--cream:#f5f0e8;--muted:#8a9bb5;--green:#4ecb71;--green-d:rgba(78,203,113,.12);--blue:#4a9eff;--blue-d:rgba(74,158,255,.12);--purple:#a78bfa;--purple-d:rgba(167,139,250,.12);--orange:#fb923c;--r:14px;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--navy);color:var(--cream);min-height:100vh;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.75rem 1.5rem;background:rgba(10,22,40,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--br);}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;}
+.logo-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold-l));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.8rem;color:var(--navy);}
+.logo-text{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#fff;}
+.logo-text span{color:var(--gold);}
+.nav-mid{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--muted);}
+.nav-mid a{color:var(--muted);text-decoration:none;}
+.nav-mid a:hover{color:var(--gold);}
+.nav-mid .sep{opacity:.3;}
+.nav-right{display:flex;align-items:center;gap:.8rem;}
+.nav-link{color:var(--muted);font-size:.8rem;text-decoration:none;transition:color .2s;}
+.nav-link:hover{color:var(--gold);}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-size:.78rem;font-weight:700;padding:.42rem 1rem;border-radius:50px;text-decoration:none;}
+
+/* LESSON LAYOUT */
+.lesson-layout{display:grid;grid-template-columns:1fr 320px;height:calc(100vh - 52px);margin-top:52px;overflow:hidden;}
+.lesson-main{display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.1) transparent;}
+.lesson-sidebar{background:var(--sf);border-left:1px solid var(--br);overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.1) transparent;}
+
+/* VIDEO SECTION */
+.video-section{background:#000;position:relative;}
+.video-area{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#0d1f3c 0%,#0a1628 50%,#111a2e 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;position:relative;overflow:hidden;cursor:pointer;}
+.video-area::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(201,168,76,.06) 0%,transparent 70%);}
+.video-board{width:85%;max-width:540px;aspect-ratio:4/3;background:rgba(255,255,255,.04);border-radius:12px;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;position:relative;z-index:1;}
+.board-content{font-family:'Playfair Display',serif;font-size:clamp(1rem,2.5vw,1.6rem);color:#fff;text-align:center;padding:1.5rem;}
+.board-content .eq{color:var(--gold);font-size:clamp(1.2rem,3vw,2rem);font-style:italic;display:block;margin:.5rem 0;}
+.board-step{font-size:clamp(.65rem,1.5vw,.9rem);color:var(--muted);display:block;margin-top:.4rem;}
+.play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);z-index:2;transition:opacity .2s;}
+.play-overlay.hidden{opacity:0;pointer-events:none;}
+.play-btn-big{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-l));display:flex;align-items:center;justify-content:center;font-size:1.8rem;box-shadow:0 0 40px rgba(201,168,76,.4);transition:transform .2s;}
+.play-btn-big:hover{transform:scale(1.1);}
+
+/* VIDEO CONTROLS */
+.video-controls{background:#0d1f3c;padding:.6rem 1rem;display:flex;align-items:center;gap:.8rem;border-bottom:1px solid var(--br);}
+.ctrl-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.1rem;padding:.3rem;transition:color .2s;border-radius:5px;}
+.ctrl-btn:hover{color:#fff;}
+.ctrl-btn.active{color:var(--gold);}
+.progress-track{flex:1;height:4px;background:rgba(255,255,255,.1);border-radius:50px;cursor:pointer;position:relative;}
+.progress-current{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-l));border-radius:50px;width:35%;transition:width .1s;}
+.progress-track::after{content:'';position:absolute;top:-6px;left:35%;width:12px;height:12px;background:var(--gold);border-radius:50%;margin-left:-6px;transform:scale(0);transition:transform .2s;}
+.progress-track:hover::after{transform:scale(1);}
+.ctrl-time{font-size:.75rem;color:var(--muted);white-space:nowrap;}
+.ctrl-speed{background:var(--sf2);border:1px solid var(--br);color:var(--cream);font-size:.72rem;padding:.25rem .6rem;border-radius:5px;cursor:pointer;}
+
+/* LESSON INFO */
+.lesson-info-bar{padding:1.2rem 1.5rem;border-bottom:1px solid var(--br);}
+.llib-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.lesson-title{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:#fff;}
+.lesson-title em{font-style:italic;color:var(--gold);}
+.lesson-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem;}
+.l-tag{font-size:.65rem;font-weight:700;padding:.2rem .6rem;border-radius:50px;}
+.lesson-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem;}
+.act-btn{display:flex;align-items:center;gap:.4rem;padding:.45rem 1rem;border-radius:50px;font-size:.78rem;font-weight:600;border:1px solid var(--br);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s;}
+.act-btn:hover{border-color:var(--gold);color:var(--gold);}
+.act-btn.active{background:var(--gold-d);border-color:var(--br2);color:var(--gold);}
+
+/* TABS */
+.lesson-tabs{display:flex;border-bottom:1px solid var(--br);padding:0 1.5rem;}
+.l-tab{padding:.75rem 1rem;font-size:.83rem;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.l-tab.active{color:var(--gold);border-bottom-color:var(--gold);}
+.tab-panel{display:none;padding:1.5rem;}
+.tab-panel.active{display:block;}
+
+/* NOTES AREA */
+.notes-area{width:100%;min-height:200px;background:var(--sf2);border:1px solid var(--br);border-radius:10px;color:var(--cream);font-family:'Plus Jakarta Sans',sans-serif;font-size:.88rem;padding:1rem;resize:vertical;line-height:1.7;}
+.notes-area:focus{outline:none;border-color:var(--gold);}
+.notes-toolbar{display:flex;gap:.5rem;margin-bottom:.6rem;flex-wrap:wrap;}
+.note-btn{background:var(--sf3);border:1px solid var(--br);color:var(--muted);font-size:.75rem;padding:.3rem .7rem;border-radius:6px;cursor:pointer;transition:all .15s;}
+.note-btn:hover{color:#fff;border-color:rgba(255,255,255,.2);}
+
+/* KEY CONCEPTS */
+.concepts-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+.concept-card{background:var(--sf2);border:1px solid var(--br);border-radius:10px;padding:1rem;}
+.concept-card h4{font-size:.82rem;font-weight:700;color:var(--gold);margin-bottom:.4rem;}
+.concept-card p{font-size:.78rem;color:var(--muted);line-height:1.6;}
+.formula-box{background:rgba(201,168,76,.08);border:1px solid var(--br2);border-radius:8px;padding:.8rem 1rem;margin:.5rem 0;font-family:'Playfair Display',serif;font-size:1rem;color:var(--gold);text-align:center;}
+
+/* SIDEBAR: CHAPTER LIST */
+.sb-header{padding:1rem;border-bottom:1px solid var(--br);position:sticky;top:0;background:var(--sf);z-index:10;}
+.sb-title{font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.5rem;}
+.sb-course{font-size:.88rem;font-weight:700;color:#fff;}
+.sb-prog{margin-top:.6rem;}
+.sb-prog-info{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted);margin-bottom:.3rem;}
+.sb-prog-bg{height:4px;background:rgba(255,255,255,.08);border-radius:50px;overflow:hidden;}
+.sb-prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-l));border-radius:50px;width:48%;}
+
+/* UNIT ACCORDION */
+.unit-block{border-bottom:1px solid var(--br);}
+.unit-header{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1rem;cursor:pointer;transition:background .15s;}
+.unit-header:hover{background:rgba(255,255,255,.03);}
+.unit-header.open{background:var(--gold-d);}
+.unit-name{font-size:.82rem;font-weight:700;color:var(--cream);}
+.unit-header.open .unit-name{color:var(--gold);}
+.unit-count{font-size:.65rem;color:var(--muted);}
+.unit-arrow{color:var(--muted);font-size:.8rem;transition:transform .2s;}
+.unit-header.open .unit-arrow{transform:rotate(180deg);}
+.unit-lessons{display:none;padding:.3rem 0;}
+.unit-header.open + .unit-lessons{display:block;}
+.lesson-item{display:flex;align-items:center;gap:.7rem;padding:.6rem 1rem .6rem 1.5rem;cursor:pointer;transition:background .15s;}
+.lesson-item:hover{background:rgba(255,255,255,.04);}
+.lesson-item.active{background:rgba(201,168,76,.08);}
+.li-icon{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0;border:1.5px solid rgba(255,255,255,.1);}
+.li-icon.done{background:var(--green);border-color:var(--green);color:#fff;}
+.li-icon.active-icon{background:var(--gold);border-color:var(--gold);color:var(--navy);}
+.li-info{flex:1;}
+.li-name{font-size:.78rem;font-weight:600;color:var(--cream);}
+.lesson-item.active .li-name{color:var(--gold);}
+.li-meta{font-size:.65rem;color:var(--muted);margin-top:.1rem;}
+.li-type{font-size:.6rem;font-weight:700;padding:.12rem .4rem;border-radius:50px;}
+.type-v{background:var(--blue-d);color:var(--blue);}
+.type-p{background:var(--green-d);color:var(--green);}
+.type-q{background:var(--purple-d);color:var(--purple);}
+
+/* NEXT LESSON BTN */
+.next-bar{padding:1rem 1.5rem;border-top:1px solid var(--br);display:flex;gap:.7rem;background:var(--sf);}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-size:.83rem;font-weight:800;padding:.6rem 1.3rem;border-radius:50px;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;transition:all .2s;flex:1;justify-content:center;}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,168,76,.3);}
+.btn-outline{background:transparent;color:var(--cream);font-size:.83rem;font-weight:600;padding:.6rem 1.3rem;border-radius:50px;border:1px solid var(--br);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;transition:all .2s;}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+
+@media(max-width:900px){.lesson-layout{grid-template-columns:1fr;height:auto;overflow:visible;}.lesson-sidebar{display:none;}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Quadratic Equations — Video Lesson | IQ Pathshala","educationalLevel":"Class 10","url":"https://www.iqpathshala.com/lesson.html","provider":{"@type":"EducationalOrganization","name":"IQ Pathshala"},"learningResourceType":"Video","about":{"@type":"Thing","name":"Quadratic Equations CBSE Class 10"}}</script>
+
+
+<!-- ══ SEO — Meta Tags ════════════════════════════════════════ -->
+<meta name="description" content="Watch expert video lessons for CBSE Class 10 Maths and Science. Step-by-step explanations, NCERT solutions, practice problems by IIT-qualified tutors."/>
+<meta name="keywords" content="CBSE class 10 maths video lessons, quadratic equations CBSE, NCERT class 10 maths online, video lessons CBSE India"/>
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"/>
+<meta name="revisit-after" content="3 days"/>
+<meta name="author" content="IQ Pathshala"/>
+<meta name="language" content="English"/>
+<meta name="geo.region" content="IN"/>
+<meta name="geo.placename" content="India"/>
+<meta name="geo.position" content="20.5937;78.9629"/>
+<meta name="ICBM" content="20.5937, 78.9629"/>
+<link rel="canonical" href="https://www.iqpathshala.com/lesson.html"/>
+<link rel="alternate" hreflang="en-IN"      href="https://www.iqpathshala.com/lesson.html"/>
+<link rel="alternate" hreflang="en"         href="https://www.iqpathshala.com/lesson.html"/>
+<link rel="alternate" hreflang="x-default"  href="https://www.iqpathshala.com/lesson.html"/>
+
+<!-- ══ Open Graph (Facebook, LinkedIn, WhatsApp previews) ═════ -->
+<meta property="og:type"         content="website"/>
+<meta property="og:url"          content="https://www.iqpathshala.com/lesson.html"/>
+<meta property="og:title"        content="CBSE Video Lessons — Class 10 Maths, Science & More"/>
+<meta property="og:description"  content="Watch expert video lessons for CBSE Class 10 Maths and Science. Step-by-step explanations, NCERT solutions, practice problems by IIT-qualified tutors."/>
+<meta property="og:image"        content="https://www.iqpathshala.com/assets/og-image.png"/>
+<meta property="og:image:width"  content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt"    content="IQ Pathshala — India's Best Online Tutoring Platform"/>
+<meta property="og:locale"       content="en_IN"/>
+<meta property="og:site_name"    content="IQ Pathshala"/>
+
+<!-- ══ Twitter Card ════════════════════════════════════════════ -->
+<meta name="twitter:card"        content="summary_large_image"/>
+<meta name="twitter:site"        content="@iqpathshala"/>
+<meta name="twitter:creator"     content="@iqpathshala"/>
+<meta name="twitter:title"       content="CBSE Video Lessons — Class 10 Maths, Science & More"/>
+<meta name="twitter:description" content="Watch expert video lessons for CBSE Class 10 Maths and Science. Step-by-step explanations, NCERT solutions, practice problems by IIT-qualified tutors."/>
+<meta name="twitter:image"       content="https://www.iqpathshala.com/assets/og-image.png"/>
+
+<!-- ══ Google Analytics 4 + Google Ads ════════════════════════ -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-XXXXXXXXXX',{page_path:window.location.pathname,send_page_view:true});
+gtag('config','AW-XXXXXXXXXX');
+</script>
+
+<!-- ══ Microsoft Clarity (Heatmaps) ════════════════════════════ -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window,document,"clarity","script","CLARITY_PROJECT_ID");
+</script>
+
+<!-- ══ Facebook Pixel ══════════════════════════════════════════ -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','FB_PIXEL_ID');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=FB_PIXEL_ID&ev=PageView&noscript=1"/></noscript>
+
+<!-- ══ GEO — Generative Engine Optimization ════════════════════
+     Allows: GPTBot · ClaudeBot · PerplexityBot · Google-Extended
+     See robots.txt for full AI crawler allowlist
+     ══════════════════════════════════════════════════════════ -->
+<script src="/assets/js/api.js"></script>
+</head>
+<body>
+<nav><a class="logo" href="index.html"><div class="logo-icon">IQ</div><div class="logo-text">IQ <span>Pathshala</span></div></a>
+<button class="hamburger" onclick="document.getElementById('nm').classList.toggle('open')"><span></span><span></span><span></span></button>
+<div class="nav-menu" id="nm"><a class="nav-link" href="index.html">🏠 Home</a><a class="nav-link" href="learn.html">🎓 Learn</a><a class="nav-link active" href="lesson.html">▶ Lessons</a><a class="nav-link" href="quiz.html">🧠 Quiz</a><a class="nav-link" href="tutors.html">👨‍🏫 Tutors</a><a class="nav-link" href="study-material.html">📚 Material</a><a class="nav-link" href="dashboard.html">📊 Dashboard</a><a class="nav-link nav-teach" href="tutor-apply.html">Teach With Us</a><a class="nav-link" href="teacher-community.html" style="color:#c9a84c;border:1px solid rgba(201,168,76,0.3);padding:.3rem .8rem;border-radius:50px;">👨‍🏫 Teacher Hub</a><a class="nav-cta" href="book-tutor.html">Free Demo</a></div>        <a href="ai-tutor.html" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-weight:700;padding:.4rem 1.1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;box-shadow:0 4px 10px rgba(201,168,76,.3)">🤖 AI Tutor</a>
+      </nav>
+
+<div class="lesson-layout">
+
+  <!-- MAIN -->
+  <div class="lesson-main">
+
+    <!-- VIDEO -->
+    <div class="video-section">
+      <div class="video-area" id="videoArea" onclick="togglePlay()">
+        <div class="board-content video-board">
+          <span style="font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;">Chapter 4 — Lesson 3</span>
+          <em class="eq">ax² + bx + c = 0</em>
+          <span style="color:#fff;font-size:1.1rem;font-weight:700;">Quadratic Equations</span>
+          <span class="board-step">Discriminant: b² − 4ac</span>
+          <span class="board-step" style="color:var(--gold);margin-top:.5rem;">Nature of Roots</span>
+        </div>
+        <div class="play-overlay" id="playOverlay">
+          <div class="play-btn-big">▶</div>
+        </div>
+      </div>
+      <div class="video-controls">
+        <button class="ctrl-btn" id="playPauseBtn" onclick="togglePlay()" title="Play/Pause">▶</button>
+        <button class="ctrl-btn" onclick="seekBack()" title="Back 10s">⏮ 10s</button>
+        <div class="progress-track" onclick="seekTo(event)">
+          <div class="progress-current" id="progressBar"></div>
+        </div>
+        <span class="ctrl-time" id="timeDisplay">4:12 / 12:05</span>
+        <button class="ctrl-btn" onclick="toggleMute()" title="Mute">🔊</button>
+        <select class="ctrl-speed" onchange="changeSpeed(this.value)">
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+          <option value="2">2x</option>
+        </select>
+        <button class="ctrl-btn" onclick="toggleFullscreen()" title="Fullscreen">⛶</button>
+      </div>
+    </div>
+
+    <!-- LESSON INFO -->
+    <div class="lesson-info-bar">
+      <div class="llib-top">
+        <div>
+          <div class="lesson-title">Nature of Roots — <em>Discriminant</em></div>
+          <div class="lesson-tags">
+            <span class="l-tag" style="background:var(--blue-d);color:var(--blue);">📹 Video · 12 min</span>
+            <span class="l-tag" style="background:var(--green-d);color:var(--green);">CBSE Class 10</span>
+            <span class="l-tag" style="background:rgba(255,255,255,.06);color:var(--muted);">Chapter 4 · Unit 3</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:.5rem;align-items:center;">
+          <div style="text-align:center;padding:.5rem .8rem;background:var(--sf2);border:1px solid var(--br);border-radius:10px;">
+            <div style="font-size:1rem;font-weight:800;color:var(--gold);">4.8 ⭐</div>
+            <div style="font-size:.62rem;color:var(--muted);">2,341 ratings</div>
+          </div>
+        </div>
+      </div>
+      <div class="lesson-actions">
+        <button class="act-btn active" id="likeBtn" onclick="toggleLike()">❤️ Liked</button>
+        <button class="act-btn" onclick="toggleBookmark()">🔖 Bookmark</button>
+        <button class="act-btn" onclick="shareLesson()">🔗 Share</button>
+        <button class="act-btn" onclick="openQuiz()">🧠 Take Quiz</button>
+        <a class="act-btn" href="book-tutor.html">👨‍🏫 Book Tutor</a>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="lesson-tabs">
+      <div class="l-tab active" onclick="switchTab(this,'overview')">📋 Overview</div>
+      <div class="l-tab" onclick="switchTab(this,'notes')">📝 My Notes</div>
+      <div class="l-tab" onclick="switchTab(this,'concepts')">💡 Key Concepts</div>
+      <div class="l-tab" onclick="switchTab(this,'practice')">✏️ Practice</div>
+      <div class="l-tab" onclick="switchTab(this,'discussion')">💬 Discussion</div>
+    </div>
+
+    <!-- OVERVIEW TAB -->
+    <div class="tab-panel active" id="tab-overview">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;margin-bottom:.8rem;">What you'll learn</h3>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.5rem;">
+        <li style="display:flex;gap:.6rem;font-size:.85rem;color:var(--muted);"><span style="color:var(--green);">✓</span> Understand what the discriminant (D = b² − 4ac) tells us</li>
+        <li style="display:flex;gap:.6rem;font-size:.85rem;color:var(--muted);"><span style="color:var(--green);">✓</span> Determine the nature of roots (real, equal, or imaginary)</li>
+        <li style="display:flex;gap:.6rem;font-size:.85rem;color:var(--muted);"><span style="color:var(--green);">✓</span> Solve NCERT exercises on nature of roots</li>
+        <li style="display:flex;gap:.6rem;font-size:.85rem;color:var(--muted);"><span style="color:var(--green);">✓</span> Apply the quadratic formula to real problems</li>
+        <li style="display:flex;gap:.6rem;font-size:.85rem;color:var(--muted);"><span style="color:var(--green);">✓</span> Crack CBSE board exam questions on this topic</li>
+      </ul>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;margin-bottom:.8rem;">About this lesson</h3>
+      <p style="font-size:.88rem;color:var(--muted);line-height:1.8;margin-bottom:1.2rem;">In this lesson, we explore the discriminant of a quadratic equation and how its value determines the nature of roots. This is a core CBSE Class 10 Maths topic from Chapter 4 (Quadratic Equations). You'll see animated step-by-step explanations, real NCERT examples, and solved board exam questions.</p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <div style="flex:1;min-width:200px;background:var(--sf2);border:1px solid var(--br);border-radius:10px;padding:1rem;">
+          <div style="font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem;">Prerequisites</div>
+          <div style="font-size:.82rem;color:var(--cream);line-height:1.8;">✅ Factorization of polynomials<br/>✅ Completing the square<br/>✅ Quadratic formula basics</div>
+        </div>
+        <div style="flex:1;min-width:200px;background:var(--sf2);border:1px solid var(--br);border-radius:10px;padding:1rem;">
+          <div style="font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem;">What's Next</div>
+          <div style="font-size:.82rem;color:var(--cream);line-height:1.8;">📐 Word Problems on Quadratics<br/>📐 Relationship between roots<br/>📐 Quadratic Graphs</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTES TAB -->
+    <div class="tab-panel" id="tab-notes">
+      <div class="notes-toolbar">
+        <button class="note-btn" onclick="insertNote('**Bold**')"><b>B</b></button>
+        <button class="note-btn" onclick="insertNote('_Italic_')"><i>I</i></button>
+        <button class="note-btn" onclick="insertNote('• Item\n')">List</button>
+        <button class="note-btn" onclick="insertNote('Formula: \n')">∑ Formula</button>
+        <button class="note-btn" onclick="clearNotes()" style="color:var(--red);">Clear</button>
+        <button class="note-btn" onclick="saveNotes()" style="color:var(--green);">Save ✓</button>
+      </div>
+      <textarea class="notes-area" id="notesArea" placeholder="Write your notes here...&#10;&#10;Tip: Jot down formulas, steps, or questions while watching the video!">Discriminant D = b² - 4ac
+
+• If D > 0: Two distinct real roots
+• If D = 0: Two equal (repeated) roots
+• If D < 0: No real roots (complex/imaginary)
+
+Example: 2x² - 4x + 2 = 0
+D = (-4)² - 4(2)(2) = 16 - 16 = 0
+∴ Equal roots → x = 4/4 = 1</textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.8rem;">
+        <span style="font-size:.72rem;color:var(--muted);" id="noteSavedMsg"></span>
+        <button onclick="downloadNotes()" style="background:var(--gold-d);border:1px solid var(--br2);color:var(--gold);font-size:.75rem;padding:.35rem .8rem;border-radius:50px;cursor:pointer;">↓ Download Notes</button>
+      </div>
+    </div>
+
+    <!-- KEY CONCEPTS TAB -->
+    <div class="tab-panel" id="tab-concepts">
+      <div class="concepts-grid">
+        <div class="concept-card">
+          <h4>Standard Form</h4>
+          <div class="formula-box">ax² + bx + c = 0</div>
+          <p>A quadratic equation where a ≠ 0 and a, b, c are real numbers.</p>
+        </div>
+        <div class="concept-card">
+          <h4>Quadratic Formula</h4>
+          <div class="formula-box">x = −b ± √(b²−4ac) / 2a</div>
+          <p>Always gives the roots. Use when factorization is not obvious.</p>
+        </div>
+        <div class="concept-card">
+          <h4>Discriminant (D)</h4>
+          <div class="formula-box">D = b² − 4ac</div>
+          <p>D &gt; 0 → 2 real roots<br/>D = 0 → equal roots<br/>D &lt; 0 → no real roots</p>
+        </div>
+        <div class="concept-card">
+          <h4>Sum & Product of Roots</h4>
+          <div class="formula-box">α+β = −b/a &nbsp;|&nbsp; αβ = c/a</div>
+          <p>α and β are the two roots. Useful for relationship-based questions.</p>
+        </div>
+      </div>
+      <div style="margin-top:1.2rem;background:rgba(78,203,113,.06);border:1px solid rgba(78,203,113,.2);border-radius:10px;padding:1rem;">
+        <div style="font-size:.78rem;font-weight:700;color:var(--green);margin-bottom:.5rem;">🏆 CBSE Board Tip</div>
+        <p style="font-size:.82rem;color:var(--muted);line-height:1.7;">In CBSE board exams, questions on discriminant are almost always 2–3 marks. Always state the value of D clearly and then conclude nature of roots in a separate line to get full marks.</p>
+      </div>
+    </div>
+
+    <!-- PRACTICE TAB -->
+    <div class="tab-panel" id="tab-practice">
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div style="background:var(--sf2);border:1px solid var(--br);border-radius:12px;padding:1.2rem;">
+          <div style="font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.6rem;">Practice Question 1</div>
+          <p style="font-size:.9rem;color:#fff;margin-bottom:.8rem;">Find the discriminant of 3x² − 5x + 2 = 0 and determine the nature of its roots.</p>
+          <div style="display:flex;flex-direction:column;gap:.4rem;" id="q1opts">
+            <label class="q-opt" style="display:flex;align-items:center;gap:.7rem;padding:.6rem .9rem;border-radius:8px;border:1px solid var(--br);cursor:pointer;font-size:.85rem;background:rgba(255,255,255,.02);" onclick="selectOpt(this,0,'q1',true)"><input type="radio" name="q1" style="display:none;"/> <span>D = 1; two distinct real roots</span></label>
+            <label class="q-opt" style="display:flex;align-items:center;gap:.7rem;padding:.6rem .9rem;border-radius:8px;border:1px solid var(--br);cursor:pointer;font-size:.85rem;background:rgba(255,255,255,.02);" onclick="selectOpt(this,1,'q1',false)"><input type="radio" name="q1" style="display:none;"/> <span>D = −24; no real roots</span></label>
+            <label class="q-opt" style="display:flex;align-items:center;gap:.7rem;padding:.6rem .9rem;border-radius:8px;border:1px solid var(--br);cursor:pointer;font-size:.85rem;background:rgba(255,255,255,.02);" onclick="selectOpt(this,2,'q1',false)"><input type="radio" name="q1" style="display:none;"/> <span>D = 0; equal roots</span></label>
+            <label class="q-opt" style="display:flex;align-items:center;gap:.7rem;padding:.6rem .9rem;border-radius:8px;border:1px solid var(--br);cursor:pointer;font-size:.85rem;background:rgba(255,255,255,.02);" onclick="selectOpt(this,3,'q1',false)"><input type="radio" name="q1" style="display:none;"/> <span>D = 25; two distinct real roots</span></label>
+          </div>
+          <div id="q1-explanation" style="display:none;margin-top:.8rem;background:rgba(78,203,113,.07);border:1px solid rgba(78,203,113,.2);border-radius:8px;padding:.8rem;font-size:.82rem;color:var(--muted);line-height:1.7;">
+            <strong style="color:var(--green);">✓ Correct!</strong> D = b²−4ac = (−5)²−4(3)(2) = 25−24 = <strong style="color:var(--gold);">1</strong>. Since D &gt; 0, two distinct real roots exist. The roots are (5+1)/6 = 1 and (5−1)/6 = 2/3.
+          </div>
+        </div>
+        <div style="text-align:center;padding:1.2rem;">
+          <a href="quiz.html" style="background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-size:.85rem;font-weight:800;padding:.65rem 2rem;border-radius:50px;text-decoration:none;">🧠 Take Full Quiz on Quadratic Equations →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- DISCUSSION TAB -->
+    <div class="tab-panel" id="tab-discussion">
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div style="display:flex;gap:.8rem;align-items:flex-start;">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--gold-d);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">😎</div>
+          <div style="flex:1;"><textarea style="width:100%;background:var(--sf2);border:1px solid var(--br);border-radius:10px;color:var(--cream);font-family:'Plus Jakarta Sans',sans-serif;font-size:.85rem;padding:.8rem;resize:none;outline:none;min-height:70px;" placeholder="Ask a doubt or share a tip about this lesson..."></textarea>
+          <button style="margin-top:.4rem;background:var(--gold-d);border:1px solid var(--br2);color:var(--gold);font-size:.75rem;font-weight:700;padding:.35rem .9rem;border-radius:50px;cursor:pointer;">Post Comment</button></div>
+        </div>
+        <div style="border-top:1px solid var(--br);padding-top:1rem;display:flex;flex-direction:column;gap:.9rem;">
+          <div style="display:flex;gap:.8rem;">
+            <div style="width:34px;height:34px;border-radius:50%;background:rgba(251,146,60,.15);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;">🦁</div>
+            <div><div style="font-size:.8rem;font-weight:700;color:var(--cream);">Riya Sharma <span style="font-size:.68rem;color:var(--muted);font-weight:400;">· 2 hours ago</span></div>
+            <p style="font-size:.82rem;color:var(--muted);line-height:1.6;margin-top:.3rem;">Really helpful explanation! I always confused D=0 with D&lt;0. The animation made it super clear. Thank you! 🙏</p>
+            <div style="display:flex;gap:.8rem;margin-top:.4rem;"><button style="background:none;border:none;color:var(--muted);font-size:.72rem;cursor:pointer;">👍 12</button><button style="background:none;border:none;color:var(--muted);font-size:.72rem;cursor:pointer;">Reply</button></div></div>
+          </div>
+          <div style="display:flex;gap:.8rem;">
+            <div style="width:34px;height:34px;border-radius:50%;background:rgba(74,158,255,.15);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;">🐯</div>
+            <div><div style="font-size:.8rem;font-weight:700;color:var(--cream);">Karan Mehta <span style="font-size:.68rem;color:var(--muted);font-weight:400;">· 5 hours ago</span></div>
+            <p style="font-size:.82rem;color:var(--muted);line-height:1.6;margin-top:.3rem;">Sir can you explain why when D&lt;0 we say "no real roots" — do the roots still exist just as complex numbers?</p>
+            <div style="display:flex;gap:.8rem;margin-top:.4rem;"><button style="background:none;border:none;color:var(--muted);font-size:.72rem;cursor:pointer;">👍 5</button><button style="background:none;border:none;color:var(--muted);font-size:.72rem;cursor:pointer;">Reply</button></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end lesson-main -->
+
+  <!-- SIDEBAR -->
+  <div class="lesson-sidebar">
+    <div class="sb-header">
+      <div class="sb-title">Course Content</div>
+      <div class="sb-course">Class 10 — Mathematics</div>
+      <div class="sb-prog">
+        <div class="sb-prog-info"><span>Progress</span><span style="color:var(--gold);">48% · 7/15 chapters</span></div>
+        <div class="sb-prog-bg"><div class="sb-prog-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- UNITS -->
+    <div id="unitList"></div>
+
+    <div class="next-bar">
+      <button class="btn-outline" onclick="prevLesson()">← Prev</button>
+      <button class="btn-primary" onclick="nextLesson()">Next →</button>
+    </div>
+  </div>
+
+</div><!-- end lesson-layout -->
+
+<script>
+const chapters=[
+  {name:'Real Numbers',lessons:['Introduction to Euclid\'s Algorithm','HCF using Euclid\'s Algorithm','Fundamental Theorem of Arithmetic','Irrational Numbers Proof','Decimal Expansions'],done:true},
+  {name:'Polynomials',lessons:['Degree & Types of Polynomials','Zeroes of Polynomial','Relationship Between Zeroes','Division Algorithm'],done:true},
+  {name:'Pair of Linear Equations',lessons:['Graphical Method','Substitution Method','Elimination Method','Cross Multiplication','Word Problems'],done:true},
+  {name:'Quadratic Equations',lessons:['What is a Quadratic Equation','Factorisation Method','Completing the Square','Nature of Roots — Discriminant','Word Problems'],active:true,current:3},
+  {name:'Arithmetic Progressions',lessons:['Introduction to AP','nth Term of AP','Sum of n Terms','Word Problems']},
+  {name:'Triangles',lessons:['Similarity of Triangles','Criteria for Similarity','Pythagoras Theorem','Areas of Similar Triangles']},
+  {name:'Coordinate Geometry',lessons:['Distance Formula','Section Formula','Area of Triangle']},
+  {name:'Introduction to Trigonometry',lessons:['Trig Ratios','Trig Identities','Complementary Angles']},
+];
+
+const unitList=document.getElementById('unitList');
+chapters.forEach((ch,ci)=>{
+  const isActive=ch.active;
+  const isDone=ch.done;
+  unitList.innerHTML+=`
+  <div class="unit-block">
+    <div class="unit-header${isActive?' open':''}" onclick="toggleUnit(this)">
+      <div>
+        <div class="unit-name">${isDone?'✅ ':isActive?'📖 ':''}${ch.name}</div>
+        <div class="unit-count">${ch.lessons.length} lessons</div>
+      </div>
+      <span class="unit-arrow">▼</span>
+    </div>
+    <div class="unit-lessons">
+      ${ch.lessons.map((l,li)=>{
+        const isDoneLes=isDone||(isActive&&li<(ch.current||0));
+        const isCurrentLes=isActive&&li===(ch.current||0);
+        return`<div class="lesson-item${isCurrentLes?' active':''}" onclick="selectLesson('${l}')">
+          <div class="li-icon${isDoneLes?' done':isCurrentLes?' active-icon':''}">${isDoneLes?'✓':isCurrentLes?'▶':(li+1)}</div>
+          <div class="li-info">
+            <div class="li-name">${l}</div>
+            <div class="li-meta">${[8,10,12,15,9][li%5]} min</div>
+          </div>
+          <span class="li-type ${['type-v','type-v','type-p','type-v','type-q'][li%5]}">${['Video','Video','Practice','Video','Quiz'][li%5]}</span>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+});
+
+function toggleUnit(el){
+  const wasOpen=el.classList.contains('open');
+  document.querySelectorAll('.unit-header').forEach(h=>h.classList.remove('open'));
+  if(!wasOpen)el.classList.add('open');
+}
+
+let playing=false;
+let progress=35;
+let timer;
+function togglePlay(){
+  playing=!playing;
+  document.getElementById('playPauseBtn').textContent=playing?'⏸':'▶';
+  document.getElementById('playOverlay').classList.toggle('hidden',playing);
+  if(playing){
+    timer=setInterval(()=>{
+      progress=Math.min(progress+0.3,100);
+      document.getElementById('progressBar').style.width=progress+'%';
+      const total=725,cur=Math.round(total*(progress/100));
+      document.getElementById('timeDisplay').textContent=fmtTime(cur)+' / '+fmtTime(total);
+      if(progress>=100){clearInterval(timer);playing=false;document.getElementById('playPauseBtn').textContent='▶';}
+    },300);
+  }else{clearInterval(timer);}
+}
+function fmtTime(s){return Math.floor(s/60)+':'+(s%60<10?'0':'')+s%60;}
+function seekTo(e){const r=e.currentTarget.getBoundingClientRect();progress=Math.round(((e.clientX-r.left)/r.width)*100);document.getElementById('progressBar').style.width=progress+'%';}
+function seekBack(){progress=Math.max(0,progress-1.5);document.getElementById('progressBar').style.width=progress+'%';}
+function toggleMute(){document.querySelector('.ctrl-btn[onclick="toggleMute()"]').textContent=['🔊','🔇'][Math.floor(Math.random()*2)];}
+function changeSpeed(v){console.log('Speed:',v+'x');}
+function toggleFullscreen(){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
+
+function switchTab(btn,tab){
+  document.querySelectorAll('.l-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+tab).classList.add('active');
+}
+
+function selectLesson(name){if(typeof IQP!=='undefined')IQP.notify.info('Loading: '+name);}
+function prevLesson(){window.history.back();}
+function nextLesson(){window.location.href='quiz.html';}
+function toggleLike(){const b=document.getElementById('likeBtn');b.classList.toggle('active');b.textContent=b.classList.contains('active')?'❤️ Liked':'🤍 Like';}
+async function toggleBookmark(){if(typeof IQP!=='undefined'&&IQP.auth.isLoggedIn()){try{await IQP.api('POST','/dashboard/bookmark',{lesson:document.title});IQP.notify.success('Bookmarked! Find it in Dashboard → Saved Lessons.');}catch(e){IQP.notify.info('Bookmarked locally.');}}else{if(typeof IQP!=='undefined')IQP.notify.info('Log in to save bookmarks.');} }
+function shareLesson(){if(navigator.share){navigator.share({title:'Quadratic Equations | IQ Pathshala',url:window.location.href});}else{navigator.clipboard.writeText(window.location.href);(typeof IQP!=='undefined'?IQP.notify.success:console.log)('Link copied!');}}
+function openQuiz(){window.location.href='quiz.html';}
+function selectOpt(el,idx,name,correct){
+  document.querySelectorAll(`[onclick^="selectOpt"]`).forEach(e=>{e.style.background='rgba(255,255,255,.02)';e.style.borderColor='rgba(255,255,255,.07)';e.style.color=''});
+  el.style.background=correct?'rgba(78,203,113,.1)':'rgba(224,92,92,.1)';
+  el.style.borderColor=correct?'rgba(78,203,113,.4)':'rgba(224,92,92,.4)';
+  el.style.color=correct?'#4ecb71':'#e05c5c';
+  document.getElementById('q1-explanation').style.display='block';
+}
+function insertNote(t){const a=document.getElementById('notesArea');const s=a.selectionStart;a.value=a.value.slice(0,s)+t+a.value.slice(s);a.focus();}
+function clearNotes(){document.getElementById('notesArea').value='';}
+function saveNotes(){document.getElementById('noteSavedMsg').textContent='✓ Saved at '+new Date().toLocaleTimeString();setTimeout(()=>document.getElementById('noteSavedMsg').textContent='',3000);}
+function downloadNotes(){const a=document.createElement('a');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(document.getElementById('notesArea').value);a.download='quadratic-equations-notes.txt';a.click();}
+</script>
+
+<!-- ══ AEO FAQ — Optimised for AI Overviews & Featured Snippets ══ -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are the video lessons on IQ Pathshala free?","acceptedAnswer":{"@type":"Answer","text":"Yes. All video lessons on IQ Pathshala are free to watch. Each lesson includes chapter notes, concept summaries and practice problems at no cost."}},{"@type":"Question","name":"Who creates the video lessons on IQ Pathshala?","acceptedAnswer":{"@type":"Answer","text":"All lessons are created by IIT, AIIMS and Cambridge-qualified subject experts. Each lesson is reviewed for NCERT alignment and board exam relevance before publishing."}},{"@type":"Question","name":"Can I rewatch lessons I have already completed?","acceptedAnswer":{"@type":"Answer","text":"Yes. All lessons are available on-demand and can be rewatched unlimited times. Paid students also get access to recorded 1-on-1 tutoring sessions for review."}}]}</script>
+<section class="faq-aeo-section" id="faq-aeo-section" aria-label="Frequently Asked Questions">
+  <div class="faq-aeo-inner">
+    <h2 class="faq-aeo-title">Frequently Asked <span>Questions</span></h2>
+    <p class="faq-aeo-sub">Everything you need to know</p>
+    <div class="faq-aeo-list" itemscope itemtype="https://schema.org/FAQPage">
+
+    <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">Are the video lessons on IQ Pathshala free? <span class="faq-arr">▼</span></div>
+      <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">Yes. All video lessons on IQ Pathshala are free to watch. Each lesson includes chapter notes, concept summaries and practice problems at no cost.</div></div>
+    </div>
+    <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">Who creates the video lessons on IQ Pathshala? <span class="faq-arr">▼</span></div>
+      <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">All lessons are created by IIT, AIIMS and Cambridge-qualified subject experts. Each lesson is reviewed for NCERT alignment and board exam relevance before publishing.</div></div>
+    </div>
+    <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">Can I rewatch lessons I have already completed? <span class="faq-arr">▼</span></div>
+      <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">Yes. All lessons are available on-demand and can be rewatched unlimited times. Paid students also get access to recorded 1-on-1 tutoring sessions for review.</div></div>
+    </div>
+    </div>
+  </div>
+</section>
+<style>
+.faq-aeo-section{background:#111a2e;padding:3rem 5%;border-top:1px solid rgba(255,255,255,.07);}
+.faq-aeo-inner{max-width:800px;margin:0 auto;}
+.faq-aeo-title{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:900;color:#fff;margin-bottom:.4rem;}
+.faq-aeo-title span{color:#c9a84c;font-style:italic;}
+.faq-aeo-sub{font-size:.88rem;color:#8a9bb5;margin-bottom:1.5rem;}
+.faq-aeo-item{background:#162038;border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:.7rem;overflow:hidden;transition:border-color .2s;}
+.faq-aeo-item:hover,.faq-aeo-item.open{border-color:rgba(201,168,76,.3);}
+.faq-aeo-q{padding:1rem 1.2rem;font-size:.92rem;font-weight:700;color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;user-select:none;}
+.faq-aeo-q:hover{background:rgba(255,255,255,.02);}
+.faq-arr{color:#8a9bb5;transition:transform .2s;flex-shrink:0;font-size:.8rem;}
+.faq-aeo-item.open .faq-arr{transform:rotate(180deg);color:#c9a84c;}
+.faq-aeo-a{display:none;padding:0 1.2rem 1rem;font-size:.85rem;color:#8a9bb5;line-height:1.75;}
+.faq-aeo-item.open .faq-aeo-a{display:block;}
+</style>
+<script>
+document.querySelectorAll('.faq-aeo-q').forEach(function(q){
+  q.addEventListener('click',function(){q.parentElement.classList.toggle('open');});
+});
+</script>
+<footer style="background:#0d1f3c;border-top:1px solid rgba(255,255,255,.07);padding:3rem 5% 1.5rem;margin-top:0;">
+<div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;flex-wrap:wrap;">
+<div><div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:#fff;margin-bottom:.7rem;">IQ <span style="color:#c9a84c;">Pathshala</span></div>
+<p style="color:#8a9bb5;font-size:.82rem;line-height:1.8;max-width:260px;margin-bottom:1rem;">India's leading online tutoring &amp; home tuition platform. CBSE, JEE, NEET, IB, IGCSE &amp; A-Levels. 500+ verified tutors. Free demo.</p>
+<div style="display:flex;gap:.6rem;"><a href="https://facebook.com/iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;text-decoration:none;" title="Facebook">📘</a><a href="https://instagram.com/iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;text-decoration:none;" title="Instagram">📸</a><a href="https://youtube.com/@iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;text-decoration:none;" title="YouTube">📺</a><a href="https://twitter.com/iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;text-decoration:none;" title="Twitter">🐦</a></div>
+</div>
+<div><div style="font-size:.68rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem;">Learn</div>
+<div style="display:flex;flex-direction:column;gap:.38rem;">
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">CBSE Classes 1–12</a>
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">JEE Preparation</a>
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">NEET Coaching</a>
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">IB Diploma</a>
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Cambridge IGCSE</a>
+<a href="study-material.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Free Study Material</a>
+</div></div>
+<div><div style="font-size:.68rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem;">Tutors</div>
+<div style="display:flex;flex-direction:column;gap:.38rem;">
+<a href="tutors.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Find a Tutor</a>
+<a href="book-tutor.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Book Demo Class</a>
+<a href="tutor-apply.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Become a Tutor</a>
+<a href="quiz.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Practice Quiz</a>
+<a href="dashboard.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">My Dashboard</a>
+</div></div>
+<div><div style="font-size:.68rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem;">Support</div>
+<div style="display:flex;flex-direction:column;gap:.38rem;">
+<a href="privacy.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Privacy Policy</a>
+<a href="terms.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Terms of Service</a>
+<a href="mailto:hello@iqpathshala.com" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">hello@iqpathshala.com</a>
+<a href="https://wa.me/919876543210" target="_blank" rel="noopener" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">WhatsApp Support</a>
+</div>
+<div style="margin-top:1rem;padding:.9rem;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);border-radius:10px;">
+<div style="font-size:.68rem;font-weight:700;color:#c9a84c;margin-bottom:.25rem;">🎁 FREE Demo Class</div>
+<div style="font-size:.7rem;color:#8a9bb5;line-height:1.6;">No payment. 45-min session.</div>
+<a href="book-tutor.html" style="display:inline-block;margin-top:.5rem;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.7rem;font-weight:800;padding:.35rem .85rem;border-radius:50px;text-decoration:none;">Book Now →</a>
+</div>
+</div>
+</div>
+<div style="max-width:1200px;margin:1.8rem auto 0;padding-top:1rem;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;">
+<div style="font-size:.7rem;color:#8a9bb5;">© 2026 IQ Pathshala. All rights reserved. Made with ❤️ for Indian students.</div>
+<div style="display:flex;gap:1rem;flex-wrap:wrap;"><span style="font-size:.7rem;color:#8a9bb5;">🇮🇳 India · 40+ Countries</span><span style="font-size:.7rem;color:#8a9bb5;">⭐ 4.9/5 · 10,000+ Students</span></div>
+</div>
+</footer>
+<div id="ld0" style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;">
+<div id="lp0" style="display:none;background:#162038;border:1px solid rgba(201,168,76,.35);border-radius:16px;padding:1.3rem;width:265px;box-shadow:0 20px 60px rgba(0,0,0,.6);">
+<div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:900;color:#fff;margin-bottom:.2rem;">Book Free Demo 🎁</div>
+<div style="font-size:.7rem;color:#8a9bb5;margin-bottom:.9rem;">No payment · Tutor matched in 5 min</div>
+<input id="ln0" type="text" placeholder="Your Name" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.45rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
+<input id="lph0" type="tel" placeholder="WhatsApp Number" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.45rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
+<select id="ls0x" style="width:100%;background:#0d1f3c;border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.85rem;outline:none;cursor:pointer;box-sizing:border-box;font-family:inherit;"><option value="">Select Subject</option><option>CBSE Class 10</option><option>JEE Main &amp; Advanced</option><option>NEET UG</option><option>IB Diploma</option><option>Cambridge IGCSE</option><option>A-Levels</option></select>
+<button onclick="sL0()" style="width:100%;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.85rem;font-weight:800;padding:.6rem;border-radius:50px;border:none;cursor:pointer;">Get Free Demo →</button>
+<div style="text-align:center;font-size:.63rem;color:#8a9bb5;margin-top:.45rem;">100% free · No spam</div>
+</div>
+<button onclick="tL0()" id="ltb0" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.82rem;font-weight:800;padding:.65rem 1.3rem;border-radius:50px;border:none;cursor:pointer;box-shadow:0 8px 30px rgba(201,168,76,.4);display:flex;align-items:center;gap:.4rem;">🎁 Free Demo</button>
+</div>
+<a href="https://wa.me/919876543210?text=Hi+I+want+a+free+demo+on+IQ+Pathshala" target="_blank" rel="noopener" style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9999;background:#25d366;color:#fff;font-size:.78rem;font-weight:700;padding:.62rem 1.1rem;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:.4rem;box-shadow:0 8px 28px rgba(37,211,102,.38);">💬 WhatsApp</a>
+<script>
+function tL0(){var p=document.getElementById('lp0'),b=document.getElementById('ltb0'),s=p.style.display==='none';p.style.display=s?'block':'none';b.textContent=s?'✕ Close':'🎁 Free Demo';}
+function sL0(){var n=document.getElementById('ln0').value,ph=document.getElementById('lph0').value;if(!n||!ph){if(typeof IQP!=='undefined')IQP.notify.error('Please fill in your name and WhatsApp number.');else if(typeof IQP!=='undefined')IQP.notify.error('Please enter your name and WhatsApp number.');else console.warn('Missing name/phone');return;}try{fetch('/api/contact/book-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,phone:ph,source:window.location.pathname})}).catch(()=>{});}catch(e){}if(typeof gtag!=='undefined'){gtag('event','generate_lead',{event_category:'lead',value:1});}document.getElementById('lp0').innerHTML='<div style="text-align:center;padding:1.2rem;"><div style="font-size:2.5rem;margin-bottom:.5rem;">🎉</div><div style="font-family:Playfair Display,serif;font-size:1.1rem;font-weight:900;color:#fff;margin-bottom:.4rem;">Thanks, '+n+'!</div><div style="font-size:.77rem;color:#8a9bb5;line-height:1.6;">Our team will WhatsApp you within 30 min for your FREE demo.</div></div>';setTimeout(function(){document.getElementById('lp0').style.display='none';},5000);}
+setTimeout(function(){if(!sessionStorage.getItem('ld_shown')){document.getElementById('lp0').style.display='block';sessionStorage.setItem('ld_shown','1');}},35000);
+document.addEventListener('mouseleave',function(e){if(e.clientY<=0&&!sessionStorage.getItem('ld_exit')){document.getElementById('lp0').style.display='block';sessionStorage.setItem('ld_exit','1');}});
+</script>
+
+<!-- ══ GOOGLE ADS CONVERSION TRACKING ══════════════════════════ -->
+<script>
+(function(){
+  function gconv(label,val){
+    if(typeof gtag==='undefined')return;
+    gtag('event','conversion',{send_to:'AW-XXXXXXXXXX/'+label,value:val||1,currency:'INR'});
+  }
+  window.addEventListener('load',function(){
+    // Track demo bookings
+    document.querySelectorAll('a[href*="book-tutor"],button').forEach(function(el){
+      var txt=(el.innerText||'').toLowerCase();
+      if(txt.includes('demo')||txt.includes('book')||txt.includes('find tutor')){
+        el.addEventListener('click',function(){gconv('DEMO_BOOK',0);});
+      }
+    });
+    // Track lead form submits
+    document.querySelectorAll('form').forEach(function(f){
+      f.addEventListener('submit',function(){gconv('LEAD_FORM',0);});
+    });
+    // Track WhatsApp clicks
+    document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
+      a.addEventListener('click',function(){gconv('WA_CLICK',0);});
+    });
+  });
+})();
+</script>
+</body>
+</html>

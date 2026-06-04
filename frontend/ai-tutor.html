@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>AI Tutor — IQ Pathshala</title>
+<meta name="description" content="AI-powered study assistant for Class 6-12, JEE & NEET. Solve any question instantly with Claude, GPT-4o, Gemini & more."/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"/>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/4.1.1/tesseract.min.js"></script>
+<script src="/assets/js/api.js"></script>
+<style>
+:root{
+  --navy:#0a1628;--deep:#0d1f3c;--sf:#111a2e;--sf2:#162038;
+  --gold:#c9a84c;--gold-l:#e8c96a;--gold-d:rgba(201,168,76,.12);--gold-b:rgba(201,168,76,.25);
+  --cream:#f5f0e8;--muted:#8a9bb5;
+  --green:#4ecb71;--green-d:rgba(78,203,113,.12);
+  --blue:#4a9eff;--blue-d:rgba(74,158,255,.12);
+  --red:#f87171;--red-d:rgba(248,113,113,.12);
+  --purple:#a78bfa;--purple-d:rgba(167,139,250,.12);
+  --br:rgba(255,255,255,.07);--br2:rgba(201,168,76,.22);
+  --r:12px;--rl:18px;--rxl:24px;
+  --font:'DM Sans',system-ui,sans-serif;
+  --font-h:'Playfair Display',serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --shadow:0 8px 32px rgba(0,0,0,.4);
+  --shadow-lg:0 20px 60px rgba(0,0,0,.5);
+  --sw:268px;--mw:820px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--font);background:var(--navy);color:var(--cream);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{cursor:pointer;font-family:var(--font)}
+a{color:var(--gold);text-decoration:none}
+a:hover{opacity:.8}
+svg{display:block;flex-shrink:0}
+input,textarea,select{font-family:var(--font)}
+
+/* ── LAYOUT ── */
+#app{display:flex;height:100vh;width:100vw;overflow:hidden;flex-direction:column}
+
+/* ── TOPNAV (IQP global) ── */
+.topnav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.65rem 2rem;height:52px;flex-shrink:0;
+  background:rgba(10,22,40,.97);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--br2);z-index:50;
+}
+.tnav-logo{display:flex;align-items:center;gap:9px}
+.tnav-logo-mark{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--gold-l));display:flex;align-items:center;justify-content:center;font-family:var(--font-h);font-weight:900;font-size:.75rem;color:var(--navy);flex-shrink:0}
+.tnav-logo-text{font-family:var(--font-h);font-size:1.05rem;font-weight:700;color:#fff}
+.tnav-logo-text span{color:var(--gold)}
+.tnav-links{display:flex;align-items:center;gap:1.1rem}
+.tnav-links a{color:var(--muted);font-size:.82rem;font-weight:500;transition:color .2s}
+.tnav-links a:hover{color:var(--gold);opacity:1}
+.tnav-links a.active{color:var(--gold);font-weight:700}
+.tnav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy)!important;font-weight:700!important;padding:.38rem 1rem;border-radius:50px;font-size:.8rem!important;transition:opacity .2s!important}
+.tnav-cta:hover{opacity:.85!important}
+
+/* ── BODY BELOW TOPNAV ── */
+.body-row{display:flex;flex:1;overflow:hidden}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:var(--sw);background:var(--sf);border-right:1px solid var(--br);
+  display:flex;flex-direction:column;flex-shrink:0;overflow:hidden;
+  transition:width .28s ease;z-index:20;
+}
+.sidebar.collapsed{width:0}
+.sb-head{
+  display:flex;align-items:center;gap:9px;padding:15px 13px 12px;
+  border-bottom:1px solid var(--br);flex-shrink:0;
+}
+.sb-brand{font-family:var(--font-h);font-size:13.5px;font-weight:700;color:#fff;flex:1;min-width:0;white-space:nowrap}
+.sb-brand span{color:var(--gold)}
+.sb-sub{font-size:9px;color:var(--muted);letter-spacing:.07em;text-transform:uppercase}
+.ico-btn{width:27px;height:27px;border-radius:6px;border:1px solid var(--br2);background:transparent;color:var(--gold);display:flex;align-items:center;justify-content:center;transition:all .14s;flex-shrink:0;font-size:16px;line-height:1}
+.ico-btn:hover{background:var(--gold-d)}
+.mode-row{display:flex;gap:5px;padding:9px 9px 6px;flex-shrink:0}
+.mpill{flex:1;padding:7px 4px;border-radius:8px;border:1px solid var(--br);background:transparent;color:var(--muted);font-family:var(--font);font-size:11.5px;font-weight:600;transition:all .15s}
+.mpill:hover{background:rgba(255,255,255,.05);color:var(--cream)}
+.mpill.active{background:linear-gradient(135deg,var(--gold),var(--gold-l));border-color:transparent;color:var(--navy);box-shadow:0 3px 10px rgba(201,168,76,.3)}
+.sb-search{display:flex;align-items:center;gap:7px;margin:3px 9px 5px;background:rgba(255,255,255,.05);border:1px solid var(--br);border-radius:7px;padding:6px 9px;flex-shrink:0}
+.sb-search svg{color:var(--muted);flex-shrink:0}
+.sb-search input{background:none;border:none;outline:none;color:var(--cream);font-family:var(--font);font-size:12.5px;flex:1;min-width:0}
+.sb-search input::placeholder{color:var(--muted)}
+.sb-nav{padding:2px 7px 3px;flex-shrink:0}
+.sb-lbl{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.28);padding:9px 12px 4px;flex-shrink:0}
+.nav-btn{display:flex;align-items:center;gap:8px;width:100%;padding:8px 11px;border-radius:8px;border:none;background:transparent;color:var(--muted);font-size:13px;font-family:var(--font);font-weight:500;text-align:left;transition:all .13s;margin-bottom:2px}
+.nav-btn:hover{background:rgba(255,255,255,.05);color:var(--cream)}
+.nav-btn.active{background:var(--gold-d);color:var(--gold)}
+.conv-list{flex:1;overflow-y:auto;padding:2px 6px}
+.conv-list::-webkit-scrollbar{width:3px}
+.conv-list::-webkit-scrollbar-thumb{background:var(--br);border-radius:2px}
+.conv-empty{padding:14px;text-align:center;font-size:12px;color:var(--muted)}
+.conv-item{display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:7px;cursor:pointer;transition:background .12s;margin-bottom:1px}
+.conv-item:hover{background:rgba(255,255,255,.05)}
+.conv-item.active{background:var(--gold-d)}
+.conv-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.conv-body{flex:1;min-width:0}
+.conv-title{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv-item.active .conv-title{color:var(--cream)}
+.conv-meta{font-size:10px;color:rgba(255,255,255,.25);margin-top:1px}
+.conv-del{opacity:0;background:none;border:none;color:rgba(255,255,255,.3);font-size:12px;padding:2px;border-radius:3px;transition:all .12s;flex-shrink:0}
+.conv-item:hover .conv-del{opacity:1}
+.conv-del:hover{color:var(--red)}
+.sb-footer{padding:8px 7px;border-top:1px solid var(--br);display:flex;gap:4px;flex-shrink:0}
+.sb-ftr-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;background:transparent;border:1px solid var(--br);border-radius:6px;color:var(--muted);font-size:11px;padding:6px 4px;transition:all .13s}
+.sb-ftr-btn:hover{background:rgba(255,255,255,.05);color:var(--cream)}
+
+/* ── MAIN ── */
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden;background:var(--navy)}
+
+/* ── AI TOPBAR ── */
+.ai-topbar{
+  display:flex;align-items:center;gap:9px;padding:8px 16px;
+  background:rgba(10,22,40,.97);border-bottom:1px solid var(--br);
+  flex-shrink:0;backdrop-filter:blur(10px);z-index:5;
+}
+.tog-top{width:31px;height:31px;border-radius:7px;border:none;background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;transition:all .13s}
+.tog-top:hover{background:rgba(255,255,255,.07);color:var(--cream)}
+
+/* Model selector */
+.model-sel{position:relative}
+.model-curr{
+  display:flex;align-items:center;gap:6px;padding:6px 11px;
+  background:var(--sf2);border:1px solid var(--br2);border-radius:9px;
+  cursor:pointer;font-size:12.5px;font-weight:600;color:var(--cream);
+  white-space:nowrap;user-select:none;transition:all .13s;
+}
+.model-curr:hover{border-color:var(--gold);background:var(--gold-d)}
+.mdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;display:block}
+.model-drop{
+  display:none;position:absolute;top:calc(100% + 5px);left:0;min-width:295px;
+  background:var(--sf);border:1px solid var(--br2);border-radius:var(--rl);
+  box-shadow:var(--shadow-lg);z-index:100;max-height:420px;overflow-y:auto;
+}
+.model-drop.open{display:block;animation:dropIn .15s ease}
+.model-drop::-webkit-scrollbar{width:3px}
+.model-drop::-webkit-scrollbar-thumb{background:var(--br);border-radius:2px}
+@keyframes dropIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.mdg{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:9px 13px 3px}
+.mdo{display:flex;align-items:center;gap:9px;padding:9px 13px;cursor:pointer;transition:background .1s}
+.mdo:hover{background:rgba(255,255,255,.05)}
+.mdo.active{background:var(--gold-d)}
+.mdo-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.mdo-name{font-size:13px;font-weight:600;color:var(--cream)}
+.mdo-desc{font-size:11px;color:var(--muted)}
+.mdo-tag{font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;background:rgba(255,255,255,.07);color:var(--muted);border:1px solid var(--br);margin-left:auto;white-space:nowrap}
+.mdo-tag.gold{background:var(--gold-d);color:var(--gold);border-color:var(--br2)}
+.mdo-tag.free{background:var(--green-d);color:var(--green);border-color:rgba(78,203,113,.25)}
+
+/* Subject chips */
+.subj-row{display:flex;gap:5px;overflow-x:auto;flex:1}
+.subj-row::-webkit-scrollbar{display:none}
+.schip{padding:4px 10px;border-radius:20px;border:1px solid var(--br);background:var(--sf2);color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;transition:all .13s;flex-shrink:0}
+.schip:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-d)}
+.schip.active{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.topbar-r{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.cls-sel{background:var(--deep);color:var(--cream);border:1px solid var(--br2);border-radius:7px;padding:5px 10px;font-family:var(--font);font-size:12.5px;font-weight:600;cursor:pointer;outline:none}
+.tgl-btn{padding:5px 10px;border-radius:7px;border:1px solid var(--br);background:transparent;color:var(--muted);font-size:12px;font-weight:500;transition:all .13s;white-space:nowrap}
+.tgl-btn:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-d)}
+.tgl-btn.active{background:var(--gold-d);border-color:var(--gold);color:var(--gold-l)}
+
+/* Vision alert */
+.vision-alert{background:var(--blue-d);border:1px solid rgba(74,158,255,.3);border-radius:var(--r);padding:8px 14px;margin:6px 16px 0;display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--blue);flex-shrink:0}
+.va-sw{background:var(--blue);color:var(--navy);border:none;border-radius:6px;padding:4px 11px;font-size:11.5px;font-weight:700;cursor:pointer;flex-shrink:0}
+.va-cl{background:none;border:none;color:var(--blue);cursor:pointer;margin-left:auto;font-size:14px;opacity:.7}
+
+/* System bar */
+.sys-bar{background:var(--sf2);border-bottom:1px solid var(--br);padding:8px 16px;flex-shrink:0}
+.sys-inner{max-width:var(--mw);margin:0 auto;display:flex;align-items:flex-start;gap:9px}
+.sys-lbl{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:7px;flex-shrink:0}
+.sys-bar textarea{flex:1;background:rgba(255,255,255,.06);border:1px solid var(--br);border-radius:7px;color:var(--cream);font-family:var(--font);font-size:13px;padding:6px 10px;resize:none;outline:none;line-height:1.5}
+.sys-bar textarea:focus{border-color:var(--gold)}
+.sys-apply{background:var(--gold);color:var(--navy);border:none;border-radius:7px;padding:7px 12px;font-size:12.5px;font-weight:700;flex-shrink:0}
+.sys-apply:hover{opacity:.85}
+
+/* ── PAGES ── */
+.page{flex:1;overflow:hidden;display:none;flex-direction:column}
+.page.active{display:flex}
+
+/* ── WELCOME ── */
+.welcome{flex:1;overflow-y:auto;padding:22px 20px}
+.welcome-inner{max-width:820px;margin:0 auto;animation:fadeUp .45s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.hero-band{
+  background:linear-gradient(135deg,var(--deep) 0%,#0d2a55 60%,#1a3a6a 100%);
+  border:1px solid var(--br2);border-radius:var(--rxl);
+  padding:26px 28px;display:flex;align-items:center;justify-content:space-between;
+  position:relative;overflow:hidden;margin-bottom:18px;
+}
+.hero-band::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;background:rgba(201,168,76,.08);border-radius:50%}
+.hb-eyebrow{font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.hb-title{font-family:var(--font-h);font-size:clamp(20px,3vw,28px);font-weight:700;color:#fff;line-height:1.15;margin-bottom:8px}
+.hb-title em{color:var(--gold);font-style:normal}
+.hb-sub{font-size:13px;color:var(--muted);max-width:400px;line-height:1.6;margin-bottom:16px}
+.hb-stats{display:flex;gap:10px;flex-wrap:wrap}
+.hb-stat{background:rgba(255,255,255,.07);border:1px solid var(--br);border-radius:9px;padding:7px 12px;text-align:center}
+.hb-stat-n{display:block;font-family:var(--font-h);font-size:18px;font-weight:700;color:var(--gold)}
+.hb-stat-l{display:block;font-size:10px;color:var(--muted)}
+.hero-emoji{font-size:64px;opacity:.18;user-select:none;position:relative;z-index:1}
+.scan-cta{
+  background:linear-gradient(135deg,rgba(201,168,76,.12),rgba(201,168,76,.05));
+  border:1px solid var(--br2);border-radius:var(--rl);
+  padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;
+}
+.scan-cta-l{display:flex;align-items:center;gap:13px}
+.scan-cta-icon{font-size:30px}
+.scan-cta-title{font-family:var(--font-h);font-size:14px;font-weight:700;color:#fff;margin-bottom:2px}
+.scan-cta-sub{font-size:12px;color:var(--muted)}
+.scan-cta-btn{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);border:none;border-radius:var(--r);padding:9px 16px;font-family:var(--font);font-size:12.5px;font-weight:700;white-space:nowrap;flex-shrink:0;cursor:pointer;box-shadow:0 4px 12px rgba(201,168,76,.3)}
+.scan-cta-btn input{display:none}
+.scan-cta-btn:hover{opacity:.88}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:11px;margin-bottom:20px}
+.feat-card{background:var(--sf);border:1px solid var(--br);border-radius:var(--rl);padding:16px;cursor:pointer;transition:all .17s;position:relative;overflow:hidden}
+.feat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-l));transform:scaleX(0);transition:transform .2s}
+.feat-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:var(--shadow)}
+.feat-card:hover::after{transform:scaleX(1)}
+.fc-icon{font-size:24px;margin-bottom:8px}
+.fc-title{font-family:var(--font-h);font-size:13px;font-weight:700;color:#fff;margin-bottom:4px}
+.fc-desc{font-size:11.5px;color:var(--muted);line-height:1.45}
+.starters-label{font-family:var(--font-h);font-size:14px;font-weight:700;color:var(--cream);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.starters-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:20px}
+.starter{background:var(--sf);border:1px solid var(--br);border-radius:var(--r);padding:11px 13px;text-align:left;font-size:12.5px;color:var(--muted);font-family:var(--font);line-height:1.4;cursor:pointer;transition:all .14s;display:flex;align-items:flex-start;gap:8px}
+.starter:hover{border-color:var(--gold);background:var(--gold-d);color:var(--cream)}
+.starter span{font-size:17px;flex-shrink:0;margin-top:1px}
+
+/* ── MESSAGES ── */
+.msgs{flex:1;overflow-y:auto;padding:14px 0;background:var(--navy)}
+.msgs::-webkit-scrollbar{width:4px}
+.msgs::-webkit-scrollbar-thumb{background:var(--br);border-radius:2px}
+.msg-list{max-width:var(--mw);margin:0 auto;padding:0 18px;display:flex;flex-direction:column}
+.msg{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--br);animation:msgIn .2s ease}
+.msg:last-child{border-bottom:none}
+@keyframes msgIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.msg-av{width:33px;height:33px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:2px;font-size:15px}
+.msg.user .msg-av{background:var(--deep);border:1px solid var(--br2);color:var(--gold);font-family:var(--font-h);font-weight:900;font-size:12px}
+.msg.assistant .msg-av{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);box-shadow:0 3px 10px rgba(201,168,76,.25)}
+.msg-body{flex:1;min-width:0}
+.msg-header{display:flex;align-items:center;gap:7px;margin-bottom:5px;flex-wrap:wrap}
+.msg-name{font-family:var(--font-h);font-size:12.5px;font-weight:700;color:var(--cream)}
+.msg.assistant .msg-name{color:var(--gold-l)}
+.msg-badge{font-size:9.5px;font-weight:600;padding:2px 7px;border-radius:20px;background:var(--blue-d);color:var(--blue)}
+.msg-badge.teacher{background:var(--purple-d);color:var(--purple)}
+.msg-model{font-size:9.5px;font-family:var(--font-mono);padding:2px 7px;border-radius:20px;background:var(--sf2);color:var(--muted);border:1px solid var(--br)}
+.msg-time{font-size:10.5px;color:var(--muted);margin-left:auto}
+.msg-img{max-width:240px;border-radius:var(--r);margin-bottom:9px;border:1px solid var(--br);display:block}
+.msg-img-wrap{display:inline-block;position:relative;margin-bottom:9px}
+.msg-img-lbl{position:absolute;bottom:5px;left:6px;background:rgba(0,0,0,.7);color:#fff;font-size:9.5px;padding:2px 7px;border-radius:20px}
+.msg-content{font-size:14.5px;line-height:1.75;color:var(--cream)}
+.msg-content p{margin-bottom:11px}.msg-content p:last-child{margin-bottom:0}
+.msg-content strong{font-weight:700;color:#fff}
+.msg-content em{font-style:italic;color:var(--muted)}
+.msg-content h1,.msg-content h2,.msg-content h3,.msg-content h4{font-family:var(--font-h);font-weight:700;color:#fff;margin:15px 0 7px;line-height:1.25}
+.msg-content h1{font-size:20px}.msg-content h2{font-size:17px}.msg-content h3{font-size:15px}.msg-content h4{font-size:13.5px}
+.msg-content ul,.msg-content ol{padding-left:22px;margin:9px 0}
+.msg-content li{margin-bottom:5px;line-height:1.65}
+.msg-content blockquote{border-left:3px solid var(--gold);padding:9px 13px;margin:12px 0;color:var(--muted);font-style:italic;background:var(--gold-d);border-radius:0 8px 8px 0}
+.msg-content hr{border:none;border-top:1px solid var(--br);margin:15px 0}
+.msg-content a{color:var(--gold);text-decoration:underline}
+.msg-content table{width:100%;border-collapse:collapse;margin:13px 0;font-size:13px}
+.msg-content th{background:var(--deep);color:var(--gold-l);padding:8px 12px;text-align:left;font-weight:600;border:1px solid var(--br2)}
+.msg-content td{border:1px solid var(--br);padding:7px 12px;color:var(--cream)}
+.msg-content tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+.msg-content code{font-family:var(--font-mono);font-size:12.5px;background:var(--gold-d);border:1px solid var(--br2);border-radius:4px;padding:1px 5px;color:var(--gold-l)}
+.msg-content del{opacity:.5;text-decoration:line-through}
+.answer-box{background:var(--green-d);border:1.5px solid var(--green);border-radius:var(--r);padding:12px 15px;margin:12px 0;color:var(--green);font-weight:600}
+.answer-box .ab-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px;opacity:.7}
+.code-wrap{border-radius:var(--r);overflow:hidden;margin:13px 0;border:1px solid var(--br)}
+.code-head{display:flex;align-items:center;justify-content:space-between;padding:7px 13px;background:var(--deep);color:var(--muted);font-size:11px;font-family:var(--font-mono)}
+.copy-code-btn{background:rgba(255,255,255,.1);border:none;color:var(--muted);border-radius:4px;padding:2px 9px;font-size:10.5px;cursor:pointer;transition:all .12s}
+.copy-code-btn:hover{background:rgba(255,255,255,.18);color:var(--cream)}
+.copy-code-btn.copied{color:var(--green)}
+.code-wrap pre{margin:0;padding:13px 15px;background:#060c18;overflow-x:auto;font-family:var(--font-mono);font-size:12.5px;line-height:1.65;color:#c9d1d9}
+.code-wrap pre::-webkit-scrollbar{height:3px}
+.code-wrap pre::-webkit-scrollbar-thumb{background:var(--br);border-radius:2px}
+.katex-display{overflow-x:auto;padding:4px 0}
+.thinking-dots{display:flex;align-items:center;gap:5px;padding:5px 0}
+.td{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:tdot 1.3s ease-in-out infinite}
+.td:nth-child(2){animation-delay:.2s;background:var(--gold-l);opacity:.7}
+.td:nth-child(3){animation-delay:.4s;background:var(--muted)}
+@keyframes tdot{0%,80%,100%{transform:scale(.5);opacity:.3}40%{transform:scale(1);opacity:1}}
+.stream-cur{display:inline-block;width:2px;height:1em;background:var(--gold);margin-left:2px;vertical-align:text-bottom;animation:blink .75s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.msg-actions{display:flex;gap:4px;margin-top:9px;opacity:0;transition:opacity .15s;flex-wrap:wrap}
+.msg:hover .msg-actions{opacity:1}
+.mact{display:flex;align-items:center;gap:4px;background:transparent;border:1px solid var(--br);border-radius:7px;color:var(--muted);padding:3px 8px;font-size:11.5px;font-family:var(--font);cursor:pointer;transition:all .12s}
+.mact:hover{background:var(--gold-d);border-color:var(--gold);color:var(--gold-l)}
+.user-bubble{background:var(--sf2);border:1px solid var(--br);border-radius:var(--r);padding:12px 14px}
+
+/* ── INPUT ── */
+.input-zone{background:rgba(10,22,40,.97);border-top:1px solid var(--br);padding:11px 18px 15px;flex-shrink:0;backdrop-filter:blur(10px)}
+.file-preview{max-width:var(--mw);margin:0 auto 9px;display:flex;flex-wrap:wrap;gap:7px}
+.fp-chip{display:flex;align-items:center;gap:6px;background:var(--blue-d);border:1px solid rgba(74,158,255,.2);border-radius:7px;padding:4px 9px;font-size:12px;color:var(--blue)}
+.fp-img-thumb{width:28px;height:28px;object-fit:cover;border-radius:4px;flex-shrink:0}
+.fp-rm{background:none;border:none;color:var(--blue);cursor:pointer;display:flex;opacity:.6}
+.fp-rm:hover{opacity:1}
+.input-box{max-width:var(--mw);margin:0 auto;background:var(--sf2);border:1px solid var(--br);border-radius:var(--rxl);padding:11px 13px 9px;transition:border-color .15s,box-shadow .15s}
+.input-box:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.1)}
+.input-top{display:flex;align-items:flex-start;gap:9px}
+.attach-lbl{color:var(--muted);cursor:pointer;display:flex;padding-top:3px;transition:color .12s;flex-shrink:0}
+.attach-lbl:hover{color:var(--gold)}
+.attach-lbl input{display:none}
+#msg-input{flex:1;background:transparent;border:none;outline:none;color:var(--cream);font-family:var(--font);font-size:14.5px;line-height:1.6;resize:none;max-height:200px;overflow-y:auto}
+#msg-input::placeholder{color:var(--muted)}
+#msg-input::-webkit-scrollbar{width:3px}
+.input-bot{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid var(--br)}
+.ibl{display:flex;align-items:center;gap:11px}
+.char-ct{font-size:10.5px;font-family:var(--font-mono);color:var(--muted)}
+.temp-row{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted)}
+.temp-row input[type=range]{width:64px;-webkit-appearance:none;height:3px;border-radius:2px;background:var(--br);outline:none}
+.temp-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--gold);cursor:pointer}
+.ibr{display:flex;align-items:center;gap:6px}
+.scan-btn{background:var(--gold-d);border:1px solid var(--br2);border-radius:8px;color:var(--gold);cursor:pointer;padding:5px 9px;font-size:16px;display:flex;align-items:center;transition:all .13s;flex-shrink:0}
+.scan-btn:hover{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.scan-btn input{display:none}
+.voice-btn{width:32px;height:32px;border-radius:50%;border:1px solid var(--br);background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;transition:all .13s}
+.voice-btn:hover{border-color:var(--gold);color:var(--gold)}
+.voice-btn.recording{border-color:var(--red);color:var(--red);animation:recPulse 1s ease infinite}
+@keyframes recPulse{50%{box-shadow:0 0 0 5px rgba(248,113,113,.15)}}
+.stop-btn{display:flex;align-items:center;gap:5px;background:var(--red-d);border:1px solid rgba(248,113,113,.25);color:var(--red);border-radius:8px;padding:5px 11px;font-size:12px;font-weight:600}
+.stop-btn:hover{background:rgba(248,113,113,.2)}
+.send-btn{width:34px;height:34px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);display:flex;align-items:center;justify-content:center;transition:all .15s;box-shadow:0 4px 12px rgba(201,168,76,.3)}
+.send-btn:not(:disabled):hover{transform:scale(1.07);box-shadow:0 6px 18px rgba(201,168,76,.45)}
+.send-btn:disabled{opacity:.3;cursor:not-allowed;box-shadow:none}
+.input-footer{max-width:var(--mw);margin:5px auto 0;display:flex;align-items:center;justify-content:space-between;font-size:10.5px;color:var(--muted)}
+.ocr-status{color:var(--blue);font-weight:500;animation:pulse .9s ease infinite}
+@keyframes pulse{50%{opacity:.45}}
+
+/* ── QUIZ PAGE ── */
+.quiz-page{flex:1;overflow-y:auto;padding:20px}
+.quiz-page::-webkit-scrollbar{width:4px}
+.quiz-page::-webkit-scrollbar-thumb{background:var(--br);border-radius:2px}
+.qc-card{background:var(--sf);border:1px solid var(--br);border-radius:var(--rxl);padding:22px;margin-bottom:20px;max-width:900px}
+.qc-title{font-family:var(--font-h);font-size:18px;font-weight:700;color:#fff;margin-bottom:15px}
+.qc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:15px}
+.qf{display:flex;flex-direction:column;gap:5px}
+.qf label{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.qf select,.qf input{background:var(--sf2);border:1px solid var(--br);border-radius:var(--r);color:var(--cream);font-family:var(--font);font-size:13px;padding:7px 10px;outline:none;transition:border-color .12s;width:100%}
+.qf select:focus,.qf input:focus{border-color:var(--gold)}
+.gen-quiz-btn{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);border:none;border-radius:var(--r);padding:11px;font-family:var(--font-h);font-size:14px;font-weight:700;transition:opacity .13s;box-shadow:0 4px 14px rgba(201,168,76,.3)}
+.gen-quiz-btn:hover{opacity:.9}
+.gen-quiz-btn:disabled{opacity:.5;cursor:not-allowed}
+.quiz-prog-card{background:var(--sf);border:1px solid var(--br);border-radius:var(--rxl);padding:22px;max-width:900px}
+.qpc-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.qpc-title{font-family:var(--font-h);font-size:15px;font-weight:700;color:#fff}
+.qpc-score{font-size:13.5px;font-weight:700;color:var(--muted)}
+.prog-wrap{height:6px;background:var(--sf2);border-radius:3px;margin-bottom:18px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-l));border-radius:3px;transition:width .4s ease}
+.quiz-q-panel{background:var(--sf2);border-radius:var(--rl);padding:18px}
+.qq-num{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:7px}
+.qq-text{font-family:var(--font-h);font-size:15px;font-weight:700;color:#fff;line-height:1.45;margin-bottom:14px}
+.qq-opts{display:flex;flex-direction:column;gap:8px}
+.qq-opt{display:flex;align-items:center;gap:11px;padding:11px 13px;background:var(--sf);border:1px solid var(--br);border-radius:var(--r);cursor:pointer;font-size:13.5px;color:var(--cream);transition:all .14s;user-select:none}
+.qq-opt:hover:not(.answered){border-color:var(--gold);background:var(--gold-d)}
+.qq-opt.correct{border-color:var(--green)!important;background:var(--green-d)!important;color:var(--green)}
+.qq-opt.wrong{border-color:var(--red)!important;background:var(--red-d)!important;color:var(--red)}
+.qq-opt.reveal{border-color:var(--green);background:var(--green-d)}
+.qq-letter{width:27px;height:27px;border-radius:50%;background:var(--sf2);color:var(--muted);font-family:var(--font-h);font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .14s}
+.qq-opt.correct .qq-letter{background:var(--green);color:var(--navy)}
+.qq-opt.wrong .qq-letter{background:var(--red);color:#fff}
+.qq-opt.reveal .qq-letter{background:var(--green);color:var(--navy)}
+.qq-exp{margin-top:12px;padding:11px 13px;background:var(--blue-d);border-radius:var(--r);font-size:13px;color:var(--blue);line-height:1.55;border-left:3px solid var(--blue)}
+.qq-next-btn{margin-top:13px;width:100%;background:var(--deep);border:1px solid var(--br2);color:var(--gold);border-radius:var(--r);padding:10px;font-family:var(--font-h);font-size:13.5px;font-weight:700;transition:all .12s}
+.qq-next-btn:hover{background:var(--gold-d)}
+.quiz-result{background:var(--sf);border:1px solid var(--br);border-radius:var(--rxl);padding:26px;text-align:center;max-width:900px;margin-top:15px}
+.qr-emoji{font-size:50px;margin-bottom:11px}
+.qr-title{font-family:var(--font-h);font-size:22px;font-weight:700;color:#fff;margin-bottom:5px}
+.qr-sub{font-size:13px;color:var(--muted);margin-bottom:20px}
+.qr-circle{width:100px;height:100px;border-radius:50%;border:4px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 20px}
+.qr-pct{font-family:var(--font-h);font-size:26px;font-weight:700;color:var(--gold)}
+.qr-pct-l{font-size:10px;color:var(--muted)}
+.qr-stats{display:flex;gap:14px;justify-content:center;margin-bottom:20px}
+.qr-stat{text-align:center}
+.qr-stat .n{font-family:var(--font-h);font-size:20px;font-weight:700}
+.qr-stat .l{font-size:11px;color:var(--muted)}
+.qr-stat.c .n{color:var(--green)}.qr-stat.w .n{color:var(--red)}.qr-stat.t .n{color:var(--blue)}
+.qr-btn{border:none;border-radius:var(--r);padding:10px 24px;font-family:var(--font-h);font-size:14px;font-weight:700;cursor:pointer;margin:0 5px}
+.qr-btn.primary{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy)}
+.qr-btn.secondary{background:var(--deep);color:var(--cream);border:1px solid var(--br2)}
+
+/* ── TOOLS PAGE ── */
+.tools-page{flex:1;overflow-y:auto;padding:22px 20px}
+.tools-page::-webkit-scrollbar{width:4px}
+.tools-page::-webkit-scrollbar-thumb{background:var(--br);border-radius:2px}
+.tools-hdr{margin-bottom:17px}
+.tools-title{font-family:var(--font-h);font-size:20px;font-weight:700;color:#fff;margin-bottom:3px}
+.tools-sub{font-size:13px;color:var(--muted)}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:13px;margin-bottom:22px;max-width:1100px}
+.tool-card{background:var(--sf);border:1px solid var(--br);border-radius:var(--rl);padding:18px;cursor:pointer;transition:all .17s;position:relative;overflow:hidden}
+.tool-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--tc,var(--gold))}
+.tool-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--br2)}
+.tc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.tc-icon{font-size:26px}
+.tc-pop{font-size:9.5px;font-weight:700;background:var(--green-d);color:var(--green);border-radius:20px;padding:2px 7px}
+.tc-title{font-family:var(--font-h);font-size:13.5px;font-weight:700;color:#fff;margin-bottom:4px}
+.tc-desc{font-size:12px;color:var(--muted);line-height:1.45}
+.tool-output{background:var(--sf);border:1px solid var(--br);border-radius:var(--rxl);padding:20px;max-width:1000px}
+.to-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;flex-wrap:wrap;gap:9px}
+.to-title{font-family:var(--font-h);font-size:15px;font-weight:700;color:#fff}
+.to-actions{display:flex;gap:7px}
+.to-btn{display:flex;align-items:center;gap:5px;background:var(--sf2);border:1px solid var(--br);border-radius:7px;color:var(--muted);padding:5px 11px;font-size:12px;font-weight:500;cursor:pointer;transition:all .12s}
+.to-btn:hover{border-color:var(--gold);color:var(--gold)}
+.to-body{font-size:14px;line-height:1.75;color:var(--cream);white-space:pre-wrap;max-height:560px;overflow-y:auto;padding:4px 0}
+.to-body::-webkit-scrollbar{width:3px}
+.to-body::-webkit-scrollbar-thumb{background:var(--br);border-radius:2px}
+
+/* ── MODALS ── */
+.modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center}
+.modal-bg{position:absolute;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px)}
+.modal-box{position:relative;background:var(--sf);border:1px solid var(--br2);border-radius:var(--rxl);width:93%;max-width:560px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg)}
+.modal-box::-webkit-scrollbar{width:3px}
+.modal-box::-webkit-scrollbar-thumb{background:var(--br);border-radius:2px}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 13px;border-bottom:1px solid var(--br);position:sticky;top:0;background:var(--sf);z-index:1}
+.modal-head h2{font-family:var(--font-h);font-size:17px;font-weight:700;color:#fff}
+.modal-close{background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;padding:3px 6px;border-radius:5px}
+.modal-close:hover{color:var(--red)}
+.modal-body{padding:16px 20px 22px}
+.stabs{display:flex;gap:4px;margin-bottom:18px;background:var(--sf2);border-radius:9px;padding:4px}
+.stab{flex:1;padding:7px 10px;border-radius:7px;border:none;background:transparent;color:var(--muted);font-family:var(--font);font-size:12.5px;font-weight:500;transition:all .14s}
+.stab.active{background:var(--deep);color:var(--cream);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.stab:hover:not(.active){color:var(--cream)}
+.stab-panel{display:none;flex-direction:column;gap:14px}
+.stab-panel.active{display:flex}
+.key-grp{display:flex;flex-direction:column;gap:5px}
+.key-lbl{font-size:13px;font-weight:600;color:var(--cream);display:flex;align-items:center;gap:7px}
+.kbadge{font-size:9.5px;font-weight:700;border-radius:20px;padding:1px 7px;border:1px solid}
+.kb-req{background:var(--gold-d);color:var(--gold);border-color:var(--br2)}
+.kb-vis{background:var(--green-d);color:var(--green);border-color:rgba(78,203,113,.25)}
+.kb-txt{background:rgba(255,255,255,.05);color:var(--muted);border-color:var(--br)}
+.kb-free{background:var(--blue-d);color:var(--blue);border-color:rgba(74,158,255,.25)}
+.key-row{display:flex;gap:7px}
+.key-row input{flex:1;background:var(--sf2);border:1px solid var(--br);border-radius:8px;color:var(--cream);font-family:var(--font-mono);font-size:12px;padding:7px 10px;outline:none;transition:border-color .12s}
+.key-row input:focus{border-color:var(--gold)}
+.key-hint{font-size:11px;color:var(--muted)}
+.test-btn{background:var(--sf2);border:1px solid var(--br);color:var(--muted);border-radius:7px;padding:0 13px;font-size:12px;font-weight:500;transition:all .12s;white-space:nowrap}
+.test-btn:hover{background:rgba(255,255,255,.07);color:var(--cream)}
+.test-btn.ok{color:var(--green);border-color:rgba(78,203,113,.3)}
+.test-btn.fail{color:var(--red);border-color:rgba(248,113,113,.3)}
+.sg{display:flex;flex-direction:column;gap:6px}
+.sg label{font-size:13px;font-weight:600;color:var(--cream)}
+.sg input[type=number],.sg textarea{background:var(--sf2);border:1px solid var(--br);border-radius:8px;color:var(--cream);font-family:var(--font);font-size:13px;padding:7px 10px;outline:none;transition:border-color .12s;width:100%}
+.sg textarea{resize:vertical;min-height:85px}
+.sg input:focus,.sg textarea:focus{border-color:var(--gold)}
+.sett-opts{display:flex;gap:5px}
+.sopt{flex:1;padding:8px;border-radius:7px;border:1px solid var(--br);background:var(--sf2);color:var(--muted);font-size:13px;font-family:var(--font);transition:all .12s}
+.sopt:hover{color:var(--cream)}
+.sopt.active{background:var(--gold-d);color:var(--gold);border-color:var(--br2)}
+.tog-grp{flex-direction:row;align-items:center;justify-content:space-between}
+.tog-sw{position:relative;width:38px;height:21px}
+.tog-sw input{display:none}
+.tog-track{position:absolute;inset:0;background:rgba(255,255,255,.1);border-radius:20px;cursor:pointer;transition:background .2s}
+.tog-track::before{content:'';position:absolute;width:15px;height:15px;border-radius:50%;background:var(--muted);left:3px;top:3px;transition:transform .2s,background .2s}
+.tog-sw input:checked~.tog-track{background:var(--gold)}
+.tog-sw input:checked~.tog-track::before{transform:translateX(17px);background:var(--navy)}
+.danger-btn{background:var(--red-d);border:1px solid rgba(248,113,113,.2);color:var(--red);border-radius:8px;padding:8px 15px;font-size:13px;font-weight:500;align-self:flex-start}
+.danger-btn:hover{background:rgba(248,113,113,.18)}
+.save-btn{width:100%;margin-top:16px;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);border:none;border-radius:9px;padding:11px;font-size:14px;font-weight:700;font-family:var(--font-h)}
+.save-btn:hover{opacity:.88}
+.export-opt{width:100%;display:flex;align-items:center;gap:11px;background:var(--sf2);border:1px solid var(--br);border-radius:9px;padding:13px 15px;color:var(--cream);font-family:var(--font);font-size:13.5px;font-weight:500;transition:all .12s;margin-bottom:8px}
+.export-opt:hover{background:var(--gold-d);border-color:var(--gold);color:var(--gold-l)}
+.tm-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:16px}
+.tm-field{display:flex;flex-direction:column;gap:5px}
+.tm-field label{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tm-field select,.tm-field input{background:var(--sf2);border:1px solid var(--br);border-radius:var(--r);color:var(--cream);font-family:var(--font);font-size:13px;padding:7px 10px;outline:none;transition:border-color .12s;width:100%}
+.tm-field select:focus,.tm-field input:focus{border-color:var(--gold)}
+.tm-run-btn{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);border:none;border-radius:var(--r);padding:11px;font-family:var(--font-h);font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(201,168,76,.25)}
+.tm-run-btn:hover{opacity:.9}
+
+/* ── OCR OVERLAY ── */
+.ocr-overlay{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.8);backdrop-filter:blur(8px)}
+.ocr-box{background:var(--sf);border:1px solid var(--br2);border-radius:var(--rxl);padding:30px 36px;text-align:center;box-shadow:var(--shadow-lg);min-width:280px}
+.ocr-spinner{width:44px;height:44px;border:4px solid var(--br);border-top:4px solid var(--gold);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ocr-ttl{font-family:var(--font-h);font-size:16px;font-weight:700;color:#fff;margin-bottom:5px}
+.ocr-sub-t{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.ocr-prog-wrap{height:5px;background:var(--sf2);border-radius:3px;overflow:hidden}
+.ocr-prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-l));border-radius:3px;transition:width .3s ease}
+
+/* ── TOAST ── */
+#toast-area{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:400;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.toast{background:var(--sf);border:1px solid var(--br2);color:var(--cream);padding:9px 17px;border-radius:9px;font-size:13px;box-shadow:var(--shadow);white-space:nowrap}
+.toast.success{background:var(--green-d);border-color:rgba(78,203,113,.3);color:var(--green)}
+.toast.error{background:var(--red-d);border-color:rgba(248,113,113,.3);color:var(--red)}
+.toast.warn{background:var(--gold-d);border-color:var(--br2);color:var(--gold-l)}
+
+/* ── UTILS ── */
+.hidden{display:none!important}
+@media(max-width:700px){
+  .sidebar{position:absolute;top:0;left:0;bottom:0;transform:translateX(-100%);z-index:50}
+  .sidebar.mobile-open{transform:translateX(0)}
+  .subj-row{display:none}
+  .starters-grid,.qc-grid,.tm-grid{grid-template-columns:1fr}
+  .tools-grid{grid-template-columns:1fr 1fr}
+  .hero-emoji{display:none}
+  .topbar-r .tgl-btn{display:none}
+  .temp-row{display:none}
+  .scan-cta{flex-direction:column;align-items:flex-start}
+  .tnav-links a:not(.tnav-cta){display:none}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ── GLOBAL IQP NAV ── -->
+<nav class="topnav">
+  <a class="tnav-logo" href="index.html">
+    <div class="tnav-logo-mark">IQ</div>
+    <span class="tnav-logo-text">IQ <span>Pathshala</span></span>
+  </a>
+  <div class="tnav-links">
+    <a href="learn.html">🎓 Learn</a>
+    <a href="study-material.html">📚 Material</a>
+    <a href="quiz.html">🧠 Quiz</a>
+    <a href="tutors.html">👨‍🏫 Tutors</a>
+    <a href="book-tutor.html" style="color:var(--blue);font-weight:600">📅 Book Tutor</a>
+    <a href="ai-tutor.html" class="tnav-cta active">🤖 AI Tutor</a>
+    <a href="dashboard.html" style="color:var(--green);font-weight:600">Dashboard</a>
+    <a href="login.html">Login</a>
+  </div>
+</nav>
+
+<div class="body-row">
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-head">
+    <div>
+      <div class="sb-brand">AI <span>Tutor</span></div>
+      <div class="sb-sub">IQ Pathshala</div>
+    </div>
+    <button class="ico-btn" id="new-chat-btn" title="New Chat">+</button>
+  </div>
+  <div class="mode-row">
+    <button class="mpill active" id="pill-student">🎒 Student</button>
+    <button class="mpill" id="pill-teacher">👨‍🏫 Teacher</button>
+  </div>
+  <div class="sb-search">
+    <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="search-input" placeholder="Search chats..."/>
+  </div>
+  <div class="sb-nav">
+    <button class="nav-btn active" data-page="chat" id="nav-chat">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>AI Tutor Chat
+    </button>
+    <button class="nav-btn" data-page="quiz" id="nav-quiz">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Practice Quiz
+    </button>
+    <button class="nav-btn" data-page="tools" id="nav-tools">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Teacher Tools
+    </button>
+  </div>
+  <div class="sb-lbl">Recent Chats</div>
+  <div id="conv-list" class="conv-list"><div class="conv-empty">No chats yet</div></div>
+  <div class="sb-footer">
+    <button class="sb-ftr-btn" id="settings-btn">⚙️ Settings</button>
+    <button class="sb-ftr-btn" id="export-btn">📤 Export</button>
+  </div>
+</aside>
+
+<!-- ── MAIN ── -->
+<main id="main">
+
+  <!-- AI topbar -->
+  <div class="ai-topbar">
+    <button class="tog-top" id="sidebar-toggle">
+      <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="model-sel" id="model-sel">
+      <div class="model-curr" id="model-curr">
+        <span class="mdot" id="model-dot" style="background:#c9a84c"></span>
+        <span id="model-lbl">Claude Sonnet 4</span>
+        <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="model-drop" id="model-drop">
+        <div class="mdg">Anthropic — Vision ✓</div>
+        <div class="mdo active" data-model="claude-sonnet-4-20250514" data-label="Claude Sonnet 4" data-color="#c9a84c" data-provider="anthropic" data-vision="1"><span class="mdo-dot" style="background:#c9a84c"></span><div><div class="mdo-name">Claude Sonnet 4</div><div class="mdo-desc">Smart · Vision · Best for study</div></div><span class="mdo-tag gold">Default</span></div>
+        <div class="mdo" data-model="claude-opus-4-20250514" data-label="Claude Opus 4" data-color="#e8a44a" data-provider="anthropic" data-vision="1"><span class="mdo-dot" style="background:#e8a44a"></span><div><div class="mdo-name">Claude Opus 4</div><div class="mdo-desc">Most powerful · Vision</div></div><span class="mdo-tag gold">Premium</span></div>
+        <div class="mdo" data-model="claude-haiku-4-5-20251001" data-label="Claude Haiku" data-color="#FBBF24" data-provider="anthropic" data-vision="1"><span class="mdo-dot" style="background:#FBBF24"></span><div><div class="mdo-name">Claude Haiku</div><div class="mdo-desc">Fastest · Vision · Cheapest</div></div></div>
+        <div class="mdg">OpenAI — Vision ✓</div>
+        <div class="mdo" data-model="gpt-4o" data-label="GPT-4o" data-color="#10a37f" data-provider="openai" data-vision="1"><span class="mdo-dot" style="background:#10a37f"></span><div><div class="mdo-name">GPT-4o</div><div class="mdo-desc">Flagship · Vision · Strong math</div></div></div>
+        <div class="mdo" data-model="gpt-4o-mini" data-label="GPT-4o Mini" data-color="#10a37f" data-provider="openai" data-vision="1"><span class="mdo-dot" style="background:#10a37f"></span><div><div class="mdo-name">GPT-4o Mini</div><div class="mdo-desc">Fast · Vision · Affordable</div></div></div>
+        <div class="mdg">Google — Vision ✓</div>
+        <div class="mdo" data-model="gemini-2.5-pro" data-label="Gemini 2.5 Pro" data-color="#4285f4" data-provider="google" data-vision="1"><span class="mdo-dot" style="background:#4285f4"></span><div><div class="mdo-name">Gemini 2.5 Pro</div><div class="mdo-desc">Google's best · Vision</div></div></div>
+        <div class="mdo" data-model="gemini-2.5-flash" data-label="Gemini 2.5 Flash" data-color="#4285f4" data-provider="google" data-vision="1"><span class="mdo-dot" style="background:#4285f4"></span><div><div class="mdo-name">Gemini 2.5 Flash</div><div class="mdo-desc">Fast · Vision · Multimodal</div></div></div>
+        <div class="mdg">DeepSeek — Text only</div>
+        <div class="mdo" data-model="deepseek-chat" data-label="DeepSeek V3" data-color="#5e6ad2" data-provider="deepseek" data-vision="0"><span class="mdo-dot" style="background:#5e6ad2"></span><div><div class="mdo-name">DeepSeek V3</div><div class="mdo-desc">Open source · Text only</div></div></div>
+        <div class="mdg">Meta via Groq — Text only</div>
+        <div class="mdo" data-model="meta-llama/llama-4-maverick-17b-128e-instruct" data-label="Llama 4 Maverick" data-color="#0866ff" data-provider="groq" data-vision="0"><span class="mdo-dot" style="background:#0866ff"></span><div><div class="mdo-name">Llama 4 Maverick</div><div class="mdo-desc">Free via Groq · Text only</div></div><span class="mdo-tag free">Free</span></div>
+      </div>
+    </div>
+    <div class="subj-row" id="subj-row">
+      <button class="schip active" data-subj="All">All</button>
+      <button class="schip" data-subj="Maths">📐 Maths</button>
+      <button class="schip" data-subj="Physics">⚛️ Physics</button>
+      <button class="schip" data-subj="Chemistry">🧪 Chemistry</button>
+      <button class="schip" data-subj="Biology">🌿 Biology</button>
+      <button class="schip" data-subj="English">📖 English</button>
+      <button class="schip" data-subj="Hindi">🇮🇳 Hindi</button>
+      <button class="schip" data-subj="Science">🔬 Science</button>
+      <button class="schip" data-subj="SST">🌍 SST</button>
+      <button class="schip" data-subj="Computer">💻 CS</button>
+    </div>
+    <div class="topbar-r">
+      <select id="cls-sel" class="cls-sel">
+        <option value="6">Class 6</option><option value="7">Class 7</option>
+        <option value="8">Class 8</option><option value="9">Class 9</option>
+        <option value="10" selected>Class 10</option><option value="11">Class 11</option>
+        <option value="12">Class 12</option><option value="jee">JEE</option>
+        <option value="neet">NEET</option>
+      </select>
+      <button class="tgl-btn" id="step-btn">⋯ Steps</button>
+      <button class="tgl-btn" id="hindi-btn">🇮🇳 Hindi</button>
+      <button class="tgl-btn" id="sys-btn">⚙ System</button>
+    </div>
+  </div>
+
+  <!-- System bar -->
+  <div id="sys-bar" class="sys-bar hidden">
+    <div class="sys-inner">
+      <span class="sys-lbl">System</span>
+      <textarea id="sys-input" rows="2" placeholder="You are IQ Pathshala AI Tutor..."></textarea>
+      <button id="sys-apply" class="sys-apply">Apply</button>
+    </div>
+  </div>
+
+  <!-- Vision alert -->
+  <div id="vision-alert" class="vision-alert hidden">
+    <span id="va-msg"></span>
+    <button id="va-switch" class="va-sw"></button>
+    <button id="va-close" class="va-cl">✕</button>
+  </div>
+
+  <!-- ══ PAGE: CHAT ══ -->
+  <div class="page active" id="page-chat">
+    <div id="welcome" class="welcome">
+      <div class="welcome-inner">
+        <div class="hero-band">
+          <div>
+            <div class="hb-eyebrow">Claude · GPT-4o · Gemini · DeepSeek · Vision AI · LaTeX Math</div>
+            <h1 class="hb-title">Namaste! 🙏<br>I'm your <em>AI Study Agent</em></h1>
+            <p class="hb-sub">Type, speak, or <strong>photograph</strong> any question — I solve it step by step with LaTeX math. Class 6–12, JEE & NEET.</p>
+            <div class="hb-stats">
+              <div class="hb-stat"><span class="hb-stat-n">📷</span><span class="hb-stat-l">Photo Solver</span></div>
+              <div class="hb-stat"><span class="hb-stat-n">∫∑</span><span class="hb-stat-l">LaTeX Math</span></div>
+              <div class="hb-stat"><span class="hb-stat-n">5+</span><span class="hb-stat-l">AI Models</span></div>
+              <div class="hb-stat"><span class="hb-stat-n">∞</span><span class="hb-stat-l">Questions</span></div>
+            </div>
+          </div>
+          <div class="hero-emoji">📚</div>
+        </div>
+        <div class="scan-cta">
+          <div class="scan-cta-l">
+            <div class="scan-cta-icon">📷</div>
+            <div>
+              <div class="scan-cta-title">Scan &amp; Solve — Photograph any question!</div>
+              <div class="scan-cta-sub">Textbook, exam paper, handwritten notes — AI reads and solves instantly</div>
+            </div>
+          </div>
+          <label class="scan-cta-btn">
+            <input type="file" id="scan-welcome" accept="image/*" capture="environment"/>
+            📸 Take Photo / Upload
+          </label>
+        </div>
+        <div class="feat-grid">
+          <div class="feat-card" data-prompt="solve"><div class="fc-icon">🧮</div><div class="fc-title">Step-by-Step Solver</div><div class="fc-desc">Full working with LaTeX for any Maths or Science problem.</div></div>
+          <div class="feat-card" data-prompt="concept"><div class="fc-icon">💡</div><div class="fc-title">Concept Explainer</div><div class="fc-desc">Simple explanations with Indian examples and diagrams.</div></div>
+          <div class="feat-card" data-prompt="formula"><div class="fc-icon">📐</div><div class="fc-title">Formula Sheet</div><div class="fc-desc">All important formulas organized by chapter with LaTeX.</div></div>
+          <div class="feat-card" data-page="quiz"><div class="fc-icon">✅</div><div class="fc-title">MCQ Practice Quiz</div><div class="fc-desc">AI-generated quiz with scoring and explanations.</div></div>
+          <div class="feat-card" data-prompt="hindi"><div class="fc-icon">🇮🇳</div><div class="fc-title">Hindi Explanation</div><div class="fc-desc">Koi bhi concept Hindi mein samjho — bilkul simple bhasha mein.</div></div>
+          <div class="feat-card" data-prompt="photo"><div class="fc-icon">📷</div><div class="fc-title">Photo Solver</div><div class="fc-desc">Upload image of question — AI reads &amp; solves instantly.</div></div>
+        </div>
+        <div class="starters-label">⚡ Quick Questions</div>
+        <div class="starters-grid" id="starters-grid">
+          <button class="starter" data-p="Solve step by step with LaTeX equations: x² - 5x + 6 = 0"><span>📐</span>Solve x² - 5x + 6 = 0 step by step</button>
+          <button class="starter" data-p="Explain Newton's Laws of Motion with real-life Indian examples and LaTeX formulas"><span>⚛️</span>Newton's Laws with Indian examples</button>
+          <button class="starter" data-p="Explain photosynthesis with the chemical equation in LaTeX and diagram description"><span>🌿</span>Photosynthesis with equation</button>
+          <button class="starter" data-p="Mujhe Ohm ka law Hindi mein samjhao. Formula aur examples ke saath."><span>🇮🇳</span>Ohm ka law Hindi mein samjhao</button>
+          <button class="starter" data-p="Give me all important formulas for Class 10 Maths using LaTeX for every equation"><span>📋</span>Class 10 Maths formula sheet</button>
+          <button class="starter" data-p="Compare mitosis and meiosis in a clear comparison table with all key differences"><span>🔬</span>Mitosis vs Meiosis comparison</button>
+        </div>
+      </div>
+    </div>
+    <div id="messages" class="msgs hidden"><div id="msg-list" class="msg-list"></div></div>
+    <div class="input-zone">
+      <div id="file-preview" class="file-preview hidden"></div>
+      <div class="input-box" id="input-box">
+        <div class="input-top">
+          <label class="attach-lbl" title="Attach image or file"><input type="file" id="file-input" accept="image/*,.pdf,.txt,.md,.py,.js,.java,.c,.cpp" multiple/><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></label>
+          <textarea id="msg-input" rows="1" placeholder="Apna question likhiye... ya photo upload karein 📷"></textarea>
+        </div>
+        <div class="input-bot">
+          <div class="ibl">
+            <span id="char-ct" class="char-ct">0</span>
+            <div class="temp-row"><span>Temp</span><input type="range" id="temp-slider" min="0" max="1" step="0.1" value="0.7"/><span id="temp-val">0.7</span></div>
+          </div>
+          <div class="ibr">
+            <label class="scan-btn" title="Scan &amp; Solve"><input type="file" id="scan-input" accept="image/*" capture="environment"/>📷</label>
+            <button class="voice-btn" id="voice-btn" title="Voice input"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button>
+            <button id="stop-btn" class="stop-btn hidden">⏹ Stop</button>
+            <button id="send-btn" class="send-btn" disabled><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="input-footer">
+        <span id="ctx-status">Mode: <strong>Student</strong> · Class: <strong>10</strong> · <strong>Claude Sonnet 4</strong></span>
+        <span id="ocr-status" class="ocr-status hidden">🔍 Reading image...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: QUIZ ══ -->
+  <div class="page" id="page-quiz">
+    <div class="quiz-page">
+      <div class="qc-card">
+        <div class="qc-title">🧩 AI Practice Quiz Generator</div>
+        <div class="qc-grid">
+          <div class="qf"><label>Class</label><select id="q-class"><option>6</option><option>7</option><option>8</option><option>9</option><option selected>10</option><option>11</option><option>12</option><option value="jee">JEE</option><option value="neet">NEET</option></select></div>
+          <div class="qf"><label>Subject</label><select id="q-subj"><option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>English</option><option>Hindi</option><option>Science</option><option>Social Science</option><option>Computer Science</option></select></div>
+          <div class="qf"><label>Topic / Chapter</label><input type="text" id="q-topic" placeholder="e.g. Quadratic Equations"/></div>
+          <div class="qf"><label>Difficulty</label><select id="q-diff"><option>Easy</option><option selected>Medium</option><option>Hard</option><option>Mixed</option></select></div>
+          <div class="qf"><label>No. of Questions</label><select id="q-count"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></div>
+          <div class="qf"><label>Language</label><select id="q-lang"><option>English</option><option>Hindi</option><option>Hinglish</option></select></div>
+          <div class="qf" style="align-self:end"><button id="gen-quiz-btn" class="gen-quiz-btn">✨ Generate AI Quiz</button></div>
+        </div>
+      </div>
+      <div id="quiz-area" class="hidden">
+        <div id="quiz-prog-card" class="quiz-prog-card">
+          <div class="qpc-hdr">
+            <div class="qpc-title" id="qpc-title">Quiz</div>
+            <div class="qpc-score">✅ <span id="sc-correct">0</span> &nbsp;❌ <span id="sc-wrong">0</span> &nbsp;/ <span id="sc-total">0</span></div>
+          </div>
+          <div class="prog-wrap"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+          <div id="quiz-q-panel" class="quiz-q-panel"></div>
+        </div>
+        <div id="quiz-result" class="quiz-result hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: TOOLS ══ -->
+  <div class="page" id="page-tools">
+    <div class="tools-page">
+      <div class="tools-hdr"><div class="tools-title">👨‍🏫 Teacher Tools</div><div class="tools-sub">AI-powered tools — save hours of prep work every day</div></div>
+      <div class="tools-grid">
+        <div class="tool-card" data-tool="question-paper" style="--tc:#c9a84c"><div class="tc-top"><div class="tc-icon">📋</div><span class="tc-pop">Popular</span></div><div class="tc-title">Question Paper Generator</div><div class="tc-desc">Full exam papers with sections, marks &amp; instructions.</div></div>
+        <div class="tool-card" data-tool="lesson-plan"    style="--tc:#4a9eff"><div class="tc-top"><div class="tc-icon">📝</div></div><div class="tc-title">Lesson Plan Creator</div><div class="tc-desc">Structured plans with objectives, activities &amp; assessment.</div></div>
+        <div class="tool-card" data-tool="notes"          style="--tc:#4ecb71"><div class="tc-top"><div class="tc-icon">📒</div></div><div class="tc-title">Revision Notes Maker</div><div class="tc-desc">Concise notes with key points, formulas &amp; mnemonics.</div></div>
+        <div class="tool-card" data-tool="assignment"     style="--tc:#a78bfa"><div class="tc-top"><div class="tc-icon">✏️</div></div><div class="tc-title">Assignment Generator</div><div class="tc-desc">Homework sheets with complete answer keys.</div></div>
+        <div class="tool-card" data-tool="mcq-bank"       style="--tc:#fb923c"><div class="tc-top"><div class="tc-icon">🗂️</div></div><div class="tc-title">MCQ Bank Builder</div><div class="tc-desc">Question banks of 20–50 MCQs with explanations.</div></div>
+        <div class="tool-card" data-tool="concept-summary" style="--tc:#f87171"><div class="tc-top"><div class="tc-icon">🗺️</div></div><div class="tc-title">Concept Summary</div><div class="tc-desc">Key points, formulas &amp; exam-important topics per chapter.</div></div>
+        <div class="tool-card" data-tool="rubric"         style="--tc:#22d3ee"><div class="tc-top"><div class="tc-icon">📊</div></div><div class="tc-title">Grading Rubric</div><div class="tc-desc">Detailed marking criteria for projects and exams.</div></div>
+        <div class="tool-card" data-tool="parent-report"  style="--tc:#f472b6"><div class="tc-top"><div class="tc-icon">📨</div></div><div class="tc-title">Parent Report Writer</div><div class="tc-desc">Professional progress reports and parent letters.</div></div>
+      </div>
+      <div id="tool-output" class="tool-output hidden">
+        <div class="to-hdr">
+          <div class="to-title" id="to-title">Output</div>
+          <div class="to-actions">
+            <button class="to-btn" id="to-copy">📋 Copy</button>
+            <button class="to-btn" id="to-download">⬇️ Download</button>
+            <button class="to-btn" id="to-chat">💬 Discuss</button>
+          </div>
+        </div>
+        <div class="to-body" id="to-body"></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div><!-- /body-row -->
+
+<!-- ══ SETTINGS MODAL ══ -->
+<div id="settings-modal" class="modal hidden">
+  <div class="modal-bg"></div>
+  <div class="modal-box">
+    <div class="modal-head"><h2>⚙️ Settings</h2><button class="modal-close" id="close-settings">✕</button></div>
+    <div class="modal-body">
+      <div class="stabs">
+        <button class="stab active" data-tab="keys">🔑 API Keys</button>
+        <button class="stab" data-tab="appearance">🎨 Appearance</button>
+        <button class="stab" data-tab="advanced">⚙️ Advanced</button>
+      </div>
+      <div class="stab-panel active" id="tab-keys">
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:4px">If your school set a server key, you can chat without adding your own. Add a key below to unlock premium models.</p>
+        <div class="key-grp"><div class="key-lbl">Anthropic (Claude) <span class="kbadge kb-req">Recommended · Vision ✓</span></div><div class="key-row"><input type="password" id="key-anthropic" placeholder="sk-ant-..."/><button class="test-btn" data-p="anthropic">Test</button></div><div class="key-hint">→ <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></div></div>
+        <div class="key-grp"><div class="key-lbl">OpenAI <span class="kbadge kb-vis">Vision ✓</span></div><div class="key-row"><input type="password" id="key-openai" placeholder="sk-..."/><button class="test-btn" data-p="openai">Test</button></div><div class="key-hint">→ <a href="https://platform.openai.com/api-keys" target="_blank">platform.openai.com</a></div></div>
+        <div class="key-grp"><div class="key-lbl">Google Gemini <span class="kbadge kb-vis">Vision ✓</span></div><div class="key-row"><input type="password" id="key-google" placeholder="AIza..."/><button class="test-btn" data-p="google">Test</button></div><div class="key-hint">→ <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com</a></div></div>
+        <div class="key-grp"><div class="key-lbl">DeepSeek <span class="kbadge kb-txt">Text only</span></div><div class="key-row"><input type="password" id="key-deepseek" placeholder="sk-..."/><button class="test-btn" data-p="deepseek">Test</button></div><div class="key-hint">→ <a href="https://platform.deepseek.com" target="_blank">platform.deepseek.com</a></div></div>
+        <div class="key-grp"><div class="key-lbl">Groq <span class="kbadge kb-free">FREE · Text only</span></div><div class="key-row"><input type="password" id="key-groq" placeholder="gsk_..."/><button class="test-btn" data-p="groq">Test</button></div><div class="key-hint">→ <a href="https://console.groq.com" target="_blank">console.groq.com</a></div></div>
+      </div>
+      <div class="stab-panel" id="tab-appearance">
+        <div class="sg"><label>Font Size</label><div class="sett-opts"><button class="sopt" data-size="13">Small</button><button class="sopt active" data-size="15">Medium</button><button class="sopt" data-size="17">Large</button></div></div>
+        <div class="sg"><label>Message Width</label><div class="sett-opts"><button class="sopt" data-width="660">Narrow</button><button class="sopt active" data-width="820">Normal</button><button class="sopt" data-width="1000">Wide</button></div></div>
+      </div>
+      <div class="stab-panel" id="tab-advanced">
+        <div class="sg"><label>Default System Prompt</label><textarea id="default-sys-prompt" rows="4" placeholder="You are IQ Pathshala AI Tutor..."></textarea></div>
+        <div class="sg"><label>Max Tokens</label><input type="number" id="max-tokens" value="4096" min="256" max="16000"/></div>
+        <div class="sg tog-grp"><label>Auto-title Conversations</label><label class="tog-sw"><input type="checkbox" id="auto-title" checked/><span class="tog-track"></span></label></div>
+        <div class="sg tog-grp"><label>LaTeX Math Rendering</label><label class="tog-sw"><input type="checkbox" id="latex-toggle" checked/><span class="tog-track"></span></label></div>
+        <div class="sg"><button id="clear-all-btn" class="danger-btn">🗑️ Clear All Conversations</button></div>
+      </div>
+      <button id="save-settings-btn" class="save-btn">Save Settings</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TOOL MODAL ══ -->
+<div id="tool-modal" class="modal hidden">
+  <div class="modal-bg"></div>
+  <div class="modal-box">
+    <div class="modal-head"><h2 id="tool-modal-title">Configure Tool</h2><button class="modal-close" id="close-tool-modal">✕</button></div>
+    <div class="modal-body" id="tool-modal-body"></div>
+  </div>
+</div>
+
+<!-- ══ EXPORT MODAL ══ -->
+<div id="export-modal" class="modal hidden">
+  <div class="modal-bg"></div>
+  <div class="modal-box" style="max-width:360px">
+    <div class="modal-head"><h2>📤 Export Chat</h2><button class="modal-close" id="close-export">✕</button></div>
+    <div class="modal-body">
+      <button class="export-opt" id="exp-json">📄 Export as JSON</button>
+      <button class="export-opt" id="exp-md">📝 Export as Markdown</button>
+      <button class="export-opt" id="exp-txt">📃 Export as Text</button>
+    </div>
+  </div>
+</div>
+
+<!-- OCR overlay -->
+<div id="ocr-overlay" class="ocr-overlay hidden">
+  <div class="ocr-box">
+    <div class="ocr-spinner"></div>
+    <div class="ocr-ttl">Reading image with OCR...</div>
+    <div class="ocr-sub-t" id="ocr-prog-text">Initializing...</div>
+    <div class="ocr-prog-wrap"><div class="ocr-prog-fill" id="ocr-prog-fill" style="width:0%"></div></div>
+  </div>
+</div>
+
+<div id="toast-area"></div>
+</div><!-- /app -->
+<script type="module" src="assets/js/ai-tutor.js"></script>
+</body>
+</html>

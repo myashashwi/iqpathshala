@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Find & Book Expert Tutors — CBSE, JEE, NEET, IB, IGCSE | IQ Pathshala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#0a1628;--sf:#111a2e;--sf2:#162038;--sf3:#1a2640;--br:rgba(255,255,255,.07);--br2:rgba(201,168,76,.25);--gold:#c9a84c;--gold-l:#e8c96a;--gold-d:rgba(201,168,76,.12);--cream:#f5f0e8;--muted:#8a9bb5;--green:#4ecb71;--green-d:rgba(78,203,113,.12);--blue:#4a9eff;--blue-d:rgba(74,158,255,.12);--purple:#a78bfa;--purple-d:rgba(167,139,250,.12);--orange:#fb923c;--orange-d:rgba(251,146,60,.12);--r:14px;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--navy);color:var(--cream);min-height:100vh;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.85rem 2rem;background:rgba(10,22,40,.97);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07);}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;}.logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#c9a84c,#e8c96a);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.88rem;color:#0a1628;}.logo-text{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;}.logo-text span{color:#c9a84c;}
+.hamburger{display:none;flex-direction:column;gap:4px;background:none;border:none;cursor:pointer;padding:.4rem;}.hamburger span{display:block;width:20px;height:2px;background:#f5f0e8;border-radius:2px;}
+.nav-menu{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;}.nav-link{color:#8a9bb5;font-size:.8rem;font-weight:500;text-decoration:none;transition:color .2s;white-space:nowrap;}.nav-link:hover,.nav-link.active{color:#c9a84c;}.nav-teach{color:#c9a84c!important;font-weight:700!important;}.nav-cta{background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.78rem;font-weight:800;padding:.48rem 1.1rem;border-radius:50px;text-decoration:none;white-space:nowrap;}
+@media(max-width:820px){.hamburger{display:flex;}.nav-menu{display:none;position:fixed;top:54px;left:0;right:0;background:rgba(10,22,40,.99);flex-direction:column;align-items:flex-start;padding:1rem 1.5rem;gap:.5rem;border-bottom:1px solid rgba(255,255,255,.08);}.nav-menu.open{display:flex;}.nav-cta{margin-top:.3rem;}}
+.page{padding-top:58px;}.container{max-width:1200px;margin:0 auto;padding:2rem 1.5rem;}
+.sh{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:#fff;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;}.sh em{font-style:italic;color:var(--gold);}.sh-badge{font-size:.63rem;font-weight:700;padding:.18rem .5rem;background:var(--gold-d);color:var(--gold);border-radius:50px;}
+.hero{background:linear-gradient(135deg,var(--sf2),var(--navy),rgba(201,168,76,.04));border:1px solid var(--br);border-radius:20px;padding:2.5rem;margin-bottom:2rem;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 75% 50%,rgba(201,168,76,.06),transparent 65%);}
+.h-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;color:#fff;position:relative;z-index:1;}.h-title em{color:var(--gold);font-style:italic;}
+.h-sub{color:var(--muted);font-size:.9rem;margin-top:.5rem;max-width:520px;position:relative;z-index:1;}
+.h-search{display:flex;gap:.6rem;margin-top:1.3rem;flex-wrap:wrap;position:relative;z-index:1;}
+.sbox{display:flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:50px;padding:.65rem 1.2rem;flex:1;min-width:220px;}
+.sbox input{background:none;border:none;color:var(--cream);font-size:.88rem;font-family:'Plus Jakarta Sans',sans-serif;outline:none;width:100%;}
+.sbox input::placeholder{color:var(--muted);}
+.fsel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:var(--cream);font-size:.85rem;padding:.65rem 1.1rem;border-radius:50px;font-family:'Plus Jakarta Sans',sans-serif;outline:none;cursor:pointer;}
+.trust{display:flex;gap:1.5rem;margin-top:1.2rem;flex-wrap:wrap;position:relative;z-index:1;}
+.ti{display:flex;align-items:center;gap:.4rem;font-size:.8rem;color:var(--muted);}.ti strong{color:var(--cream);}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:1.5rem;}
+.filters{background:var(--sf2);border:1px solid var(--br);border-radius:var(--r);padding:1.2rem;height:fit-content;position:sticky;top:70px;}
+.fl{font-size:.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.7rem;margin-top:.9rem;}
+.fl:first-child{margin-top:0;}
+.fo{display:flex;align-items:center;gap:.6rem;padding:.35rem 0;cursor:pointer;font-size:.82rem;color:var(--cream);}
+.fo input{accent-color:var(--gold);width:14px;height:14px;}
+.fc{font-size:.67rem;color:var(--muted);margin-left:auto;}
+.ssel{width:100%;background:var(--sf3);border:1px solid var(--br);color:var(--cream);font-size:.8rem;padding:.48rem .8rem;border-radius:8px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;outline:none;}
+.tcards{display:flex;flex-direction:column;gap:1rem;}
+.tcard{background:var(--sf2);border:1px solid var(--br);border-radius:var(--r);padding:1.3rem;display:flex;gap:1.2rem;transition:all .2s;cursor:pointer;}
+.tcard:hover{border-color:var(--gold);box-shadow:0 8px 30px rgba(0,0,0,.3);transform:translateY(-1px);}
+.tav{width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;border:2px solid rgba(255,255,255,.1);background:var(--sf3);}
+.tinfo{flex:1;min-width:0;}
+.ttop{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem;flex-wrap:wrap;}
+.tname{font-size:1.03rem;font-weight:800;color:#fff;}.tqual{font-size:.77rem;color:var(--muted);margin-top:.12rem;}
+.tbadges{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.4rem;}
+.tb{font-size:.62rem;font-weight:700;padding:.2rem .55rem;border-radius:50px;}
+.tsubjs{display:flex;gap:.4rem;flex-wrap:wrap;margin:.55rem 0;}
+.tsub{font-size:.7rem;font-weight:600;padding:.22rem .6rem;border-radius:50px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);color:var(--muted);}
+.tmeta{display:flex;gap:1rem;flex-wrap:wrap;}
+.tmi{display:flex;align-items:center;gap:.3rem;font-size:.73rem;color:var(--muted);}
+.tright{display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;flex-shrink:0;}
+.trate{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:var(--gold);}.tratesub{font-size:.63rem;color:var(--muted);text-align:right;}
+.rrow{display:flex;align-items:center;gap:.3rem;}
+.bkbtn{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#0a1628;font-size:.76rem;font-weight:800;padding:.48rem 1.05rem;border-radius:50px;border:none;cursor:pointer;white-space:nowrap;transition:all .2s;}.bkbtn:hover{transform:scale(1.03);box-shadow:0 5px 16px rgba(201,168,76,.3);}
+.vbtn{background:transparent;color:var(--gold);font-size:.72rem;font-weight:700;padding:.4rem .85rem;border-radius:50px;border:1px solid var(--br2);cursor:pointer;white-space:nowrap;transition:all .2s;}.vbtn:hover{background:var(--gold-d);}
+/* MODAL */
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.87);backdrop-filter:blur(12px);z-index:500;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .25s;}.mo.open{opacity:1;pointer-events:all;}
+.tm{background:var(--sf);border:1px solid var(--br);border-radius:20px;width:100%;max-width:740px;max-height:90vh;overflow-y:auto;transform:scale(.96) translateY(16px);transition:transform .25s;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.08) transparent;}.mo.open .tm{transform:scale(1) translateY(0);}
+.tmh{padding:1.4rem 1.7rem;border-bottom:1px solid var(--br);display:flex;align-items:center;justify-content:space-between;}
+.tmtitle{font-family:'Playfair Display',serif;font-size:1.08rem;font-weight:900;color:#fff;}
+.tmc{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.07);border:none;color:var(--muted);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}.tmc:hover{background:rgba(255,255,255,.12);color:#fff;}
+.tmbody{padding:1.5rem 1.7rem;}
+.sec{height:1px;background:var(--br);margin:1.2rem 0;}
+.rvcard{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);border-radius:10px;padding:.95rem;margin-bottom:.7rem;}
+.avail{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;}
+.aday{padding:.45rem .25rem;border-radius:8px;text-align:center;font-size:.63rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);}.aday.av{background:var(--green-d);border-color:rgba(78,203,113,.3);color:var(--green);}
+.adname{font-weight:700;display:block;margin-bottom:.15rem;}.adtime{font-size:.56rem;color:var(--muted);}.aday.av .adtime{color:var(--green);}
+/* AEO FAQ */
+.faq-item{border-bottom:1px solid rgba(255,255,255,.05);padding:.85rem 0;}.faq-item:last-child{border-bottom:none;padding-bottom:0;}
+.faq-q{font-size:.88rem;font-weight:700;color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;user-select:none;}.faq-a{font-size:.82rem;color:var(--muted);line-height:1.7;margin-top:.45rem;display:none;}.faq-item.open .faq-a{display:block;}.farr{transition:transform .2s;color:var(--muted);font-size:.78rem;flex-shrink:0;}.faq-item.open .farr{transform:rotate(180deg);color:var(--gold);}
+.btn-p{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#0a1628;font-size:.85rem;font-weight:800;padding:.62rem 1.4rem;border-radius:50px;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;transition:all .2s;}.btn-p:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,168,76,.3);}
+@media(max-width:900px){.layout{grid-template-columns:1fr;}.filters{display:none;}}
+@media(max-width:600px){.tcard{flex-direction:column;}.tright{flex-direction:row;align-items:center;flex-wrap:wrap;}.container{padding:1rem;}}
+</style>
+
+<!-- ══ SEO — Meta Tags ════════════════════════════════════════ -->
+<meta name="description" content="Find 500+ verified expert tutors for CBSE, JEE, NEET, IB Diploma, IGCSE. IIT/AIIMS/Cambridge qualified. Online & home tutoring across India. Book free demo."/>
+<meta name="keywords" content="online tutor India, home tutor near me, find tutor CBSE, JEE tutor India, NEET tutor, IB tutor, best tutor Delhi Mumbai Bangalore"/>
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"/>
+<meta name="revisit-after" content="3 days"/>
+<meta name="author" content="IQ Pathshala"/>
+<meta name="language" content="English"/>
+<meta name="geo.region" content="IN"/>
+<meta name="geo.placename" content="India"/>
+<meta name="geo.position" content="20.5937;78.9629"/>
+<meta name="ICBM" content="20.5937, 78.9629"/>
+<link rel="canonical" href="https://www.iqpathshala.com/tutors.html"/>
+<link rel="alternate" hreflang="en-IN"      href="https://www.iqpathshala.com/tutors.html"/>
+<link rel="alternate" hreflang="en"         href="https://www.iqpathshala.com/tutors.html"/>
+<link rel="alternate" hreflang="x-default"  href="https://www.iqpathshala.com/tutors.html"/>
+
+<!-- ══ Open Graph (Facebook, LinkedIn, WhatsApp previews) ═════ -->
+<meta property="og:type"         content="website"/>
+<meta property="og:url"          content="https://www.iqpathshala.com/tutors.html"/>
+<meta property="og:title"        content="Find & Book Expert Tutors — CBSE, JEE, NEET, IB, IGCSE"/>
+<meta property="og:description"  content="Find 500+ verified expert tutors for CBSE, JEE, NEET, IB Diploma, IGCSE. IIT/AIIMS/Cambridge qualified. Online & home tutoring across India. Book free demo."/>
+<meta property="og:image"        content="https://www.iqpathshala.com/assets/og-image.png"/>
+<meta property="og:image:width"  content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt"    content="IQ Pathshala — India's Best Online Tutoring Platform"/>
+<meta property="og:locale"       content="en_IN"/>
+<meta property="og:site_name"    content="IQ Pathshala"/>
+
+<!-- ══ Twitter Card ════════════════════════════════════════════ -->
+<meta name="twitter:card"        content="summary_large_image"/>
+<meta name="twitter:site"        content="@iqpathshala"/>
+<meta name="twitter:creator"     content="@iqpathshala"/>
+<meta name="twitter:title"       content="Find & Book Expert Tutors — CBSE, JEE, NEET, IB, IGCSE"/>
+<meta name="twitter:description" content="Find 500+ verified expert tutors for CBSE, JEE, NEET, IB Diploma, IGCSE. IIT/AIIMS/Cambridge qualified. Online & home tutoring across India. Book free demo."/>
+<meta name="twitter:image"       content="https://www.iqpathshala.com/assets/og-image.png"/>
+
+<!-- ══ Google Analytics 4 + Google Ads ════════════════════════ -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-XXXXXXXXXX',{page_path:window.location.pathname,send_page_view:true});
+gtag('config','AW-XXXXXXXXXX');
+</script>
+
+<!-- ══ Microsoft Clarity (Heatmaps) ════════════════════════════ -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window,document,"clarity","script","CLARITY_PROJECT_ID");
+</script>
+
+<!-- ══ Facebook Pixel ══════════════════════════════════════════ -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','FB_PIXEL_ID');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=FB_PIXEL_ID&ev=PageView&noscript=1"/></noscript>
+
+<!-- ══ GEO — Generative Engine Optimization ════════════════════
+     Allows: GPTBot · ClaudeBot · PerplexityBot · Google-Extended
+     See robots.txt for full AI crawler allowlist
+     ══════════════════════════════════════════════════════════ -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"IQ Pathshala Expert Tutors","description":"Verified expert tutors for CBSE, JEE, NEET, IB, IGCSE in India","numberOfItems":500,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Person","name":"Dr. Ramesh Kumar","jobTitle":"Physics & Mathematics Tutor","description":"IIT Delhi graduate with 12 years JEE/NEET tutoring experience","knowsAbout":["JEE","NEET","CBSE Physics","CBSE Mathematics"]}},{"@type":"ListItem","position":2,"item":{"@type":"Person","name":"Ms. Priya Sharma","jobTitle":"Biology & Chemistry Tutor","description":"AIIMS Delhi graduate specialising in NEET Biology and Chemistry"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are IQ Pathshala tutors verified?","acceptedAnswer":{"@type":"Answer","text":"All tutors undergo a 3-step verification: qualification document check, background screening and a demo teaching evaluation. Only tutors rated above 4.0/5 remain active on the platform."}},{"@type":"Question","name":"Can I get a tutor for JEE in Delhi?","acceptedAnswer":{"@type":"Answer","text":"Yes. IQ Pathshala has 50+ IIT-qualified JEE tutors available in Delhi for both online and home sessions. You can filter by city and subject to find the best match."}},{"@type":"Question","name":"What is the average rating of tutors on IQ Pathshala?","acceptedAnswer":{"@type":"Answer","text":"The platform average is 4.9/5. All tutors are rated after every session. Tutors with consistent ratings below 4.0 are removed from the platform."}}]}</script>
+<script src="/assets/js/api.js"></script>
+</head>
+<body>
+<nav><a class="logo" href="index.html"><div class="logo-icon">IQ</div><div class="logo-text">IQ <span>Pathshala</span></div></a><button class="hamburger" onclick="document.getElementById('nm').classList.toggle('open')"><span></span><span></span><span></span></button><div class="nav-menu" id="nm"><a class="nav-link" href="index.html">🏠 Home</a><a class="nav-link" href="learn.html">🎓 Learn</a><a class="nav-link" href="lesson.html">▶ Lessons</a><a class="nav-link" href="quiz.html">🧠 Quiz</a><a class="nav-link active" href="tutors.html">👨‍🏫 Tutors</a><a class="nav-link" href="study-material.html">📚 Material</a><a class="nav-link" href="dashboard.html">📊 Dashboard</a><a class="nav-link nav-teach" href="tutor-apply.html">Teach With Us</a><a class="nav-link" href="teacher-community.html" style="color:#c9a84c;border:1px solid rgba(201,168,76,0.3);padding:.3rem .8rem;border-radius:50px;">👨‍🏫 Teacher Hub</a><a class="nav-cta" href="book-tutor.html">Free Demo</a></div></nav>
+<div class="page"><div class="container">
+
+<!-- SEO H1 HERO -->
+<div class="hero">
+  <div style="font-size:.68rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem;position:relative;z-index:1;">👨‍🏫 500+ Verified Expert Tutors</div>
+  <div class="h-title">Find Your <em>Perfect Tutor</em></div>
+  <div class="h-sub">Background-checked, demo-verified tutors for CBSE Class 1–12, JEE, NEET, IB Diploma, Cambridge IGCSE and A-Levels. First session always FREE.</div>
+  <div class="h-search">
+    <div class="sbox"><span style="color:var(--muted);">🔍</span><input type="text" placeholder="Search by subject, board, name..." id="srch" oninput="filt()"/></div>
+    <select class="fsel" id="brd" onchange="filt()"><option value="">All Boards</option><option>CBSE</option><option>JEE</option><option>NEET</option><option>IB</option><option>IGCSE</option><option>A-Level</option></select>
+    <select class="fsel" id="mde" onchange="filt()"><option value="">All Modes</option><option>Online</option><option>Home Tuition</option></select>
+  </div>
+  <div class="trust">
+    <div class="ti">✅ <strong>500+</strong> Verified Tutors</div>
+    <div class="ti">⭐ <strong>4.9/5</strong> Avg Rating</div>
+    <div class="ti">🎁 <strong>Free</strong> Demo Class</div>
+    <div class="ti">🔒 <strong>100%</strong> Background Checked</div>
+    <div class="ti">📍 <strong>India + 40 Countries</strong></div>
+  </div>
+</div>
+
+<div class="layout">
+<!-- FILTERS -->
+<div class="filters">
+  <div style="font-size:.85rem;font-weight:700;color:#fff;margin-bottom:.8rem;">🎛️ Filter Tutors</div>
+  <div class="fl">Sort By</div>
+  <select class="ssel" onchange="filt()"><option>Most Popular</option><option>Highest Rated</option><option>Lowest Price</option><option>Most Experienced</option></select>
+  <div class="fl">Board / Exam</div>
+  <label class="fo"><input type="checkbox" value="CBSE" onchange="filt()"/> CBSE <span class="fc">180</span></label>
+  <label class="fo"><input type="checkbox" value="JEE" onchange="filt()"/> JEE <span class="fc">92</span></label>
+  <label class="fo"><input type="checkbox" value="NEET" onchange="filt()"/> NEET <span class="fc">78</span></label>
+  <label class="fo"><input type="checkbox" value="IB" onchange="filt()"/> IB Diploma <span class="fc">54</span></label>
+  <label class="fo"><input type="checkbox" value="IGCSE" onchange="filt()"/> IGCSE <span class="fc">46</span></label>
+  <label class="fo"><input type="checkbox" value="A-Level" onchange="filt()"/> A-Levels <span class="fc">38</span></label>
+  <div class="fl">Subject</div>
+  <label class="fo"><input type="checkbox" onchange="filt()"/> Mathematics <span class="fc">145</span></label>
+  <label class="fo"><input type="checkbox" onchange="filt()"/> Physics <span class="fc">102</span></label>
+  <label class="fo"><input type="checkbox" onchange="filt()"/> Chemistry <span class="fc">98</span></label>
+  <label class="fo"><input type="checkbox" onchange="filt()"/> Biology <span class="fc">87</span></label>
+  <label class="fo"><input type="checkbox" onchange="filt()"/> English <span class="fc">76</span></label>
+  <div class="fl">Price / Hour</div>
+  <div style="display:flex;align-items:center;gap:.4rem;font-size:.75rem;color:var(--muted);">₹299<input type="range" min="299" max="3000" value="2500" id="pr" oninput="document.getElementById('pv').textContent='₹'+this.value" style="flex:1;accent-color:var(--gold);"/>₹3000</div>
+  <div style="font-size:.73rem;color:var(--gold);margin-top:.3rem;">Up to <span id="pv">₹2500</span>/hr</div>
+  <div class="fl">Mode</div>
+  <label class="fo"><input type="checkbox" onchange="filt()"/> Online</label>
+  <label class="fo"><input type="checkbox" onchange="filt()"/> Home Tuition</label>
+  <div class="fl">Experience</div>
+  <label class="fo"><input type="checkbox" onchange="filt()"/> 1–3 years</label>
+  <label class="fo"><input type="checkbox" onchange="filt()"/> 3–7 years</label>
+  <label class="fo"><input type="checkbox" onchange="filt()"/> 7+ years</label>
+  <button onclick="clrF()" style="margin-top:.8rem;background:none;border:1px solid var(--br);color:var(--muted);font-size:.76rem;padding:.42rem .9rem;border-radius:50px;cursor:pointer;width:100%;transition:all .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#8a9bb5'">Clear Filters</button>
+</div>
+
+<!-- TUTORS LIST -->
+<div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem;">
+    <div class="sh" style="margin-bottom:0;">Expert <em>Tutors</em> <span class="sh-badge" id="tc">Loading...</span></div>
+    <div style="font-size:.78rem;color:var(--muted);">Showing verified, demo-tested tutors only</div>
+  </div>
+  <div class="tcards" id="tg"></div>
+
+  <!-- AEO SECTION -->
+  <div style="background:var(--sf2);border:1px solid var(--br);border-radius:var(--r);padding:1.5rem;margin-top:2rem;">
+    <div class="sh" style="margin-bottom:1rem;">Tutor <em>FAQs</em></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How do I find the best tutor on IQ Pathshala?<span class="farr">▼</span></div><div class="faq-a">Use the filters to select your board (CBSE, JEE, NEET, IB, IGCSE), subject, price range, and preferred mode (online or home tuition). View each tutor's full profile — ratings, qualifications, availability, student reviews — and book a free demo class to experience the teaching style before committing.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Are all tutors on IQ Pathshala verified?<span class="farr">▼</span></div><div class="faq-a">Yes. Every tutor undergoes a 3-step verification: document check (degree certificates, ID), a demo teaching session reviewed by our academic team, and background check. Only tutors who pass all three are listed on the platform.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What is the cost of a tutor on IQ Pathshala?<span class="farr">▼</span></div><div class="faq-a">Tutoring rates start from ₹299/hour for CBSE school subjects. JEE, NEET and international curriculum tutors (IB, IGCSE, A-Levels) range from ₹700–₹2500/hour based on experience. The first demo session is ALWAYS free with every tutor.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Can I get a home tutor (in-person) through IQ Pathshala?<span class="farr">▼</span></div><div class="faq-a">Yes. Many tutors on IQ Pathshala offer in-person home tuition across major cities including Delhi, Mumbai, Bangalore, Chennai, Hyderabad, Pune, Kolkata, Jaipur and more. Use the "Home Tuition" filter to find tutors available in your city.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Is there a free trial class?<span class="farr">▼</span></div><div class="faq-a">Yes! Every new student gets a free 45-minute demo class with their matched tutor. No payment or credit card required. Experience the teaching quality before choosing any paid plan.</div></div>
+  </div>
+
+  <!-- GEO LOCATION TARGETING -->
+  <div style="background:var(--sf2);border:1px solid var(--br);border-radius:var(--r);padding:1.4rem;margin-top:1.5rem;">
+    <div style="font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.8rem;">🗺️ Find Tutors by City</div>
+    <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
+      <a href="tutors.html?city=delhi" style="background:var(--sf3);color:var(--muted);font-size:.75rem;font-weight:600;padding:.35rem .85rem;border-radius:50px;text-decoration:none;border:1px solid var(--br);transition:all .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">📍 Delhi NCR</a>
+      <a href="tutors.html?city=mumbai" style="background:var(--sf3);color:var(--muted);font-size:.75rem;font-weight:600;padding:.35rem .85rem;border-radius:50px;text-decoration:none;border:1px solid var(--br);transition:all .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">📍 Mumbai</a>
+      <a href="tutors.html?city=bangalore" style="background:var(--sf3);color:var(--muted);font-size:.75rem;font-weight:600;padding:.35rem .85rem;border-radius:50px;text-decoration:none;border:1px solid var(--br);transition:all .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">📍 Bangalore</a>
+      <a href="tutors.html?city=chennai" style="background:var(--sf3);color:var(--muted);font-size:.75rem;font-weight:600;padding:.35rem .85rem;border-radius:50px;text-decoration:none;border:1px solid var(--br);transition:all .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">📍 Chennai</a>
+      <a href="tutors.html?city=hyderabad" style="background:var(--sf3);color:var(--muted);font-size:.75rem;font-weight:600;padding:.35rem .85rem;border-radius:50px;text-decoration:none;border:1px solid var(--br);transition:all .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">📍 Hyderabad</a>
+      <a href="tutors.html?city=pune" style="background:var(--sf3);color:var(--muted);font-size:.75rem;font-weight:600;padding:.35rem .85rem;border-radius:50px;text-decoration:none;border:1px solid var(--br);transition:all .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">📍 Pune</a>
+      <a href="tutors.html?city=kolkata" style="background:var(--sf3);color:var(--muted);font-size:.75rem;font-weight:600;padding:.35rem .85rem;border-radius:50px;text-decoration:none;border:1px solid var(--br);transition:all .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">📍 Kolkata</a>
+      <a href="tutors.html?city=jaipur" style="background:var(--sf3);color:var(--muted);font-size:.75rem;font-weight:600;padding:.35rem .85rem;border-radius:50px;text-decoration:none;border:1px solid var(--br);transition:all .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">📍 Jaipur</a>
+      <a href="tutors.html?city=ahmedabad" style="background:var(--sf3);color:var(--muted);font-size:.75rem;font-weight:600;padding:.35rem .85rem;border-radius:50px;text-decoration:none;border:1px solid var(--br);transition:all .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">📍 Ahmedabad</a>
+      <a href="tutors.html?online=true" style="background:var(--gold-d);color:var(--gold);font-size:.75rem;font-weight:700;padding:.35rem .85rem;border-radius:50px;text-decoration:none;border:1px solid var(--br2);transition:all .2s;">🌐 Online — All India</a>
+    </div>
+  </div>
+</div>
+</div>
+
+</div></div>
+
+<!-- ══ AEO FAQ SECTION — Optimised for AI Overviews & Featured Snippets ══ -->
+<section class="faq-aeo-section" id="faq-aeo-section" aria-label="Frequently Asked Questions">
+  <div class="faq-aeo-inner">
+    <h2 class="faq-aeo-title">Frequently Asked <span>Questions</span></h2>
+    <p class="faq-aeo-sub">Everything you need to know about IQ Pathshala</p>
+    <div class="faq-aeo-list" itemscope itemtype="https://schema.org/FAQPage">
+
+      <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">
+          How are IQ Pathshala tutors verified? <span class="faq-arr">▼</span>
+        </div>
+        <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <div itemprop="text">All tutors undergo a 3-step verification: qualification document check, background screening and a demo teaching evaluation. Only tutors rated above 4.0/5 remain active on the platform.</div>
+        </div>
+      </div>
+      <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">
+          Can I get a tutor for JEE in Delhi? <span class="faq-arr">▼</span>
+        </div>
+        <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <div itemprop="text">Yes. IQ Pathshala has 50+ IIT-qualified JEE tutors available in Delhi for both online and home sessions. You can filter by city and subject to find the best match.</div>
+        </div>
+      </div>
+      <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">
+          What is the average rating of tutors on IQ Pathshala? <span class="faq-arr">▼</span>
+        </div>
+        <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <div itemprop="text">The platform average is 4.9/5. All tutors are rated after every session. Tutors with consistent ratings below 4.0 are removed from the platform.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.faq-aeo-section{background:#111a2e;padding:3rem 5%;border-top:1px solid rgba(255,255,255,.07);}
+.faq-aeo-inner{max-width:800px;margin:0 auto;}
+.faq-aeo-title{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:900;color:#fff;margin-bottom:.4rem;}
+.faq-aeo-title span{color:#c9a84c;font-style:italic;}
+.faq-aeo-sub{font-size:.88rem;color:#8a9bb5;margin-bottom:1.5rem;}
+.faq-aeo-item{background:#162038;border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:.7rem;overflow:hidden;transition:border-color .2s;}
+.faq-aeo-item:hover,.faq-aeo-item.open{border-color:rgba(201,168,76,.3);}
+.faq-aeo-q{padding:1rem 1.2rem;font-size:.92rem;font-weight:700;color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;user-select:none;}
+.faq-aeo-q:hover{background:rgba(255,255,255,.02);}
+.faq-arr{color:#8a9bb5;transition:transform .2s;flex-shrink:0;font-size:.8rem;}
+.faq-aeo-item.open .faq-arr{transform:rotate(180deg);color:#c9a84c;}
+.faq-aeo-a{display:none;padding:0 1.2rem 1rem;font-size:.85rem;color:#8a9bb5;line-height:1.75;}
+.faq-aeo-item.open .faq-aeo-a{display:block;}
+</style>
+<script>
+// AEO FAQ accordion
+document.querySelectorAll('.faq-aeo-q').forEach(function(q){
+  q.addEventListener('click',function(){q.parentElement.classList.toggle('open');});
+});
+</script>
+<footer style="background:#0d1f3c;border-top:1px solid rgba(255,255,255,.07);padding:3rem 5% 1.5rem;">
+<div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;">
+<div><div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:#fff;margin-bottom:.7rem;">IQ <span style="color:#c9a84c;">Pathshala</span></div><p style="color:#8a9bb5;font-size:.82rem;line-height:1.8;max-width:260px;margin-bottom:1rem;">India's leading online tutoring &amp; home tuition platform. CBSE, JEE, NEET, IB, IGCSE &amp; A-Levels. 500+ verified tutors. Free demo.</p><div style="display:flex;gap:.6rem;"><a href="https://facebook.com/iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;font-size:1rem;text-decoration:none;" title="Facebook">📘</a><a href="https://instagram.com/iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;font-size:1rem;text-decoration:none;" title="Instagram">📸</a><a href="https://youtube.com/@iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;font-size:1rem;text-decoration:none;" title="YouTube">📺</a><a href="https://twitter.com/iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;font-size:1rem;text-decoration:none;" title="X/Twitter">🐦</a></div></div>
+<div><div style="font-size:.68rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem;">Learn</div><div style="display:flex;flex-direction:column;gap:.38rem;"><a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">CBSE Classes 1–12</a><a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">JEE Preparation</a><a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">NEET Coaching</a><a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">IB Diploma</a><a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Cambridge IGCSE</a><a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Free Study Material</a></div></div>
+<div><div style="font-size:.68rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem;">Tutors</div><div style="display:flex;flex-direction:column;gap:.38rem;"><a href="tutors.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Find a Tutor</a><a href="book-tutor.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Book Demo Class</a><a href="tutor-apply.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Become a Tutor</a><a href="quiz.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Practice Quiz</a><a href="dashboard.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">My Dashboard</a><a href="teacher-community.html" style="color:#c9a84c;font-size:.8rem;text-decoration:none;font-weight:600;" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">👨‍🏫 Teacher Community</a></div></div>
+<div><div style="font-size:.68rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem;">Support</div><div style="display:flex;flex-direction:column;gap:.38rem;"><a href="privacy.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Privacy Policy</a><a href="terms.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Terms of Service</a><a href="mailto:hello@iqpathshala.com" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">hello@iqpathshala.com</a><a href="https://wa.me/919876543210" target="_blank" rel="noopener" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">WhatsApp Support</a></div>
+<div style="margin-top:1rem;padding:.9rem;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);border-radius:10px;"><div style="font-size:.68rem;font-weight:700;color:#c9a84c;margin-bottom:.25rem;">🎁 FREE Demo Class</div><div style="font-size:.7rem;color:#8a9bb5;line-height:1.6;">No payment needed. 45-min session.</div><a href="book-tutor.html" style="display:inline-block;margin-top:.5rem;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.7rem;font-weight:800;padding:.35rem .85rem;border-radius:50px;text-decoration:none;">Book Now →</a></div>
+</div>
+</div>
+<div style="max-width:1200px;margin:1.8rem auto 0;padding-top:1rem;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;"><div style="font-size:.7rem;color:#8a9bb5;">© 2026 IQ Pathshala. All rights reserved. Made with ❤️ for Indian students.</div><div style="display:flex;gap:1rem;flex-wrap:wrap;"><span style="font-size:.7rem;color:#8a9bb5;">🇮🇳 India · 40+ Countries</span><span style="font-size:.7rem;color:#8a9bb5;">⭐ 4.9/5 · 10,000+ Students</span></div></div>
+</footer>
+
+<!-- TUTOR MODAL -->
+<div class="mo" id="mo" onclick="if(event.target===this)clsM()">
+<div class="tm"><div class="tmh"><div class="tmtitle" id="mtitle">Tutor Profile</div><button class="tmc" onclick="clsM()">✕</button></div><div class="tmbody" id="mbody"></div></div>
+</div>
+
+<div id="ld" style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;">
+<div id="lp" style="display:none;background:#162038;border:1px solid rgba(201,168,76,.35);border-radius:16px;padding:1.3rem;width:265px;box-shadow:0 20px 60px rgba(0,0,0,.6);">
+<div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:900;color:#fff;margin-bottom:.2rem;">Book Free Demo 🎁</div>
+<div style="font-size:.7rem;color:#8a9bb5;margin-bottom:.9rem;">No payment · Tutor matched in 5 min</div>
+<input id="ln" type="text" placeholder="Your Name" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.45rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
+<input id="lph" type="tel" placeholder="WhatsApp Number" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.45rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
+<select id="ls2" style="width:100%;background:#0d1f3c;border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.85rem;outline:none;cursor:pointer;box-sizing:border-box;font-family:inherit;"><option value="">Select Subject</option><option>CBSE Class 10</option><option>JEE Main &amp; Advanced</option><option>NEET UG</option><option>IB Diploma</option><option>Cambridge IGCSE</option><option>A-Levels</option></select>
+<button onclick="subLead()" style="width:100%;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.85rem;font-weight:800;padding:.6rem;border-radius:50px;border:none;cursor:pointer;">Get Free Demo →</button>
+<div style="text-align:center;font-size:.63rem;color:#8a9bb5;margin-top:.45rem;">100% free · No spam</div>
+</div>
+<button onclick="togLead()" id="ltb" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.82rem;font-weight:800;padding:.65rem 1.3rem;border-radius:50px;border:none;cursor:pointer;box-shadow:0 8px 30px rgba(201,168,76,.4);display:flex;align-items:center;gap:.4rem;">🎁 Free Demo</button>
+</div>
+<a href="https://wa.me/919876543210?text=Hi+I+want+to+book+a+free+demo+class+on+IQ+Pathshala" target="_blank" rel="noopener" style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9999;background:#25d366;color:#fff;font-size:.78rem;font-weight:700;padding:.62rem 1.1rem;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:.4rem;box-shadow:0 8px 28px rgba(37,211,102,.38);">💬 WhatsApp</a>
+<script>
+function togLead(){var p=document.getElementById('lp'),b=document.getElementById('ltb'),s=p.style.display==='none';p.style.display=s?'block':'none';b.textContent=s?'✕ Close':'🎁 Free Demo';}
+function subLead(){var n=document.getElementById('ln').value,ph=document.getElementById('lph').value;if(!n||!ph){if(typeof IQP!=='undefined')IQP.notify.error('Please fill in your name and WhatsApp number.');else if(typeof IQP!=='undefined')IQP.notify.error('Please enter your name and WhatsApp number.');else console.warn('Missing name/phone');return;}try{fetch('/api/contact/book-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,phone:ph,source:window.location.pathname})}).catch(()=>{});}catch(e){}if(typeof gtag!=='undefined'){gtag('event','generate_lead',{event_category:'lead',value:1});}document.getElementById('lp').innerHTML='<div style="text-align:center;padding:1.2rem;"><div style="font-size:2.5rem;margin-bottom:.5rem;">🎉</div><div style="font-family:Playfair Display,serif;font-size:1.1rem;font-weight:900;color:#fff;margin-bottom:.4rem;">Thanks, '+n+'!</div><div style="font-size:.77rem;color:#8a9bb5;line-height:1.6;">Our team will WhatsApp you within 30 min to schedule your FREE demo.</div></div>';setTimeout(function(){document.getElementById('lp').style.display='none';},5000);}
+setTimeout(function(){if(!sessionStorage.getItem('ls0')){document.getElementById('lp').style.display='block';sessionStorage.setItem('ls0','1');}},35000);
+document.addEventListener('mouseleave',function(e){if(e.clientY<=0&&!sessionStorage.getItem('ex0')){document.getElementById('lp').style.display='block';sessionStorage.setItem('ex0','1');}});
+</script>
+
+<script>
+var TUTORS=[
+  {id:1,name:"Dr. Ramesh Kumar",emoji:"👨‍🔬",qual:"IIT Delhi — M.Tech Physics · 12 Years",boards:["CBSE","JEE"],subjs:["Physics","Mathematics"],rate:1200,rating:4.9,revs:342,students:580,lessons:4200,city:"Delhi",modes:["Online","Home Tuition"],
+   about:"IIT Delhi graduate with 12 years teaching JEE Physics and CBSE Class 11–12. Known for making complex concepts simple. 200+ JEE selections.",
+   achiev:["200+ JEE Selections","IIT Alumnus","Perfect Score Trainer"],
+   avail:[{d:"Mon",t:"4–8 PM",a:true},{d:"Tue",t:"4–8 PM",a:true},{d:"Wed",t:"Off",a:false},{d:"Thu",t:"4–8 PM",a:true},{d:"Fri",t:"4–8 PM",a:true},{d:"Sat",t:"10AM–6PM",a:true},{d:"Sun",t:"Off",a:false}],
+   reviews:[{n:"Arjun S.",s:5,t:"Best Physics teacher! His method of explaining Electrostatics is incredible. Got 98/100 in boards."},{n:"Riya M.",s:5,t:"Cleared JEE Advanced because of sir's guidance. Daily doubt sessions made all the difference."}]},
+  {id:2,name:"Ms. Priya Sharma",emoji:"👩‍🏫",qual:"AIIMS Delhi — MBBS · Biology & Chemistry · 8 Years",boards:["NEET","CBSE"],subjs:["Biology","Chemistry"],rate:1000,rating:4.8,revs:218,students:340,lessons:2800,city:"Mumbai",modes:["Online"],
+   about:"MBBS from AIIMS Delhi. 8 years teaching NEET Biology and Chemistry. 95+ NEET qualifiers.",
+   achiev:["95+ NEET Qualifiers","AIIMS Graduate","NCERT Expert"],
+   avail:[{d:"Mon",t:"5–9 PM",a:true},{d:"Tue",t:"5–9 PM",a:true},{d:"Wed",t:"5–9 PM",a:true},{d:"Thu",t:"Off",a:false},{d:"Fri",t:"5–9 PM",a:true},{d:"Sat",t:"9AM–5PM",a:true},{d:"Sun",t:"10AM–2PM",a:true}],
+   reviews:[{n:"Sneha K.",s:5,t:"Biology notes are gold! NEET cleared with 680+ marks."},{n:"Vikram P.",s:4,t:"Very structured approach. Chemistry organic section finally makes sense."}]},
+  {id:3,name:"Mr. Aditya Verma",emoji:"👨‍💻",qual:"Cambridge University — MSc Maths · IB Examiner · 10 Years",boards:["IB","IGCSE","A-Level"],subjs:["Mathematics","Physics"],rate:2200,rating:5.0,revs:156,students:220,lessons:1900,city:"Bangalore",modes:["Online"],
+   about:"Cambridge-educated IB examiner. Specialises in IB Maths AA/AI HL, IGCSE and A-Level Maths. 100% pass rate.",
+   achiev:["IB Examiner","Cambridge MSc","100% Pass Rate","HL Specialist"],
+   avail:[{d:"Mon",t:"6–9 PM",a:true},{d:"Tue",t:"Off",a:false},{d:"Wed",t:"6–9 PM",a:true},{d:"Thu",t:"6–9 PM",a:true},{d:"Fri",t:"Off",a:false},{d:"Sat",t:"9AM–6PM",a:true},{d:"Sun",t:"10AM–3PM",a:true}],
+   reviews:[{n:"Meera T.",s:5,t:"Got 7 in IB Maths AA HL! IA guidance was phenomenal."},{n:"Rohan D.",s:5,t:"Best IB tutor in India. His mock papers were incredibly accurate."}]},
+  {id:4,name:"Ms. Kavya Nair",emoji:"👩‍🎓",qual:"Delhi University — MA English · Cambridge CELTA · 6 Years",boards:["CBSE","IGCSE","IB"],subjs:["English","English Literature"],rate:700,rating:4.7,revs:189,students:290,lessons:2100,city:"Chennai",modes:["Online","Home Tuition"],
+   about:"English Language and Literature specialist. Covers CBSE English (Class 6–12), IGCSE English, IB English A. Focus on essay writing and comprehension.",
+   achiev:["Cambridge CELTA","100% Board Pass","Writing Coach"],
+   avail:[{d:"Mon",t:"4–7 PM",a:true},{d:"Tue",t:"4–7 PM",a:true},{d:"Wed",t:"4–7 PM",a:true},{d:"Thu",t:"4–7 PM",a:true},{d:"Fri",t:"Off",a:false},{d:"Sat",t:"10AM–4PM",a:true},{d:"Sun",t:"Off",a:false}],
+   reviews:[{n:"Aisha R.",s:5,t:"English writing improved dramatically. Scored 95 in CBSE boards!"},{n:"Sam T.",s:4,t:"Excellent for IGCSE English. Very thorough with past papers."}]},
+  {id:5,name:"Mr. Sanjay Gupta",emoji:"🧑‍🔬",qual:"IIT Bombay — B.Tech Chemistry · 15 Years · JEE Mentor",boards:["JEE","CBSE","NEET"],subjs:["Chemistry"],rate:1500,rating:4.9,revs:412,students:720,lessons:6800,city:"Hyderabad",modes:["Online"],
+   about:"15 years of JEE Chemistry. Expert in Organic, Inorganic and Physical Chemistry. 300+ JEE selections. Famous for mnemonics and shortcuts.",
+   achiev:["300+ JEE Selections","IIT Bombay Alumnus","15 Years Experience"],
+   avail:[{d:"Mon",t:"5–9 PM",a:true},{d:"Tue",t:"5–9 PM",a:true},{d:"Wed",t:"Off",a:false},{d:"Thu",t:"5–9 PM",a:true},{d:"Fri",t:"5–9 PM",a:true},{d:"Sat",t:"8AM–6PM",a:true},{d:"Sun",t:"9AM–1PM",a:true}],
+   reviews:[{n:"Karan M.",s:5,t:"Organic Chemistry mnemonics are legendary! JEE Advanced cleared!"},{n:"Pooja S.",s:5,t:"Best Chemistry tutor. Scored 98 in Chemistry board."}]},
+  {id:6,name:"Ms. Neha Agarwal",emoji:"👩‍💼",qual:"LSE — MSc Economics · IB Examiner · 9 Years",boards:["IB","A-Level","IGCSE"],subjs:["Economics"],rate:1800,rating:4.8,revs:134,students:180,lessons:1400,city:"Pune",modes:["Online"],
+   about:"LSE graduate and IB Economics examiner. Teaches IB DP Economics (HL/SL), A-Level Economics, IGCSE Economics. IA/EE guidance expert.",
+   achiev:["LSE Graduate","IB Examiner","IA Expert"],
+   avail:[{d:"Mon",t:"Off",a:false},{d:"Tue",t:"6–9 PM",a:true},{d:"Wed",t:"6–9 PM",a:true},{d:"Thu",t:"6–9 PM",a:true},{d:"Fri",t:"Off",a:false},{d:"Sat",t:"10AM–5PM",a:true},{d:"Sun",t:"10AM–2PM",a:true}],
+   reviews:[{n:"Aryan S.",s:5,t:"Got 7 in IB Eco HL! IA guidance was outstanding."},{n:"Tara P.",s:4,t:"Great for A-Level. Real-world examples make concepts stick."}]},
+  {id:7,name:"Mr. Rahul Singh",emoji:"🧑‍💻",qual:"NIT Trichy — B.Tech CSE · 7 Years · Python Expert",boards:["CBSE","JEE"],subjs:["Computer Science","Mathematics"],rate:800,rating:4.7,revs:167,students:240,lessons:1800,city:"Kolkata",modes:["Online","Home Tuition"],
+   about:"NIT Trichy grad teaching CBSE CS (Class 11–12), Python, SQL, web development and Data Structures.",
+   achiev:["NIT Graduate","Python Expert","CBSE CS Specialist"],
+   avail:[{d:"Mon",t:"5–9 PM",a:true},{d:"Tue",t:"5–9 PM",a:true},{d:"Wed",t:"5–9 PM",a:true},{d:"Thu",t:"5–9 PM",a:true},{d:"Fri",t:"5–9 PM",a:true},{d:"Sat",t:"Off",a:false},{d:"Sun",t:"11AM–3PM",a:true}],
+   reviews:[{n:"Devika N.",s:5,t:"Python classes are amazing. CBSE CS 98/100!"},{n:"Rishi A.",s:4,t:"Great teacher. Very patient and explains well."}]},
+  {id:8,name:"Ms. Fatima Khan",emoji:"👩‍🏫",qual:"Miranda House — M.Sc Mathematics · 11 Years CBSE",boards:["CBSE","ICSE"],subjs:["Mathematics"],rate:650,rating:4.8,revs:298,students:450,lessons:3600,city:"Delhi",modes:["Online","Home Tuition"],
+   about:"11 years teaching CBSE Maths Class 6–12. Specialises in Class 10 and 12 board prep. 98%+ board pass rate.",
+   achiev:["98%+ Board Pass","11 Years Experience","Class 10 Expert"],
+   avail:[{d:"Mon",t:"3–7 PM",a:true},{d:"Tue",t:"3–7 PM",a:true},{d:"Wed",t:"3–7 PM",a:true},{d:"Thu",t:"3–7 PM",a:true},{d:"Fri",t:"3–7 PM",a:true},{d:"Sat",t:"9AM–1PM",a:true},{d:"Sun",t:"Off",a:false}],
+   reviews:[{n:"Mohit K.",s:5,t:"Got 100/100 in Maths. The best tutor I've ever had!"},{n:"Prachi S.",s:5,t:"Every concept taught with multiple examples. Never felt confused."}]},
+];
+
+function renderT(list){
+  document.getElementById('tc').textContent=list.length+' Tutors';
+  document.getElementById('tg').innerHTML=list.map(function(t){return '<div class="tcard" onclick="openP('+t.id+')"><div class="tav">'+t.emoji+'</div><div class="tinfo"><div class="ttop"><div><div class="tname">'+t.name+'</div><div class="tqual">'+t.qual+'</div><div class="tbadges">'+t.boards.map(function(b){return '<span class="tb" style="background:rgba(201,168,76,.12);color:#c9a84c;">✓ '+b+'</span>';}).join('')+(t.modes.includes('Home Tuition')?'<span class="tb" style="background:rgba(78,203,113,.12);color:#4ecb71;">🏠 Home</span>':'')+'<span class="tb" style="background:rgba(74,158,255,.12);color:#4a9eff;">📍 '+t.city+'</span></div></div><div class="tright"><div><div class="trate">₹'+t.rate.toLocaleString()+'</div><div class="tratesub">per hour</div></div><div class="rrow"><span style="color:#c9a84c;font-size:.9rem;">⭐</span><span style="font-size:.8rem;font-weight:700;color:#f5f0e8;margin:0 .15rem;">'+t.rating+'</span><span style="font-size:.7rem;color:#8a9bb5;">('+t.revs+')</span></div><button class="bkbtn" onclick="event.stopPropagation();bkT('+t.id+')">📅 Book Demo</button><button class="vbtn" onclick="event.stopPropagation();openP('+t.id+')">View Profile</button></div></div><div class="tsubjs">'+t.subjs.map(function(s){return '<span class="tsub">'+s+'</span>';}).join('')+'</div><div class="tmeta"><span class="tmi">👨‍🎓 '+t.students+'+ students</span><span class="tmi">📚 '+t.lessons.toLocaleString()+' lessons</span><span class="tmi">🎁 Free demo</span></div></div></div>';
+  }).join('');
+}
+
+function openP(id){
+  var t=TUTORS.find(function(x){return x.id===id;});
+  document.getElementById('mtitle').textContent=t.name+' — Full Profile';
+  document.getElementById('mbody').innerHTML='<div style="display:flex;gap:1.2rem;margin-bottom:1.3rem;flex-wrap:wrap;"><div style="width:82px;height:82px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.3rem;flex-shrink:0;border:3px solid #c9a84c;background:var(--sf2);">'+t.emoji+'</div><div style="flex:1;"><div style="font-family:Playfair Display,serif;font-size:1.3rem;font-weight:900;color:#fff;">'+t.name+'</div><div style="font-size:.8rem;color:#8a9bb5;margin-top:.2rem;">'+t.qual+'</div><div style="display:flex;align-items:center;gap:.4rem;margin-top:.4rem;"><span style="color:#c9a84c;font-size:.9rem;">⭐</span><span style="font-size:.85rem;font-weight:700;color:#f5f0e8;">'+t.rating+'</span><span style="font-size:.75rem;color:#8a9bb5;">('+t.revs+' reviews · '+t.students+' students)</span></div><div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem;">'+t.boards.map(function(b){return '<span style="font-size:.67rem;font-weight:700;padding:.18rem .55rem;border-radius:50px;background:rgba(201,168,76,.12);color:#c9a84c;">'+b+'</span>';}).join('')+'</div></div></div><div style="font-size:.83rem;color:#8a9bb5;line-height:1.8;margin-bottom:1.1rem;">'+t.about+'</div><div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.1rem;">'+t.achiev.map(function(a){return '<span style="background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);color:#c9a84c;font-size:.7rem;font-weight:700;padding:.22rem .65rem;border-radius:50px;">🏆 '+a+'</span>';}).join('')+'</div><div style="height:1px;background:rgba(255,255,255,.07);margin:1.1rem 0;"></div><div style="font-size:.72rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.7rem;">📅 Weekly Availability</div><div class="avail">'+t.avail.map(function(d){return '<div class="aday'+(d.a?' av':'')+'"><span class="adname">'+d.d+'</span><span class="adtime">'+d.t+'</span></div>';}).join('')+'</div><div style="height:1px;background:rgba(255,255,255,.07);margin:1.1rem 0;"></div><div style="font-size:.72rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.7rem;">💬 Student Reviews</div>'+t.reviews.map(function(r){return '<div class="rvcard"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.35rem;"><span style="font-size:.8rem;font-weight:700;color:#f5f0e8;">'+r.n+'</span><span style="color:#c9a84c;font-size:.82rem;">'+'⭐'.repeat(r.s)+'</span></div><div style="font-size:.79rem;color:#8a9bb5;line-height:1.6;">'+r.t+'</div></div>';}).join('')+'<div style="height:1px;background:rgba(255,255,255,.07);margin:1.1rem 0;"></div><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;"><div><div style="font-family:Playfair Display,serif;font-size:1.7rem;font-weight:900;color:#c9a84c;">₹'+t.rate.toLocaleString()+'<span style="font-size:.85rem;font-weight:400;color:#8a9bb5;">/hr</span></div><div style="font-size:.72rem;color:#4ecb71;">🎁 First demo class FREE</div></div><button class="btn-p" onclick="bkT('+t.id+')">📅 Book Free Demo with '+t.name.split(' ')[1]+'</button></div>';
+  document.getElementById('mo').classList.add('open');document.body.style.overflow='hidden';
+}
+
+function bkT(id){if(typeof gtag!=='undefined')gtag('event','book_tutor_click',{event_category:'conversion',event_label:TUTORS.find(function(t){return t.id===id;}).name});window.location.href='book-tutor.html';};
+function clsM(){document.getElementById('mo').classList.remove('open');document.body.style.overflow='';}
+function filt(){
+  var q=(document.getElementById('srch').value||'').toLowerCase(),b=document.getElementById('brd').value,m=document.getElementById('mde').value;
+  var list=TUTORS.filter(function(t){return(!q||t.name.toLowerCase().includes(q)||t.subjs.join(' ').toLowerCase().includes(q)||t.boards.join(' ').toLowerCase().includes(q))&&(!b||t.boards.includes(b))&&(!m||t.modes.includes(m));});
+  renderT(list);
+}
+function clrF(){document.getElementById('srch').value='';document.getElementById('brd').value='';document.getElementById('mde').value='';renderT(TUTORS);}
+
+renderT(TUTORS);
+</script>
+<div id="ld0" style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;"><div id="lp0" style="display:none;background:#162038;border:1px solid rgba(201,168,76,.35);border-radius:16px;padding:1.3rem;width:265px;box-shadow:0 20px 60px rgba(0,0,0,.6);"><div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:900;color:#fff;margin-bottom:.2rem;">Book Free Demo 🎁</div><div style="font-size:.7rem;color:#8a9bb5;margin-bottom:.9rem;">No payment · Tutor matched in 5 min</div><input id="ln0" type="text" placeholder="Your Name" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.45rem;outline:none;box-sizing:border-box;font-family:inherit;"/><input id="lph0" type="tel" placeholder="WhatsApp Number" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.85rem;outline:none;box-sizing:border-box;font-family:inherit;"/><button onclick="sL0()" style="width:100%;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.85rem;font-weight:800;padding:.6rem;border-radius:50px;border:none;cursor:pointer;">Get Free Demo →</button></div><button onclick="tL0()" id="ltb0" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.82rem;font-weight:800;padding:.65rem 1.3rem;border-radius:50px;border:none;cursor:pointer;box-shadow:0 8px 30px rgba(201,168,76,.4);display:flex;align-items:center;gap:.4rem;">🎁 Free Demo</button></div><a href="https://wa.me/919876543210?text=Hi+I+want+a+free+demo+on+IQ+Pathshala" target="_blank" rel="noopener" style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9999;background:#25d366;color:#fff;font-size:.78rem;font-weight:700;padding:.62rem 1.1rem;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:.4rem;box-shadow:0 8px 28px rgba(37,211,102,.38);">💬 WhatsApp</a><script>function tL0(){var p=document.getElementById('lp0'),b=document.getElementById('ltb0'),s=p.style.display==='none';p.style.display=s?'block':'none';b.textContent=s?'✕ Close':'🎁 Free Demo';}function sL0(){var n=document.getElementById('ln0').value,ph=document.getElementById('lph0').value;if(!n||!ph){if(typeof IQP!=='undefined')IQP.notify.error('Please fill in your name and WhatsApp number.');else if(typeof IQP!=='undefined')IQP.notify.error('Please enter your name and WhatsApp number.');else console.warn('Missing name/phone');return;}try{fetch('/api/contact/book-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,phone:ph,source:window.location.pathname})}).catch(()=>{});}catch(e){}if(typeof gtag!=='undefined'){gtag('event','generate_lead',{event_category:'lead',value:1});}document.getElementById('lp0').innerHTML='<div style="text-align:center;padding:1.2rem;"><div style="font-size:2.5rem;margin-bottom:.5rem;">🎉</div><div style="font-family:Playfair Display,serif;font-size:1.1rem;font-weight:900;color:#fff;margin-bottom:.4rem;">Thanks, '+n+'!</div><div style="font-size:.77rem;color:#8a9bb5;line-height:1.6;">Our team will WhatsApp you within 30 min for your FREE demo.</div></div>';setTimeout(function(){document.getElementById('lp0').style.display='none';},5000);}setTimeout(function(){if(!sessionStorage.getItem('ld_shown')){document.getElementById('lp0').style.display='block';sessionStorage.setItem('ld_shown','1');}},35000);</script>
+
+<!-- ══ GOOGLE ADS CONVERSION TRACKING ══════════════════════════ -->
+<script>
+(function(){
+  function gconv(label,val){
+    if(typeof gtag==='undefined')return;
+    gtag('event','conversion',{send_to:'AW-XXXXXXXXXX/'+label,value:val||1,currency:'INR'});
+  }
+  window.addEventListener('load',function(){
+    // Track demo bookings
+    document.querySelectorAll('a[href*="book-tutor"],button').forEach(function(el){
+      var txt=(el.innerText||'').toLowerCase();
+      if(txt.includes('demo')||txt.includes('book')||txt.includes('find tutor')){
+        el.addEventListener('click',function(){gconv('DEMO_BOOK',0);});
+      }
+    });
+    // Track lead form submits
+    document.querySelectorAll('form').forEach(function(f){
+      f.addEventListener('submit',function(){gconv('LEAD_FORM',0);});
+    });
+    // Track WhatsApp clicks
+    document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
+      a.addEventListener('click',function(){gconv('WA_CLICK',0);});
+    });
+  });
+})();
+</script>
+</body></html>

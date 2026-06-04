@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.iqpathshala.com/</loc>
+    <image:image>
+      <image:loc>https://www.iqpathshala.com/assets/og-image.png</image:loc>
+      <image:title>IQ Pathshala — India's Best Online Tutoring Platform</image:title>
+      <image:caption>Expert tutors for CBSE, JEE, NEET, IB, IGCSE, A-Levels and more. Online tutoring and home tuition across India.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.iqpathshala.com/assets/logo.svg</image:loc>
+      <image:title>IQ Pathshala Logo</image:title>
+    </image:image>
+  </url>
+</urlset>

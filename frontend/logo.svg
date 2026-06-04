@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 44" width="160" height="44">
+  <defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#c9a84c"/><stop offset="100%" stop-color="#e8c96a"/></linearGradient></defs>
+  <rect width="42" height="42" rx="11" y="1" fill="url(#g)"/>
+  <text x="21" y="29" font-family="Georgia,serif" font-size="17" font-weight="900" fill="#0a1628" text-anchor="middle">IQ</text>
+  <text x="54" y="26" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#ffffff">IQ </text>
+  <text x="73" y="26" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#c9a84c">Pathshala</text>
+  <text x="54" y="38" font-family="Arial,sans-serif" font-size="7" font-weight="400" fill="#8a9bb5" letter-spacing="2">GLOBAL</text>
+</svg>

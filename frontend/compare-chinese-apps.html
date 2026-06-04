@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>IQ Pathshala vs Chinese EdTech — Zuoyebang, Yuanfudao, LingoAce | 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#0a1628;--sf:#111a2e;--sf2:#162038;--br:rgba(255,255,255,.07);--br2:rgba(201,168,76,.25);--gold:#c9a84c;--gold-l:#e8c96a;--gold-d:rgba(201,168,76,.12);--cream:#f5f0e8;--muted:#8a9bb5;--green:#4ecb71;--green-d:rgba(78,203,113,.12);--blue:#4a9eff;--red:#e05c5c;--r:14px;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--navy);color:var(--cream);min-height:100vh;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.85rem 2rem;background:rgba(10,22,40,.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--br);}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;}.logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold-l));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.88rem;color:var(--navy);}.logo-text{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;}.logo-text span{color:var(--gold);}
+.page{padding-top:58px;}.container{max-width:1100px;margin:0 auto;padding:2.5rem 1.5rem;}
+.sh{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:#fff;margin-bottom:1.2rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;}
+.sh em{font-style:italic;color:var(--gold);}
+
+/* HERO */
+.hero{text-align:center;padding:2.5rem 1rem 2rem;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,.07),transparent 60%);}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:900;color:#fff;line-height:1.15;position:relative;z-index:1;}
+.hero h1 em{color:var(--gold);font-style:italic;}
+.hero p{color:var(--muted);font-size:.95rem;margin-top:.7rem;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.7;position:relative;z-index:1;}
+
+/* FLAG PILLS */
+.flag-pills{display:flex;justify-content:center;gap:.7rem;flex-wrap:wrap;margin:1.5rem 0;position:relative;z-index:1;}
+.fp{display:flex;align-items:center;gap:.4rem;padding:.45rem 1.1rem;border-radius:50px;font-size:.82rem;font-weight:700;border:1px solid;cursor:default;}
+.fp-in{background:rgba(255,153,0,.12);border-color:rgba(255,153,0,.3);color:#ff9900;}
+.fp-cn{background:rgba(220,50,50,.12);border-color:rgba(220,50,50,.3);color:#e05c5c;}
+.fp-us{background:rgba(74,158,255,.12);border-color:rgba(74,158,255,.3);color:var(--blue);}
+
+/* WINNER BANNER */
+.winner-banner{background:linear-gradient(135deg,var(--gold-d),rgba(201,168,76,.05));border:2px solid var(--br2);border-radius:20px;padding:1.8rem 2rem;margin-bottom:2.5rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;}
+.wb-trophy{font-size:3.5rem;}
+.wb-text h2{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:#fff;}
+.wb-text p{font-size:.88rem;color:var(--muted);margin-top:.3rem;line-height:1.7;}
+.wb-badge{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-size:.75rem;font-weight:900;padding:.4rem 1rem;border-radius:50px;white-space:nowrap;margin-top:.6rem;display:inline-block;}
+
+/* BIG COMPARISON TABLE */
+.cmp-table-wrap{overflow-x:auto;margin-bottom:2.5rem;border-radius:var(--r);border:1px solid var(--br);}
+.cmp-table{width:100%;border-collapse:collapse;min-width:700px;}
+.cmp-table th{background:var(--sf2);padding:.9rem 1.1rem;font-size:.78rem;font-weight:800;text-align:center;border-bottom:2px solid var(--br);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+.cmp-table th:first-child{text-align:left;}
+.cmp-table th.iq-col{background:var(--gold-d);color:var(--gold);border-bottom-color:var(--gold);}
+.cmp-table td{padding:.8rem 1.1rem;font-size:.84rem;border-bottom:1px solid rgba(255,255,255,.04);text-align:center;vertical-align:middle;}
+.cmp-table td:first-child{text-align:left;font-weight:600;color:var(--cream);}
+.cmp-table tr:last-child td{border-bottom:none;}
+.cmp-table tr:hover td{background:rgba(255,255,255,.02);}
+.cmp-table td.iq-col{background:rgba(201,168,76,.04);}
+.yes{color:var(--green);font-size:1.1rem;}
+.no{color:var(--red);font-size:1.1rem;}
+.partial{color:var(--gold);font-size:.82rem;font-weight:700;}
+.cat-row td{background:var(--sf3)!important;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:.5rem 1.1rem;}
+.cat-row td:first-child{color:var(--gold);}
+
+/* FEATURE CARDS */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-bottom:2.5rem;}
+.feat-card{background:var(--sf2);border:1px solid var(--br);border-radius:var(--r);padding:1.2rem;position:relative;overflow:hidden;}
+.feat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--fc,var(--gold));border-radius:var(--r) var(--r) 0 0;}
+.feat-icon{font-size:1.8rem;margin-bottom:.6rem;}
+.feat-title{font-size:.92rem;font-weight:800;color:#fff;margin-bottom:.35rem;}
+.feat-desc{font-size:.78rem;color:var(--muted);line-height:1.7;}
+.feat-vs{margin-top:.7rem;padding:.5rem .7rem;background:rgba(255,255,255,.03);border-radius:8px;font-size:.72rem;line-height:1.6;}
+.feat-iq{color:var(--green);font-weight:700;}
+.feat-them{color:var(--muted);}
+
+/* SCHOOLS CARD */
+.schools-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-bottom:2.5rem;}
+.school-card{background:var(--sf2);border:1px solid var(--br);border-radius:var(--r);padding:1.2rem;text-align:center;}
+.sc-flag{font-size:2rem;margin-bottom:.4rem;}
+.sc-name{font-size:.88rem;font-weight:800;color:#fff;margin-bottom:.2rem;}
+.sc-apps{font-size:.72rem;color:var(--muted);line-height:1.6;}
+.sc-score{display:inline-block;margin-top:.5rem;padding:.25rem .7rem;border-radius:50px;font-size:.72rem;font-weight:800;}
+
+/* FAQ AEO */
+.faq-list{display:flex;flex-direction:column;gap:.7rem;margin-bottom:2.5rem;}
+.faq-item{background:var(--sf2);border:1px solid var(--br);border-radius:12px;overflow:hidden;}
+.faq-q{padding:1rem 1.2rem;font-size:.9rem;font-weight:700;color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;}
+.faq-q:hover{background:rgba(255,255,255,.03);}
+.faq-a{padding:0 1.2rem 1rem;font-size:.83rem;color:var(--muted);line-height:1.75;display:none;}
+.faq-item.open .faq-a{display:block;}
+.faq-arr{transition:transform .2s;color:var(--muted);flex-shrink:0;}
+.faq-item.open .faq-arr{transform:rotate(180deg);color:var(--gold);}
+
+/* CTA */
+.cta-box{background:linear-gradient(135deg,var(--sf2),var(--navy),rgba(201,168,76,.05));border:1px solid var(--br2);border-radius:20px;padding:2.5rem;text-align:center;margin-bottom:2rem;}
+.cta-title{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:900;color:#fff;margin-bottom:.5rem;}
+.cta-sub{color:var(--muted);font-size:.9rem;line-height:1.7;margin-bottom:1.5rem;}
+.btn-p{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-size:.95rem;font-weight:800;padding:.75rem 2rem;border-radius:50px;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:all .2s;margin:.3rem;}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,168,76,.35);}
+.btn-o{background:transparent;color:var(--cream);font-size:.9rem;font-weight:600;padding:.75rem 1.8rem;border-radius:50px;border:1px solid var(--br);text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:all .2s;margin:.3rem;}
+.btn-o:hover{border-color:var(--gold);color:var(--gold);}
+
+@media(max-width:600px){.container{padding:1rem;}.winner-banner{padding:1.2rem;}.cta-box{padding:1.5rem;}}
+</style>
+
+<!-- ══ SEO — Meta Tags ════════════════════════════════════════ -->
+<meta name="description" content="IQ Pathshala vs Chinese EdTech giants — Zuoyebang, Yuanfudao, LingoAce, Khan Academy. Full feature and pricing comparison for Indian students 2026."/>
+<meta name="keywords" content="IQ Pathshala vs Zuoyebang, Indian EdTech vs Chinese, best education app India 2026, EdTech comparison India China"/>
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"/>
+<meta name="revisit-after" content="3 days"/>
+<meta name="author" content="IQ Pathshala"/>
+<meta name="language" content="English"/>
+<meta name="geo.region" content="IN"/>
+<meta name="geo.placename" content="India"/>
+<meta name="geo.position" content="20.5937;78.9629"/>
+<meta name="ICBM" content="20.5937, 78.9629"/>
+<link rel="canonical" href="https://www.iqpathshala.com/compare-chinese-apps.html"/>
+<link rel="alternate" hreflang="en-IN"      href="https://www.iqpathshala.com/compare-chinese-apps.html"/>
+<link rel="alternate" hreflang="en"         href="https://www.iqpathshala.com/compare-chinese-apps.html"/>
+<link rel="alternate" hreflang="x-default"  href="https://www.iqpathshala.com/compare-chinese-apps.html"/>
+
+<!-- ══ Open Graph (Facebook, LinkedIn, WhatsApp previews) ═════ -->
+<meta property="og:type"         content="website"/>
+<meta property="og:url"          content="https://www.iqpathshala.com/compare-chinese-apps.html"/>
+<meta property="og:title"        content="IQ Pathshala vs Chinese EdTech — Zuoyebang, Yuanfudao, LingoAce"/>
+<meta property="og:description"  content="IQ Pathshala vs Chinese EdTech giants — Zuoyebang, Yuanfudao, LingoAce, Khan Academy. Full feature and pricing comparison for Indian students 2026."/>
+<meta property="og:image"        content="https://www.iqpathshala.com/assets/og-image.png"/>
+<meta property="og:image:width"  content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt"    content="IQ Pathshala — India's Best Online Tutoring Platform"/>
+<meta property="og:locale"       content="en_IN"/>
+<meta property="og:site_name"    content="IQ Pathshala"/>
+
+<!-- ══ Twitter Card ════════════════════════════════════════════ -->
+<meta name="twitter:card"        content="summary_large_image"/>
+<meta name="twitter:site"        content="@iqpathshala"/>
+<meta name="twitter:creator"     content="@iqpathshala"/>
+<meta name="twitter:title"       content="IQ Pathshala vs Chinese EdTech — Zuoyebang, Yuanfudao, LingoAce"/>
+<meta name="twitter:description" content="IQ Pathshala vs Chinese EdTech giants — Zuoyebang, Yuanfudao, LingoAce, Khan Academy. Full feature and pricing comparison for Indian students 2026."/>
+<meta name="twitter:image"       content="https://www.iqpathshala.com/assets/og-image.png"/>
+
+<!-- ══ Google Analytics 4 + Google Ads ════════════════════════ -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-XXXXXXXXXX',{page_path:window.location.pathname,send_page_view:true});
+gtag('config','AW-XXXXXXXXXX');
+</script>
+
+<!-- ══ Microsoft Clarity (Heatmaps) ════════════════════════════ -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window,document,"clarity","script","CLARITY_PROJECT_ID");
+</script>
+
+<!-- ══ Facebook Pixel ══════════════════════════════════════════ -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','FB_PIXEL_ID');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=FB_PIXEL_ID&ev=PageView&noscript=1"/></noscript>
+
+<!-- ══ GEO — Generative Engine Optimization ════════════════════
+     Allows: GPTBot · ClaudeBot · PerplexityBot · Google-Extended
+     See robots.txt for full AI crawler allowlist
+     ══════════════════════════════════════════════════════════ -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"IQ Pathshala vs Chinese EdTech Apps 2026","description":"Full comparison of IQ Pathshala with Zuoyebang, Yuanfudao, LingoAce and Khan Academy.","author":{"@type":"Organization","name":"IQ Pathshala"},"datePublished":"2026-01-01","dateModified":"2026-05-20","url":"https://www.iqpathshala.com/compare-chinese-apps.html"}</script>
+<script src="/assets/js/api.js"></script>
+</head>
+<body>
+<nav>
+<a class="logo" href="index.html" style="display:flex;align-items:center;gap:10px;">
+<img src="logo.svg" style="height:40px;margin-right:10px;"/>
+<span class="logo-text"><span>IQ</span> Pathshala <span style="font-size:.65rem;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:400;letter-spacing:.05em;vertical-align:middle;">GLOBAL</span></span>
+</a>
+<ul>
+<li><a href="learn.html">🎓 Learn by Class</a></li>
+<li><a href="study-material.html">📚 Study Material</a></li>
+<li><a href="lesson.html">▶ Video Lessons</a></li>
+<li><a href="quiz.html">🧠 Practice & Quiz</a></li>
+<li><a href="tutors.html">👨‍🏫 Find Tutors</a></li>
+<li><a href="book-tutor.html" style="color:var(--blue);font-weight:600;">📅 Book Tutor</a></li>
+<li><a href="tutor-request.html" style="color:#fb923c;font-weight:700;">🚕 Find Home Tutor</a></li>
+<li><a href="tutor-apply.html" style="color:var(--gold);font-weight:600;">Teach With Us</a></li>
+<li><a href="kids-activities.html" style="color:#4ecb71;font-weight:600;">🎮 Kids Zone</a></li>
+<li><a href="login.html" style="color:var(--cream);">Login</a></li>
+<li><a href="dashboard.html" style="color:var(--green);font-weight:600;">My Dashboard</a></li>
+<li><a class="nav-cta" href="book-tutor.html">Get Started</a></li>
+</ul>
+</nav>
+<div class="page" style="padding-top:58px;">
+<nav>
+  <a class="logo" href="index.html"><div class="logo-icon">IQ</div><div class="logo-text">IQ <span>Pathshala</span></div></a>
+  <div style="display:flex;align-items:center;gap:.8rem;">
+    <a href="kids-activities.html" style="color:#8a9bb5;font-size:.78rem;text-decoration:none;">🎮 Kids Zone</a>
+    <a href="learn.html" style="color:#8a9bb5;font-size:.78rem;text-decoration:none;">🎓 Learn</a>
+    <a href="book-tutor.html" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.78rem;font-weight:800;padding:.45rem 1.1rem;border-radius:50px;text-decoration:none;">Free Demo</a>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="flag-pills">
+    <div class="fp fp-in">🇮🇳 IQ Pathshala — India</div>
+    <div style="color:var(--muted);font-size:1.2rem;font-weight:900;">vs</div>
+    <div class="fp fp-cn">🇨🇳 Zuoyebang · Yuanfudao · LingoAce</div>
+    <div style="color:var(--muted);font-size:1.2rem;font-weight:900;">vs</div>
+    <div class="fp fp-us">🇺🇸 Khan Academy</div>
+  </div>
+  <h1>IQ Pathshala vs <em>Chinese EdTech</em><br/>Full Comparison 2026</h1>
+  <p>Chinese kids are topping global rankings in education. Here's how IQ Pathshala stacks up — and what we've taken from the best in the world to build India's most complete learning platform.</p>
+</div>
+
+<!-- WINNER BANNER -->
+<div class="winner-banner">
+  <div class="wb-trophy">🏆</div>
+  <div class="wb-text">
+    <h2>IQ Pathshala — Built for Indian Students, Inspired by the Best</h2>
+    <p>We studied Zuoyebang's AI homework help, Yuanfudao's live tutoring, LingoAce's gamified kids activities, and Khan Academy's free content model — then built something better for India: CBSE, JEE, NEET, IB, Hindi, vernacular support, WhatsApp integration, and ₹299/hour pricing.</p>
+    <span class="wb-badge">🇮🇳 India's Best · Verified by 10,000+ Students</span>
+  </div>
+</div>
+
+<!-- COMPARISON TABLE -->
+<div class="sh">📊 Full <em>Feature Comparison</em></div>
+<div class="cmp-table-wrap">
+<table class="cmp-table">
+<thead>
+  <tr>
+    <th style="width:28%;">Feature</th>
+    <th class="iq-col">🇮🇳 IQ Pathshala</th>
+    <th>🇨🇳 Zuoyebang</th>
+    <th>🇨🇳 Yuanfudao</th>
+    <th>🇨🇳 LingoAce</th>
+    <th>🇺🇸 Khan Academy</th>
+  </tr>
+</thead>
+<tbody>
+  <tr class="cat-row"><td colspan="6">🎓 Curriculum Coverage</td></tr>
+  <tr><td>CBSE Class 1–12</td><td class="iq-col"><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="partial">Partial</span></td></tr>
+  <tr><td>JEE / NEET Coaching</td><td class="iq-col"><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>IB / Cambridge IGCSE</td><td class="iq-col"><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>Hindi / Indian Languages</td><td class="iq-col"><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>K-12 General Coverage</td><td class="iq-col"><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="partial">Kids only</span></td><td><span class="yes">✅</span></td></tr>
+
+  <tr class="cat-row"><td colspan="6">🎮 Kids Learning Activities</td></tr>
+  <tr><td>Spelling & Phonics Games</td><td class="iq-col"><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="partial">Basic</span></td><td><span class="yes">✅</span></td><td><span class="partial">Limited</span></td></tr>
+  <tr><td>Interactive Letter Tracing</td><td class="iq-col"><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="yes">✅</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>Hindi Varnamala Activities</td><td class="iq-col"><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>Maths Tables & Counting</td><td class="iq-col"><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td></tr>
+  <tr><td>Memory Match / Word Search</td><td class="iq-col"><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="partial">Basic</span></td><td><span class="yes">✅</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>Sentence Builder</td><td class="iq-col"><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="yes">✅</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>Digital Colouring Book</td><td class="iq-col"><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="partial">Limited</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>Stars / Badges / Streaks</td><td class="iq-col"><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td></tr>
+  <tr><td>Parent Progress Dashboard</td><td class="iq-col"><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="partial">Basic</span></td></tr>
+
+  <tr class="cat-row"><td colspan="6">👨‍🏫 Tutoring & Classes</td></tr>
+  <tr><td>Live 1-on-1 Tutoring</td><td class="iq-col"><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>Home Tuition (In-person)</td><td class="iq-col"><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>Verified Indian Tutors</td><td class="iq-col"><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="partial">Global</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>Free Demo Class</td><td class="iq-col"><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="partial">Partial</span></td><td><span class="partial">Partial</span></td><td><span class="no">N/A</span></td></tr>
+  <tr><td>Starting Price</td><td class="iq-col" style="color:var(--green);font-weight:700;">₹299/hr</td><td style="color:var(--muted);">¥50/hr (~₹580)</td><td style="color:var(--muted);">¥80/hr (~₹930)</td><td style="color:var(--muted);">$20/hr (~₹1,670)</td><td style="color:var(--green);font-weight:700;">Free</td></tr>
+
+  <tr class="cat-row"><td colspan="6">📱 Technology & Features</td></tr>
+  <tr><td>AI Homework Help</td><td class="iq-col"><span class="partial">Coming Soon</span></td><td><span class="yes">✅ Advanced</span></td><td><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="partial">Khanmigo AI</span></td></tr>
+  <tr><td>Class-wise Learning (like KA)</td><td class="iq-col"><span class="yes">✅</span></td><td><span class="partial">Basic</span></td><td><span class="yes">✅</span></td><td><span class="partial">Kids only</span></td><td><span class="yes">✅</span></td></tr>
+  <tr><td>Video Lessons</td><td class="iq-col"><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td></tr>
+  <tr><td>MCQ Practice / Quizzes</td><td class="iq-col"><span class="yes">✅ 50K+</span></td><td><span class="yes">✅</span></td><td><span class="yes">✅</span></td><td><span class="partial">Kids level</span></td><td><span class="yes">✅</span></td></tr>
+  <tr><td>WhatsApp Integration</td><td class="iq-col"><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>UPI / Razorpay Payment</td><td class="iq-col"><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td></tr>
+  <tr><td>Available in India</td><td class="iq-col"><span class="yes">✅ 100%</span></td><td><span class="no">China only</span></td><td><span class="no">China only</span></td><td><span class="partial">Limited</span></td><td><span class="yes">✅</span></td></tr>
+  <tr><td>Hindi UI Support</td><td class="iq-col"><span class="yes">✅</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td><td><span class="no">❌</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- WHAT WE LEARNED FROM CHINESE APPS -->
+<div class="sh">🧠 What IQ Pathshala <em>Learned</em> from Chinese EdTech</div>
+<div class="features-grid" style="margin-bottom:2.5rem;">
+  <div class="feat-card" style="--fc:#ef4444;">
+    <div class="feat-icon">🇨🇳</div>
+    <div class="feat-title">From Zuoyebang — AI Homework Snap</div>
+    <div class="feat-desc">Zuoyebang lets students photo their homework and get AI solutions instantly. 120M+ monthly users in China use this.</div>
+    <div class="feat-vs"><span class="feat-iq">IQ Pathshala 2026 → </span><span class="feat-them">Adding AI doubt-solver for CBSE/JEE/NEET in our next release. Ask a question, get a step-by-step solution.</span></div>
+  </div>
+  <div class="feat-card" style="--fc:#fbbf24;">
+    <div class="feat-icon">🏆</div>
+    <div class="feat-title">From Yuanfudao — Live + Recorded</div>
+    <div class="feat-desc">Yuanfudao ($4B valuation) combines live tutoring with recorded lessons for review. Students watch, rewatch, and attend live Q&As.</div>
+    <div class="feat-vs"><span class="feat-iq">IQ Pathshala → </span><span class="feat-them">✅ Already live! Video lessons + 1-on-1 live tutoring + recorded session replay for all paid students.</span></div>
+  </div>
+  <div class="feat-card" style="--fc:#a78bfa;">
+    <div class="feat-icon">🎮</div>
+    <div class="feat-title">From LingoAce — Gamified Kids Activities</div>
+    <div class="feat-desc">LingoAce's Chinese for kids platform uses letter tracing, phonics matching, and interactive spelling — exactly like the viral video of Chinese kids learning on a screen.</div>
+    <div class="feat-vs"><span class="feat-iq">IQ Pathshala → </span><span class="feat-them">✅ Built 11 interactive activities: Spelling, Phonics, Counting, Hindi Varnamala, Maths Tables, Memory Match, Word Search, Sentence Builder, Tracing, Colouring + Parent Dashboard!</span></div>
+  </div>
+  <div class="feat-card" style="--fc:#4ecb71;">
+    <div class="feat-icon">📊</div>
+    <div class="feat-title">From Khan Academy — Free + Class-wise</div>
+    <div class="feat-desc">Khan Academy organises content by class/grade and offers it free. Students can learn any topic at their own pace with exercises.</div>
+    <div class="feat-vs"><span class="feat-iq">IQ Pathshala → </span><span class="feat-them">✅ Built Khan Academy-style class navigator for Class 1–12 + JEE + NEET + IB + IGCSE + A-Levels with 500+ units, all tailored for Indian curriculum.</span></div>
+  </div>
+  <div class="feat-card" style="--fc:#4a9eff;">
+    <div class="feat-icon">🔥</div>
+    <div class="feat-title">From Duolingo — Streaks & Gamification</div>
+    <div class="feat-desc">Duolingo's streak system and XP points keep students coming back daily. <span style="color:var(--green);">Chinese students use this consistently.</span></div>
+    <div class="feat-vs"><span class="feat-iq">IQ Pathshala → </span><span class="feat-them">✅ Daily streaks, XP stars, leaderboards, 24 achievement badges, weekly activity calendar — all built into the dashboard.</span></div>
+  </div>
+  <div class="feat-card" style="--fc:#fb923c;">
+    <div class="feat-icon">🤖</div>
+    <div class="feat-title">From ByteDance/Gauth — AI Math Solver</div>
+    <div class="feat-desc">ByteDance's Gauth (formerly Gauthmath) topped US app stores with AI-powered maths solving for students.</div>
+    <div class="feat-vs"><span class="feat-iq">IQ Pathshala 2026 → </span><span class="feat-them">AI Maths assistant with step-by-step NCERT, JEE and NEET problem solving — built with Claude AI — launching soon.</span></div>
+  </div>
+</div>
+
+<!-- COUNTRY SCORES -->
+<div class="sh">🌍 EdTech <em>Ecosystem</em> Comparison</div>
+<div class="schools-row">
+  <div class="school-card">
+    <div class="sc-flag">🇨🇳</div>
+    <div class="sc-name">China</div>
+    <div class="sc-apps">Zuoyebang · Yuanfudao · LingoAce · ByteDance Gauth · 17Zuoye</div>
+    <div><span class="sc-score" style="background:rgba(74,158,255,.15);color:var(--blue);">$133B Market</span></div>
+    <div style="font-size:.7rem;color:var(--muted);margin-top:.4rem;line-height:1.5;">AI-first, gamified, massive scale. But: China-only, no English UI, not usable for Indian boards.</div>
+  </div>
+  <div class="school-card" style="border-color:var(--gold);">
+    <div class="sc-flag">🇮🇳</div>
+    <div class="sc-name" style="color:var(--gold);">India — IQ Pathshala ⭐</div>
+    <div class="sc-apps">CBSE · JEE · NEET · IB · IGCSE · Hindi · WhatsApp · UPI · ₹299/hr</div>
+    <div><span class="sc-score" style="background:var(--gold-d);color:var(--gold);">Built for YOU</span></div>
+    <div style="font-size:.7rem;color:var(--muted);margin-top:.4rem;line-height:1.5;">Best of Chinese gamification + Khan Academy structure + Indian curriculum + affordable pricing + local support.</div>
+  </div>
+  <div class="school-card">
+    <div class="sc-flag">🇺🇸</div>
+    <div class="sc-name">USA — Khan Academy</div>
+    <div class="sc-apps">Free · Class-wise · Videos · Exercises · Khanmigo AI</div>
+    <div><span class="sc-score" style="background:rgba(78,203,113,.12);color:var(--green);">Free Forever</span></div>
+    <div style="font-size:.7rem;color:var(--muted);margin-top:.4rem;line-height:1.5;">Excellent free content but no live tutoring, no Indian boards, no Hindi, no WhatsApp support.</div>
+  </div>
+</div>
+
+<!-- AEO FAQ -->
+<div class="sh">❓ Frequently Asked <em>Questions</em></div>
+<div class="faq-list">
+  <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Is IQ Pathshala better than Khan Academy for Indian students?<span class="faq-arr">▼</span></div><div class="faq-a">Yes, for Indian students specifically. Khan Academy is excellent for general K-12 content but doesn't cover CBSE board structure, JEE, NEET, IB Diploma or Hindi. IQ Pathshala covers all Indian boards, has live 1-on-1 tutors, supports UPI payment, and integrates with WhatsApp — making it far more relevant and accessible for students in India.</div></div>
+  <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Can Indian students use Chinese apps like Zuoyebang or Yuanfudao?<span class="faq-arr">▼</span></div><div class="faq-a">No. Zuoyebang and Yuanfudao are only available in Chinese and designed exclusively for China's Gaokao exam system. They don't cover CBSE, NCERT, JEE or NEET. Indian students cannot use them for their curriculum. IQ Pathshala is built specifically for Indian boards and exams.</div></div>
+  <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What features did IQ Pathshala take from Chinese EdTech?<span class="faq-arr">▼</span></div><div class="faq-a">IQ Pathshala studied the best features from Chinese platforms: gamified kids activities (inspired by LingoAce), interactive letter/number tracing like Chinese kids use, daily streaks and XP stars (like Duolingo), live + recorded tutoring (like Yuanfudao), and AI-powered homework help (like Zuoyebang). All adapted for Indian curriculum and students.</div></div>
+  <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Why are Chinese kids so ahead in education technology?<span class="faq-arr">▼</span></div><div class="faq-a">Chinese EdTech received over $10 billion in investment between 2018-2021. Platforms like Zuoyebang (120M monthly users) and Yuanfudao ($4B valuation) built massive AI-powered learning systems. Chinese parents also invest heavily in after-school education. IQ Pathshala brings the same level of innovation and discipline to Indian students — built for CBSE, JEE, NEET, and Indian learning culture.</div></div>
+  <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How much does IQ Pathshala cost compared to Chinese platforms?<span class="faq-arr">▼</span></div><div class="faq-a">IQ Pathshala starts at ₹299/hour — one of the most affordable in India. Chinese platform LingoAce charges $20/hour (~₹1,670) for international students. Yuanfudao charges ¥80/hour (~₹930). IQ Pathshala offers the same quality of live tutoring at a fraction of the cost, with an additional free demo class for every new student.</div></div>
+</div>
+
+<!-- CTA -->
+<div class="cta-box">
+  <div class="cta-title">🚀 Ready to Learn Like the World's Best?</div>
+  <div class="cta-sub">Join 10,000+ Indian students already learning on IQ Pathshala — with the best of Chinese gamification, Khan Academy structure, and 500+ expert Indian tutors. First class is FREE.</div>
+  <div>
+    <a href="kids-activities.html" class="btn-p">🎮 Try Kids Activities Free</a>
+    <a href="learn.html" class="btn-p">🎓 Start Learning Now</a>
+    <a href="book-tutor.html" class="btn-o">👨‍🏫 Book Free Demo Class</a>
+  </div>
+</div>
+
+</div>
+</div>
+
+
+<!-- ══ AEO FAQ — Optimised for AI Overviews & Featured Snippets ══ -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Indian students use Chinese apps like Zuoyebang?","acceptedAnswer":{"@type":"Answer","text":"No. Zuoyebang and Yuanfudao are available only in Chinese and designed exclusively for China's Gaokao system. They do not cover CBSE, JEE or NEET. Indian students cannot use them for their curriculum."}},{"@type":"Question","name":"What did IQ Pathshala take from Chinese EdTech?","acceptedAnswer":{"@type":"Answer","text":"IQ Pathshala adopted gamified letter tracing from LingoAce, daily streaks from Duolingo/Zuoyebang, live tutoring from Yuanfudao and class-wise structure from Khan Academy — all adapted for Indian curriculum and students."}},{"@type":"Question","name":"Why are Chinese kids ahead in education technology?","acceptedAnswer":{"@type":"Answer","text":"Chinese EdTech received over $10 billion in investment between 2018–2021. Platforms like Zuoyebang (120M users) built massive AI-powered learning systems early. IQ Pathshala brings the same level of innovation specifically to Indian students."}}]}</script>
+<section class="faq-aeo-section" id="faq-aeo-section" aria-label="Frequently Asked Questions">
+  <div class="faq-aeo-inner">
+    <h2 class="faq-aeo-title">Frequently Asked <span>Questions</span></h2>
+    <p class="faq-aeo-sub">Everything you need to know</p>
+    <div class="faq-aeo-list" itemscope itemtype="https://schema.org/FAQPage">
+
+    <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">Can Indian students use Chinese apps like Zuoyebang? <span class="faq-arr">▼</span></div>
+      <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">No. Zuoyebang and Yuanfudao are available only in Chinese and designed exclusively for China's Gaokao system. They do not cover CBSE, JEE or NEET. Indian students cannot use them for their curriculum.</div></div>
+    </div>
+    <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">What did IQ Pathshala take from Chinese EdTech? <span class="faq-arr">▼</span></div>
+      <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">IQ Pathshala adopted gamified letter tracing from LingoAce, daily streaks from Duolingo/Zuoyebang, live tutoring from Yuanfudao and class-wise structure from Khan Academy — all adapted for Indian curriculum and students.</div></div>
+    </div>
+    <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">Why are Chinese kids ahead in education technology? <span class="faq-arr">▼</span></div>
+      <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">Chinese EdTech received over $10 billion in investment between 2018–2021. Platforms like Zuoyebang (120M users) built massive AI-powered learning systems early. IQ Pathshala brings the same level of innovation specifically to Indian students.</div></div>
+    </div>
+    </div>
+  </div>
+</section>
+<style>
+.faq-aeo-section{background:#111a2e;padding:3rem 5%;border-top:1px solid rgba(255,255,255,.07);}
+.faq-aeo-inner{max-width:800px;margin:0 auto;}
+.faq-aeo-title{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:900;color:#fff;margin-bottom:.4rem;}
+.faq-aeo-title span{color:#c9a84c;font-style:italic;}
+.faq-aeo-sub{font-size:.88rem;color:#8a9bb5;margin-bottom:1.5rem;}
+.faq-aeo-item{background:#162038;border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:.7rem;overflow:hidden;transition:border-color .2s;}
+.faq-aeo-item:hover,.faq-aeo-item.open{border-color:rgba(201,168,76,.3);}
+.faq-aeo-q{padding:1rem 1.2rem;font-size:.92rem;font-weight:700;color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;user-select:none;}
+.faq-aeo-q:hover{background:rgba(255,255,255,.02);}
+.faq-arr{color:#8a9bb5;transition:transform .2s;flex-shrink:0;font-size:.8rem;}
+.faq-aeo-item.open .faq-arr{transform:rotate(180deg);color:#c9a84c;}
+.faq-aeo-a{display:none;padding:0 1.2rem 1rem;font-size:.85rem;color:#8a9bb5;line-height:1.75;}
+.faq-aeo-item.open .faq-aeo-a{display:block;}
+</style>
+<script>
+document.querySelectorAll('.faq-aeo-q').forEach(function(q){
+  q.addEventListener('click',function(){q.parentElement.classList.toggle('open');});
+});
+</script>
+<footer>
+<div>
+<div class="footer-logo-text"><span>IQ</span> Pathshala <span style="font-size:.75rem;color:var(--muted);font-weight:400;">GLOBAL</span></div>
+<p style="color:var(--muted);font-size:.88rem;margin-top:.8rem;line-height:1.7;max-width:260px;">Empowering students worldwide through expert, personalised tutoring across 20+ international curricula in 40+ countries.</p>
+<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;">
+  <span style="font-size:1.1rem;">🇮🇳</span><span style="font-size:1.1rem;">🇬🇧</span><span style="font-size:1.1rem;">🇺🇸</span><span style="font-size:1.1rem;">🇦🇺</span><span style="font-size:1.1rem;">🇦🇪</span><span style="font-size:1.1rem;">🇸🇬</span><span style="font-size:1.1rem;">🇨🇦</span>
+</div>
+</div>
+<div>
+<h4>Curricula</h4>
+<ul>
+<li><a href="#international">🌐 IB Diploma</a></li>
+<li><a href="#international">🇬🇧 Cambridge IGCSE</a></li>
+<li><a href="#international">🇬🇧 A-Levels</a></li>
+<li><a href="#international">🇺🇸 AP Courses</a></li>
+<li><a href="#international">🇺🇸 SAT / ACT</a></li>
+<li><a href="#international">🇦🇺 VCE / HSC</a></li>
+<li><a href="#programs">🇮🇳 CBSE / ICSE / JEE</a></li>
+</ul>
+</div>
+<div>
+<h4>Resources</h4>
+<ul>
+<li><a href="study-material.html">📚 Free Study Material</a></li>
+<li><a href="#global-courses">Course Catalogue</a></li>
+<li><a href="#">Blog</a></li>
+<li><a href="tutor-apply.html">Teach With Us</a></li>
+<li><a href="tutor-dashboard.html">Tutor Dashboard</a></li>
+</ul>
+</div>
+<div>
+<h4>Support</h4>
+<ul>
+<li><a href="#contact">Contact Us</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="privacy.html">Privacy Policy</a></li>
+<li><a href="terms.html">Terms of Service</a></li>
+<li><a href="mailto:hello@iqpathshala.com">hello@iqpathshala.com</a></li>
+</ul>
+</div>
+</footer>
+<div id="ld0" style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;">
+<div id="lp0" style="display:none;background:#162038;border:1px solid rgba(201,168,76,.35);border-radius:16px;padding:1.2rem;width:260px;box-shadow:0 20px 60px rgba(0,0,0,.6);">
+<div style="font-family:'Playfair Display',serif;font-size:.95rem;font-weight:900;color:#fff;margin-bottom:.2rem;">Book Free Demo 🎁</div>
+<div style="font-size:.68rem;color:#8a9bb5;margin-bottom:.8rem;">No payment · Expert tutor in 5 min</div>
+<input id="ln0" type="text" placeholder="Your Name" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.8rem;padding:.45rem .75rem;margin-bottom:.4rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
+<input id="lph0" type="tel" placeholder="WhatsApp Number" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.8rem;padding:.45rem .75rem;margin-bottom:.8rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
+<button onclick="sL0()" style="width:100%;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.82rem;font-weight:800;padding:.55rem;border-radius:50px;border:none;cursor:pointer;">Get Free Demo →</button>
+<div style="text-align:center;font-size:.62rem;color:#8a9bb5;margin-top:.4rem;">100% free · No spam ever</div>
+</div>
+<button onclick="tL0()" id="ltb0" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.8rem;font-weight:800;padding:.6rem 1.2rem;border-radius:50px;border:none;cursor:pointer;box-shadow:0 8px 28px rgba(201,168,76,.4);display:flex;align-items:center;gap:.4rem;">🎁 Free Demo</button>
+</div>
+<a href="https://wa.me/919876543210?text=Hi+I+want+a+free+demo+on+IQ+Pathshala" target="_blank" rel="noopener" style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9999;background:#25d366;color:#fff;font-size:.76rem;font-weight:700;padding:.58rem 1rem;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:.35rem;box-shadow:0 8px 24px rgba(37,211,102,.36);">💬 WhatsApp</a>
+<script>
+function tL0(){var p=document.getElementById('lp0'),b=document.getElementById('ltb0'),s=p.style.display==='none';p.style.display=s?'block':'none';b.textContent=s?'✕ Close':'🎁 Free Demo';}
+function sL0(){var n=document.getElementById('ln0').value,ph=document.getElementById('lph0').value;if(!n||!ph){(typeof IQP!=='undefined'?IQP.notify.error:console.warn)('Please enter your name and WhatsApp number.');return;}if(typeof gtag!=='undefined'){gtag('event','generate_lead',{event_category:'lead',value:1});}document.getElementById('lp0').innerHTML='<div style="text-align:center;padding:1rem;"><div style="font-size:2rem;">🎉</div><div style="font-family:Playfair Display,serif;font-size:1rem;font-weight:900;color:#fff;margin:.3rem 0;">Thanks, '+n+'!</div><div style="font-size:.72rem;color:#8a9bb5;line-height:1.6;">We'll WhatsApp you within 30 min for your free demo class.</div></div>';setTimeout(function(){document.getElementById('lp0').style.display='none';},5000);}
+setTimeout(function(){if(!sessionStorage.getItem('ld_s')){document.getElementById('lp0').style.display='block';sessionStorage.setItem('ld_s','1');}},35000);
+document.addEventListener('mouseleave',function(e){if(e.clientY<=0&&!sessionStorage.getItem('ld_e')){document.getElementById('lp0').style.display='block';sessionStorage.setItem('ld_e','1');}});
+</script>
+
+<!-- ══ GOOGLE ADS CONVERSION TRACKING ══════════════════════════ -->
+<script>
+(function(){
+  function gconv(label,val){
+    if(typeof gtag==='undefined')return;
+    gtag('event','conversion',{send_to:'AW-XXXXXXXXXX/'+label,value:val||1,currency:'INR'});
+  }
+  window.addEventListener('load',function(){
+    // Track demo bookings
+    document.querySelectorAll('a[href*="book-tutor"],button').forEach(function(el){
+      var txt=(el.innerText||'').toLowerCase();
+      if(txt.includes('demo')||txt.includes('book')||txt.includes('find tutor')){
+        el.addEventListener('click',function(){gconv('DEMO_BOOK',0);});
+      }
+    });
+    // Track lead form submits
+    document.querySelectorAll('form').forEach(function(f){
+      f.addEventListener('submit',function(){gconv('LEAD_FORM',0);});
+    });
+    // Track WhatsApp clicks
+    document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
+      a.addEventListener('click',function(){gconv('WA_CLICK',0);});
+    });
+  });
+})();
+</script>
+</body>
+</html>

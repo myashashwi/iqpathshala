@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Learn by Class — CBSE 1–12, JEE, NEET, IB, IGCSE Free | IQ Pathshala</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --navy: #0a1628;
+  --deep: #0d1f3c;
+  --sf: #111a2e;
+  --sf2: #162038;
+  --sf3: #1a2640;
+  --br: rgba(255,255,255,0.07);
+  --br2: rgba(201,168,76,0.25);
+  --gold: #c9a84c;
+  --gold-l: #e8c96a;
+  --gold-d: rgba(201,168,76,0.12);
+  --cream: #f5f0e8;
+  --muted: #8a9bb5;
+  --dim: #2a3f5a;
+  --green: #4ecb71;
+  --green-d: rgba(78,203,113,0.12);
+  --blue: #4a9eff;
+  --blue-d: rgba(74,158,255,0.12);
+  --red: #e05c5c;
+  --red-d: rgba(224,92,92,0.12);
+  --purple: #a78bfa;
+  --purple-d: rgba(167,139,250,0.12);
+  --orange: #fb923c;
+  --orange-d: rgba(251,146,60,0.12);
+  --teal: #2dd4bf;
+  --teal-d: rgba(45,212,191,0.12);
+  --r: 14px;
+  --rs: 10px;
+}
+
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:'Plus Jakarta Sans', sans-serif;
+  background:var(--navy);
+  color:var(--cream);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:.9rem 2rem;
+  background:rgba(10,22,40,0.96);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--br);
+}
+.logo { display:flex; align-items:center; gap:.6rem; text-decoration:none; }
+.logo-icon {
+  width:34px; height:34px; border-radius:9px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-l));
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Playfair Display',serif; font-weight:900; font-size:.85rem; color:var(--navy);
+}
+.logo-text { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; color:#fff; }
+.logo-text span { color:var(--gold); }
+.nav-right { display:flex; align-items:center; gap:1rem; }
+.nav-link { color:var(--muted); font-size:.85rem; font-weight:500; text-decoration:none; transition:color .2s; }
+.nav-link:hover { color:var(--gold); }
+.nav-cta {
+  background:linear-gradient(135deg,var(--gold),var(--gold-l));
+  color:var(--navy); font-size:.82rem; font-weight:700;
+  padding:.5rem 1.2rem; border-radius:50px; text-decoration:none;
+  transition:opacity .2s;
+}
+.nav-cta:hover { opacity:.88; }
+
+/* ── LAYOUT ── */
+.app-layout {
+  display:flex;
+  margin-top:58px;
+  min-height:calc(100vh - 58px);
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width:280px;
+  flex-shrink:0;
+  background:var(--sf);
+  border-right:1px solid var(--br);
+  position:sticky;
+  top:58px;
+  height:calc(100vh - 58px);
+  overflow-y:auto;
+  overflow-x:hidden;
+  scrollbar-width:thin;
+  scrollbar-color:var(--dim) transparent;
+}
+.sidebar::-webkit-scrollbar { width:3px; }
+.sidebar::-webkit-scrollbar-thumb { background:var(--dim); border-radius:2px; }
+
+.sidebar-header {
+  padding:1.2rem 1.2rem .8rem;
+  border-bottom:1px solid var(--br);
+  position:sticky; top:0;
+  background:var(--sf);
+  z-index:10;
+}
+.sidebar-title {
+  font-size:.7rem; font-weight:700; color:var(--muted);
+  text-transform:uppercase; letter-spacing:.08em;
+  margin-bottom:.8rem;
+}
+
+/* ── GRADE GROUPS ── */
+.grade-group { padding:.5rem 0; }
+.grade-group-label {
+  padding:.4rem 1.2rem;
+  font-size:.65rem; font-weight:800; color:var(--muted);
+  text-transform:uppercase; letter-spacing:.1em;
+}
+.grade-item {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:.6rem 1.2rem;
+  cursor:pointer;
+  border-left:3px solid transparent;
+  transition:all .15s;
+  gap:.5rem;
+  text-decoration:none;
+}
+.grade-item:hover { background:rgba(255,255,255,0.04); }
+.grade-item.active {
+  background:var(--gold-d);
+  border-left-color:var(--gold);
+}
+.grade-item-left { display:flex; align-items:center; gap:.7rem; }
+.grade-emoji { font-size:1rem; width:22px; text-align:center; }
+.grade-name { font-size:.88rem; font-weight:600; color:var(--cream); }
+.grade-item.active .grade-name { color:var(--gold); }
+.grade-badge {
+  font-size:.6rem; font-weight:700; padding:.15rem .5rem;
+  border-radius:50px; background:var(--gold-d);
+  color:var(--gold); white-space:nowrap;
+}
+.grade-divider { height:1px; background:var(--br); margin:.4rem 1.2rem; }
+
+/* ── MAIN CONTENT ── */
+.main-content { flex:1; min-width:0; padding:2rem 2.5rem; }
+
+/* ── CLASS HERO ── */
+.class-hero {
+  background:linear-gradient(135deg,var(--sf2) 0%,var(--navy) 70%,rgba(201,168,76,.06) 100%);
+  border:1px solid var(--br);
+  border-radius:20px;
+  padding:2rem 2.5rem;
+  margin-bottom:2rem;
+  position:relative;
+  overflow:hidden;
+}
+.class-hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse at 80% 50%, rgba(201,168,76,.08) 0%, transparent 60%);
+}
+.class-hero-top {
+  display:flex; align-items:flex-start; justify-content:space-between;
+  gap:1rem; flex-wrap:wrap;
+}
+.class-hero-badge {
+  display:inline-flex; align-items:center; gap:.4rem;
+  background:var(--gold-d); border:1px solid var(--br2);
+  padding:.3rem .8rem; border-radius:50px;
+  font-size:.7rem; font-weight:700; color:var(--gold);
+  text-transform:uppercase; letter-spacing:.06em;
+  margin-bottom:.7rem;
+}
+.class-hero-badge::before {
+  content:''; width:5px; height:5px; background:var(--gold);
+  border-radius:50%; animation:pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+.class-hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.6rem,3vw,2.2rem);
+  font-weight:900; color:#fff; line-height:1.2;
+  margin-bottom:.5rem;
+}
+.class-hero h1 em { font-style:italic; color:var(--gold); }
+.class-hero p { color:var(--muted); font-size:.92rem; line-height:1.7; max-width:500px; }
+.class-hero-stats {
+  display:flex; gap:1.5rem; flex-wrap:wrap; margin-top:1.2rem;
+}
+.hero-stat-num {
+  font-family:'Playfair Display',serif; font-size:1.5rem;
+  font-weight:900; color:var(--gold);
+}
+.hero-stat-lbl { font-size:.68rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+.class-hero-actions { display:flex; gap:.8rem; flex-wrap:wrap; position:relative; z-index:1; }
+.btn-primary {
+  background:linear-gradient(135deg,var(--gold),var(--gold-l));
+  color:var(--navy); font-size:.85rem; font-weight:800;
+  padding:.65rem 1.5rem; border-radius:50px; border:none;
+  cursor:pointer; text-decoration:none; transition:all .2s;
+  display:inline-flex; align-items:center; gap:.4rem;
+}
+.btn-primary:hover { transform:translateY(-1px); box-shadow:0 8px 24px rgba(201,168,76,.3); }
+.btn-outline {
+  background:transparent; color:var(--cream); font-size:.85rem; font-weight:600;
+  padding:.65rem 1.5rem; border-radius:50px;
+  border:1px solid var(--br); cursor:pointer; text-decoration:none;
+  transition:all .2s; display:inline-flex; align-items:center; gap:.4rem;
+}
+.btn-outline:hover { border-color:var(--gold); color:var(--gold); }
+
+/* ── SECTION HEADINGS ── */
+.section-heading {
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem; font-weight:900; color:#fff;
+  margin-bottom:1.2rem;
+  display:flex; align-items:center; gap:.7rem;
+}
+.section-heading em { font-style:italic; color:var(--gold); }
+.section-count {
+  font-size:.7rem; font-weight:700; padding:.2rem .6rem;
+  background:var(--gold-d); color:var(--gold); border-radius:50px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+
+/* ── SUBJECTS GRID ── */
+.subjects-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));
+  gap:1rem;
+  margin-bottom:2.5rem;
+}
+.subject-card {
+  background:var(--sf2);
+  border:1px solid var(--br);
+  border-radius:var(--r);
+  padding:1.3rem;
+  cursor:pointer;
+  transition:all .2s;
+  position:relative;
+  overflow:hidden;
+}
+.subject-card::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:3px;
+  background:var(--accent-color, var(--gold));
+  border-radius:var(--r) var(--r) 0 0;
+}
+.subject-card:hover {
+  transform:translateY(-2px);
+  border-color:var(--accent-color, var(--gold));
+  box-shadow:0 8px 30px rgba(0,0,0,.3);
+}
+.subject-card-top {
+  display:flex; align-items:center; gap:.8rem; margin-bottom:1rem;
+}
+.subject-icon {
+  width:42px; height:42px; border-radius:11px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.3rem; flex-shrink:0;
+}
+.subject-card-title { font-size:.95rem; font-weight:700; color:#fff; }
+.subject-card-sub { font-size:.75rem; color:var(--muted); margin-top:.15rem; }
+.units-preview { display:flex; flex-direction:column; gap:.4rem; margin-bottom:1rem; }
+.unit-row {
+  display:flex; align-items:center; gap:.6rem;
+  font-size:.78rem; color:var(--muted);
+  padding:.35rem .6rem; border-radius:8px;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.04);
+  cursor:pointer; transition:all .15s;
+}
+.unit-row:hover { background:rgba(255,255,255,.06); color:var(--cream); }
+.unit-row .unit-icon { font-size:.85rem; }
+.unit-row .unit-name { flex:1; }
+.unit-row .unit-meta { font-size:.68rem; display:flex; align-items:center; gap:.3rem; }
+.unit-dot { width:6px; height:6px; border-radius:50%; background:var(--muted); flex-shrink:0; }
+.unit-dot.done { background:var(--green); }
+
+/* ── PROGRESS BAR ── */
+.progress-wrap { margin-top:.8rem; }
+.progress-info {
+  display:flex; justify-content:space-between;
+  font-size:.72rem; color:var(--muted); margin-bottom:.4rem;
+}
+.progress-bar-bg {
+  height:5px; background:rgba(255,255,255,.08);
+  border-radius:50px; overflow:hidden;
+}
+.progress-bar-fill {
+  height:100%; border-radius:50px;
+  background:linear-gradient(90deg, var(--accent-color, var(--gold)), var(--accent-light, var(--gold-l)));
+  transition:width .6s ease;
+}
+.subject-footer {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-top:1rem; padding-top:.8rem;
+  border-top:1px solid rgba(255,255,255,.05);
+}
+.subject-tag {
+  font-size:.65rem; font-weight:700; padding:.2rem .55rem;
+  border-radius:50px;
+}
+
+/* ── QUICK ACCESS CARDS ── */
+.quick-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(160px, 1fr));
+  gap:.8rem;
+  margin-bottom:2.5rem;
+}
+.quick-card {
+  background:var(--sf2); border:1px solid var(--br);
+  border-radius:var(--r); padding:1.1rem;
+  cursor:pointer; transition:all .18s; text-decoration:none;
+  display:flex; flex-direction:column; gap:.5rem;
+}
+.quick-card:hover { border-color:var(--gold); transform:translateY(-1px); }
+.quick-card-icon { font-size:1.5rem; }
+.quick-card-title { font-size:.85rem; font-weight:700; color:#fff; }
+.quick-card-sub { font-size:.72rem; color:var(--muted); }
+
+/* ── LESSON MODAL ── */
+.modal-overlay {
+  position:fixed; inset:0; background:rgba(0,0,0,.8);
+  backdrop-filter:blur(8px); z-index:500;
+  display:flex; align-items:center; justify-content:center;
+  padding:1rem;
+  opacity:0; pointer-events:none; transition:opacity .25s;
+}
+.modal-overlay.open { opacity:1; pointer-events:all; }
+.modal {
+  background:var(--sf); border:1px solid var(--br);
+  border-radius:20px; width:100%; max-width:800px;
+  max-height:90vh; overflow-y:auto;
+  transform:scale(.96) translateY(16px);
+  transition:transform .25s;
+  scrollbar-width:thin; scrollbar-color:var(--dim) transparent;
+}
+.modal-overlay.open .modal { transform:scale(1) translateY(0); }
+.modal-header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:1.5rem 1.8rem 1rem;
+  border-bottom:1px solid var(--br);
+  position:sticky; top:0; background:var(--sf); z-index:10;
+}
+.modal-title { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:900; color:#fff; }
+.modal-close {
+  width:32px; height:32px; border-radius:50%;
+  background:rgba(255,255,255,.07); border:none;
+  color:var(--muted); font-size:1.1rem; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  transition:all .2s;
+}
+.modal-close:hover { background:rgba(255,255,255,.12); color:#fff; }
+.modal-body { padding:1.5rem 1.8rem; }
+.video-placeholder {
+  width:100%; aspect-ratio:16/9;
+  background:linear-gradient(135deg,var(--sf2),var(--sf3));
+  border-radius:12px; border:1px solid var(--br);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:.8rem; margin-bottom:1.5rem; position:relative; overflow:hidden;
+}
+.video-placeholder::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at center, rgba(201,168,76,.06) 0%, transparent 70%);
+}
+.play-btn {
+  width:64px; height:64px; border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-l));
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.5rem; cursor:pointer; transition:all .2s;
+  position:relative; z-index:1;
+  box-shadow:0 0 30px rgba(201,168,76,.3);
+}
+.play-btn:hover { transform:scale(1.08); }
+.video-label { color:var(--muted); font-size:.88rem; position:relative; z-index:1; }
+
+.lesson-list { display:flex; flex-direction:column; gap:.5rem; }
+.lesson-item {
+  display:flex; align-items:center; gap:.9rem;
+  padding:.8rem 1rem; border-radius:10px;
+  background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.05);
+  cursor:pointer; transition:all .15s;
+}
+.lesson-item:hover { background:rgba(255,255,255,.06); border-color:var(--br); }
+.lesson-item.active {
+  background:var(--gold-d); border-color:var(--br2);
+}
+.lesson-num {
+  width:28px; height:28px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:.72rem; font-weight:700; flex-shrink:0;
+  background:rgba(255,255,255,.07); color:var(--muted);
+}
+.lesson-item.active .lesson-num { background:var(--gold); color:var(--navy); }
+.lesson-info { flex:1; }
+.lesson-name { font-size:.88rem; font-weight:600; color:var(--cream); }
+.lesson-meta { font-size:.72rem; color:var(--muted); margin-top:.15rem; }
+.lesson-type {
+  font-size:.65rem; font-weight:700; padding:.2rem .55rem;
+  border-radius:50px; white-space:nowrap;
+}
+.type-video { background:var(--blue-d); color:var(--blue); }
+.type-practice { background:var(--green-d); color:var(--green); }
+.type-quiz { background:var(--purple-d); color:var(--purple); }
+.type-notes { background:var(--gold-d); color:var(--gold); }
+
+/* ── CURRICULUM TABS ── */
+.curriculum-tabs {
+  display:flex; gap:.5rem; margin-bottom:1.5rem;
+  flex-wrap:wrap;
+}
+.curr-tab {
+  padding:.5rem 1.1rem; border-radius:50px;
+  font-size:.82rem; font-weight:600; border:1px solid var(--br);
+  color:var(--muted); cursor:pointer; background:transparent;
+  transition:all .18s; white-space:nowrap;
+}
+.curr-tab.active {
+  background:var(--gold-d); border-color:var(--br2); color:var(--gold);
+}
+
+/* ── SEARCH BAR ── */
+.search-bar {
+  display:flex; align-items:center; gap:.6rem;
+  background:var(--sf2); border:1px solid var(--br);
+  border-radius:50px; padding:.6rem 1.2rem;
+  margin-bottom:1.5rem;
+}
+.search-bar input {
+  background:none; border:none; color:var(--cream);
+  font-size:.9rem; font-family:'Plus Jakarta Sans',sans-serif;
+  outline:none; width:100%;
+}
+.search-bar input::placeholder { color:var(--muted); }
+.search-icon { color:var(--muted); font-size:1rem; }
+
+/* ── CONTINUE LEARNING STRIP ── */
+.continue-strip {
+  background:linear-gradient(135deg,rgba(201,168,76,.12),rgba(201,168,76,.05));
+  border:1px solid var(--br2); border-radius:var(--r);
+  padding:1.2rem 1.5rem; margin-bottom:1.8rem;
+  display:flex; align-items:center; gap:1.2rem; flex-wrap:wrap;
+}
+.continue-icon { font-size:2rem; }
+.continue-info { flex:1; }
+.continue-label { font-size:.7rem; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:.06em; margin-bottom:.2rem; }
+.continue-title { font-size:.95rem; font-weight:700; color:#fff; }
+.continue-sub { font-size:.78rem; color:var(--muted); margin-top:.15rem; }
+.continue-progress { width:160px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width:900px) {
+  .sidebar { width:240px; }
+  .main-content { padding:1.5rem; }
+}
+@media (max-width:700px) {
+  .sidebar {
+    position:fixed; left:-260px; top:58px;
+    height:calc(100vh - 58px); z-index:150;
+    transition:left .3s;
+    width:260px;
+  }
+  .sidebar.open { left:0; }
+  .main-content { padding:1rem; }
+  .class-hero { padding:1.5rem; }
+  .subjects-grid { grid-template-columns:1fr; }
+  .hamburger { display:flex !important; }
+}
+.hamburger {
+  display:none; flex-direction:column; gap:4px;
+  background:none; border:none; cursor:pointer; padding:.4rem;
+}
+.hamburger span {
+  display:block; width:20px; height:2px;
+  background:var(--cream); border-radius:2px; transition:all .2s;
+}
+.sidebar-overlay {
+  display:none; position:fixed; inset:0; background:rgba(0,0,0,.5);
+  z-index:140; backdrop-filter:blur(2px);
+}
+.sidebar-overlay.open { display:block; }
+
+/* ── MASTERY BADGES ── */
+.mastery-row {
+  display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.8rem;
+}
+.mastery-badge {
+  display:flex; align-items:center; gap:.35rem;
+  font-size:.7rem; font-weight:600; padding:.3rem .7rem;
+  border-radius:50px; border:1px solid;
+}
+
+/* color theme overrides per subject */
+.theme-math { --accent-color:#4a9eff; --accent-light:#7ab8ff; }
+.theme-science { --accent-color:#4ecb71; --accent-light:#7de098; }
+.theme-english { --accent-color:#a78bfa; --accent-light:#c4b5fd; }
+.theme-social { --accent-color:#fb923c; --accent-light:#fdb07a; }
+.theme-hindi { --accent-color:#f472b6; --accent-light:#f9a8d4; }
+.theme-cs { --accent-color:#2dd4bf; --accent-light:#5eead4; }
+.theme-eco { --accent-color:#facc15; --accent-light:#fde68a; }
+.theme-bio { --accent-color:#4ecb71; --accent-light:#7de098; }
+.theme-chem { --accent-color:#fb923c; --accent-light:#fdb07a; }
+.theme-phy { --accent-color:#60a5fa; --accent-light:#93c5fd; }
+
+/* ── KHAN ACADEMY STYLE COURSE OVERVIEW ─────────────────────── */
+.ka-course-wrap { display:flex; flex-direction:column; gap:0; }
+
+/* Course banner — full-width header for extra/english courses */
+.ka-course-banner {
+  background:linear-gradient(135deg,var(--sf2),var(--navy));
+  border:1px solid var(--br); border-radius:16px;
+  padding:2rem 2.4rem; margin-bottom:1.5rem;
+  display:flex; align-items:flex-start; gap:1.8rem; flex-wrap:wrap;
+}
+.ka-course-icon {
+  width:72px; height:72px; border-radius:18px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:2.2rem;
+}
+.ka-course-title {
+  font-family:'Playfair Display',serif; font-size:1.7rem;
+  font-weight:900; color:#fff; line-height:1.2; margin-bottom:.4rem;
+}
+.ka-course-title em { font-style:italic; color:var(--gold); }
+.ka-course-desc { color:var(--muted); font-size:.88rem; line-height:1.7; max-width:560px; }
+.ka-course-meta {
+  display:flex; gap:1.4rem; flex-wrap:wrap; margin-top:1rem;
+}
+.ka-meta-pill {
+  display:flex; align-items:center; gap:.4rem;
+  background:var(--sf3); border:1px solid var(--br);
+  padding:.35rem .85rem; border-radius:50px;
+  font-size:.75rem; font-weight:600; color:var(--cream);
+}
+
+/* Unit accordion — KA style */
+.ka-unit {
+  border:1px solid var(--br); border-radius:14px;
+  margin-bottom:.7rem; overflow:hidden;
+  transition:border-color .2s;
+}
+.ka-unit:hover { border-color:rgba(201,168,76,.2); }
+.ka-unit.open { border-color:rgba(201,168,76,.3); }
+
+.ka-unit-header {
+  display:flex; align-items:center; gap:1rem;
+  padding:1rem 1.4rem; cursor:pointer;
+  background:var(--sf2); transition:background .15s;
+  user-select:none;
+}
+.ka-unit-header:hover { background:var(--sf3); }
+.ka-unit.open .ka-unit-header { background:var(--sf3); }
+
+.ka-unit-num {
+  width:32px; height:32px; flex-shrink:0;
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:.8rem; font-weight:800; font-family:'Playfair Display',serif;
+}
+.ka-unit-emoji { font-size:1.3rem; flex-shrink:0; }
+.ka-unit-info { flex:1; min-width:0; }
+.ka-unit-name {
+  font-size:.93rem; font-weight:700; color:#fff;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.ka-unit-sub { font-size:.73rem; color:var(--muted); margin-top:.15rem; }
+.ka-unit-meta {
+  display:flex; align-items:center; gap:.7rem; flex-shrink:0;
+}
+.ka-unit-badge {
+  font-size:.65rem; font-weight:700; padding:.2rem .6rem;
+  border-radius:50px; white-space:nowrap;
+}
+.ka-unit-chevron {
+  width:22px; height:22px; border-radius:50%;
+  background:rgba(255,255,255,.06); display:flex;
+  align-items:center; justify-content:center;
+  font-size:.6rem; color:var(--muted); transition:transform .25s, background .2s; flex-shrink:0;
+}
+.ka-unit.open .ka-unit-chevron { transform:rotate(180deg); background:rgba(201,168,76,.15); color:var(--gold); }
+
+/* Lessons inside unit */
+.ka-unit-body {
+  max-height:0; overflow:hidden;
+  transition:max-height .35s cubic-bezier(.4,0,.2,1);
+  background:var(--sf);
+}
+.ka-unit.open .ka-unit-body { max-height:1000px; }
+
+.ka-lesson-list { padding:.5rem .8rem .8rem; display:flex; flex-direction:column; gap:.25rem; }
+.ka-lesson-row {
+  display:flex; align-items:center; gap:.85rem;
+  padding:.65rem .9rem; border-radius:10px; cursor:pointer;
+  transition:background .15s; border:1px solid transparent;
+}
+.ka-lesson-row:hover { background:rgba(255,255,255,.05); border-color:var(--br); }
+.ka-lesson-row:first-child { /* first lesson = available */ }
+
+.ka-lesson-icon {
+  width:32px; height:32px; border-radius:8px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center; font-size:.9rem;
+}
+.ka-lesson-type-video   .ka-lesson-icon { background:rgba(74,158,255,.15); }
+.ka-lesson-type-exercise .ka-lesson-icon { background:rgba(78,203,113,.15); }
+.ka-lesson-type-quiz    .ka-lesson-icon { background:rgba(251,146,60,.15); }
+.ka-lesson-type-article .ka-lesson-icon { background:rgba(167,139,250,.15); }
+
+.ka-lesson-info { flex:1; min-width:0; }
+.ka-lesson-name { font-size:.84rem; font-weight:600; color:var(--cream); }
+.ka-lesson-meta { font-size:.68rem; color:var(--muted); margin-top:.1rem; }
+
+.ka-lesson-status {
+  width:22px; height:22px; border-radius:50%; flex-shrink:0;
+  border:2px solid var(--br); background:transparent;
+  display:flex; align-items:center; justify-content:center; font-size:.65rem;
+}
+.ka-lesson-status.done { background:var(--green); border-color:var(--green); color:#fff; }
+.ka-lesson-status.active { border-color:var(--gold); background:var(--gold-d); }
+
+/* Unit progress bar */
+.ka-unit-progress-bar {
+  height:3px; background:rgba(255,255,255,.06);
+  margin:0 1.4rem .8rem; border-radius:2px;
+}
+.ka-unit-progress-fill {
+  height:100%; border-radius:2px;
+  background:linear-gradient(90deg, var(--green), #6ee7a0);
+  transition:width .4s;
+}
+
+/* Course section divider label */
+.ka-section-label {
+  font-size:.65rem; font-weight:800; color:var(--muted);
+  text-transform:uppercase; letter-spacing:.1em;
+  padding:.8rem 1rem .4rem; display:flex; align-items:center; gap:.5rem;
+}
+.ka-section-label::after {
+  content:''; flex:1; height:1px; background:var(--br);
+}
+
+/* Start Course button */
+.ka-start-btn {
+  display:inline-flex; align-items:center; gap:.5rem;
+  background:linear-gradient(135deg,var(--gold),var(--gold-l));
+  color:var(--navy); font-size:.82rem; font-weight:800;
+  padding:.55rem 1.4rem; border-radius:50px; border:none;
+  cursor:pointer; transition:opacity .2s, transform .15s; text-decoration:none;
+  margin-top:1rem;
+}
+.ka-start-btn:hover { opacity:.9; transform:translateY(-1px); }
+
+/* Continue strip update */
+.ka-continue-strip {
+  background:linear-gradient(135deg,rgba(201,168,76,.12),rgba(201,168,76,.06));
+  border:1px solid rgba(201,168,76,.25); border-radius:12px;
+  padding:1rem 1.4rem; margin-bottom:1.5rem;
+  display:flex; align-items:center; gap:1rem; flex-wrap:wrap;
+}
+
+/* ── ENHANCED MODAL ─────────────────────────────────────────── */
+.modal-tabs {
+  display:flex; gap:.2rem; margin-bottom:1.2rem;
+  border-bottom:1px solid var(--br); padding-bottom:.6rem;
+}
+.modal-tab {
+  padding:.4rem .9rem; border-radius:8px 8px 0 0; border:none;
+  background:none; color:var(--muted); font-size:.78rem; font-weight:600;
+  cursor:pointer; transition:all .15s; font-family:'Plus Jakarta Sans',sans-serif;
+}
+.modal-tab.active { background:var(--gold-d); color:var(--gold); }
+
+/* Lesson type tags in modal */
+.ltype { display:inline-flex; align-items:center; gap:.3rem; font-size:.65rem; font-weight:700; padding:.15rem .5rem; border-radius:50px; }
+.ltype-v { background:rgba(74,158,255,.15); color:#4a9eff; }
+.ltype-e { background:rgba(78,203,113,.15); color:#4ecb71; }
+.ltype-q { background:rgba(251,146,60,.15); color:#fb923c; }
+.ltype-n { background:rgba(167,139,250,.15); color:#a78bfa; }
+
+/* ── RESPONSIVE ─────────────────────────────────────────────── */
+@media(max-width:820px){
+  .ka-course-banner { padding:1.2rem; gap:1rem; }
+  .ka-course-icon { width:52px; height:52px; font-size:1.6rem; }
+  .ka-course-title { font-size:1.3rem; }
+  .ka-unit-name { font-size:.82rem; }
+}
+</style>
+<style>
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.85rem 2rem;background:rgba(10,22,40,.97);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07);}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;}.logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#c9a84c,#e8c96a);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.88rem;color:#0a1628;}.logo-text{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;}.logo-text span{color:#c9a84c;}
+.hamburger{display:none;flex-direction:column;gap:4px;background:none;border:none;cursor:pointer;padding:.4rem;}.hamburger span{display:block;width:20px;height:2px;background:#f5f0e8;border-radius:2px;}
+.nav-menu{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;}.nav-link{color:#8a9bb5;font-size:.8rem;font-weight:500;text-decoration:none;transition:color .2s;white-space:nowrap;}.nav-link:hover,.nav-link.active{color:#c9a84c;}.nav-teach{color:#c9a84c!important;font-weight:700!important;}.nav-cta{background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.78rem;font-weight:800;padding:.48rem 1.1rem;border-radius:50px;text-decoration:none;white-space:nowrap;}
+@media(max-width:820px){.hamburger{display:flex;}.nav-menu{display:none;position:fixed;top:54px;left:0;right:0;background:rgba(10,22,40,.99);flex-direction:column;align-items:flex-start;padding:1rem 1.5rem;gap:.5rem;border-bottom:1px solid rgba(255,255,255,.08);}.nav-menu.open{display:flex;}.nav-cta{margin-top:.3rem;}}
+.page{padding-top:58px;}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Learn by Class — CBSE, JEE, NEET, IB | IQ Pathshala","description":"Khan Academy-style class-wise learning for CBSE Class 1-12, JEE, NEET, IB, IGCSE. Free video lessons and exercises.","url":"https://www.iqpathshala.com/learn.html","provider":{"@type":"EducationalOrganization","name":"IQ Pathshala","url":"https://www.iqpathshala.com"}}</script>
+
+
+<!-- ══ SEO — Meta Tags ════════════════════════════════════════ -->
+<meta name="description" content="Free class-wise learning for Indian students. CBSE Class 1–12, JEE, NEET UG, IB Diploma, IGCSE. Video lessons, exercises and notes — structured like Khan Academy."/>
+<meta name="keywords" content="CBSE online learning free, learn CBSE class 10, JEE preparation online, NEET study material, IB Diploma online India, free CBSE lessons"/>
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"/>
+<meta name="revisit-after" content="3 days"/>
+<meta name="author" content="IQ Pathshala"/>
+<meta name="language" content="English"/>
+<meta name="geo.region" content="IN"/>
+<meta name="geo.placename" content="India"/>
+<meta name="geo.position" content="20.5937;78.9629"/>
+<meta name="ICBM" content="20.5937, 78.9629"/>
+<link rel="canonical" href="https://www.iqpathshala.com/learn.html"/>
+<link rel="alternate" hreflang="en-IN"      href="https://www.iqpathshala.com/learn.html"/>
+<link rel="alternate" hreflang="en"         href="https://www.iqpathshala.com/learn.html"/>
+<link rel="alternate" hreflang="x-default"  href="https://www.iqpathshala.com/learn.html"/>
+
+<!-- ══ Open Graph (Facebook, LinkedIn, WhatsApp previews) ═════ -->
+<meta property="og:type"         content="website"/>
+<meta property="og:url"          content="https://www.iqpathshala.com/learn.html"/>
+<meta property="og:title"        content="Learn by Class — CBSE 1–12, JEE, NEET, IB, IGCSE Free"/>
+<meta property="og:description"  content="Free class-wise learning for Indian students. CBSE Class 1–12, JEE, NEET UG, IB Diploma, IGCSE. Video lessons, exercises and notes — structured like Khan Academy."/>
+<meta property="og:image"        content="https://www.iqpathshala.com/assets/og-image.png"/>
+<meta property="og:image:width"  content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt"    content="IQ Pathshala — India's Best Online Tutoring Platform"/>
+<meta property="og:locale"       content="en_IN"/>
+<meta property="og:site_name"    content="IQ Pathshala"/>
+
+<!-- ══ Twitter Card ════════════════════════════════════════════ -->
+<meta name="twitter:card"        content="summary_large_image"/>
+<meta name="twitter:site"        content="@iqpathshala"/>
+<meta name="twitter:creator"     content="@iqpathshala"/>
+<meta name="twitter:title"       content="Learn by Class — CBSE 1–12, JEE, NEET, IB, IGCSE Free"/>
+<meta name="twitter:description" content="Free class-wise learning for Indian students. CBSE Class 1–12, JEE, NEET UG, IB Diploma, IGCSE. Video lessons, exercises and notes — structured like Khan Academy."/>
+<meta name="twitter:image"       content="https://www.iqpathshala.com/assets/og-image.png"/>
+
+<!-- ══ Google Analytics 4 + Google Ads ════════════════════════ -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-XXXXXXXXXX',{page_path:window.location.pathname,send_page_view:true});
+gtag('config','AW-XXXXXXXXXX');
+</script>
+
+<!-- ══ Microsoft Clarity (Heatmaps) ════════════════════════════ -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window,document,"clarity","script","CLARITY_PROJECT_ID");
+</script>
+
+<!-- ══ Facebook Pixel ══════════════════════════════════════════ -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','FB_PIXEL_ID');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=FB_PIXEL_ID&ev=PageView&noscript=1"/></noscript>
+
+<!-- ══ GEO — Generative Engine Optimization ════════════════════
+     Allows: GPTBot · ClaudeBot · PerplexityBot · Google-Extended
+     See robots.txt for full AI crawler allowlist
+     ══════════════════════════════════════════════════════════ -->
+<script src="/assets/js/api.js"></script>
+</head>
+<body>
+<nav><a class="logo" href="index.html"><div class="logo-icon">IQ</div><div class="logo-text">IQ <span>Pathshala</span></div></a>
+<button class="hamburger" onclick="document.getElementById('nm').classList.toggle('open')"><span></span><span></span><span></span></button>
+<div class="nav-menu" id="nm"><a class="nav-link" href="index.html">🏠 Home</a><a class="nav-link active" href="learn.html">🎓 Learn</a><a class="nav-link" href="lesson.html">▶ Lessons</a><a class="nav-link" href="quiz.html">🧠 Quiz</a><a class="nav-link" href="tutors.html">👨‍🏫 Tutors</a><a class="nav-link" href="study-material.html">📚 Material</a><a class="nav-link" href="dashboard.html">📊 Dashboard</a><a class="nav-link nav-teach" href="tutor-apply.html">Teach With Us</a><a class="nav-link" href="teacher-community.html" style="color:#c9a84c;border:1px solid rgba(201,168,76,0.3);padding:.3rem .8rem;border-radius:50px;">👨‍🏫 Teacher Hub</a><a class="nav-cta" href="book-tutor.html">Free Demo</a></div>        <a href="ai-tutor.html" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-weight:700;padding:.4rem 1.1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;box-shadow:0 4px 10px rgba(201,168,76,.3)">🤖 AI Tutor</a>
+      </nav>
+
+<!-- NAV -->
+
+
+<!-- SIDEBAR OVERLAY (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- APP LAYOUT -->
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-title">Choose Your Class</div>
+      <div style="display:flex;align-items:center;gap:.5rem;background:var(--sf3);border:1px solid var(--br);border-radius:8px;padding:.45rem .7rem;">
+        <span style="color:var(--muted);font-size:.85rem;">🔍</span>
+        <input type="text" placeholder="Search class..." id="classSearch"
+          style="background:none;border:none;color:var(--cream);font-size:.8rem;outline:none;width:100%;font-family:'Plus Jakarta Sans',sans-serif;"
+          oninput="filterGrades(this.value)"/>
+      </div>
+    </div>
+
+    <!-- PRIMARY: CBSE -->
+    <div class="grade-group" id="gradeListPrimary">
+      <div class="grade-group-label">🎒 Primary School</div>
+      <div class="grade-item active" data-class="1" onclick="selectClass(1, this)">
+        <div class="grade-item-left">
+          <span class="grade-emoji">1️⃣</span>
+          <span class="grade-name">Class 1</span>
+        </div>
+        <span class="grade-badge">5 Subjects</span>
+      </div>
+      <div class="grade-item" data-class="2" onclick="selectClass(2, this)">
+        <div class="grade-item-left"><span class="grade-emoji">2️⃣</span><span class="grade-name">Class 2</span></div>
+        <span class="grade-badge">5 Subjects</span>
+      </div>
+      <div class="grade-item" data-class="3" onclick="selectClass(3, this)">
+        <div class="grade-item-left"><span class="grade-emoji">3️⃣</span><span class="grade-name">Class 3</span></div>
+        <span class="grade-badge">5 Subjects</span>
+      </div>
+      <div class="grade-item" data-class="4" onclick="selectClass(4, this)">
+        <div class="grade-item-left"><span class="grade-emoji">4️⃣</span><span class="grade-name">Class 4</span></div>
+        <span class="grade-badge">5 Subjects</span>
+      </div>
+      <div class="grade-item" data-class="5" onclick="selectClass(5, this)">
+        <div class="grade-item-left"><span class="grade-emoji">5️⃣</span><span class="grade-name">Class 5</span></div>
+        <span class="grade-badge">5 Subjects</span>
+      </div>
+
+      <div class="grade-divider"></div>
+      <div class="grade-group-label">📘 Middle School</div>
+      <div class="grade-item" data-class="6" onclick="selectClass(6, this)">
+        <div class="grade-item-left"><span class="grade-emoji">6️⃣</span><span class="grade-name">Class 6</span></div>
+        <span class="grade-badge">6 Subjects</span>
+      </div>
+      <div class="grade-item" data-class="7" onclick="selectClass(7, this)">
+        <div class="grade-item-left"><span class="grade-emoji">7️⃣</span><span class="grade-name">Class 7</span></div>
+        <span class="grade-badge">6 Subjects</span>
+      </div>
+      <div class="grade-item" data-class="8" onclick="selectClass(8, this)">
+        <div class="grade-item-left"><span class="grade-emoji">8️⃣</span><span class="grade-name">Class 8</span></div>
+        <span class="grade-badge">6 Subjects</span>
+      </div>
+
+      <div class="grade-divider"></div>
+      <div class="grade-group-label">📗 High School</div>
+      <div class="grade-item" data-class="9" onclick="selectClass(9, this)">
+        <div class="grade-item-left"><span class="grade-emoji">9️⃣</span><span class="grade-name">Class 9</span></div>
+        <span class="grade-badge">6 Subjects</span>
+      </div>
+      <div class="grade-item" data-class="10" onclick="selectClass(10, this)">
+        <div class="grade-item-left"><span class="grade-emoji">🔟</span><span class="grade-name">Class 10 (Board)</span></div>
+        <span class="grade-badge" style="background:rgba(78,203,113,.15);color:#4ecb71;">🏆 Board</span>
+      </div>
+
+      <div class="grade-divider"></div>
+      <div class="grade-group-label">📕 Senior Secondary</div>
+      <div class="grade-item" data-class="11" onclick="selectClass(11, this)">
+        <div class="grade-item-left"><span class="grade-emoji">1️⃣1️⃣</span><span class="grade-name">Class 11</span></div>
+        <span class="grade-badge">7 Subjects</span>
+      </div>
+      <div class="grade-item" data-class="12" onclick="selectClass(12, this)">
+        <div class="grade-item-left"><span class="grade-emoji">1️⃣2️⃣</span><span class="grade-name">Class 12 (Board)</span></div>
+        <span class="grade-badge" style="background:rgba(78,203,113,.15);color:#4ecb71;">🏆 Board</span>
+      </div>
+
+      <div class="grade-divider"></div>
+      <div class="grade-group-label">🎯 Competitive Exams</div>
+      <div class="grade-item" data-class="jee" onclick="selectClass('jee', this)">
+        <div class="grade-item-left"><span class="grade-emoji">⚛️</span><span class="grade-name">JEE Main & Advanced</span></div>
+        <span class="grade-badge" style="background:rgba(74,158,255,.15);color:#4a9eff;">IIT</span>
+      </div>
+      <div class="grade-item" data-class="neet" onclick="selectClass('neet', this)">
+        <div class="grade-item-left"><span class="grade-emoji">🏥</span><span class="grade-name">NEET UG</span></div>
+        <span class="grade-badge" style="background:rgba(78,203,113,.15);color:#4ecb71;">MBBS</span>
+      </div>
+
+      <div class="grade-divider"></div>
+      <div class="grade-group-label">🌍 International</div>
+      <div class="grade-item" data-class="ib" onclick="selectClass('ib', this)">
+        <div class="grade-item-left"><span class="grade-emoji">🌐</span><span class="grade-name">IB Diploma (DP)</span></div>
+        <span class="grade-badge" style="background:rgba(167,139,250,.15);color:#a78bfa;">IB</span>
+      </div>
+      <div class="grade-item" data-class="igcse" onclick="selectClass('igcse', this)">
+        <div class="grade-item-left"><span class="grade-emoji">🇬🇧</span><span class="grade-name">Cambridge IGCSE</span></div>
+        <span class="grade-badge" style="background:rgba(167,139,250,.15);color:#a78bfa;">O Level</span>
+      </div>
+      <div class="grade-item" data-class="alevel" onclick="selectClass('alevel', this)">
+        <div class="grade-item-left"><span class="grade-emoji">🎓</span><span class="grade-name">A-Levels</span></div>
+        <span class="grade-badge" style="background:rgba(167,139,250,.15);color:#a78bfa;">UK</span>
+      </div>
+    </div>
+      <div class="grade-divider"></div>
+      <div class="grade-group-label">✨ Extra Courses</div>
+      <div class="grade-item" data-class="spoken-english" onclick="selectClass('spoken-english', this)">
+        <div class="grade-item-left"><span class="grade-emoji">🗣️</span><span class="grade-name">Spoken English</span></div>
+        <span class="grade-badge" style="background:rgba(167,139,250,.15);color:#a78bfa;">All Levels</span>
+      </div>
+      <div class="grade-item" data-class="ielts" onclick="selectClass('ielts', this)">
+        <div class="grade-item-left"><span class="grade-emoji">🎯</span><span class="grade-name">IELTS / TOEFL</span></div>
+        <span class="grade-badge" style="background:rgba(74,158,255,.15);color:#4a9eff;">Band 7+</span>
+      </div>
+      <div class="grade-item" data-class="coding" onclick="selectClass('coding', this)">
+        <div class="grade-item-left"><span class="grade-emoji">💻</span><span class="grade-name">Coding for Kids</span></div>
+        <span class="grade-badge" style="background:rgba(78,203,113,.15);color:#4ecb71;">Scratch→Python</span>
+      </div>
+      <div class="grade-item" data-class="chess" onclick="selectClass('chess', this)">
+        <div class="grade-item-left"><span class="grade-emoji">♟️</span><span class="grade-name">Chess</span></div>
+        <span class="grade-badge" style="background:rgba(201,168,76,.15);color:#c9a84c;">Beginner→Master</span>
+      </div>
+      <div class="grade-item" data-class="personality" onclick="selectClass('personality', this)">
+        <div class="grade-item-left"><span class="grade-emoji">🌟</span><span class="grade-name">Personality Dev.</span></div>
+        <span class="grade-badge" style="background:rgba(251,146,60,.15);color:#fb923c;">Life Skills</span>
+      </div>
+      <div class="grade-item" data-class="art" onclick="selectClass('art', this)">
+        <div class="grade-item-left"><span class="grade-emoji">🎨</span><span class="grade-name">Art & Drawing</span></div>
+        <span class="grade-badge" style="background:rgba(244,114,182,.15);color:#f472b6;">Creative</span>
+      </div>
+      <div class="grade-item" data-class="music" onclick="selectClass('music', this)">
+        <div class="grade-item-left"><span class="grade-emoji">🎵</span><span class="grade-name">Music & Vocals</span></div>
+        <span class="grade-badge" style="background:rgba(45,212,191,.15);color:#2dd4bf;">Hindustani</span>
+      </div>
+
+      <div class="grade-divider"></div>
+      <div class="grade-group-label">📖 English by Class</div>
+      <div class="grade-item" data-class="eng-1" onclick="selectClass('eng-1', this)">
+        <div class="grade-item-left"><span class="grade-emoji">1️⃣</span><span class="grade-name">English — Class 1</span></div>
+        <span class="grade-badge">Marigold</span>
+      </div>
+      <div class="grade-item" data-class="eng-2" onclick="selectClass('eng-2', this)">
+        <div class="grade-item-left"><span class="grade-emoji">2️⃣</span><span class="grade-name">English — Class 2</span></div>
+        <span class="grade-badge">Raindrops</span>
+      </div>
+      <div class="grade-item" data-class="eng-3" onclick="selectClass('eng-3', this)">
+        <div class="grade-item-left"><span class="grade-emoji">3️⃣</span><span class="grade-name">English — Class 3</span></div>
+        <span class="grade-badge">Marigold</span>
+      </div>
+      <div class="grade-item" data-class="eng-4" onclick="selectClass('eng-4', this)">
+        <div class="grade-item-left"><span class="grade-emoji">4️⃣</span><span class="grade-name">English — Class 4</span></div>
+        <span class="grade-badge">Marigold</span>
+      </div>
+      <div class="grade-item" data-class="eng-5" onclick="selectClass('eng-5', this)">
+        <div class="grade-item-left"><span class="grade-emoji">5️⃣</span><span class="grade-name">English — Class 5</span></div>
+        <span class="grade-badge">Marigold</span>
+      </div>
+      <div class="grade-item" data-class="eng-6" onclick="selectClass('eng-6', this)">
+        <div class="grade-item-left"><span class="grade-emoji">6️⃣</span><span class="grade-name">English — Class 6</span></div>
+        <span class="grade-badge">Honeysuckle</span>
+      </div>
+      <div class="grade-item" data-class="eng-7" onclick="selectClass('eng-7', this)">
+        <div class="grade-item-left"><span class="grade-emoji">7️⃣</span><span class="grade-name">English — Class 7</span></div>
+        <span class="grade-badge">Honeycomb</span>
+      </div>
+      <div class="grade-item" data-class="eng-8" onclick="selectClass('eng-8', this)">
+        <div class="grade-item-left"><span class="grade-emoji">8️⃣</span><span class="grade-name">English — Class 8</span></div>
+        <span class="grade-badge">Honeydew</span>
+      </div>
+      <div class="grade-item" data-class="eng-9" onclick="selectClass('eng-9', this)">
+        <div class="grade-item-left"><span class="grade-emoji">9️⃣</span><span class="grade-name">English — Class 9</span></div>
+        <span class="grade-badge">Beehive</span>
+      </div>
+      <div class="grade-item" data-class="eng-10" onclick="selectClass('eng-10', this)">
+        <div class="grade-item-left"><span class="grade-emoji">🔟</span><span class="grade-name">English — Class 10</span></div>
+        <span class="grade-badge" style="background:rgba(78,203,113,.15);color:#4ecb71;">First Flight</span>
+      </div>
+      <div class="grade-item" data-class="eng-11" onclick="selectClass('eng-11', this)">
+        <div class="grade-item-left"><span class="grade-emoji">1️⃣1️⃣</span><span class="grade-name">English — Class 11</span></div>
+        <span class="grade-badge">Hornbill</span>
+      </div>
+      <div class="grade-item" data-class="eng-12" onclick="selectClass('eng-12', this)">
+        <div class="grade-item-left"><span class="grade-emoji">1️⃣2️⃣</span><span class="grade-name">English — Class 12</span></div>
+        <span class="grade-badge" style="background:rgba(78,203,113,.15);color:#4ecb71;">Flamingo</span>
+      </div>
+
+  <!-- MAIN -->
+  <main class="main-content" id="mainContent">
+
+    <!-- Continue Learning -->
+    <div class="continue-strip" id="continueStrip">
+      <div class="continue-icon">📖</div>
+      <div class="continue-info">
+        <div class="continue-label">Continue Learning</div>
+        <div class="continue-title">Class 1 — Maths: Numbers up to 20</div>
+        <div class="continue-sub">Unit 2 · Lesson 5 of 8 · Video + Practice</div>
+      </div>
+      <div class="continue-progress">
+        <div style="font-size:.7rem;color:var(--muted);margin-bottom:.4rem;">Unit Progress</div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" style="width:62%;background:linear-gradient(90deg,var(--gold),var(--gold-l));"></div>
+        </div>
+        <div style="font-size:.7rem;color:var(--gold);margin-top:.3rem;">62% complete</div>
+      </div>
+      <button class="btn-primary" onclick="openLesson('Maths','Numbers up to 20')">Resume →</button>
+    </div>
+
+    <!-- Class Hero -->
+    <div class="class-hero" id="classHero">
+      <div class="class-hero-top">
+        <div>
+          <div class="class-hero-badge" id="heroBadge">🎒 CBSE · Primary</div>
+          <h1 id="heroTitle">Class <em>1</em> — CBSE</h1>
+          <p id="heroDesc">Build a strong foundation in Mathematics, English, Hindi, EVS and General Knowledge. Interactive lessons, animated videos and fun exercises designed for 6–7 year olds.</p>
+        </div>
+        <div class="class-hero-actions">
+          <a class="btn-primary" href="book-tutor.html">👨‍🏫 Get a Tutor</a>
+          <button class="btn-outline" onclick="openLesson('Class 1','Introduction')">▶ Start Learning</button>
+        </div>
+      </div>
+      <div class="class-hero-stats">
+        <div>
+          <div class="hero-stat-num" id="heroSubjectCount">5</div>
+          <div class="hero-stat-lbl">Subjects</div>
+        </div>
+        <div>
+          <div class="hero-stat-num" id="heroLessonCount">120</div>
+          <div class="hero-stat-lbl">Video Lessons</div>
+        </div>
+        <div>
+          <div class="hero-stat-num" id="heroExerciseCount">200+</div>
+          <div class="hero-stat-lbl">Exercises</div>
+        </div>
+        <div>
+          <div class="hero-stat-num" id="heroStudentCount">8.2K</div>
+          <div class="hero-stat-lbl">Students Enrolled</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Curriculum Tabs -->
+    <div class="curriculum-tabs" id="curriculumTabs">
+      <button class="curr-tab active" onclick="switchTab(this,'all')">📚 All Subjects</button>
+      <button class="curr-tab" onclick="switchTab(this,'core')">⭐ Core</button>
+      <button class="curr-tab" onclick="switchTab(this,'elective')">📋 Elective</button>
+      <button class="curr-tab" onclick="switchTab(this,'language')">🔤 Languages</button>
+    </div>
+
+    <!-- Search -->
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search topics, chapters, lessons..." id="topicSearch" oninput="filterTopics(this.value)"/>
+    </div>
+
+    <!-- Subjects heading -->
+    <div class="section-heading">
+      Subjects <em id="classLabel">for Class 1</em>
+      <span class="section-count" id="subjectCountBadge">5 Subjects</span>
+    </div>
+
+    <!-- Subjects Grid -->
+    <div class="subjects-grid" id="subjectsGrid">
+      <!-- dynamically rendered -->
+    </div>
+
+    <!-- Khan Academy style course page (extra courses + english class-wise) -->
+    <div id="kaCoursePage" style="display:none;">
+      <!-- dynamically rendered by renderKACourse() -->
+    </div>
+
+    <!-- Quick Resources -->
+    <div class="section-heading" style="margin-top:1rem;">
+      Quick <em>Resources</em>
+    </div>
+    <div class="quick-grid">
+      <a class="quick-card" href="study-material.html">
+        <div class="quick-card-icon">📄</div>
+        <div class="quick-card-title">NCERT Solutions</div>
+        <div class="quick-card-sub">Chapter-wise answers</div>
+      </a>
+      <a class="quick-card" href="study-material.html">
+        <div class="quick-card-icon">📝</div>
+        <div class="quick-card-title">Past Papers</div>
+        <div class="quick-card-sub">10 years solved</div>
+      </a>
+      <a class="quick-card" href="study-material.html">
+        <div class="quick-card-icon">🧾</div>
+        <div class="quick-card-title">Revision Notes</div>
+        <div class="quick-card-sub">Quick summaries</div>
+      </a>
+      <a class="quick-card" href="study-material.html">
+        <div class="quick-card-icon">✏️</div>
+        <div class="quick-card-title">Practice Worksheets</div>
+        <div class="quick-card-sub">Topic-wise exercises</div>
+      </a>
+      <a class="quick-card" href="book-tutor.html">
+        <div class="quick-card-icon">👨‍🏫</div>
+        <div class="quick-card-title">Book a Tutor</div>
+        <div class="quick-card-sub">1-on-1 sessions</div>
+      </a>
+      <a class="quick-card" href="#">
+        <div class="quick-card-icon">🧠</div>
+        <div class="quick-card-title">Mock Tests</div>
+        <div class="quick-card-sub">Full syllabus tests</div>
+      </a>
+    </div>
+
+  </main>
+</div>
+
+<!-- LESSON MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="lessonModal">
+    <div class="modal-header">
+      <div>
+        <div style="font-size:.7rem;color:var(--muted);margin-bottom:.2rem;" id="modalBreadcrumb">Class 1 · Mathematics</div>
+        <div class="modal-title" id="modalTitle">Numbers up to 20</div>
+      </div>
+      <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    </div>
+    <div class="modal-body">
+      <!-- Video area -->
+      <div class="video-placeholder">
+        <div class="play-btn">▶</div>
+        <div class="video-label" id="videoLabel">Numbers up to 20 — Introduction</div>
+      </div>
+      <!-- Lessons -->
+      <div style="font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.8rem;">Unit Lessons</div>
+      <div class="lesson-list" id="lessonList">
+        <!-- dynamic -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────
+const classData = {
+  1: {
+    badge: '🎒 CBSE · Primary School',
+    title: 'Class <em>1</em> — CBSE',
+    desc: 'Build a strong foundation in Mathematics, English, Hindi, EVS and GK with animated video lessons and fun exercises designed for 6–7 year olds.',
+    subjects: 5, lessons: 120, exercises: '200+', students: '8.2K',
+    subjects_list: [
+      { name:'Mathematics', emoji:'➕', theme:'theme-math', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'Numbers, Shapes, Patterns',
+        progress:0,
+        units:['Numbers 1–20','Shapes & Colours','Addition & Subtraction','Measurement','Patterns'] },
+      { name:'English', emoji:'📖', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'Phonics, Reading, Writing',
+        progress:0,
+        units:['Alphabets & Phonics','Words & Vocabulary','Sentences','Reading Stories','Writing'] },
+      { name:'Hindi', emoji:'ह', theme:'theme-hindi', icon_bg:'rgba(244,114,182,.12)', color:'#f472b6', sub:'Varnamala, Shabd, Vakya',
+        progress:0,
+        units:['Varnamala','Matra','Shabd Gyan','Vakya Rachna','Kavita'] },
+      { name:'EVS', emoji:'🌿', theme:'theme-science', icon_bg:'var(--green-d)', color:'var(--green)', sub:'My Family, Plants, Animals',
+        progress:0,
+        units:['My Body','My Family','Plants Around Us','Animals','Seasons'] },
+      { name:'General Knowledge', emoji:'🌍', theme:'theme-social', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'World, India, Science',
+        progress:0,
+        units:['My Country','Transport','Festivals','Food & Health','Birds & Animals'] },
+    ]
+  },
+  6: {
+    badge: '📘 CBSE · Middle School',
+    title: 'Class <em>6</em> — CBSE',
+    desc: 'Step into middle school with in-depth coverage of Maths, Science, Social Science, English, Hindi and Sanskrit aligned to the latest NCERT curriculum.',
+    subjects: 6, lessons: 280, exercises: '600+', students: '22.4K',
+    subjects_list: [
+      { name:'Mathematics', emoji:'📐', theme:'theme-math', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'Integers, Fractions, Geometry',
+        progress:0,
+        units:['Knowing Our Numbers','Whole Numbers','Playing with Numbers','Basic Geometrical Ideas','Fractions','Decimals','Algebra','Ratio & Proportion','Mensuration'] },
+      { name:'Science', emoji:'🔬', theme:'theme-science', icon_bg:'var(--green-d)', color:'var(--green)', sub:'Food, Materials, Living World',
+        progress:0,
+        units:['Food: Where Does It Come From','Components of Food','Fibre to Fabric','Sorting Materials','Changes Around Us','Body Movements','The Living Organisms','Light, Shadows, Reflections','Electricity & Circuits','Magnets'] },
+      { name:'Social Science', emoji:'🗺️', theme:'theme-social', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'History, Geography, Civics',
+        progress:0,
+        units:['What Where How and When','From Hunting to Farming','In the Earliest Cities','Kingdoms Kings & Republic','New Questions & Ideas','Motions of the Earth','Major Domains of Earth','Our Country India','Rural Local Government'] },
+      { name:'English', emoji:'📚', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'Honeysuckle, A Pact with the Sun',
+        progress:0,
+        units:['Who Did Patrick Homework','How the Dog Found a Master','Taro\'s Reward','An Indian American Woman','A Different Kind of School','Who I Am','Fair Play','A Game of Chance','Desert Animals','The Banyan Tree'] },
+      { name:'Hindi', emoji:'ह', theme:'theme-hindi', icon_bg:'rgba(244,114,182,.12)', color:'#f472b6', sub:'Vasant, Durva, Bal Ram Katha',
+        progress:0,
+        units:['Vah Chidiya Jo','Bachpan','Naadan Dost','Chand se Thodi si Gappe','Aakaash Tara','Sathi Haath Badhana','Aisa Chhains na Maro'] },
+      { name:'Sanskrit', emoji:'🕉️', theme:'theme-cs', icon_bg:'var(--teal-d)', color:'var(--teal)', sub:'Ruchira Prathamo Bhagah',
+        progress:0,
+        units:['Shabd Parichay','Akarant Pullang','Aakarant Streeling','Kriya','Sangya aur Sarvanaam'] },
+    ]
+  },
+  10: {
+    badge: '📗 CBSE · Class 10 · Board Exam',
+    title: 'Class <em>10</em> — CBSE Board',
+    desc: 'Complete preparation for CBSE Class 10 Board Exams. Full NCERT coverage for Maths, Science, English, SST, Hindi with solved examples, MCQs and previous year papers.',
+    subjects: 6, lessons: 450, exercises: '1200+', students: '68K',
+    subjects_list: [
+      { name:'Mathematics', emoji:'📐', theme:'theme-math', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'Real Numbers to Statistics',
+        progress:0,
+        units:['Real Numbers','Polynomials','Pair of Linear Equations','Quadratic Equations','Arithmetic Progressions','Triangles','Coordinate Geometry','Introduction to Trig','Applications of Trig','Circles','Constructions','Areas Related to Circles','Surface Areas & Volumes','Statistics','Probability'] },
+      { name:'Science', emoji:'⚗️', theme:'theme-science', icon_bg:'var(--green-d)', color:'var(--green)', sub:'Physics, Chemistry, Biology',
+        progress:0,
+        units:['Chemical Reactions','Acids Bases Salts','Metals & Non-metals','Carbon & Its Compounds','Classification of Elements','Life Processes','Control & Coordination','How Organisms Reproduce','Heredity & Evolution','Light','Human Eye','Electricity','Magnetic Effects','Sources of Energy','Our Environment'] },
+      { name:'Social Science', emoji:'🌏', theme:'theme-social', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'History, Geography, PolSci, Eco',
+        progress:0,
+        units:['Nationalism in Europe','Nationalism in India','Age of Industrialisation','The Making of Global World','Print Culture','Resources & Development','Forest & Wildlife','Water Resources','Agriculture','Minerals & Energy','Manufacturing Industries','Power Sharing','Federalism','Democracy & Diversity','Gender Religion Caste','Popular Struggles','Political Parties','Challenges to Democracy','Development','Sectors of Economy','Money & Credit','Globalisation','Consumer Rights'] },
+      { name:'English', emoji:'📖', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'First Flight, Footprints',
+        progress:0,
+        units:['A Letter to God','Nelson Mandela','Two Stories About Flying','From the Diary of Anne Frank','The Hundred Dresses','Glimpses of India','Mijbil the Otter','Madam Rides the Bus','The Sermon at Benares','The Proposal','A Triumph of Surgery','The Thief\'s Story','The Midnight Visitor','A Question of Trust','Footprints Without Feet','The Making of a Scientist','The Necklace','The Hack Driver','Bholi','The Book That Saved the Earth'] },
+      { name:'Hindi', emoji:'ह', theme:'theme-hindi', icon_bg:'rgba(244,114,182,.12)', color:'#f472b6', sub:'Kshitij, Kritika, Sparsh',
+        progress:0,
+        units:['Surdas','Tulsidas','Dev','Jayashankar Prasad','Suryakant Tripathi Nirala','Nagarjun','Girija Kumar Mathur','Rituraj','Manglesh Dabral','Prashn Chinha aur Parmatma','Mitayin','Sapno ke se Din','Topiyan'] },
+      { name:'IT (Optional)', emoji:'💻', theme:'theme-cs', icon_bg:'var(--teal-d)', color:'var(--teal)', sub:'Digital Documentation, Spreadsheet',
+        progress:0,
+        units:['Communication Skills','Self-Management Skills','ICT Skills','Entrepreneurial Skills','Green Skills','Digital Documentation','Electronic Spreadsheet','Digital Presentation','Database Management','Web Applications'] },
+    ]
+  },
+  12: {
+    badge: '📕 CBSE · Class 12 · Board Exam',
+    title: 'Class <em>12</em> — CBSE Board',
+    desc: 'Comprehensive Class 12 CBSE prep. Science (PCM/PCB), Commerce and Humanities streams. Expert explanations, derivations, solved papers and last-minute revision notes.',
+    subjects: 7, lessons: 600, exercises: '2000+', students: '95K',
+    subjects_list: [
+      { name:'Physics', emoji:'⚛️', theme:'theme-phy', icon_bg:'var(--blue-d)', color:'#60a5fa', sub:'Electrostatics to Nuclei',
+        progress:0,
+        units:['Electric Charges & Fields','Electrostatic Potential','Current Electricity','Moving Charges','Magnetism & Matter','Electromagnetic Induction','AC Circuits','EM Waves','Ray Optics','Wave Optics','Dual Nature of Radiation','Atoms','Nuclei','Semiconductor Devices','Communication Systems'] },
+      { name:'Chemistry', emoji:'🧪', theme:'theme-chem', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'Solid State to Biomolecules',
+        progress:0,
+        units:['Solid State','Solutions','Electrochemistry','Chemical Kinetics','Surface Chemistry','Isolation of Elements','p-Block Elements','d-Block & f-Block Elements','Coordination Compounds','Haloalkanes & Haloarenes','Alcohols Phenols Ethers','Aldehydes Ketones','Amines','Biomolecules','Polymers','Chemistry in Everyday Life'] },
+      { name:'Mathematics', emoji:'∫', theme:'theme-math', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'Relations to Probability',
+        progress:0,
+        units:['Relations & Functions','Inverse Trig Functions','Matrices','Determinants','Continuity & Differentiability','Applications of Derivatives','Integrals','Applications of Integrals','Differential Equations','Vector Algebra','3D Geometry','Linear Programming','Probability'] },
+      { name:'Biology', emoji:'🧬', theme:'theme-bio', icon_bg:'var(--green-d)', color:'var(--green)', sub:'Reproduction to Ecology',
+        progress:0,
+        units:['Reproduction in Organisms','Sexual Reproduction in Flowering Plants','Human Reproduction','Reproductive Health','Principles of Inheritance','Molecular Basis of Inheritance','Evolution','Human Health & Disease','Strategies for Enhancement','Microbes in Human Welfare','Biotechnology Principles','Biotechnology Applications','Organisms & Populations','Ecosystem','Biodiversity','Environmental Issues'] },
+      { name:'Economics', emoji:'📊', theme:'theme-eco', icon_bg:'rgba(250,204,21,.12)', color:'#facc15', sub:'Macro & Micro Economics',
+        progress:0,
+        units:['Introduction','Consumer Behaviour','Producer Behaviour','Market Forms','Simple Applications','National Income','Money & Banking','Determination of Income','Government Budget','Foreign Exchange','Balance of Payments','Index Numbers','Some Concepts of Macro Statistics'] },
+      { name:'English', emoji:'📗', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'Flamingo, Vistas, Writing Skills',
+        progress:0,
+        units:['The Last Lesson','Lost Spring','Deep Water','The Rattrap','Indigo','Going Places','My Mother at Sixty-Six','Keeping Quiet','A Thing of Beauty','A Roadside Stand','Aunt Jennifer\'s Tigers','The Third Level','The Tiger King','Journey to the End of the Earth','The Enemy','On the Face of It','Memories of Childhood','Writing Skills','Notice & Poster','Letter Writing'] },
+      { name:'Computer Science', emoji:'💻', theme:'theme-cs', icon_bg:'var(--teal-d)', color:'var(--teal)', sub:'Python, SQL, Networking',
+        progress:0,
+        units:['Python Revision Tour','OOP Concepts','File Handling','Exception Handling','Stack','Queue','SQL & RDBMS','Django Basics','Networking Concepts','Cybersecurity','Societal Impacts','Boolean Algebra'] },
+    ]
+  },
+  jee: {
+    badge: '⚛️ IIT JEE · Engineering Entrance',
+    title: '<em>JEE</em> Main & Advanced',
+    desc: 'Complete JEE preparation with IIT-qualified faculty. Physics, Chemistry and Mathematics with concept videos, solved JEE PYQs (2010–2024), mock tests and short tricks.',
+    subjects: 3, lessons: 1200, exercises: '5000+', students: '1.2L',
+    subjects_list: [
+      { name:'Physics (JEE)', emoji:'⚡', theme:'theme-phy', icon_bg:'var(--blue-d)', color:'#60a5fa', sub:'Mechanics to Modern Physics',
+        progress:0,
+        units:['Kinematics','Laws of Motion','Work Energy Power','Rotational Motion','Gravitation','Elasticity','Fluid Mechanics','Thermal Physics','Thermodynamics','Oscillations','Waves','Electrostatics','Current Electricity','Magnetic Effects','Electromagnetic Induction','Optics','Modern Physics','Nuclear Physics','Semiconductors'] },
+      { name:'Chemistry (JEE)', emoji:'🧪', theme:'theme-chem', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'Physical, Organic, Inorganic',
+        progress:0,
+        units:['Atomic Structure','Chemical Bonding','States of Matter','Thermodynamics','Equilibrium','Redox & Electrochemistry','Kinetics','d & f Block','Coordination Compounds','Qualitative Analysis','Organic Chemistry Basics','Hydrocarbons','Haloalkanes','Alcohols & Phenols','Carbonyl Compounds','Amines','Biomolecules','Polymers'] },
+      { name:'Mathematics (JEE)', emoji:'∑', theme:'theme-math', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'Algebra to Calculus',
+        progress:0,
+        units:['Complex Numbers','Quadratic Equations','Sequences & Series','Permutations & Combinations','Binomial Theorem','Matrices & Determinants','Probability','Trigonometry','Inverse Trig','Coordinate Geometry','3D Geometry','Vectors','Limits, Continuity, Differentiability','Applications of Derivatives','Indefinite Integration','Definite Integration','Differential Equations'] },
+    ]
+  },
+  neet: {
+    badge: '🏥 NEET UG · Medical Entrance',
+    title: '<em>NEET</em> UG Preparation',
+    desc: 'Expert NEET coaching with AIIMS/MBBS-qualified tutors. Biology, Physics, Chemistry covering full NCERT + NEET pattern MCQs, chapter-wise tests and 10 years PYQs.',
+    subjects: 3, lessons: 900, exercises: '4000+', students: '88K',
+    subjects_list: [
+      { name:'Biology (NEET)', emoji:'🧬', theme:'theme-bio', icon_bg:'var(--green-d)', color:'var(--green)', sub:'Botany + Zoology, 90 Qs',
+        progress:0,
+        units:['The Living World','Biological Classification','Plant Kingdom','Animal Kingdom','Morphology of Flowering Plants','Anatomy of Flowering Plants','Structural Organisation in Animals','Cell Structure','Cell Division','Transport in Plants','Mineral Nutrition','Photosynthesis','Respiration in Plants','Plant Growth','Digestion & Absorption','Breathing & Exchange of Gases','Body Fluids & Circulation','Excretory Products','Locomotion & Movement','Neural Control','Chemical Coordination','Reproduction in Organisms','Human Reproduction','Reproductive Health','Genetics','Molecular Basis','Evolution','Human Health','Strategies for Enhancement','Microbes','Biotechnology','Ecology'] },
+      { name:'Physics (NEET)', emoji:'⚛️', theme:'theme-phy', icon_bg:'var(--blue-d)', color:'#60a5fa', sub:'Mechanics to Nuclei, 45 Qs',
+        progress:0,
+        units:['Physical World & Measurement','Kinematics','Laws of Motion','Work, Energy & Power','Rotational Motion','Gravitation','Properties of Matter','Thermodynamics','Behaviour of Perfect Gas','Oscillations','Waves','Electrostatics','Current Electricity','Magnetic Effects','Magnetism','Electromagnetic Induction','AC','Electromagnetic Waves','Ray Optics','Wave Optics','Dual Nature','Atoms','Nuclei','Electronic Devices'] },
+      { name:'Chemistry (NEET)', emoji:'⚗️', theme:'theme-chem', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'Physical + Organic + Inorganic, 45 Qs',
+        progress:0,
+        units:['Basic Concepts','Structure of Atom','Classification of Elements','Chemical Bonding','States of Matter','Thermodynamics','Equilibrium','Redox Reactions','Hydrogen','s-Block','p-Block (I)','Organic Chemistry Basics','Hydrocarbons','Environmental Chemistry','Solid State','Solutions','Electrochemistry','Chemical Kinetics','Surface Chemistry','p-Block (II)','d & f Block','Coordination Compounds','Haloalkanes','Alcohols & Phenols','Ethers','Carbonyl Compounds','Carboxylic Acids','Amines','Biomolecules','Polymers'] },
+    ]
+  },
+  ib: {
+    badge: '🌐 IB Diploma Programme (DP)',
+    title: '<em>IB</em> Diploma Programme',
+    desc: 'Expert IB DP tutoring for all groups. HL and SL coverage for Maths AA/AI, Physics, Chemistry, Biology, Economics, English A/B, History and more — with IA guidance.',
+    subjects: 6, lessons: 800, exercises: '2000+', students: '14K',
+    subjects_list: [
+      { name:'Maths AA/AI', emoji:'∫', theme:'theme-math', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'Analysis & Approaches / Applications',
+        progress:0,
+        units:['Number & Algebra','Functions','Geometry & Trig','Statistics & Probability','Calculus','HL Extensions: Proof & Complex Numbers','HL: Further Statistics','IA Guidance'] },
+      { name:'Physics HL/SL', emoji:'⚡', theme:'theme-phy', icon_bg:'var(--blue-d)', color:'#60a5fa', sub:'Space, Energy, Fields, Waves',
+        progress:0,
+        units:['Measurement & Uncertainties','Mechanics','Thermal Physics','Waves','Electricity & Magnetism','Circular Motion & Gravitation','Atomic, Nuclear & Particle Physics','Energy Production','HL: Wave Phenomena','HL: Fields','HL: Electromagnetic Induction','HL: Quantum & Nuclear','Option Topics','IA Guidance'] },
+      { name:'Chemistry HL/SL', emoji:'🧪', theme:'theme-chem', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'Stoichiometry to Organic',
+        progress:0,
+        units:['Stoichiometric Relationships','Atomic Structure','Periodicity','Chemical Bonding','Energetics','Chemical Kinetics','Equilibrium','Acids & Bases','Redox','Organic Chemistry','Measurement & Data','HL: Atomic Structure','HL: Energetics','HL: Kinetics','HL: Equilibrium','HL: Acids & Bases','HL: Organic Chemistry','IA Guidance'] },
+      { name:'Biology HL/SL', emoji:'🧬', theme:'theme-bio', icon_bg:'var(--green-d)', color:'var(--green)', sub:'Cells to Ecology',
+        progress:0,
+        units:['Cell Biology','Molecular Biology','Genetics','Ecology','Evolution & Biodiversity','Human Physiology','HL: Nucleic Acids','HL: Metabolism, Cell Respiration & Photosynthesis','HL: Plant Biology','HL: Genetics & Evolution','HL: Animal Physiology','IA Guidance'] },
+      { name:'Economics HL/SL', emoji:'📊', theme:'theme-eco', icon_bg:'rgba(250,204,21,.12)', color:'#facc15', sub:'Micro, Macro, Global, Development',
+        progress:0,
+        units:['Introduction to Economics','Microeconomics','Macroeconomics','Global Economy','Development Economics','HL Extensions','IA Guidance','Paper 1 & 2 Techniques'] },
+      { name:'English A Lang & Lit', emoji:'📖', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'HL/SL: Literature & Non-fiction',
+        progress:0,
+        units:['Language in Context','Literature in Context','Intertextual Reading','Paper 1 Guided Analysis','Paper 2 Comparative Essay','HL Essay','Individual Oral','Works in Translation'] },
+    ]
+  },
+  igcse: {
+    badge: '🇬🇧 Cambridge IGCSE · O Level',
+    title: 'Cambridge <em>IGCSE</em>',
+    desc: 'Full Cambridge IGCSE / O Level tutoring. International curriculum with Cambridge past papers, Mark Schemes and coursework support for Grade 9–10 students.',
+    subjects: 6, lessons: 550, exercises: '1800+', students: '18K',
+    subjects_list: [
+      { name:'Mathematics (0580)', emoji:'📐', theme:'theme-math', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'Core & Extended Syllabus',
+        progress:0,
+        units:['Number','Algebra & Graphs','Geometry','Mensuration','Coordinate Geometry','Trigonometry','Vectors & Matrices','Probability','Statistics','Past Paper Practice'] },
+      { name:'Physics (0625)', emoji:'⚡', theme:'theme-phy', icon_bg:'var(--blue-d)', color:'#60a5fa', sub:'Mechanics to Space Physics',
+        progress:0,
+        units:['General Physics','Thermal Physics','Properties of Waves','Light','Sound','Electricity & Magnetism','Atomic Physics','Past Paper Practice'] },
+      { name:'Chemistry (0620)', emoji:'⚗️', theme:'theme-chem', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'Atoms to Organic Chemistry',
+        progress:0,
+        units:['Particulate Nature of Matter','Experimental Techniques','Atoms Molecules & Ions','Stoichiometry','Electricity','Chemical Energetics','Chemical Reactions','Acids, Bases & Salts','The Periodic Table','Metals','Air & Water','Sulfur','Carbonates','Organic Chemistry','Past Paper Practice'] },
+      { name:'Biology (0610)', emoji:'🧬', theme:'theme-bio', icon_bg:'var(--green-d)', color:'var(--green)', sub:'Cells to Ecosystems',
+        progress:0,
+        units:['Characteristics & Classification','Cells','Enzymes','Plant Nutrition','Animal Nutrition','Transport','Respiration','Coordination & Response','Excretion','Reproduction','Genetics & Variation','Organisms & Environment','Biotechnology','Past Paper Practice'] },
+      { name:'Economics (0455)', emoji:'📊', theme:'theme-eco', icon_bg:'rgba(250,204,21,.12)', color:'#facc15', sub:'Micro & Macro Economics',
+        progress:0,
+        units:['The Basic Economic Problem','The Allocation of Resources','Microeconomic Decision Makers','Government & the Macroeconomy','Economic Development','International Trade & Globalisation','Past Paper Practice'] },
+      { name:'English Language (0500)', emoji:'📖', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'Reading, Writing, Listening',
+        progress:0,
+        units:['Reading Comprehension','Summary Writing','Extended Writing','Directed Writing','Listening Skills','Past Paper Practice'] },
+    ]
+  },
+  alevel: {
+    badge: '🎓 Cambridge A-Levels (AS & A2)',
+    title: 'Cambridge <em>A-Levels</em>',
+    desc: 'Expert A-Level tutoring for AS and A2. Full Cambridge syllabus coverage with past papers, predicted papers, topic tests and 1-on-1 support from subject specialists.',
+    subjects: 5, lessons: 700, exercises: '2500+', students: '11K',
+    subjects_list: [
+      { name:'Mathematics (9709)', emoji:'∑', theme:'theme-math', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'Pure, Mechanics, Statistics',
+        progress:0,
+        units:['Algebra & Functions','Coordinate Geometry','Series','Trigonometry','Differentiation','Integration','Numerical Methods','Differential Equations','Vectors','Mechanics: Kinematics','Mechanics: Forces','Mechanics: Energy','Statistics: Data','Statistics: Probability','Statistics: Distributions','Statistics: Testing'] },
+      { name:'Physics (9702)', emoji:'⚛️', theme:'theme-phy', icon_bg:'var(--blue-d)', color:'#60a5fa', sub:'Mechanics to Quantum Physics',
+        progress:0,
+        units:['Measurement & Errors','Kinematics','Dynamics','Forces','Work, Energy & Power','Deformation of Solids','Waves','Superposition','Electric Fields','Capacitance','Current & Circuits','Magnetic Fields','Electromagnetic Induction','Quantum Physics','Nuclear Physics','Medical Physics','Communications'] },
+      { name:'Chemistry (9701)', emoji:'🧪', theme:'theme-chem', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'Physical, Organic, Inorganic',
+        progress:0,
+        units:['Atomic Structure','Chemical Bonding','States of Matter','Chemical Energetics','Electrochemistry','Equilibria','Reaction Kinetics','The Periodic Table','Group 2','Group 17','Nitrogen & Sulfur','Introduction to Organic Chem','Hydrocarbons','Halogenoalkanes','Hydroxy Compounds','Carbonyl Compounds','Carboxylic Acids & Derivatives','Nitrogen Compounds','Polymerisation','Analytical Techniques'] },
+      { name:'Biology (9700)', emoji:'🧬', theme:'theme-bio', icon_bg:'var(--green-d)', color:'var(--green)', sub:'Cell Biology to Genetics',
+        progress:0,
+        units:['Cell Structure','Biological Molecules','Enzymes','Cell Membranes & Transport','Mitosis','Nucleic Acids','Transport in Plants','Transport in Mammals','Gas Exchange','Infectious Disease','Immunity','Energy & Respiration','Photosynthesis','Homeostasis','Coordination','Inherited Change','Selection & Evolution','Biodiversity & Conservation','Genetic Technology'] },
+      { name:'Economics (9708)', emoji:'📊', theme:'theme-eco', icon_bg:'rgba(250,204,21,.12)', color:'#facc15', sub:'Micro & Macro Economics',
+        progress:0,
+        units:['Basic Economic Ideas','Price System & Microeconomics','Government Intervention','Theory of the Firm','Market Failure','Labour Market','Government Macro-Objectives','AD/AS Analysis','Inflation','The Open Economy','Development Economics'] },
+    ]
+  }
+};
+
+
+// ══════════════════════════════════════════════════════════════
+// EXTRA COURSES — Khan Academy style
+// ══════════════════════════════════════════════════════════════
+classData['spoken-english'] = {
+  badge: '🗣️ Extra Course · All Levels',
+  title: 'Spoken <em>English</em>',
+  desc: 'From beginner to fluent — structured spoken English course with grammar in use, pronunciation drills, role-plays and daily conversation practice. Designed for Indian learners.',
+  subjects: 6, lessons: 180, exercises: '600+', students: '38K',
+  subjects_list: [
+    { name:'Beginner: Everyday Basics', emoji:'🌱', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'Greetings, Introductions, Numbers, Days',
+      units:['Greetings & Introductions','Describing Yourself','Numbers & Time','Days & Months','Colours & Shapes','Common Phrases','At the Market','At School','Family Members','Daily Routine'] },
+    { name:'Elementary: Grammar in Use', emoji:'📝', theme:'theme-english', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'Tenses, Articles, Prepositions',
+      units:['Simple Present Tense','Simple Past Tense','Present Continuous','Future Tense','Articles — a, an, the','Prepositions of Place','Prepositions of Time','Singular & Plural','Question Formation','Negatives'] },
+    { name:'Intermediate: Fluency Building', emoji:'💬', theme:'theme-english', icon_bg:'var(--green-d)', color:'var(--green)', sub:'Conversation, Storytelling, Debates',
+      units:['Talking About Your Day','Expressing Opinions','Agreeing & Disagreeing','Storytelling Techniques','Telephonic Conversations','Job Interview Practice','Group Discussion Skills','Describing Events','Cause & Effect Language','Giving Directions'] },
+    { name:'Pronunciation & Accent', emoji:'🎙️', theme:'theme-english', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'IPA, Stress, Intonation, Indian accent neutralisation',
+      units:['Vowel Sounds','Consonant Sounds','Word Stress','Sentence Stress','Intonation Patterns','Linking Words','Silent Letters','Commonly Mispronounced Words','British vs American','Accent Neutralisation'] },
+    { name:'Vocabulary & Idioms', emoji:'📚', theme:'theme-english', icon_bg:'var(--teal-d)', color:'var(--teal)', sub:'1000+ words, Idioms, Phrasal Verbs',
+      units:['Academic Word List A–C','Phrasal Verbs Part 1','Phrasal Verbs Part 2','Common Idioms','Business Vocabulary','Synonyms & Antonyms','Word Formation','Collocations','Formal vs Informal Words','Power Verbs'] },
+    { name:'Advanced: Public Speaking', emoji:'🎤', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'Presentations, Debates, GD',
+      units:['Structuring a Speech','Opening with Impact','Body Language & Presence','Handling Questions','Extempore Speaking','Group Discussion Strategies','Reading Aloud Practice','Persuasive Language','Storytelling for Impact','Mock Presentations'] },
+  ]
+};
+
+classData['ielts'] = {
+  badge: '🎯 Extra Course · IELTS / TOEFL',
+  title: 'IELTS / TOEFL <em>Prep</em>',
+  desc: 'Comprehensive IELTS Academic & General Training and TOEFL iBT preparation. Listening, Reading, Writing and Speaking with 500+ practice questions, mock tests and expert strategies.',
+  subjects: 6, lessons: 220, exercises: '800+', students: '22K',
+  subjects_list: [
+    { name:'IELTS Listening', emoji:'🎧', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'Sections 1–4, Note completion, MCQ, Maps',
+      units:['Listening Section 1: Conversations','Listening Section 2: Monologue','Listening Section 3: Discussion','Listening Section 4: Lecture','Note Completion Strategies','Multiple Choice Questions','Form Completion','Labelling Maps & Diagrams','Sentence Completion','Prediction Techniques','Band 7+ Tips','10 Full Listening Tests'] },
+    { name:'IELTS Reading', emoji:'📖', theme:'theme-english', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'Academic & GT texts, Skimming, Scanning, True/False',
+      units:['Skimming & Scanning Techniques','True / False / Not Given','Yes / No / Not Given','Matching Headings','Matching Information','Sentence Completion','Summary Completion','Short Answer Questions','Diagram Labelling','Multiple Choice Reading','Academic Reading Passage Practice','10 Full Reading Tests'] },
+    { name:'IELTS Writing Task 1', emoji:'📊', theme:'theme-english', icon_bg:'var(--green-d)', color:'var(--green)', sub:'Graphs, Charts, Processes, Maps — Band 7+',
+      units:['Bar Charts','Line Graphs','Pie Charts','Tables','Mixed Charts','Process Diagrams','Maps & Plans','Letter Writing (GT)','Report Writing Structure','Vocabulary for Charts','Coherence & Cohesion','Band Descriptor Analysis'] },
+    { name:'IELTS Writing Task 2', emoji:'✍️', theme:'theme-english', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'Opinion, Discussion, Problem-Solution essays',
+      units:['Essay Types Overview','Agree/Disagree Essays','Discussion Essays','Problem & Solution Essays','Advantages & Disadvantages','Two-Part Questions','Introduction & Conclusion Writing','Body Paragraph Structure','Topic Sentences','Linking Words & Cohesion','Vocabulary for Task 2','Model Answers Band 8'] },
+    { name:'IELTS Speaking', emoji:'🗣️', theme:'theme-english', icon_bg:'var(--teal-d)', color:'var(--teal)', sub:'Parts 1, 2 & 3 — Fluency, Lexical Resource, Grammar',
+      units:['Speaking Part 1: Introduction','Describing Yourself','Speaking Part 2: Cue Card','Describing a Place','Describing a Person','Describing an Event','Speaking Part 3: Discussion','Abstract Questions','Hedging Language','Pronunciation for Speaking','100 Cue Card Topics','Mock Speaking Practice'] },
+    { name:'TOEFL iBT Complete', emoji:'🌐', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'Listening, Reading, Speaking, Writing — 100+ score',
+      units:['TOEFL vs IELTS Overview','TOEFL Reading Section','Prose Summary & Table Fill','TOEFL Listening — Lectures','TOEFL Listening — Conversations','Integrated Speaking Task 1 & 2','Independent Speaking Task','Integrated Writing Task','Independent Writing Task','Academic Vocabulary','TOEFL Grammar Review','5 Full Mock Tests'] },
+  ]
+};
+
+classData['coding'] = {
+  badge: '💻 Extra Course · Coding for Kids',
+  title: 'Coding <em>for Kids</em>',
+  desc: 'From Scratch visual programming to Python and web development. Step-by-step coding courses for ages 6–16. Build games, apps and websites while learning the logic of programming.',
+  subjects: 6, lessons: 200, exercises: '700+', students: '19K',
+  subjects_list: [
+    { name:'Scratch — Visual Programming', emoji:'🐱', theme:'theme-math', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'Ages 6–9 · Blocks, Sprites, Animation, Games',
+      units:['Introduction to Scratch','Moving Sprites','Costumes & Backdrops','Sounds & Music','Loops & Repetition','Conditionals — if/else','Variables & Scores','User Input & Events','Drawing with Pen','Creating a Maze Game','Build an Animated Story','Your First Platformer Game'] },
+    { name:'Python Basics', emoji:'🐍', theme:'theme-math', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'Ages 10+ · Print, Variables, Loops, Functions',
+      units:['Hello World — First Program','Variables & Data Types','Strings & String Methods','Input from User','Arithmetic Operators','If / Elif / Else','For Loops','While Loops','Lists & Indexing','Functions','Modules & Import','Mini Project: Quiz Game'] },
+    { name:'Python Intermediate', emoji:'⚡', theme:'theme-math', icon_bg:'var(--green-d)', color:'var(--green)', sub:'Dictionaries, OOP, File Handling, APIs',
+      units:['Dictionaries & Tuples','List Comprehensions','Object-Oriented Basics','Classes & Objects','Inheritance','File Reading & Writing','Error Handling — try/except','Working with JSON','Basic APIs with requests','Turtle Graphics Projects','Web Scraping Basics','Capstone: Build a Calculator App'] },
+    { name:'Web Development Basics', emoji:'🌐', theme:'theme-math', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'HTML, CSS, JavaScript — Build real websites',
+      units:['HTML — Headings, Paragraphs, Links','HTML — Images & Lists','HTML — Tables & Forms','CSS — Selectors & Properties','CSS — Box Model','CSS — Colours & Fonts','CSS — Flexbox Layout','CSS Grid','JavaScript Basics','DOM Manipulation','Events & Interactivity','Build Your Portfolio Website'] },
+    { name:'Game Development — PyGame', emoji:'🎮', theme:'theme-math', icon_bg:'var(--teal-d)', color:'var(--teal)', sub:'Build 2D games with Python',
+      units:['PyGame Setup & Window','Drawing Shapes','Colours & Fonts','Keyboard Events','Mouse Events','Sprite Class','Collision Detection','Scrolling Backgrounds','Sound Effects','Score & Lives System','Multiple Screens','Complete Space Shooter Game'] },
+    { name:'Data Science for Teens', emoji:'📊', theme:'theme-math', icon_bg:'var(--gold-d)', color:'var(--gold)', sub:'Pandas, Matplotlib, Basic ML',
+      units:['What is Data Science?','Jupyter Notebooks','NumPy Arrays','Pandas DataFrames','Reading CSV Files','Cleaning Data','Data Visualisation — Matplotlib','Bar Charts & Histograms','Correlation & Scatter Plots','Introduction to Machine Learning','K-Nearest Neighbours','Your First ML Project'] },
+  ]
+};
+
+classData['chess'] = {
+  badge: '♟️ Extra Course · Chess',
+  title: 'Chess <em>Mastery</em>',
+  desc: 'Complete chess curriculum from absolute beginner to tournament player. Openings, middlegame strategy, endgames, tactics and puzzle training — guided by FIDE-rated coaches.',
+  subjects: 6, lessons: 150, exercises: '1000+ puzzles', students: '14K',
+  subjects_list: [
+    { name:'Absolute Beginner', emoji:'🎯', theme:'theme-social', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'Rules, Piece Movement, Board Setup',
+      units:['The Chessboard & Setup','How Pawns Move','How Rooks Move','How Bishops Move','How Knights Move','How Queens Move','How the King Moves','Check, Checkmate & Stalemate','Special Moves — Castling','En Passant & Promotion','Reading Chess Notation','Your First Complete Game'] },
+    { name:'Opening Principles', emoji:'🏁', theme:'theme-social', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'Center Control, Development, King Safety',
+      units:['Three Golden Opening Rules','Control the Centre','Develop Your Pieces','King Safety & Castling Early','Italian Game','Ruy Lopez (Spanish Opening)','Sicilian Defence Basics','French Defence','Kings Indian Defence','Queens Gambit','London System','Avoiding Opening Traps'] },
+    { name:'Tactics Training', emoji:'⚔️', theme:'theme-social', icon_bg:'var(--red-d)', color:'var(--red)', sub:'Forks, Pins, Skewers, Discovered Attacks',
+      units:['Forks — Double Attacks','Pins — Absolute & Relative','Skewers','Discovered Attacks','Double Checks','Back-Rank Weaknesses','Deflection Tactics','Decoy Tactics','Removing the Defender','Zwischenzug — In-Between Moves','Mating Patterns Part 1','Mating Patterns Part 2'] },
+    { name:'Middlegame Strategy', emoji:'🧠', theme:'theme-social', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'Plans, Pawn Structures, Piece Coordination',
+      units:['What is a Plan?','Outposts for Knights','Good vs Bad Bishops','Open Files for Rooks','Pawn Structures Overview','Isolated Pawn','Passed Pawn','Doubled Pawns','Pawn Majorities','Attacking the King — Kingside','Pawn Breaks & Breakthroughs','Imbalances — Material vs Positional'] },
+    { name:'Endgame Technique', emoji:'👑', theme:'theme-social', icon_bg:'var(--teal-d)', color:'var(--teal)', sub:'K+P, Rook Endings, Theory',
+      units:['King & Pawn vs King','Opposition Concept','The Rule of the Square','Pawn Races','Rook vs Pawn','Lucena Position','Philidor Position','Rook & Pawn Endings','Bishop Endings','Knight Endings','Queen vs Pawn','Theoretical Drawn Positions'] },
+    { name:'Tournament Preparation', emoji:'🏆', theme:'theme-social', icon_bg:'var(--gold-d)', color:'var(--gold)', sub:'Clock management, Psychology, Analysis',
+      units:['FIDE Rules & Etiquette','Time Management — Classical & Rapid','Blitz & Bullet Preparation','Pre-game Preparation','Psychological Tips','When to Offer a Draw','Analysing Your Games','Opening Repertoire Building','Using Chess Engines (Stockfish)','Tournament Psychology','Post-game Analysis','Building Your Rating'] },
+  ]
+};
+
+classData['personality'] = {
+  badge: '🌟 Extra Course · Life Skills & Personality Development',
+  title: 'Personality <em>Development</em>',
+  desc: 'Comprehensive personality development programme covering communication, leadership, emotional intelligence, time management, public speaking and career readiness for students.',
+  subjects: 6, lessons: 120, exercises: '400+ activities', students: '28K',
+  subjects_list: [
+    { name:'Communication Skills', emoji:'💬', theme:'theme-english', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'Verbal, Non-verbal, Active Listening',
+      units:['7Cs of Communication','Active Listening Skills','Non-verbal Communication','Body Language Mastery','Assertive vs Aggressive Communication','Giving & Receiving Feedback','Effective Email Writing','Professional WhatsApp Etiquette','Conversation Starters','Handling Difficult Conversations','Telephone & Video Call Etiquette','Cross-cultural Communication'] },
+    { name:'Leadership & Teamwork', emoji:'🚀', theme:'theme-english', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'Leadership styles, Collaboration, Decision-making',
+      units:['What Makes a Leader?','Leadership Styles','Servant Leadership','Decision Making Under Pressure','Conflict Resolution','Team Dynamics','Delegation & Trust','Motivating Others','Problem-Solving Frameworks','Creative Thinking Techniques','Project Management Basics','Student Leadership Projects'] },
+    { name:'Emotional Intelligence', emoji:'❤️', theme:'theme-english', icon_bg:'var(--red-d)', color:'var(--red)', sub:'Self-awareness, Empathy, Resilience, Mindfulness',
+      units:['What is EQ?','Self-Awareness','Identifying Emotions','Managing Anger','Building Resilience','Empathy in Action','Social Skills','Mindfulness Basics','Stress Management Techniques','Gratitude Practice','Overcoming Fear of Failure','Building Positive Habits'] },
+    { name:'Time & Goal Management', emoji:'⏰', theme:'theme-english', icon_bg:'var(--teal-d)', color:'var(--teal)', sub:'Productivity, Prioritisation, Study skills',
+      units:['Setting SMART Goals','Time Audit Exercise','Eisenhower Matrix','Pomodoro Technique','Eliminating Procrastination','Digital Minimalism','Study Skills & Note Taking','Memory Techniques','Speed Reading Basics','Exam Preparation Strategy','Building a Morning Routine','Habit Stacking'] },
+    { name:'Public Speaking & Confidence', emoji:'🎤', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'Stage confidence, GD, Interviews, MUNs',
+      units:['Overcoming Stage Fear','The Power of Pause','Structuring Short Speeches','Extempore in 60 Seconds','Storytelling Techniques','Group Discussion Strategies','Personal Interview Prep','How to Answer HR Questions','Model UN (MUN) Basics','Anchoring & Hosting Events','Debate Fundamentals','TED Talk Style Speaking'] },
+    { name:'Career & Study Abroad', emoji:'🌍', theme:'theme-english', icon_bg:'var(--gold-d)', color:'var(--gold)', sub:'Resume, SOP, Scholarships, Visa, Career clarity',
+      units:['Career Clarity Exercise','Building Your Resume/CV','LinkedIn Profile Optimisation','Statement of Purpose (SOP) Writing','Letter of Recommendation Tips','Scholarships in India & Abroad','Study Abroad — USA, UK, Canada, Australia','Visa Application Basics','Interview at Universities','Gap Year Options','Entrepreneurship for Students','Networking & Mentorship'] },
+  ]
+};
+
+classData['art'] = {
+  badge: '🎨 Extra Course · Art & Drawing',
+  title: 'Art & <em>Drawing</em>',
+  desc: 'Structured art education from basic sketching to digital art. Learn pencil sketching, watercolours, mandala, portrait drawing and digital art tools — all from certified art teachers.',
+  subjects: 5, lessons: 130, exercises: '300+ projects', students: '11K',
+  subjects_list: [
+    { name:'Pencil Sketching & Drawing', emoji:'✏️', theme:'theme-english', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'Basics to Advanced — Shading, Perspective, Portraits',
+      units:['Holding the Pencil — Grip & Pressure','Basic Shapes & Proportions','Line Control Exercises','Shading Techniques','Drawing Spheres & Cubes','Still Life Drawing','One-Point Perspective','Two-Point Perspective','Drawing Trees & Nature','Animal Sketching','Portrait Proportions','Complete Portrait Drawing'] },
+    { name:'Mandala & Zentangle', emoji:'🌸', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'Geometry, Patterns, Meditation Art',
+      units:['Circle Geometry Basics','Dividing a Circle','First Mandala — Simple','Petal Patterns','Geometric Mandalas','Mixed Patterns','Zentangle Introduction','Tangles Library','Filling & Colouring Mandalas','Mandala on Canvas','Digital Mandala','Mandala Journal Project'] },
+    { name:'Watercolour Painting', emoji:'🎨', theme:'theme-english', icon_bg:'var(--teal-d)', color:'var(--teal)', sub:'Wet on wet, Landscapes, Florals',
+      units:['Watercolour Supplies','Colour Mixing Theory','Wet on Wet Technique','Wet on Dry Technique','Gradient Washes','Painting Skies','Simple Landscape','Trees & Forests','Floral Painting','Texture Techniques','Night Sky Watercolour','Final Artwork Project'] },
+    { name:'Portrait & Figure Drawing', emoji:'👤', theme:'theme-english', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'Human anatomy, Facial features, Expression',
+      units:['Head Shape & Structure','Eye Drawing Step-by-Step','Nose Drawing','Mouth & Lips','Ear Drawing','Putting the Face Together','Expressions — Happy, Sad, Angry','Hair — Different Styles','Body Proportions (Loomis Method)','Hand Drawing','Figure Sketching','Full Portrait from Scratch'] },
+    { name:'Digital Art — Basics', emoji:'💻', theme:'theme-english', icon_bg:'var(--green-d)', color:'var(--green)', sub:'Procreate, ibis Paint, Layers, Digital colouring',
+      units:['Intro to ibis Paint X','Canvas & Brush Settings','Drawing with Stylus vs Finger','Layers — How They Work','Line Art on Digital','Flat Colouring Basics','Cell Shading','Soft Shading with Airbrush','Backgrounds','Character Design Basics','Fan Art Creation','Sharing & Printing Your Work'] },
+  ]
+};
+
+classData['music'] = {
+  badge: '🎵 Extra Course · Music & Vocals',
+  title: 'Music & <em>Vocals</em>',
+  desc: 'Learn Hindustani classical vocals, Indian film music, keyboard, guitar basics and music theory. Structured by certified music teachers for students aged 6 and above.',
+  subjects: 5, lessons: 140, exercises: '250+ practice sessions', students: '8K',
+  subjects_list: [
+    { name:'Hindustani Vocal Basics', emoji:'🎙️', theme:'theme-english', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'Swaras, Raags, Taal, Sur-Sadhan',
+      units:['Introduction to Hindustani Music','Saptaswara — Sa Re Ga Ma Pa Dha Ni','Aaroha & Avaroha','Alankars — 10 Basic Exercises','Raag Yaman Introduction','Raag Bhairavi','Taal — Teentaal (16 beats)','Taal — Keherwa (8 beats)','Bandish Learning (Simple Composition)','Raag Bhoopali','Raag Durga','Bhajan & Light Music'] },
+    { name:'Film & Bollywood Singing', emoji:'🎬', theme:'theme-english', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'Pitch, Breath, Mic technique, Classic & New songs',
+      units:['Breath Support & Posture','Pitch Matching Exercises','Warm-up Exercises','Classic Bollywood — Easy Songs','Modern Bollywood Singing Styles','Understanding Film Raags','Mic Technique & Projection','Layakari & Rhythm in Songs','Harmonium as Accompaniment','Listening & Imitation Practice','Recording Yourself at Home','Performing on Stage'] },
+    { name:'Keyboard & Piano Basics', emoji:'🎹', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'Notes, Chords, Indian & Western songs',
+      units:['Keyboard Layout & Octaves','Finger Placement & Posture','Playing C Major Scale','Simple Melodies — Both Hands','Major & Minor Chords','Chord Progressions','Playing Indian Film Songs','Playing Western Nursery Rhymes','Reading Staff Notation Basics','Rhythm & Timing','Introduction to Harmony','Playing a Complete Song'] },
+    { name:'Guitar Basics — Acoustic', emoji:'🎸', theme:'theme-english', icon_bg:'var(--teal-d)', color:'var(--teal)', sub:'Chords, Strumming, Indian & Western songs',
+      units:['Parts of the Guitar','Tuning the Guitar','Correct Posture','C, G, Em, Am Chords','Strumming Patterns','Chord Changes Practice','D, A, E Chords','12-Bar Blues Pattern','Fingerpicking Basics','Playing Simple Songs','Barre Chord Introduction','Playing Hindi Songs'] },
+    { name:'Music Theory & Ear Training', emoji:'📝', theme:'theme-english', icon_bg:'var(--green-d)', color:'var(--green)', sub:'Notation, Intervals, Rhythm, Sight-reading',
+      units:['What is Music Theory?','Staff Notation — Notes on Lines','Time Signatures','Rhythm & Beat','Intervals — Tones & Semitones','Major Scales','Minor Scales','Chords & Triads','Ear Training — Pitch Recognition','Sight-singing Exercises','Dictation Practice','Music Theory Exam Prep (Grade 1 ABRSM)'] },
+  ]
+};
+
+// ══════════════════════════════════════════════════════════════
+// ENGLISH CLASS-WISE — Full NCERT-aligned content
+// ══════════════════════════════════════════════════════════════
+classData['eng-1'] = {
+  badge: '📖 English · Class 1 — Marigold (NCERT)',
+  title: 'English <em>Class 1</em> — Marigold',
+  desc: 'Complete NCERT Marigold Class 1 English with all poems and stories. Phonics, letter recognition, sight words, oral language development and early reading comprehension — all in one structured course.',
+  subjects: 4, lessons: 80, exercises: '300+', students: '21K',
+  subjects_list: [
+    { name:'Marigold — Poems & Stories', emoji:'🌼', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'All 8 units from NCERT Marigold textbook',
+      units:['Unit 1 — A Happy Child (Poem) + Three Little Pigs','Unit 2 — After a Bath (Poem) + The Bubble the Straw and the Shoe','Unit 3 — One Little Kitten (Poem) + Lalu and Peelu','Unit 4 — Once I Saw a Little Bird (Poem) + Mittu and the Yellow Mango','Unit 5 — Merry-Go-Round (Poem) + Circle','Unit 6 — If I Were an Apple (Poem) + Our Tree','Unit 7 — A Kite (Poem) + Sundari','Unit 8 — A Little Turtle (Poem) + The Tiger and the Mosquito'] },
+    { name:'Phonics & Letter Sounds', emoji:'🔤', theme:'theme-english', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'All 26 letters, blends, digraphs',
+      units:['Letters A–E — Sound & Formation','Letters F–J','Letters K–O','Letters P–T','Letters U–Z','Short Vowel Sounds (CVC Words)','Beginning Blends — bl, cl, fl, gl','Beginning Blends — br, cr, dr, fr','Digraphs — sh, ch, th, wh','Rhyming Words','Sight Words Level 1 (50 words)','Sight Words Level 2 (50 words)'] },
+    { name:'Grammar Foundations', emoji:'📝', theme:'theme-english', icon_bg:'var(--green-d)', color:'var(--green)', sub:'Naming words, action words, describing words',
+      units:['Naming Words (Nouns) — People','Naming Words — Animals','Naming Words — Things & Places','Action Words (Verbs) — I jump, I run','Describing Words (Adjectives) — big, small, red','One and Many (Singular & Plural)','He / She / It / They','This and That','Is, Am, Are — simple sentences','Question words — What? Who? Where?','Simple Sentences','Putting it all together — paragraph writing'] },
+    { name:'Reading & Writing Practice', emoji:'✏️', theme:'theme-english', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'Letter tracing, word writing, sentences, short passages',
+      units:['Tracing Capital Letters A–Z','Tracing Small Letters a–z','Writing 3-letter CVC words','Writing Simple Sentences','Reading a Short Paragraph','Fill in the Blanks (Single words)','Matching Words to Pictures','Sequence — What Comes Next?','Picture Description','Circle the Correct Word','Copy Writing Practice','My First Short Story'] },
+  ]
+};
+
+classData['eng-2'] = {
+  badge: '📖 English · Class 2 — Raindrops (NCERT)',
+  title: 'English <em>Class 2</em> — Raindrops',
+  desc: 'Full NCERT Raindrops Class 2 English with all poems and prose lessons. Builds on Class 1 with longer sentences, simple grammar (nouns, verbs, adjectives), early writing and comprehension skills.',
+  subjects: 4, lessons: 90, exercises: '320+', students: '18K',
+  subjects_list: [
+    { name:'Raindrops — Poems & Stories', emoji:'🌧️', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'All 10 units from NCERT Raindrops textbook',
+      units:['Unit 1 — First Day at School + Haldi's Adventure','Unit 2 — I am Lucky + The Wind and the Sun','Unit 3 — A Smile + Storm in the Garden','Unit 4 — The Wind and the Leaves + Bubbles','Unit 5 — Zoo Manners + Funny Bunny','Unit 6 — Curlylocks and the Three Bears (poem) + Mr. Nobody','Unit 7 — On My Blackboard I Can Draw + I am the Music Man','Unit 8 — Rains + Anandi's Rainbow','Unit 9 — Bees + The Little Mosquito','Unit 10 — Birds + The Yellow Butterfly'] },
+    { name:'Grammar — Class 2', emoji:'📝', theme:'theme-english', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'Nouns, Pronouns, Verbs, Adjectives, Simple Sentences',
+      units:['Common & Proper Nouns','Singular & Plural — adding -s, -es','Gender — Masculine & Feminine','Pronouns — I, you, he, she, it, we, they','Action Words — Verbs','Describing Words — Adjectives','Colours, Shapes, Sizes','Articles — a, an, the','Simple Present Tense (I eat / She eats)','Simple Past Tense (I ate / She ate)','Sentence Types — Statements & Questions','Punctuation — Full Stop, Question Mark, Exclamation Mark'] },
+    { name:'Reading Comprehension', emoji:'📖', theme:'theme-english', icon_bg:'var(--green-d)', color:'var(--green)', sub:'Short passages, poems, sequencing, inference',
+      units:['Reading a Short Story — Literal Questions','Reading a Poem — Meaning & Mood','Sequencing Events','True or False Comprehension','Answering in Complete Sentences','Identifying the Main Idea','Making Inferences (What do you think?)','Characters & Setting','Vocabulary from Context','Rhyming Words in Poems','Picture Story Comprehension','Reading Aloud with Expression'] },
+    { name:'Writing Skills', emoji:'✏️', theme:'theme-english', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'Sentences, short paragraphs, creative writing, letter',
+      units:['Writing Correct Sentences','Jumbled Words — Making Sentences','Describing a Picture in Sentences','My Favourite Animal — Short Paragraph','My Best Friend — Short Paragraph','Seasons — Descriptive Writing','A Rainy Day — Story Writing','Letter Writing — To a Friend','Diary Entry — What I Did Today','Postcards','Word Building — Compound Words','Dictation Practice — Class 2 Level'] },
+  ]
+};
+
+classData['eng-3'] = {
+  badge: '📖 English · Class 3 — Marigold (NCERT)',
+  title: 'English <em>Class 3</em> — Marigold',
+  desc: 'NCERT Marigold Class 3 with all 10 units, grammar extension (tenses, adjectives, adverbs), paragraph writing, reading comprehension and creative writing for 8–9 year olds.',
+  subjects: 4, lessons: 100, exercises: '380+', students: '17K',
+  subjects_list: [
+    { name:'Marigold — Poems & Prose', emoji:'🌼', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'All 10 units from NCERT Class 3 Marigold',
+      units:['Unit 1 — Good Morning (poem) + The Magic Garden','Unit 2 — Bird Talk (poem) + Nina and the Baby Sparrows','Unit 3 — Little by Little (poem) + The Enormous Turnip','Unit 4 — Sea Song (poem) + A Little Fish Story','Unit 5 — The Balloon Man (poem) + Trains','Unit 6 — Milkman\'s Cow (poem) + The World\'s Smallest Horse','Unit 7 — The River (poem) + The Shop of Dreams','Unit 8 — Puppy and I (poem) + What\'s in the Mailbox?','Unit 9 — Don\'t Tell (poem) + He is My Brother','Unit 10 — How Creatures Move (poem) + The Story of the Road'] },
+    { name:'Grammar — Class 3', emoji:'📝', theme:'theme-english', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'Nouns, Verbs, Tenses, Adjectives, Adverbs, Prepositions',
+      units:['Types of Nouns','Collective Nouns','Pronouns Revision & Extension','Adjectives — Degrees of Comparison','Adverbs — How, When, Where','Prepositions — in, on, at, under','Conjunctions — and, but, or, because','Simple Present Tense','Simple Past Tense','Future Tense — will / going to','Sentence Types','Direct & Indirect Speech Introduction'] },
+    { name:'Reading & Comprehension', emoji:'📖', theme:'theme-english', icon_bg:'var(--green-d)', color:'var(--green)', sub:'Passages, poems, vocabulary, inference',
+      units:['Reading a Prose Passage','Factual Comprehension','Inferential Questions','Poem Analysis — Imagery','Vocabulary in Context — Class 3','Synonyms & Antonyms','Correct Usage — Homophones','Finding Main Idea & Details','Sequencing a Story','Character Analysis','Summarising a Passage','Oral Reading Fluency'] },
+    { name:'Writing Skills — Class 3', emoji:'✏️', theme:'theme-english', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'Paragraphs, creative stories, letters, descriptions',
+      units:['Writing a Paragraph — Introduction, Body, Conclusion','Descriptive Paragraph — My Garden','Narrative Paragraph — An Adventure','A Day at the Zoo — Creative Writing','Letter to a Friend — Informal','Invitation Letter','Notice Writing — Basic','Diary Entry','Completing a Story','Picture Description Paragraph','Essay — My School','Dictation & Spelling Grade 3'] },
+  ]
+};
+
+classData['eng-4'] = {
+  badge: '📖 English · Class 4 — Marigold (NCERT)',
+  title: 'English <em>Class 4</em> — Marigold',
+  desc: 'Complete NCERT Marigold Class 4 English. All 10 units with poems and prose, extended grammar (tenses, determiners, clauses), composition writing and reading comprehension for Class 4 students.',
+  subjects: 4, lessons: 110, exercises: '400+', students: '16K',
+  subjects_list: [
+    { name:'Marigold — Poems & Prose', emoji:'🌼', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'All 10 units from NCERT Class 4 Marigold',
+      units:['Unit 1 — Wake Up (poem) + Neha\'s Alarm Clock','Unit 2 — Noses (poem) + The Little Fir Tree','Unit 3 — Run (poem) + Nasruddin\'s Aim','Unit 4 — Why (poem) + Alice in Wonderland','Unit 5 — Don\'t be Afraid of the Dark (poem) + Helen Keller','Unit 6 — Hiawatha (poem) + The Milkman\'s Cow','Unit 7 — A Watering Rhyme (poem) + The Giving Tree','Unit 8 — Books (poem) + Going to Buy a Book','Unit 9 — Around the World (poem) + Pinocchio','Unit 10 — Transport (poem) + The Bus'] },
+    { name:'Grammar — Class 4', emoji:'📝', theme:'theme-english', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'All Tenses, Determiners, Clauses, Reported Speech',
+      units:['All Three Tenses Revision','Continuous Tenses','Perfect Tenses Introduction','Determiners — a, an, the, this, these, some, any','Modal Verbs — can, could, may, might, should, must','Active and Passive Voice (Introduction)','Direct & Indirect Speech','Conjunctions — subordinating','Relative Clauses — who, which, that','Conditionals — Zero & First','Punctuation — Commas, Apostrophes','Parts of Speech Revision'] },
+    { name:'Reading Comprehension — Class 4', emoji:'📖', theme:'theme-english', icon_bg:'var(--green-d)', color:'var(--green)', sub:'Longer passages, vocabulary, critical thinking',
+      units:['Factual Passage — 150 words','Descriptive Passage — 150 words','Narrative Passage','Poetry Appreciation','Vocabulary Building — Word Families','Idioms & Their Meanings','Reading for Tone & Mood','Cause & Effect Comprehension','Problem & Solution Passages','Character Study','Compare & Contrast Passages','Speed Reading Practice'] },
+    { name:'Writing Skills — Class 4', emoji:'✏️', theme:'theme-english', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'Essays, letters, stories, notices',
+      units:['Formal Letter — Application','Informal Letter to Relative','Narrative Essay — My Best Day','Descriptive Essay — My Favourite Place','Letter to the Editor (Introduction)','Story Completion — With Moral','Paragraph Expansion','Notice Writing','Poster Writing (Basic)','Picture Composition','My Autobiography — Introduction','Dictation & Spellings Grade 4'] },
+  ]
+};
+
+classData['eng-5'] = {
+  badge: '📖 English · Class 5 — Marigold (NCERT)',
+  title: 'English <em>Class 5</em> — Marigold',
+  desc: 'NCERT Marigold Class 5 with full prose and poetry coverage, advanced grammar, comprehension strategies and composition writing to prepare students for the transition to middle school English.',
+  subjects: 4, lessons: 115, exercises: '420+', students: '15K',
+  subjects_list: [
+    { name:'Marigold — Poems & Prose', emoji:'🌼', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'All 10 units from NCERT Class 5 Marigold',
+      units:['Unit 1 — Ice-Cream Man (poem) + Wonderful Waste','Unit 2 — Teamwork (poem) + Flying Together','Unit 3 — My Shadow (poem) + Robinson Crusoe','Unit 4 — Crying (poem) + My Elder Brother','Unit 5 — The Lazy Frog (poem) + Rip Van Winkle','Unit 6 — Class Discussion (poem) + The Talkative Barber','Unit 7 — Topsy-Turvy Land (poem) + Gullivers Travels','Unit 8 — Nobodys Friend (poem) + The Little Bully','Unit 9 — Sing a Song of People (poem) + Around the World in Eighty Days','Unit 10 — Malu Bhalu (poem) + Who Will be Nilkanthas Heir'] },
+    { name:'Grammar — Class 5', emoji:'📝', theme:'theme-english', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'Voice, Speech, Conditionals, Complex Sentences',
+      units:['Active and Passive Voice','Direct and Indirect Speech — Statements','Direct and Indirect Speech — Questions','Conditional Sentences — Types 1 & 2','Relative Clauses — who, whom, which, that, whose','Complex Sentences','Compound Sentences','Subject-Verb Agreement','Tense Revision — All Tenses','Punctuation Mastery','Transformation of Sentences','Error Correction'] },
+    { name:'Reading Comprehension — Class 5', emoji:'📖', theme:'theme-english', icon_bg:'var(--green-d)', color:'var(--green)', sub:'200–250 word passages, literary devices, evaluation',
+      units:['Factual Comprehension 200 words','Narrative Comprehension','Descriptive Comprehension','Poetic Devices — Simile, Metaphor, Alliteration','Rhyme Scheme & Metre','Tone and Mood Analysis','Inference Questions','Vocabulary from Context','Synonym & Antonym Grid','Main Idea vs Supporting Details','Summarising a Passage in 3 sentences','Practice Test — Full Paper'] },
+    { name:'Writing Skills — Class 5', emoji:'✏️', theme:'theme-english', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'Formal & informal letters, essays, notices, dialogues',
+      units:['Formal Letter — Complaint Letter','Informal Letter — Holiday Experiences','Notice Writing','Essay — Environment & Pollution','Descriptive Essay — A Rainy Day','Narrative Essay — An Unforgettable Incident','Dialogue Writing','Story Writing with Hints','Picture Story — 100 words','Report Writing (Basic)','Diary — 5-Day Entry','Speech Writing — Class 5 Level'] },
+  ]
+};
+
+classData['eng-6'] = {
+  badge: '📖 English · Class 6 — Honeysuckle (NCERT)',
+  title: 'English <em>Class 6</em> — Honeysuckle',
+  desc: 'NCERT Honeysuckle and A Pact with the Sun Class 6 English. All 10 chapters with poems, grammar (tenses, voices, clauses), formal writing and reading comprehension aligned to CBSE pattern.',
+  subjects: 4, lessons: 130, exercises: '480+', students: '23K',
+  subjects_list: [
+    { name:'Honeysuckle + A Pact with the Sun', emoji:'🌻', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'All 10 chapters + supplementary reader',
+      units:['Ch 1 — Who Did Patrick\'s Homework? + A Tale of Two Birds','Ch 2 — How the Dog Found Himself a New Master + The Friendly Mongoose','Ch 3 — Taro\'s Reward + The Shepherd\'s Treasure','Ch 4 — An Indian-American Woman in Space + The Old-Clock Shop','Ch 5 — A Different Kind of School + Tansen','Ch 6 — Who I Am + The Monkey and the Crocodile','Ch 7 — Fair Play + The Wonder Called Sleep','Ch 8 — A Game of Chance + A Pact with the Sun','Ch 9 — Desert Animals + What Happened to the Reptiles','Ch 10 — The Banyan Tree + How the Camel Got His Hump'] },
+    { name:'Grammar — Class 6', emoji:'📝', theme:'theme-english', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'Tenses, Voice, Non-finites, Clauses, Direct & Indirect Speech',
+      units:['Simple, Continuous & Perfect Tenses','Active & Passive Voice','Non-finites — Infinitives, Gerunds, Participles','Noun Clauses','Adjective Clauses','Adverb Clauses','Conjunctions — Coordinating & Subordinating','Prepositions — Advanced Usage','Modal Verbs — Advanced','Direct & Indirect Speech — All Forms','Transformation of Sentences','Editing & Error Correction'] },
+    { name:'Reading Comprehension — Class 6', emoji:'📖', theme:'theme-english', icon_bg:'var(--green-d)', color:'var(--green)', sub:'300+ word passages, literary devices, CBSE-style questions',
+      units:['Factual Passage 300 words','Discursive Passage','Literary Passage','Poetry — Imagery & Figures of Speech','Simile & Metaphor in Text','Personification & Alliteration','Reading for Writer\'s Attitude','Vocabulary in Context — Class 6','Synonym, Antonym & Homophone Grid','Reference to Context (Extract Questions)','Inference & Evaluation','CBSE Style Comprehension Practice Test'] },
+    { name:'Writing Skills — Class 6', emoji:'✏️', theme:'theme-english', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'Formal & informal letters, Notice, Diary, Essay, Report',
+      units:['Formal Letter — Application for Leave','Formal Letter — Complaint','Informal Letter — Pen Friend','Notice Writing','Diary Entry — Narrative Style','Descriptive Essay — My City','Essay — My Role Model','Paragraph on Current Topics','Story Writing — Unseen Ending','Report Writing — School Event','Poster Design','Speech Writing — Class 6'] },
+  ]
+};
+
+classData['eng-7'] = {
+  badge: '📖 English · Class 7 — Honeycomb (NCERT)',
+  title: 'English <em>Class 7</em> — Honeycomb',
+  desc: 'NCERT Honeycomb and An Alien Hand Class 7 English. All 10 chapters with poems, advanced grammar, composition and CBSE board-pattern reading comprehension for Class 7 students.',
+  subjects: 4, lessons: 140, exercises: '500+', students: '20K',
+  subjects_list: [
+    { name:'Honeycomb + An Alien Hand', emoji:'🍯', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'All 10 chapters + supplementary reader An Alien Hand',
+      units:['Ch 1 — Three Questions + The Tiny Teacher','Ch 2 — A Gift of Chappals + Bringing Up Kari','Ch 3 — Gopal and the Hilsa Fish + Golu Grows a Nose','Ch 4 — The Ashes That Made Trees Bloom + Chandni','Ch 5 — Quality + The Bear Story','Ch 6 — Expert Detectives + A Tiger in the House','Ch 7 — The Invention of Vita-Wonk + An Alien Hand','Ch 8 — Fire — Friend and Foe + Rescue','Ch 9 — A Bicycle in Good Repair + The Cop and the Anthem','Ch 10 — The Story of Cricket + Mystery of the Talking Fan','Poems — The Squirrel, The Rebel, The Shed, Chivvy, Trees, Mystery of the Talking Fan'] },
+    { name:'Grammar — Class 7', emoji:'📝', theme:'theme-english', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'All Tenses, Voice, Speech, Modals, Linkers',
+      units:['Present Perfect & Past Perfect Tenses','Future Perfect & Future Continuous','Passive Voice — All Tenses','Causative Passive','Reported Speech — Statements & Questions','Reported Speech — Commands & Exclamations','Modal Verbs in Detail','Conditional Sentences — Types 0, 1, 2, 3','Connectives & Discourse Markers','Punctuation — Semicolon, Colon, Dash','Phrase vs Clause','Error Identification & Correction — Class 7'] },
+    { name:'Reading Comprehension — Class 7', emoji:'📖', theme:'theme-english', icon_bg:'var(--green-d)', color:'var(--green)', sub:'350-word passages, extracts, critical reading',
+      units:['Factual Passage 350 words','Discursive — For & Against','Literary Prose Extract','Poetry Extract Questions','Reference to Context (RTC) Practice','Figures of Speech — Irony, Hyperbole, Oxymoron','Reader Response Questions','Critical Reading — Author\'s Purpose','Vocabulary Building — Latin & Greek Roots','Word Formation — Prefix & Suffix','CBSE Unseen Passage Practice Papers','Speed Reading & Comprehension Tests'] },
+    { name:'Writing Skills — Class 7', emoji:'✏️', theme:'theme-english', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'Letters, Reports, Essays, Articles, Debates',
+      units:['Letter — Application for Job','Letter — Editor of a Newspaper','Article Writing — Class 7','Report — School Annual Day','Essay — Impact of Technology','Descriptive Essay — A Festival','Debate — For a Motion','Debate — Against a Motion','Story with Moral','Formal Email Writing','Poster & Advertisement','Speech — Independence Day'] },
+  ]
+};
+
+classData['eng-8'] = {
+  badge: '📖 English · Class 8 — Honeydew (NCERT)',
+  title: 'English <em>Class 8</em> — Honeydew',
+  desc: 'Full NCERT Honeydew and It So Happened Class 8 English. All chapters with detailed notes, grammar (advanced tenses, voice, speech, non-finites, clauses), writing skills and CBSE exam practice.',
+  subjects: 4, lessons: 150, exercises: '540+', students: '25K',
+  subjects_list: [
+    { name:'Honeydew + It So Happened', emoji:'🐝', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'All chapters from NCERT Class 8 textbooks',
+      units:['Ch 1 — The Best Christmas Present + How the Camel Got His Hump','Ch 2 — The Tsunami + Children at Work','Ch 3 — Glimpses of the Past + The Selfish Giant','Ch 4 — Bepin Choudhurys Lapse of Memory + The Treasure Within','Ch 5 — The Summit Within + Princess September','Ch 6 — This is Jodys Fawn + The Fight','Ch 7 — A Visit to Cambridge + The Open Window','Ch 8 — A Short Monsoon Diary + Jalebis','Ch 9 — The Great Stone Face + The Comet','Poems — The Ant and the Cricket, Geography Lesson, Macavity, The Last Bargain, The School Boy, When I Set Out for Lyonnesse, On the Grasshopper and Cricket'] },
+    { name:'Grammar — Class 8', emoji:'📝', theme:'theme-english', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'All grammar for Class 8 board-level exam',
+      units:['Tenses Comprehensive Revision','Passive Voice — Advanced Structures','Reported Speech Consolidation','Non-finites — Infinitives as Subjects & Objects','Gerunds vs Participles','Clauses — Noun, Adjective, Adverb','Conjunctions & Connectives in Writing','Conditionals — All Four Types','Modals for Ability, Permission, Necessity, Probability','Subject-Verb Agreement — Tricky Cases','Transformation of Sentences — All Types','Error Correction Grid — Class 8 CBSE Pattern'] },
+    { name:'Reading Comprehension — Class 8', emoji:'📖', theme:'theme-english', icon_bg:'var(--green-d)', color:'var(--green)', sub:'400-word passages, literary extracts, CBSE pattern',
+      units:['Factual Comprehension 400 words','Discursive 400 words','Literary Prose Extract','Poem Extract — Appreciation Questions','Vocabulary in Context — Class 8','Figurative Language in Poems','Short Answer Questions from Prose','Long Answer Questions (Character, Theme)','Inference & Interpretation','Value-Based Questions','MCQ Comprehension Practice','CBSE Practice Papers — Comprehension Section'] },
+    { name:'Writing Skills — Class 8', emoji:'✏️', theme:'theme-english', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'Letter, Article, Report, Email, Essay, Creative writing',
+      units:['Formal Letter — Complaint to Authority','Informal Letter — Friend Abroad','Article — Social Issues','Report — School Event','Report — Accident/Incident','Email — Formal Request','Essay — Environment & Conservation','Analytical Essay — Pros & Cons','Creative Story — Class 8','Diary Entry — Emotional Writing','Advertisement Writing','Speech — School Farewell'] },
+  ]
+};
+
+classData['eng-9'] = {
+  badge: '📖 English · Class 9 — Beehive (NCERT)',
+  title: 'English <em>Class 9</em> — Beehive',
+  desc: 'NCERT Beehive and Moments Class 9 English — all chapters, poems and supplementary reader with exam-focused notes. Grammar, writing skills and CBSE question-paper practice for Class 9.',
+  subjects: 4, lessons: 160, exercises: '600+', students: '32K',
+  subjects_list: [
+    { name:'Beehive + Moments', emoji:'🐝', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'All 11 chapters + Moments supplementary reader',
+      units:['Ch 1 — The Fun They Had + The Lost Child','Ch 2 — The Sound of Music + The Adventures of Toto','Ch 3 — The Little Girl + Iswaran the Storyteller','Ch 4 — A Truly Beautiful Mind + In the Kingdom of Fools','Ch 5 — The Snake and the Mirror + The Happy Prince','Ch 6 — My Childhood + Weathering the Storm in Ersama','Ch 7 — Packing + The Last Leaf','Ch 8 — Reach for the Top + A House is Not a Home','Ch 9 — The Bond of Love + The Accidental Tourist','Ch 10 — Kathmandu + The Beggar','Ch 11 — If I Were You','Poems — The Road Not Taken, Wind, Rain on the Roof, The Lake Isle of Innisfree, A Legend of the Northland, No Men are Foreign, The Duck and the Kangaroo, On Killing a Tree, The Snake Trying, A Slumber Did My Spirit Seal'] },
+    { name:'Grammar — Class 9 CBSE', emoji:'📝', theme:'theme-english', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'Grammar exercises as per CBSE Class 9 exam pattern',
+      units:['Tense Revision — All Tenses in Context','Active & Passive Voice — Advanced','Reported Speech — Comprehensive','Modals in Context','Clauses & Phrases','Subject-Verb Agreement — Special Cases','Determiners','Conjunctions in Complex Sentences','Editing Exercises — Omission & Error','Gap Filling — Tense & Voice','Word Order — CBSE Pattern','Sentence Reordering'] },
+    { name:'Reading — Class 9 CBSE', emoji:'📖', theme:'theme-english', icon_bg:'var(--green-d)', color:'var(--green)', sub:'Section A: Unseen Passages as per CBSE',
+      units:['Factual Unseen 450 words — SA Questions','Discursive/Argumentative Passage','Literary Passage Extract','Poem Appreciation — Beehive poems','Reference to Context from Prose','RTC from Poems','Short Answer Questions (SA) — 2 marks','Long Answer Questions (LA) — 4–6 marks','Value Based Questions','Vocabulary — Word Meaning & Synonym MCQ','CBSE Term 1 Sample Paper Practice','CBSE Annual Exam Full Practice Paper'] },
+    { name:'Writing Skills — Class 9', emoji:'✏️', theme:'theme-english', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'CBSE Section B: Letter, Story, Descriptive, Analytical writing',
+      units:['Formal Letter — Application to Principal','Formal Letter — Complaint to Editor','Informal Letter','Story Writing — 150 words','Descriptive Paragraph — 100 words','Biographical Sketch','Dialogue Writing','Report Writing — School Event','Article — Social Issues (200 words)','Essay — Environment, Technology, Society','Email Writing','Speech Writing — Class 9'] },
+  ]
+};
+
+classData['eng-10'] = {
+  badge: '📖 English · Class 10 — First Flight (NCERT) — Board Exam',
+  title: 'English <em>Class 10</em> — First Flight',
+  desc: 'Complete CBSE Class 10 Board English preparation. All 12 chapters of First Flight + Footprints Without Feet + grammar + writing skills — with CBSE model paper practice and chapter-wise marks analysis.',
+  subjects: 5, lessons: 200, exercises: '750+', students: '68K',
+  subjects_list: [
+    { name:'First Flight — All Chapters', emoji:'🦋', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'All 11 prose chapters from NCERT First Flight',
+      units:['A Letter to God','Nelson Mandela — Long Walk to Freedom','Two Stories About Flying — His First Flight + Black Aeroplane','From the Diary of Anne Frank','The Hundred Dresses — Part I & II','Glimpses of India','Mijbil the Otter','Madam Rides the Bus','The Sermon at Benares','The Proposal','Poems — Dust of Snow, Fire and Ice, A Tiger in the Zoo, How to Tell Wild Animals, The Ball Poem, Amanda, Animals, The Trees, Fog, The Tale of Custard the Dragon, For Anne Gregory'] },
+    { name:'Footprints Without Feet', emoji:'👣', theme:'theme-english', icon_bg:'var(--teal-d)', color:'var(--teal)', sub:'All 10 chapters from supplementary reader',
+      units:['A Triumph of Surgery','The Thief\'s Story','The Midnight Visitor','A Question of Trust','Footprints Without Feet','The Making of a Scientist','The Necklace','The Hack Driver','Bholi','The Book That Saved the Earth','Character Analysis — All Stories','Theme-Based Long Answer Practice'] },
+    { name:'Grammar — CBSE Board Pattern', emoji:'📝', theme:'theme-english', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'Gap filling, editing, reordering — exactly as Board exam',
+      units:['Gap Filling — Tenses (12 questions per set)','Gap Filling — Modals & Voice','Error Detection — Omission of Words','Error Correction — Wrong Words','Editing Passage Practice Set 1–5','Sentence Reordering — Jumbled Sentences','Transformation — Active to Passive & Back','Transformation — Direct to Indirect','Reported Speech Gap Fill','Complex Sentence Building','Board Exam 2022 Grammar Paper','Board Exam 2023 Grammar Paper'] },
+    { name:'Reading Comprehension — Board', emoji:'📖', theme:'theme-english', icon_bg:'var(--green-d)', color:'var(--green)', sub:'Section A: Unseen Passage 500+ words, CBSE marking scheme',
+      units:['Factual Passage 500 words — MCQ & SA','Discursive Passage — Opinion & Argument','Literary Passage Appreciation','Poetry Extract — 3+3 marks','Reference to Context — Prose','Reference to Context — Poems','Short Answer Questions (2 marks)','Long Answer Questions (4 marks)','Very Long Answer (6 marks) — Theme & Character','Board Exam 2022 Reading Section','Board Exam 2023 Reading Section','Board Exam 2024 Reading Section'] },
+    { name:'Writing Skills — Board Pattern', emoji:'✏️', theme:'theme-english', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'Section B: Letter, Notice, Article, Story — Marks & Format',
+      units:['Formal Letter — All Types (Application, Complaint, Enquiry)','Letter to the Editor','Notice Writing — Format & Marks','Article Writing — 150–200 words','Analytical Paragraph — Data Interpretation','Story Writing with Beginning Given','Story Writing with Title Given','Email — Format & Practice','Descriptive Paragraph','Speech — Formal','Debate — For & Against','Board Exam Full Mock Test — Writing Section'] },
+  ]
+};
+
+classData['eng-11'] = {
+  badge: '📖 English · Class 11 — Hornbill (NCERT)',
+  title: 'English <em>Class 11</em> — Hornbill',
+  desc: 'Complete NCERT Hornbill, Snapshots and Woven Words Class 11 English with prose, poetry, grammar, advanced composition and CBSE pattern reading comprehension for Class 11.',
+  subjects: 4, lessons: 170, exercises: '620+', students: '29K',
+  subjects_list: [
+    { name:'Hornbill + Snapshots', emoji:'🦜', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'All chapters from Hornbill & Snapshots',
+      units:['The Portrait of a Lady','We\'re Not Afraid to Die…','Discovering Tut: the Saga Continues','Landscape of the Soul','The Ailing Planet: the Green Movement\'s Role','The Browning Version','The Adventure','Silk Road','Snapshots — The Summer of the Beautiful White Horse','Snapshots — The Address','Snapshots — Ranga\'s Marriage','Snapshots — Albert Einstein at School, Mother\'s Day, Birth, The Tale of Melon City','Poems — A Photograph, The Laburnum Top, The Voice of the Rain, Childhood, Father to Son'] },
+    { name:'Grammar — Class 11', emoji:'📝', theme:'theme-english', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'Advanced grammar for Class 11 CBSE',
+      units:['Gap Filling — Mixed Tenses','Reported Speech — All Forms','Passive Voice — Advanced Structures','Conditional Clauses — Revision','Nominalization','Inversion for Emphasis','Cleft Sentences','Discourse Markers & Coherence','Academic Vocabulary in Use','Editing — CBSE Class 11 Pattern','Sentence Reordering','Error Correction Tests'] },
+    { name:'Reading Comprehension — 11', emoji:'📖', theme:'theme-english', icon_bg:'var(--green-d)', color:'var(--green)', sub:'600+ word passages, literary criticism, evaluation',
+      units:['Unseen Factual 600 words','Unseen Discursive — Arguments','Literary Prose Extract from Hornbill','Poetry Appreciation — Form & Meaning','Figures of Speech — All Types','Tone, Mood & Atmosphere','Author\'s Perspective Questions','Summarisation in Own Words','Critical Evaluation Questions','Short Answer (3 marks) & Long Answer (6 marks)','CBSE Class 11 Mid-Term Paper','CBSE Class 11 Annual Paper'] },
+    { name:'Writing Skills — Class 11', emoji:'✏️', theme:'theme-english', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'Essay, Letter, Notice, Report, Creative writing',
+      units:['Essay — Literary Topics','Essay — Social & Contemporary','Letter — Official & Demi-official','Letter to the Editor — Newspaper','Notice Writing — Class 11 Level','Poster Writing','Article — Analytical & Discursive','Report — Investigative','Creative Writing — Short Story','Dialogue with Literary Reference','Précis Writing','Speech & Debate — Class 11'] },
+  ]
+};
+
+classData['eng-12'] = {
+  badge: '📖 English · Class 12 — Flamingo (NCERT) — Board Exam',
+  title: 'English <em>Class 12</em> — Flamingo',
+  desc: 'Complete CBSE Class 12 Board English preparation. All chapters of Flamingo, Vistas, grammar, reading and writing sections — with CBSE Board 2020–2024 paper analysis, model answers and marking scheme.',
+  subjects: 5, lessons: 220, exercises: '800+', students: '78K',
+  subjects_list: [
+    { name:'Flamingo — Prose & Poetry', emoji:'🦩', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'All 8 prose chapters + 8 poems from Flamingo',
+      units:['The Last Lesson (Alphonse Daudet)','Lost Spring (Anees Jung)','Deep Water (William Douglas)','The Rattrap (Selma Lagerlof)','Indigo (Louis Fischer)','Going Places (A.R. Barton)','My Mother at Sixty-Six (Kamala Das)','Keeping Quiet (Pablo Neruda)','A Thing of Beauty (John Keats)','A Roadside Stand (Robert Frost)','Aunt Jennifer\'s Tigers (Adrienne Rich)','Character & Theme Analysis — All Prose','Poetry Appreciation — All Poems','Board-type Long Answer Questions'] },
+    { name:'Vistas — Supplementary Reader', emoji:'🌅', theme:'theme-english', icon_bg:'var(--teal-d)', color:'var(--teal)', sub:'All 8 chapters from Vistas',
+      units:['The Third Level (Jack Finney)','The Tiger King (Kalki)','Journey to the End of the Earth','The Enemy (Pearl S. Buck)','Should Wizard Hit Mommy? (John Updike)','On the Face of It (Susan Hill)','Evans Tries an O-Level','Memories of Childhood','Short & Long Answer Questions — All Chapters','Value-Based Questions from Vistas','HOTS Questions — Higher Order Thinking','Vistas Chapter-wise Marks Weightage'] },
+    { name:'Grammar — CBSE 12 Board', emoji:'📝', theme:'theme-english', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'Section B Grammar — exactly as CBSE Board exam',
+      units:['Gap Filling Exercise — 12 sentences','Gap Filling — Modals & Voice','Gap Filling — Tenses & Conditionals','Transformation of Sentences','Reported Speech — 10-question sets','Active to Passive — Advanced','Notice & Invitation Transformation','Editing — Error Detection','Editing — Omission','Sentence Reordering','CBSE Board 2022 Grammar Section','CBSE Board 2023 & 2024 Grammar Section'] },
+    { name:'Reading Comprehension — 12 Board', emoji:'📖', theme:'theme-english', icon_bg:'var(--green-d)', color:'var(--green)', sub:'Section A: Unseen passages 700+ words — exact CBSE pattern',
+      units:['Factual Passage 700+ words — 8 MCQ + 2 SA','Discursive Passage — Opinion & Inference','Poetry Appreciation (Section A3)','RTC — Flamingo Prose Extracts','RTC — Flamingo Poetry Extracts','RTC — Vistas Extracts','Short Answer — 3 marks each (CBSE pattern)','Long Answer — Character Sketch (6 marks)','Long Answer — Theme & Message (6 marks)','Long Answer — Value-Based (6 marks)','CBSE Board Paper 2022 Reading Section','CBSE Board Paper 2023 & 2024 Reading Section'] },
+    { name:'Writing Skills — 12 Board', emoji:'✏️', theme:'theme-english', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'Section C: Notice, Classified Ad, Letter, Article, Report, Speech',
+      units:['Short Writing Tasks — Notice (4 marks)','Short Writing Tasks — Classified Advertisement','Short Writing Tasks — Formal Invitation','Long Writing — Article Writing (6 marks)','Long Writing — Report Writing (6 marks)','Long Writing — Letter — Application','Long Writing — Letter to Editor','Long Writing — Speech / Debate (6 marks)','Analytical Paragraph Writing','Creative Writing — Short Story','Board Exam 2022 Writing Section','Board Exam 2023 & 2024 Full Writing Paper Practice'] },
+  ]
+};
+
+// Fill in default data for classes 2–5, 7–9, 11
+for (let i = 2; i <= 5; i++) {
+  if (!classData[i]) classData[i] = {
+    badge: `🎒 CBSE · Primary School`,
+    title: `Class <em>${i}</em> — CBSE`,
+    desc: `Structured learning for Class ${i} with NCERT-aligned lessons in Mathematics, English, Hindi, EVS and general studies. Animated videos, worksheets and mini-quizzes.`,
+    subjects: 5, lessons: 100+i*20, exercises: `${150+i*40}+`, students: `${(6+i*2).toFixed(1)}K`,
+    subjects_list: [
+      { name:'Mathematics', emoji:'➕', theme:'theme-math', icon_bg:'var(--blue-d)', color:'var(--blue)', sub:'Numbers, Operations, Geometry', progress:0, units:['Numbers & Place Value','Addition & Subtraction','Multiplication & Division','Fractions','Geometry & Shapes','Measurement','Data Handling'] },
+      { name:'English', emoji:'📖', theme:'theme-english', icon_bg:'var(--purple-d)', color:'var(--purple)', sub:'Grammar, Reading, Writing', progress:0, units:['Reading Comprehension','Grammar','Vocabulary','Writing Skills','Poetry'] },
+      { name:'Hindi', emoji:'ह', theme:'theme-hindi', icon_bg:'rgba(244,114,182,.12)', color:'#f472b6', sub:'Vyakaran, Padh, Lekhan', progress:0, units:['Varnamala Revision','Matra & Sandhi','Vyakaran','Nibandh','Padh Parichay'] },
+      { name:'EVS / Science', emoji:'🌿', theme:'theme-science', icon_bg:'var(--green-d)', color:'var(--green)', sub:'Plants, Animals, Our World', progress:0, units:['Living & Non-living','Plants & Animals','Our Body','Weather & Climate','Our Environment'] },
+      { name:'Social Studies', emoji:'🌍', theme:'theme-social', icon_bg:'var(--orange-d)', color:'var(--orange)', sub:'India, History, Geography', progress:0, units:['Our Country','Our State','Transport & Communication','Famous People of India','Festivals of India'] },
+    ]
+  };
+}
+for (let i = 7; i <= 9; i++) {
+  if (!classData[i]) classData[i] = {
+    badge: i<=8?`📘 CBSE · Middle School`:`📗 CBSE · High School`,
+    title: `Class <em>${i}</em> — CBSE`,
+    desc: `Complete Class ${i} CBSE coverage. Mathematics, Science, Social Science, English, Hindi and Sanskrit — with NCERT solutions, chapter exercises and topic-wise quizzes.`,
+    subjects: 6, lessons: 250+i*20, exercises: `${500+i*80}+`, students: `${(15+i*3).toFixed(1)}K`,
+    subjects_list: classData[6].subjects_list.map(s => ({...s, progress:0}))
+  };
+}
+if (!classData[11]) classData[11] = {
+  badge: `📕 CBSE · Senior Secondary`,
+  title: `Class <em>11</em> — CBSE`,
+  desc: `Strong Class 11 foundation for Science, Commerce or Humanities. All subjects aligned with CBSE NCERT. Prepares you for Class 12 boards and competitive exams.`,
+  subjects: 7, lessons: 500, exercises: '1500+', students: '52K',
+  subjects_list: classData[12].subjects_list.map(s => ({...s, progress:0}))
+};
+
+// ── RENDER ────────────────────────────────────────────────────
+let activeClass = 1;
+
+// ── Lesson type cycle (video → exercise → quiz → article) ─────────────
+const LESSON_TYPES = [
+  { icon:'▶', label:'Video',    cls:'type-video',    kaIcon:'🎬', kaCls:'ltype-v' },
+  { icon:'✏', label:'Exercise', cls:'type-practice', kaIcon:'✏️', kaCls:'ltype-e' },
+  { icon:'🧠', label:'Quiz',    cls:'type-quiz',     kaIcon:'🧠', kaCls:'ltype-q' },
+  { icon:'📄', label:'Article', cls:'type-notes',    kaIcon:'📄', kaCls:'ltype-n' },
+];
+
+// Deterministic lesson meta from unit name
+function lessonMeta(unitName, idx) {
+  const seed = unitName.split('').reduce((a,c)=>a+c.charCodeAt(0),0);
+  const mins  = 8 + (seed % 14);
+  const type  = LESSON_TYPES[(idx + (seed % 3)) % 4];
+  return { mins, type };
+}
+
+// ── DETECT if a classKey is "extra course" or "english class-wise" ─────
+function isExtraCourse(cls) {
+  if (typeof cls === 'string') {
+    return ['spoken-english','ielts','coding','chess','personality','art','music'].includes(cls)
+        || String(cls).startsWith('eng-');
+  }
+  return false;
+}
+
+// ── RENDER STANDARD SUBJECT GRID (Classes 1–12, JEE, NEET, IB, IGCSE) ─
+function renderStandardGrid(data) {
+  const grid = document.getElementById('subjectsGrid');
+  grid.style.display = '';
+  document.getElementById('kaCoursePage').style.display = 'none';
+
+  grid.innerHTML = data.subjects_list.map((subj) => `
+    <div class="subject-card ${subj.theme}" onclick="openLesson('${subj.name.replace(/'/g,"\\'")}','${subj.units[0].replace(/'/g,"\\'")}')">
+      <div class="subject-card-top">
+        <div class="subject-icon" style="background:${subj.icon_bg};color:${subj.color};">${subj.emoji}</div>
+        <div>
+          <div class="subject-card-title">${subj.name}</div>
+          <div class="subject-card-sub">${subj.sub}</div>
+        </div>
+      </div>
+      <div class="units-preview">
+        ${subj.units.slice(0,3).map((u,i) => {
+          const {type} = lessonMeta(u,i);
+          return `<div class="unit-row" onclick="event.stopPropagation();openLesson('${subj.name.replace(/'/g,"\\'")}','${u.replace(/'/g,"\\'")}')">
+            <span class="unit-icon">${type.kaIcon}</span>
+            <span class="unit-name">${u}</span>
+            <span class="unit-meta"><span class="unit-dot${i===0?' done':''}"></span>${lessonMeta(u,i).mins} min</span>
+          </div>`;
+        }).join('')}
+        ${subj.units.length > 3 ? `<div style="font-size:.72rem;color:var(--muted);padding:.3rem .6rem;cursor:pointer;" onclick="event.stopPropagation();openKACourse('${subj.name.replace(/'/g,"\\'")}')">+${subj.units.length-3} more units →</div>` : ''}
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-info"><span>Course Progress</span><span style="color:${subj.color}">0%</span></div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%;background:${subj.color};"></div></div>
+      </div>
+      <div class="subject-footer">
+        <span class="subject-tag" style="background:${subj.icon_bg};color:${subj.color};border:1px solid ${subj.color}33;">${subj.units.length} Units</span>
+        <button class="btn-primary" style="padding:.45rem 1rem;font-size:.78rem;" onclick="event.stopPropagation();openKACourse('${subj.name.replace(/'/g,"\\'")}')">▶ Start</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── RENDER KHAN ACADEMY STYLE FULL COURSE PAGE ───────────────────────
+function renderKACourse(data, subjectName) {
+  const subj = subjectName
+    ? (data.subjects_list.find(s => s.name === subjectName) || data.subjects_list[0])
+    : null;
+
+  const isFullCourse = !subjectName; // rendering all subjects as KA units
+  const subjects = isFullCourse ? data.subjects_list : [subj];
+
+  // Hide grid, show KA page
+  document.getElementById('subjectsGrid').style.display = 'none';
+  const page = document.getElementById('kaCoursePage');
+  page.style.display = 'block';
+
+  // Hero update
+  document.getElementById('heroBadge').innerHTML = data.badge;
+  document.getElementById('heroTitle').innerHTML = data.title;
+  document.getElementById('heroDesc').textContent = data.desc;
+  document.getElementById('heroSubjectCount').textContent = data.subjects;
+  document.getElementById('heroLessonCount').textContent = data.lessons;
+  document.getElementById('heroExerciseCount').textContent = data.exercises;
+  document.getElementById('heroStudentCount').textContent = data.students;
+
+  // Build KA units
+  let html = '';
+
+  subjects.forEach((s, si) => {
+    const accentColor = s.color || 'var(--gold)';
+    const accentBg    = s.icon_bg || 'var(--gold-d)';
+
+    // Section label every group
+    html += `<div class="ka-section-label">${s.emoji} ${s.name}</div>`;
+
+    // Course banner (first subject only for single-course view, or each for multi)
+    if (isFullCourse || si === 0) {
+      html += `
+      <div class="ka-course-banner" style="border-color:${accentColor}22;">
+        <div class="ka-course-icon" style="background:${accentBg};color:${accentColor};">${s.emoji}</div>
+        <div style="flex:1;min-width:0;">
+          <div class="ka-course-title">${s.name}</div>
+          <div class="ka-course-desc">${s.sub}</div>
+          <div class="ka-course-meta">
+            <span class="ka-meta-pill">📚 ${s.units.length} Units</span>
+            <span class="ka-meta-pill">🎬 ${s.units.length * 5} Lessons</span>
+            <span class="ka-meta-pill">⏱ ${s.units.length * 12} min</span>
+            <span class="ka-meta-pill">🆓 Free</span>
+          </div>
+          <button class="ka-start-btn" onclick="openKAUnit(0,'${s.name.replace(/'/g,"\\'")}')">▶ Start Course</button>
+          ${isFullCourse ? '' : `<button onclick="backToGrid()" style="margin-left:.8rem;background:none;border:1px solid var(--br);color:var(--muted);font-size:.78rem;font-weight:600;padding:.5rem 1rem;border-radius:50px;cursor:pointer;">← All Subjects</button>`}
+        </div>
+      </div>`;
+    }
+
+    // Units accordion
+    html += `<div class="ka-course-wrap" id="kaUnits_${si}">`;
+    s.units.forEach((unit, ui) => {
+      const {mins, type} = lessonMeta(unit, ui);
+      const subLessons = generateSubLessons(unit, type, ui);
+      html += `
+      <div class="ka-unit" id="kaUnit_${si}_${ui}">
+        <div class="ka-unit-header" onclick="toggleKAUnit(${si},${ui})">
+          <div class="ka-unit-num" style="background:${accentBg};color:${accentColor};">${ui+1}</div>
+          <div class="ka-unit-info">
+            <div class="ka-unit-name">${unit}</div>
+            <div class="ka-unit-sub">${subLessons.length} lessons · ~${mins} min</div>
+          </div>
+          <div class="ka-unit-meta">
+            <span class="ka-unit-badge ltype ${type.kaCls}">${type.kaIcon} ${type.label}</span>
+          </div>
+          <div class="ka-unit-chevron">▼</div>
+        </div>
+        <div class="ka-unit-body">
+          <div class="ka-unit-progress-bar"><div class="ka-unit-progress-fill" style="width:0%;background:${accentColor};"></div></div>
+          <div class="ka-lesson-list">
+            ${subLessons.map((lesson, li) => `
+              <div class="ka-lesson-row ka-lesson-type-${lesson.type}" onclick="openKALesson('${unit.replace(/'/g,"\\'").replace(/"/g,'&quot;')}','${lesson.name.replace(/'/g,"\\'").replace(/"/g,'&quot;')}','${s.name.replace(/'/g,"\\'")}')">
+                <div class="ka-lesson-icon">${lesson.icon}</div>
+                <div class="ka-lesson-info">
+                  <div class="ka-lesson-name">${lesson.name}</div>
+                  <div class="ka-lesson-meta">${lesson.type === 'video' ? '🎬 Video' : lesson.type === 'exercise' ? '✏️ Exercise' : lesson.type === 'quiz' ? '🧠 Quiz' : '📄 Article'} · ${lesson.mins} min</div>
+                </div>
+                <div class="ka-lesson-status ${li===0?'active':''}">
+                  ${li===0 ? '▶' : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>`;
+    });
+    html += '</div>';
+  });
+
+  page.innerHTML = html;
+
+  // Auto-open first unit
+  const firstUnit = document.getElementById('kaUnit_0_0');
+  if (firstUnit) firstUnit.classList.add('open');
+}
+
+// Generate realistic sub-lessons for a unit
+function generateSubLessons(unitName, mainType, unitIdx) {
+  const seed = unitName.split('').reduce((a,c)=>a+c.charCodeAt(0),0);
+  const count = 4 + (seed % 4); // 4–7 lessons per unit
+  const lessons = [];
+  const patterns = [
+    { type:'video',    icon:'▶',  name: n => `Introduction to ${n}`,         mins: 8 },
+    { type:'video',    icon:'▶',  name: n => `${n} — Explained with Examples`, mins: 12 },
+    { type:'article',  icon:'📄', name: n => `${n} — Notes & Summary`,        mins: 5 },
+    { type:'exercise', icon:'✏️', name: n => `${n} — Practice Problems`,      mins: 15 },
+    { type:'exercise', icon:'✏️', name: n => `${n} — Worksheet`,              mins: 10 },
+    { type:'quiz',     icon:'🧠', name: n => `${n} — Quick Quiz (10 Qs)`,     mins: 8 },
+    { type:'video',    icon:'▶',  name: n => `${n} — Solved Examples`,        mins: 10 },
+  ];
+  for (let i = 0; i < count; i++) {
+    const p = patterns[(i + unitIdx) % patterns.length];
+    lessons.push({ ...p, name: p.name(unitName), mins: p.mins });
+  }
+  return lessons;
+}
+
+function toggleKAUnit(si, ui) {
+  const el = document.getElementById(`kaUnit_${si}_${ui}`);
+  if (!el) return;
+  el.classList.toggle('open');
+}
+
+function openKAUnit(ui, subjName) {
+  // Open and scroll to first unit
+  const el = document.getElementById(`kaUnit_0_${ui}`);
+  if (el) { el.classList.add('open'); el.scrollIntoView({behavior:'smooth',block:'start'}); }
+}
+
+function openKACourse(subjectName) {
+  const data = classData[activeClass] || classData[1];
+  renderKACourse(data, subjectName);
+  document.getElementById('mainContent').scrollTo(0,0);
+  window.scrollTo({top:58, behavior:'smooth'});
+}
+
+function backToGrid() {
+  document.getElementById('kaCoursePage').style.display = 'none';
+  document.getElementById('subjectsGrid').style.display = '';
+  window.scrollTo({top:58, behavior:'smooth'});
+}
+
+// ── OPEN KA LESSON → launches video modal ─────────────────────────────
+function openKALesson(unitName, lessonName, subjName) {
+  document.getElementById('modalBreadcrumb').textContent = subjName + ' · ' + unitName;
+  document.getElementById('modalTitle').textContent = lessonName;
+  document.getElementById('videoLabel').textContent = lessonName + ' — Introduction';
+
+  const data = classData[activeClass] || classData[1];
+  const subj = data.subjects_list.find(s => s.name === subjName) || data.subjects_list[0];
+
+  // Show all lessons of this unit in the modal
+  const sub = generateSubLessons(unitName, LESSON_TYPES[0], 0);
+  document.getElementById('lessonList').innerHTML = sub.map((l,i) => `
+    <div class="lesson-item${i===0?' active':''}" onclick="selectLessonKA(this,'${l.name.replace(/'/g,"\\'")}')">
+      <div class="lesson-num">${i+1}</div>
+      <div class="lesson-info">
+        <div class="lesson-name">${l.name}</div>
+        <div class="lesson-meta">${l.type === 'video'?'🎬 Video':l.type==='exercise'?'✏️ Exercise':l.type==='quiz'?'🧠 Quiz':'📄 Article'} · ${l.mins} min</div>
+      </div>
+      <span class="lesson-type type-${l.type==='video'?'video':l.type==='exercise'?'practice':l.type==='quiz'?'quiz':'notes'}">${l.icon} ${l.type}</span>
+    </div>
+  `).join('');
+
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function selectLessonKA(el, name) {
+  document.querySelectorAll('.lesson-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('modalTitle').textContent = name;
+  document.getElementById('videoLabel').textContent = name + ' — Introduction';
+}
+
+// ── MAIN renderClass — routes to correct renderer ─────────────────────
+function renderClass(cls) {
+  const data = classData[cls] || classData[1];
+
+  document.getElementById('heroBadge').innerHTML  = data.badge;
+  document.getElementById('heroTitle').innerHTML  = data.title;
+  document.getElementById('heroDesc').textContent = data.desc;
+  document.getElementById('heroSubjectCount').textContent = data.subjects;
+  document.getElementById('heroLessonCount').textContent  = data.lessons;
+  document.getElementById('heroExerciseCount').textContent= data.exercises;
+  document.getElementById('heroStudentCount').textContent = data.students;
+
+  const label = typeof cls === 'number' ? `for Class ${cls}` : `— ${data.badge.split('·')[1]?.trim() || ''}`;
+  document.getElementById('classLabel').textContent = label;
+  document.getElementById('subjectCountBadge').textContent = `${data.subjects} Subjects`;
+
+  // Route: Extra Courses & English class-wise → full KA course page
+  // Standard classes → subject card grid (each card can expand to KA view)
+  if (isExtraCourse(cls)) {
+    renderKACourse(data, null);
+  } else {
+    renderStandardGrid(data);
+  }
+}
+
+function selectClass(cls, el) {
+  activeClass = cls;
+  document.querySelectorAll('.grade-item').forEach(e => e.classList.remove('active'));
+  el.classList.add('active');
+  renderClass(cls);
+  if (window.innerWidth <= 700) toggleSidebar(false);
+  document.getElementById('mainContent').scrollTo(0,0);
+  window.scrollTo({top:58, behavior:'smooth'});
+}
+
+function switchTab(btn, tab) {
+  document.querySelectorAll('.curr-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function filterTopics(q) {
+  if (isExtraCourse(activeClass)) return;
+  const cards = document.querySelectorAll('.subject-card');
+  const ql = q.toLowerCase();
+  cards.forEach(c => { c.style.display = (!q || c.textContent.toLowerCase().includes(ql)) ? '' : 'none'; });
+}
+
+function filterGrades(q) {
+  const items = document.querySelectorAll('.grade-item');
+  const ql = q.toLowerCase();
+  items.forEach(item => { item.style.display = (!q || item.textContent.toLowerCase().includes(ql)) ? '' : 'none'; });
+}
+
+// Legacy openLesson — routes to KA lesson modal
+function openLesson(subject, unitName) {
+  openKALesson(unitName, `Introduction to ${unitName}`, subject);
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalBtn();
+}
+function closeModalBtn() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── SIDEBAR TOGGLE (mobile) ────────────────────────────────────
+function toggleSidebar(force) {
+  const sb = document.getElementById('sidebar');
+  const ov = document.getElementById('sidebarOverlay');
+  const isOpen = sb.classList.contains('open');
+  const open = force !== undefined ? force : !isOpen;
+  sb.classList.toggle('open', open);
+  ov.classList.toggle('open', open);
+}
+
+document.getElementById('hamburger').addEventListener('click', () => toggleSidebar());
+document.getElementById('sidebarOverlay').addEventListener('click', () => toggleSidebar(false));
+
+// Init
+renderClass(1);
+</script>
+
+<!-- ══ AEO FAQ — Optimised for AI Overviews & Featured Snippets ══ -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which classes are available on IQ Pathshala?","acceptedAnswer":{"@type":"Answer","text":"IQ Pathshala covers CBSE Class 1 through Class 12, JEE Mains and Advanced, NEET UG, IB Diploma (DP and MYP), Cambridge IGCSE, O-Levels and A-Levels — all subjects and boards in one place."}},{"@type":"Question","name":"Is IQ Pathshala's learn section free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The class-wise learning section is free. Video lessons, chapter notes and exercises for CBSE Class 1–12 are accessible without any subscription or payment."}},{"@type":"Question","name":"How is IQ Pathshala different from Khan Academy?","acceptedAnswer":{"@type":"Answer","text":"IQ Pathshala covers the actual Indian curriculum — CBSE, JEE, NEET, IB, IGCSE — which Khan Academy does not. It also offers live 1-on-1 tutoring, Hindi support, WhatsApp integration and UPI payment, making it purpose-built for Indian students."}}]}</script>
+<section class="faq-aeo-section" id="faq-aeo-section" aria-label="Frequently Asked Questions">
+  <div class="faq-aeo-inner">
+    <h2 class="faq-aeo-title">Frequently Asked <span>Questions</span></h2>
+    <p class="faq-aeo-sub">Everything you need to know</p>
+    <div class="faq-aeo-list" itemscope itemtype="https://schema.org/FAQPage">
+
+    <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">Which classes are available on IQ Pathshala? <span class="faq-arr">▼</span></div>
+      <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">IQ Pathshala covers CBSE Class 1 through Class 12, JEE Mains and Advanced, NEET UG, IB Diploma (DP and MYP), Cambridge IGCSE, O-Levels and A-Levels — all subjects and boards in one place.</div></div>
+    </div>
+    <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">Is IQ Pathshala's learn section free? <span class="faq-arr">▼</span></div>
+      <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">Yes. The class-wise learning section is free. Video lessons, chapter notes and exercises for CBSE Class 1–12 are accessible without any subscription or payment.</div></div>
+    </div>
+    <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">How is IQ Pathshala different from Khan Academy? <span class="faq-arr">▼</span></div>
+      <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">IQ Pathshala covers the actual Indian curriculum — CBSE, JEE, NEET, IB, IGCSE — which Khan Academy does not. It also offers live 1-on-1 tutoring, Hindi support, WhatsApp integration and UPI payment, making it purpose-built for Indian students.</div></div>
+    </div>
+    </div>
+  </div>
+</section>
+<style>
+.faq-aeo-section{background:#111a2e;padding:3rem 5%;border-top:1px solid rgba(255,255,255,.07);}
+.faq-aeo-inner{max-width:800px;margin:0 auto;}
+.faq-aeo-title{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:900;color:#fff;margin-bottom:.4rem;}
+.faq-aeo-title span{color:#c9a84c;font-style:italic;}
+.faq-aeo-sub{font-size:.88rem;color:#8a9bb5;margin-bottom:1.5rem;}
+.faq-aeo-item{background:#162038;border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:.7rem;overflow:hidden;transition:border-color .2s;}
+.faq-aeo-item:hover,.faq-aeo-item.open{border-color:rgba(201,168,76,.3);}
+.faq-aeo-q{padding:1rem 1.2rem;font-size:.92rem;font-weight:700;color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;user-select:none;}
+.faq-aeo-q:hover{background:rgba(255,255,255,.02);}
+.faq-arr{color:#8a9bb5;transition:transform .2s;flex-shrink:0;font-size:.8rem;}
+.faq-aeo-item.open .faq-arr{transform:rotate(180deg);color:#c9a84c;}
+.faq-aeo-a{display:none;padding:0 1.2rem 1rem;font-size:.85rem;color:#8a9bb5;line-height:1.75;}
+.faq-aeo-item.open .faq-aeo-a{display:block;}
+</style>
+<script>
+document.querySelectorAll('.faq-aeo-q').forEach(function(q){
+  q.addEventListener('click',function(){q.parentElement.classList.toggle('open');});
+});
+</script>
+<footer style="background:#0d1f3c;border-top:1px solid rgba(255,255,255,.07);padding:3rem 5% 1.5rem;margin-top:0;">
+<div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;flex-wrap:wrap;">
+<div><div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:#fff;margin-bottom:.7rem;">IQ <span style="color:#c9a84c;">Pathshala</span></div>
+<p style="color:#8a9bb5;font-size:.82rem;line-height:1.8;max-width:260px;margin-bottom:1rem;">India's leading online tutoring &amp; home tuition platform. CBSE, JEE, NEET, IB, IGCSE &amp; A-Levels. 500+ verified tutors. Free demo.</p>
+<div style="display:flex;gap:.6rem;"><a href="https://facebook.com/iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;text-decoration:none;" title="Facebook">📘</a><a href="https://instagram.com/iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;text-decoration:none;" title="Instagram">📸</a><a href="https://youtube.com/@iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;text-decoration:none;" title="YouTube">📺</a><a href="https://twitter.com/iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;text-decoration:none;" title="Twitter">🐦</a></div>
+</div>
+<div><div style="font-size:.68rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem;">Learn</div>
+<div style="display:flex;flex-direction:column;gap:.38rem;">
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">CBSE Classes 1–12</a>
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">JEE Preparation</a>
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">NEET Coaching</a>
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">IB Diploma</a>
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Cambridge IGCSE</a>
+<a href="study-material.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Free Study Material</a>
+</div></div>
+<div><div style="font-size:.68rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem;">Tutors</div>
+<div style="display:flex;flex-direction:column;gap:.38rem;">
+<a href="tutors.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Find a Tutor</a>
+<a href="book-tutor.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Book Demo Class</a>
+<a href="tutor-apply.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Become a Tutor</a>
+<a href="quiz.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Practice Quiz</a>
+<a href="dashboard.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">My Dashboard</a>
+</div></div>
+<div><div style="font-size:.68rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem;">Support</div>
+<div style="display:flex;flex-direction:column;gap:.38rem;">
+<a href="privacy.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Privacy Policy</a>
+<a href="terms.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Terms of Service</a>
+<a href="mailto:hello@iqpathshala.com" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">hello@iqpathshala.com</a>
+<a href="https://wa.me/919876543210" target="_blank" rel="noopener" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">WhatsApp Support</a>
+</div>
+<div style="margin-top:1rem;padding:.9rem;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);border-radius:10px;">
+<div style="font-size:.68rem;font-weight:700;color:#c9a84c;margin-bottom:.25rem;">🎁 FREE Demo Class</div>
+<div style="font-size:.7rem;color:#8a9bb5;line-height:1.6;">No payment. 45-min session.</div>
+<a href="book-tutor.html" style="display:inline-block;margin-top:.5rem;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.7rem;font-weight:800;padding:.35rem .85rem;border-radius:50px;text-decoration:none;">Book Now →</a>
+</div>
+</div>
+</div>
+<div style="max-width:1200px;margin:1.8rem auto 0;padding-top:1rem;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;">
+<div style="font-size:.7rem;color:#8a9bb5;">© 2026 IQ Pathshala. All rights reserved. Made with ❤️ for Indian students.</div>
+<div style="display:flex;gap:1rem;flex-wrap:wrap;"><span style="font-size:.7rem;color:#8a9bb5;">🇮🇳 India · 40+ Countries</span><span style="font-size:.7rem;color:#8a9bb5;">⭐ 4.9/5 · 10,000+ Students</span></div>
+</div>
+</footer>
+<div id="ld0" style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;">
+<div id="lp0" style="display:none;background:#162038;border:1px solid rgba(201,168,76,.35);border-radius:16px;padding:1.3rem;width:265px;box-shadow:0 20px 60px rgba(0,0,0,.6);">
+<div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:900;color:#fff;margin-bottom:.2rem;">Book Free Demo 🎁</div>
+<div style="font-size:.7rem;color:#8a9bb5;margin-bottom:.9rem;">No payment · Tutor matched in 5 min</div>
+<input id="ln0" type="text" placeholder="Your Name" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.45rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
+<input id="lph0" type="tel" placeholder="WhatsApp Number" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.45rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
+<select id="ls0x" style="width:100%;background:#0d1f3c;border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.85rem;outline:none;cursor:pointer;box-sizing:border-box;font-family:inherit;"><option value="">Select Subject</option><option>CBSE Class 10</option><option>JEE Main &amp; Advanced</option><option>NEET UG</option><option>IB Diploma</option><option>Cambridge IGCSE</option><option>A-Levels</option></select>
+<button onclick="sL0()" style="width:100%;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.85rem;font-weight:800;padding:.6rem;border-radius:50px;border:none;cursor:pointer;">Get Free Demo →</button>
+<div style="text-align:center;font-size:.63rem;color:#8a9bb5;margin-top:.45rem;">100% free · No spam</div>
+</div>
+<button onclick="tL0()" id="ltb0" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.82rem;font-weight:800;padding:.65rem 1.3rem;border-radius:50px;border:none;cursor:pointer;box-shadow:0 8px 30px rgba(201,168,76,.4);display:flex;align-items:center;gap:.4rem;">🎁 Free Demo</button>
+</div>
+<a href="https://wa.me/919876543210?text=Hi+I+want+a+free+demo+on+IQ+Pathshala" target="_blank" rel="noopener" style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9999;background:#25d366;color:#fff;font-size:.78rem;font-weight:700;padding:.62rem 1.1rem;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:.4rem;box-shadow:0 8px 28px rgba(37,211,102,.38);">💬 WhatsApp</a>
+<script>
+function tL0(){var p=document.getElementById('lp0'),b=document.getElementById('ltb0'),s=p.style.display==='none';p.style.display=s?'block':'none';b.textContent=s?'✕ Close':'🎁 Free Demo';}
+function sL0(){var n=document.getElementById('ln0').value,ph=document.getElementById('lph0').value;if(!n||!ph){if(typeof IQP!=='undefined')IQP.notify.error('Please fill in your name and WhatsApp number.');else if(typeof IQP!=='undefined')IQP.notify.error('Please enter your name and WhatsApp number.');else console.warn('Missing name/phone');return;}try{fetch('/api/contact/book-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,phone:ph,source:window.location.pathname})}).catch(()=>{});}catch(e){}if(typeof gtag!=='undefined'){gtag('event','generate_lead',{event_category:'lead',value:1});}document.getElementById('lp0').innerHTML='<div style="text-align:center;padding:1.2rem;"><div style="font-size:2.5rem;margin-bottom:.5rem;">🎉</div><div style="font-family:Playfair Display,serif;font-size:1.1rem;font-weight:900;color:#fff;margin-bottom:.4rem;">Thanks, '+n+'!</div><div style="font-size:.77rem;color:#8a9bb5;line-height:1.6;">Our team will WhatsApp you within 30 min for your FREE demo.</div></div>';setTimeout(function(){document.getElementById('lp0').style.display='none';},5000);}
+setTimeout(function(){if(!sessionStorage.getItem('ld_shown')){document.getElementById('lp0').style.display='block';sessionStorage.setItem('ld_shown','1');}},35000);
+document.addEventListener('mouseleave',function(e){if(e.clientY<=0&&!sessionStorage.getItem('ld_exit')){document.getElementById('lp0').style.display='block';sessionStorage.setItem('ld_exit','1');}});
+</script>
+
+<!-- ══ GOOGLE ADS CONVERSION TRACKING ══════════════════════════ -->
+<script>
+(function(){
+  function gconv(label,val){
+    if(typeof gtag==='undefined')return;
+    gtag('event','conversion',{send_to:'AW-XXXXXXXXXX/'+label,value:val||1,currency:'INR'});
+  }
+  window.addEventListener('load',function(){
+    // Track demo bookings
+    document.querySelectorAll('a[href*="book-tutor"],button').forEach(function(el){
+      var txt=(el.innerText||'').toLowerCase();
+      if(txt.includes('demo')||txt.includes('book')||txt.includes('find tutor')){
+        el.addEventListener('click',function(){gconv('DEMO_BOOK',0);});
+      }
+    });
+    // Track lead form submits
+    document.querySelectorAll('form').forEach(function(f){
+      f.addEventListener('submit',function(){gconv('LEAD_FORM',0);});
+    });
+    // Track WhatsApp clicks
+    document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
+      a.addEventListener('click',function(){gconv('WA_CLICK',0);});
+    });
+  });
+})();
+</script>
+</body>
+</html>

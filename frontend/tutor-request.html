@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Find Home Tutor Near Me — Instant Match Like Ola | IQ Pathshala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#0a1628;--sf:#111a2e;--sf2:#162038;--sf3:#1a2640;
+  --br:rgba(255,255,255,.07);--br2:rgba(201,168,76,.25);
+  --gold:#c9a84c;--gold-l:#e8c96a;--gold-d:rgba(201,168,76,.12);
+  --cream:#f5f0e8;--muted:#8a9bb5;
+  --green:#4ecb71;--green-d:rgba(78,203,113,.12);
+  --blue:#4a9eff;--blue-d:rgba(74,158,255,.12);
+  --purple:#a78bfa;--orange:#fb923c;--red:#e05c5c;
+  --teal:#2dd4bf;--teal-d:rgba(45,212,191,.12);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--navy);color:var(--cream);min-height:100vh;overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;align-items:center;justify-content:space-between;padding:.85rem 2rem;background:rgba(10,22,40,.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--br);}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;}
+.logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold-l));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.88rem;color:var(--navy);}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;}.logo-text span{color:var(--gold);}
+.nav-r{display:flex;align-items:center;gap:.8rem;}
+.nav-link{color:var(--muted);font-size:.8rem;text-decoration:none;transition:color .2s;}.nav-link:hover{color:var(--gold);}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-size:.78rem;font-weight:800;padding:.45rem 1.1rem;border-radius:50px;text-decoration:none;}
+
+/* ── PAGE ── */
+.page{padding-top:58px;min-height:100vh;}
+
+/* ══════════════════════════════════════
+   SCREEN STATES — only one shows at a time
+══════════════════════════════════════ */
+.screen{display:none;animation:fadeUp .5s ease;}
+.screen.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SCREEN 1: HERO / REQUEST FORM ── */
+.hero-section{
+  background:linear-gradient(135deg,#0a1628 0%,#0d1f3c 60%,#0a1628 100%);
+  min-height:calc(100vh - 58px);
+  display:flex;align-items:center;justify-content:center;
+  padding:2rem 1.5rem;
+  position:relative;overflow:hidden;
+}
+.hero-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(201,168,76,.08),transparent 60%);}
+.hero-section::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,rgba(74,158,255,.06),transparent 55%);}
+
+/* Floating city dots bg */
+.city-dots{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.city-dot{position:absolute;border-radius:50%;animation:dotPulse 3s ease-in-out infinite;}
+@keyframes dotPulse{0%,100%{transform:scale(1);opacity:.4}50%{transform:scale(1.5);opacity:.8}}
+
+.hero-inner{max-width:1100px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 440px;gap:3rem;align-items:center;position:relative;z-index:1;}
+
+.hero-left{}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:var(--gold-d);border:1px solid var(--br2);padding:.35rem 1rem;border-radius:50px;font-size:.72rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1.2rem;}
+.hero-eyebrow-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:blink 1.5s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:900;color:#fff;line-height:1.15;margin-bottom:.8rem;}
+.hero-h1 em{font-style:italic;color:var(--gold);}
+.hero-sub{font-size:.95rem;color:var(--muted);line-height:1.75;margin-bottom:1.5rem;max-width:480px;}
+.hero-how-row{display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.8rem;}
+.how-step{display:flex;align-items:center;gap:.8rem;}
+.how-num{width:30px;height:30px;border-radius:50%;background:var(--gold-d);border:1px solid var(--br2);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;color:var(--gold);flex-shrink:0;}
+.how-text{font-size:.88rem;color:var(--cream);}
+.how-text strong{color:var(--gold);}
+.hero-stats{display:flex;gap:1.5rem;flex-wrap:wrap;}
+.hs{display:flex;align-items:center;gap:.5rem;}
+.hs-n{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--gold);}
+.hs-l{font-size:.7rem;color:var(--muted);}
+
+/* ── REQUEST CARD ── */
+.req-card{background:var(--sf2);border:1px solid var(--br);border-radius:24px;padding:2rem;box-shadow:0 24px 80px rgba(0,0,0,.5);}
+.rc-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:#fff;margin-bottom:.3rem;}
+.rc-sub{font-size:.78rem;color:var(--muted);margin-bottom:1.5rem;}
+.form-group{margin-bottom:1rem;}
+.form-label{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem;display:block;}
+.form-input{width:100%;background:rgba(255,255,255,.05);border:1.5px solid var(--br);border-radius:10px;color:var(--cream);font-family:'Plus Jakarta Sans',sans-serif;font-size:.88rem;padding:.65rem 1rem;outline:none;transition:border-color .2s;}
+.form-input:focus{border-color:var(--gold);}
+.form-input::placeholder{color:var(--muted);}
+.form-select{width:100%;background:#0d1f3c;border:1.5px solid var(--br);border-radius:10px;color:var(--cream);font-family:'Plus Jakarta Sans',sans-serif;font-size:.86rem;padding:.65rem 1rem;outline:none;cursor:pointer;transition:border-color .2s;}
+.form-select:focus{border-color:var(--gold);}
+.two-col-form{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+.urgency-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;}
+.urgency-btn{padding:.42rem 1rem;border-radius:50px;font-size:.78rem;font-weight:700;border:1.5px solid var(--br);color:var(--muted);cursor:pointer;transition:all .18s;background:transparent;}
+.urgency-btn.active{background:var(--gold-d);border-color:var(--br2);color:var(--gold);}
+.location-row{display:flex;gap:.5rem;}
+.location-row .form-input{flex:1;}
+.loc-btn{background:var(--blue-d);border:1.5px solid rgba(74,158,255,.3);color:var(--blue);font-size:.8rem;font-weight:700;padding:.65rem 1rem;border-radius:10px;cursor:pointer;white-space:nowrap;transition:all .2s;}
+.loc-btn:hover{background:rgba(74,158,255,.2);}
+.submit-btn{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-size:1rem;font-weight:800;padding:.85rem;border-radius:50px;border:none;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:1.2rem;box-shadow:0 8px 28px rgba(201,168,76,.3);}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(201,168,76,.4);}
+.submit-btn:active{transform:translateY(1px);}
+
+/* ── SCREEN 2: SEARCHING ── */
+.searching-screen{
+  min-height:calc(100vh - 58px);
+  display:flex;align-items:center;justify-content:center;
+  padding:2rem;background:var(--navy);
+}
+.search-inner{text-align:center;max-width:500px;margin:0 auto;}
+.radar-wrap{position:relative;width:240px;height:240px;margin:0 auto 2rem;}
+.radar-ring{position:absolute;border-radius:50%;border:2px solid var(--gold);animation:radarPulse 2s ease-out infinite;}
+.rr1{inset:0;animation-delay:0s;}
+.rr2{inset:-30px;border-color:rgba(201,168,76,.5);animation-delay:.5s;}
+.rr3{inset:-60px;border-color:rgba(201,168,76,.25);animation-delay:1s;}
+.rr4{inset:-90px;border-color:rgba(201,168,76,.1);animation-delay:1.5s;}
+@keyframes radarPulse{0%{transform:scale(1);opacity:1}100%{transform:scale(1.8);opacity:0}}
+.radar-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.radar-icon{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--gold-d),var(--sf2));border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:2.2rem;box-shadow:0 0 30px rgba(201,168,76,.3);}
+.tutor-blip{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blipIn .4s ease backwards;}
+@keyframes blipIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.search-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:#fff;margin-bottom:.5rem;}
+.search-sub{color:var(--muted);font-size:.92rem;line-height:1.7;margin-bottom:1.5rem;}
+.search-timer{display:inline-flex;align-items:center;gap:.6rem;background:var(--sf2);border:1px solid var(--br);border-radius:50px;padding:.55rem 1.3rem;font-size:.9rem;font-weight:700;margin-bottom:1.5rem;}
+.timer-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:blink 1s ease-in-out infinite;}
+.nearby-count{display:inline-flex;align-items:center;gap:.5rem;background:var(--green-d);border:1px solid rgba(78,203,113,.3);border-radius:50px;padding:.42rem 1.1rem;font-size:.82rem;font-weight:700;color:var(--green);margin-bottom:2rem;}
+.searching-tutors-preview{display:flex;flex-direction:column;gap:.6rem;text-align:left;margin-bottom:1.5rem;}
+.stp-item{background:var(--sf2);border:1px solid var(--br);border-radius:12px;padding:.8rem 1rem;display:flex;align-items:center;gap:.8rem;animation:slideIn .4s ease backwards;}
+@keyframes slideIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+.stp-avatar{width:38px;height:38px;border-radius:50%;background:var(--gold-d);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.stp-info{flex:1;}
+.stp-name{font-size:.88rem;font-weight:700;color:#fff;}
+.stp-dist{font-size:.72rem;color:var(--muted);margin-top:.05rem;}
+.stp-status{font-size:.68rem;font-weight:700;padding:.15rem .5rem;border-radius:50px;}
+.stp-notified{background:var(--blue-d);color:var(--blue);}
+.stp-checking{background:var(--gold-d);color:var(--gold);}
+.cancel-search-btn{background:transparent;border:1px solid var(--br);color:var(--muted);font-size:.82rem;padding:.55rem 1.5rem;border-radius:50px;cursor:pointer;transition:all .2s;}
+.cancel-search-btn:hover{border-color:var(--red);color:var(--red);}
+
+/* ── SCREEN 3: TUTOR FOUND! ── */
+.found-screen{
+  min-height:calc(100vh - 58px);
+  display:flex;align-items:center;justify-content:center;
+  padding:2rem;background:var(--navy);
+}
+.found-inner{max-width:520px;width:100%;margin:0 auto;}
+.found-banner{background:linear-gradient(135deg,var(--green-d),rgba(78,203,113,.05));border:2px solid rgba(78,203,113,.3);border-radius:20px;padding:1.5rem 2rem;text-align:center;margin-bottom:1.5rem;position:relative;overflow:hidden;}
+.found-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(78,203,113,.1),transparent 60%);}
+.found-banner-icon{font-size:3rem;margin-bottom:.5rem;animation:popIn .5s cubic-bezier(.34,1.56,.64,1);}
+@keyframes popIn{from{transform:scale(0)}to{transform:scale(1)}}
+.found-banner-title{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--green);}
+.found-banner-sub{font-size:.88rem;color:var(--muted);margin-top:.3rem;}
+.tutor-profile-card{background:var(--sf2);border:1px solid var(--br);border-radius:20px;padding:1.5rem;margin-bottom:1rem;}
+.tp-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem;}
+.tp-avatar{width:70px;height:70px;border-radius:50%;background:var(--gold-d);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;position:relative;}
+.tp-online{position:absolute;bottom:2px;right:2px;width:14px;height:14px;border-radius:50%;background:var(--green);border:2px solid var(--sf2);}
+.tp-name{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:#fff;}
+.tp-qual{font-size:.78rem;color:var(--muted);margin-top:.15rem;}
+.tp-rating{display:flex;align-items:center;gap:.3rem;margin-top:.3rem;font-size:.82rem;}
+.tp-stars{color:var(--gold);}
+.tp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1.2rem;}
+.tp-stat{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);border-radius:10px;padding:.7rem;text-align:center;}
+.tp-stat-n{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;color:var(--gold);}
+.tp-stat-l{font-size:.62rem;color:var(--muted);margin-top:.1rem;}
+.tp-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.2rem;}
+.tp-tag{font-size:.68rem;font-weight:700;padding:.2rem .6rem;border-radius:50px;background:var(--blue-d);color:var(--blue);}
+.tp-distance{display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--cream);padding:.6rem .9rem;background:var(--teal-d);border:1px solid rgba(45,212,191,.2);border-radius:10px;margin-bottom:1rem;}
+.tp-eta{display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--orange);padding:.6rem .9rem;background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.2);border-radius:10px;}
+.accept-countdown{background:var(--sf2);border:1px solid var(--br);border-radius:16px;padding:1.2rem;margin-bottom:1rem;text-align:center;}
+.ac-label{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem;}
+.ac-timer{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:var(--orange);}
+.ac-sub{font-size:.72rem;color:var(--muted);margin-top:.2rem;}
+.ac-progress{height:6px;background:rgba(255,255,255,.08);border-radius:50px;overflow:hidden;margin-top:.8rem;}
+.ac-prog-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--green),var(--orange));transition:width 1s linear;}
+.action-btns{display:flex;gap:.8rem;}
+.btn-accept{flex:1;background:linear-gradient(135deg,var(--green),#7de098);color:var(--navy);font-size:1rem;font-weight:800;padding:.85rem;border-radius:50px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.4rem;transition:all .2s;box-shadow:0 8px 24px rgba(78,203,113,.3);}
+.btn-accept:hover{transform:translateY(-2px);}
+.btn-decline{flex:0 0 auto;background:transparent;border:1.5px solid var(--br);color:var(--muted);font-size:.85rem;font-weight:600;padding:.85rem 1.4rem;border-radius:50px;cursor:pointer;transition:all .2s;}
+.btn-decline:hover{border-color:var(--red);color:var(--red);}
+
+/* ── SCREEN 4: BOOKING CONFIRMED ── */
+.confirmed-screen{
+  min-height:calc(100vh - 58px);
+  display:flex;align-items:center;justify-content:center;
+  padding:2rem;background:var(--navy);
+}
+.confirmed-inner{max-width:520px;width:100%;margin:0 auto;text-align:center;}
+.conf-anim{font-size:5rem;margin-bottom:1rem;animation:confAnim 1s cubic-bezier(.34,1.56,.64,1);}
+@keyframes confAnim{0%{transform:scale(0) rotate(-30deg)}60%{transform:scale(1.2) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
+.conf-title{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--green);margin-bottom:.5rem;}
+.conf-sub{color:var(--muted);font-size:.92rem;line-height:1.7;margin-bottom:1.5rem;}
+.booking-ref{display:inline-flex;align-items:center;gap:.5rem;background:var(--sf2);border:1px solid var(--br2);border-radius:50px;padding:.5rem 1.3rem;font-family:'Playfair Display',serif;font-size:1rem;font-weight:900;color:var(--gold);margin-bottom:1.5rem;}
+.confirmed-details{background:var(--sf2);border:1px solid var(--br);border-radius:20px;padding:1.5rem;text-align:left;margin-bottom:1.5rem;}
+.cd-row{display:flex;align-items:center;gap:.8rem;padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.cd-row:last-child{border-bottom:none;}
+.cd-icon{font-size:1.2rem;flex-shrink:0;width:28px;text-align:center;}
+.cd-info{flex:1;}
+.cd-label{font-size:.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+.cd-val{font-size:.9rem;font-weight:700;color:var(--cream);margin-top:.08rem;}
+.conf-actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;}
+.btn-wa{background:linear-gradient(135deg,#25d366,#1ebe59);color:#fff;font-size:.88rem;font-weight:800;padding:.7rem 1.5rem;border-radius:50px;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;}
+.btn-track{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-size:.88rem;font-weight:800;padding:.7rem 1.5rem;border-radius:50px;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;}
+.btn-home{background:transparent;border:1px solid var(--br);color:var(--muted);font-size:.85rem;padding:.7rem 1.3rem;border-radius:50px;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;}
+
+/* ── TUTOR NOTIFICATION PANEL (right side modal) ── */
+.tutor-notif-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:500;display:none;align-items:center;justify-content:center;padding:1rem;}
+.tutor-notif-overlay.show{display:flex;animation:fadeIn .3s ease;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.tutor-notif-card{background:var(--sf2);border:2px solid var(--gold);border-radius:24px;padding:1.8rem;max-width:420px;width:100%;position:relative;animation:slideUp .4s cubic-bezier(.34,1.2,.64,1);}
+@keyframes slideUp{from{transform:translateY(60px);opacity:0}to{transform:translateY(0);opacity:1}}
+.tn-header{text-align:center;margin-bottom:1.2rem;}
+.tn-ping{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--gold-d),rgba(201,168,76,.25));border:3px solid var(--gold);margin:0 auto .8rem;display:flex;align-items:center;justify-content:center;font-size:1.8rem;animation:pingAnim .8s ease-in-out infinite alternate;}
+@keyframes pingAnim{from{box-shadow:0 0 0 0 rgba(201,168,76,.4)}to{box-shadow:0 0 0 16px rgba(201,168,76,0)}}
+.tn-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:#fff;}
+.tn-sub{font-size:.8rem;color:var(--muted);margin-top:.25rem;}
+.tn-request-details{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:1rem;margin-bottom:1rem;}
+.tn-dr{display:flex;align-items:center;gap:.7rem;padding:.4rem 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.tn-dr:last-child{border-bottom:none;}
+.tn-di{font-size:1rem;flex-shrink:0;}
+.tn-dl{font-size:.68rem;color:var(--muted);}
+.tn-dv{font-size:.88rem;font-weight:700;color:var(--cream);}
+.tn-countdown{text-align:center;margin-bottom:1.2rem;}
+.tn-timer{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:var(--orange);}
+.tn-timer-label{font-size:.72rem;color:var(--muted);margin-top:.15rem;}
+.tn-prog{height:8px;background:rgba(255,255,255,.08);border-radius:50px;overflow:hidden;margin:.6rem 0;}
+.tn-prog-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--orange));border-radius:50px;transition:width 1s linear;}
+.tn-actions{display:flex;gap:.7rem;}
+.tn-accept{flex:1;background:linear-gradient(135deg,var(--green),#7de098);color:var(--navy);font-size:.95rem;font-weight:900;padding:.8rem;border-radius:50px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.4rem;box-shadow:0 6px 20px rgba(78,203,113,.35);transition:all .2s;}
+.tn-accept:hover{transform:translateY(-2px);}
+.tn-decline{flex:0 0 auto;background:transparent;border:1.5px solid rgba(224,92,92,.35);color:var(--red);font-size:.82rem;font-weight:600;padding:.8rem 1.2rem;border-radius:50px;cursor:pointer;transition:all .2s;}
+.tn-decline:hover{background:rgba(224,92,92,.1);}
+
+/* ── TUTOR VIEW (simulate tutor side) ── */
+.demo-toggle{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);z-index:400;display:flex;gap:.5rem;background:var(--sf2);border:1px solid var(--br);border-radius:50px;padding:.4rem .5rem;}
+.dt-btn{padding:.42rem 1rem;border-radius:50px;font-size:.75rem;font-weight:700;cursor:pointer;border:none;transition:all .18s;color:var(--muted);background:transparent;}
+.dt-btn.active{background:var(--gold);color:var(--navy);}
+
+/* ── HOW IT WORKS SECTION ── */
+.how-section{background:var(--sf);padding:4rem 1.5rem;border-top:1px solid var(--br);}
+.how-inner{max-width:1000px;margin:0 auto;}
+.how-steps-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem;margin-top:2rem;}
+.how-step-card{text-align:center;padding:1.5rem 1rem;}
+.hsc-icon{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 1rem;position:relative;}
+.hsc-num{position:absolute;top:-4px;right:-4px;width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:.62rem;font-weight:900;display:flex;align-items:center;justify-content:center;}
+.hsc-title{font-size:.95rem;font-weight:800;color:#fff;margin-bottom:.4rem;}
+.hsc-desc{font-size:.78rem;color:var(--muted);line-height:1.65;}
+.connector{width:40px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto;opacity:.4;}
+
+/* ── TRUST / FAQ ── */
+.trust-row{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:2rem;}
+.trust-item{display:flex;align-items:center;gap:.5rem;background:var(--sf2);border:1px solid var(--br);border-radius:50px;padding:.5rem 1.1rem;font-size:.78rem;color:var(--cream);}
+
+/* ── NEARBY TUTORS MAP ── */
+.map-section{background:var(--navy);padding:3rem 1.5rem;border-top:1px solid var(--br);}
+.map-inner{max-width:1000px;margin:0 auto;}
+.map-grid{display:grid;grid-template-columns:1fr 360px;gap:1.5rem;margin-top:1.5rem;}
+.map-visual{background:var(--sf2);border:1px solid var(--br);border-radius:20px;padding:1.5rem;position:relative;min-height:320px;overflow:hidden;}
+.map-bg{position:absolute;inset:0;opacity:.06;}
+.map-grid-lines{position:absolute;inset:0;pointer-events:none;}
+.map-tutor-pin{position:absolute;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:all .2s;}
+.map-tutor-pin:hover{transform:scale(1.1);}
+.mtp-icon{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-l));border:2px solid var(--navy);display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 4px 12px rgba(201,168,76,.4);}
+.mtp-icon.green{background:linear-gradient(135deg,var(--green),#7de098);box-shadow:0 4px 12px rgba(78,203,113,.4);}
+.mtp-icon.blue{background:linear-gradient(135deg,var(--blue),#7ab8ff);box-shadow:0 4px 12px rgba(74,158,255,.4);}
+.mtp-pulse{width:50px;height:50px;border-radius:50%;border:2px solid var(--gold);position:absolute;top:-7px;left:-7px;animation:mapPulse 2s ease-out infinite;}
+@keyframes mapPulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(2);opacity:0}}
+.mtp-label{background:var(--navy);border:1px solid var(--br);border-radius:6px;padding:.15rem .4rem;font-size:.55rem;font-weight:700;color:var(--cream);margin-top:.2rem;white-space:nowrap;}
+.you-pin{position:absolute;display:flex;flex-direction:column;align-items:center;}
+.you-icon{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#7ab8ff);border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:0 0 0 6px rgba(74,158,255,.2);}
+.you-label{background:var(--blue);color:#fff;font-size:.55rem;font-weight:800;padding:.15rem .4rem;border-radius:6px;margin-top:.2rem;}
+.tutor-list{display:flex;flex-direction:column;gap:.7rem;}
+.tl-card{background:var(--sf2);border:1px solid var(--br);border-radius:14px;padding:1rem 1.1rem;display:flex;align-items:center;gap:.9rem;cursor:pointer;transition:all .2s;}
+.tl-card:hover{border-color:var(--gold);transform:translateX(3px);}
+.tl-card.available{border-left:3px solid var(--green);}
+.tl-card.busy{border-left:3px solid var(--orange);opacity:.7;}
+.tl-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;border:2px solid;}
+.tl-info{flex:1;}
+.tl-name{font-size:.88rem;font-weight:800;color:#fff;}
+.tl-sub{font-size:.7rem;color:var(--muted);margin-top:.06rem;}
+.tl-right{text-align:right;}
+.tl-dist{font-size:.75rem;font-weight:700;color:var(--teal);}
+.tl-price{font-size:.8rem;font-weight:700;color:var(--gold);margin-top:.15rem;}
+.tl-status{font-size:.62rem;font-weight:700;padding:.12rem .45rem;border-radius:50px;margin-top:.2rem;display:inline-block;}
+.status-avail{background:var(--green-d);color:var(--green);}
+.status-busy{background:rgba(251,146,60,.12);color:var(--orange);}
+
+/* ── FOOTER ── */
+footer{background:#0d1f3c;border-top:1px solid var(--br);padding:2rem 5% 1.5rem;}
+
+/* ── CONFETTI ── */
+.cf{position:fixed;top:-10px;border-radius:3px;animation:fall linear forwards;pointer-events:none;z-index:9999;}
+@keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(110vh) rotate(720deg)}}
+
+/* ── LEAD WIDGET ── */
+#ld0{position:fixed;bottom:5rem;right:1.5rem;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;}
+#lp0{display:none;background:#162038;border:1px solid rgba(201,168,76,.35);border-radius:16px;padding:1.2rem;width:260px;box-shadow:0 20px 60px rgba(0,0,0,.6);}
+#ltb0{background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.8rem;font-weight:800;padding:.6rem 1.2rem;border-radius:50px;border:none;cursor:pointer;box-shadow:0 8px 28px rgba(201,168,76,.4);display:flex;align-items:center;gap:.4rem;}
+
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr;}.map-grid{grid-template-columns:1fr;}}
+@media(max-width:600px){nav{padding:.85rem 1rem;}.hero-section{padding:1.5rem 1rem;}.req-card{padding:1.3rem;}.two-col-form{grid-template-columns:1fr;}}
+</style>
+
+<!-- ══ SEO — Meta Tags ════════════════════════════════════════ -->
+<meta name="description" content="Request a home tutor instantly. Verified tutors near you get notified and accept within 24 hours — just like booking Ola/Uber. CBSE, JEE, NEET. Starting ₹299/hr."/>
+<meta name="keywords" content="home tutor near me, find home tutor instantly, home tuition near me, tutor near me India, home tutor Delhi Mumbai Bangalore, instant tutor booking India"/>
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"/>
+<meta name="revisit-after" content="3 days"/>
+<meta name="author" content="IQ Pathshala"/>
+<meta name="language" content="English"/>
+<meta name="geo.region" content="IN"/>
+<meta name="geo.placename" content="India"/>
+<meta name="geo.position" content="20.5937;78.9629"/>
+<meta name="ICBM" content="20.5937, 78.9629"/>
+<link rel="canonical" href="https://www.iqpathshala.com/tutor-request.html"/>
+<link rel="alternate" hreflang="en-IN"      href="https://www.iqpathshala.com/tutor-request.html"/>
+<link rel="alternate" hreflang="en"         href="https://www.iqpathshala.com/tutor-request.html"/>
+<link rel="alternate" hreflang="x-default"  href="https://www.iqpathshala.com/tutor-request.html"/>
+
+<!-- ══ Open Graph (Facebook, LinkedIn, WhatsApp previews) ═════ -->
+<meta property="og:type"         content="website"/>
+<meta property="og:url"          content="https://www.iqpathshala.com/tutor-request.html"/>
+<meta property="og:title"        content="Find Home Tutor Near Me — Instant Match Like Ola | IQ Pathshala"/>
+<meta property="og:description"  content="Request a home tutor instantly. Verified tutors near you get notified and accept within 24 hours — just like booking Ola/Uber. CBSE, JEE, NEET. Starting ₹299/hr."/>
+<meta property="og:image"        content="https://www.iqpathshala.com/assets/og-image.png"/>
+<meta property="og:image:width"  content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt"    content="IQ Pathshala — India's Best Online Tutoring Platform"/>
+<meta property="og:locale"       content="en_IN"/>
+<meta property="og:site_name"    content="IQ Pathshala"/>
+
+<!-- ══ Twitter Card ════════════════════════════════════════════ -->
+<meta name="twitter:card"        content="summary_large_image"/>
+<meta name="twitter:site"        content="@iqpathshala"/>
+<meta name="twitter:creator"     content="@iqpathshala"/>
+<meta name="twitter:title"       content="Find Home Tutor Near Me — Instant Match Like Ola | IQ Pathshala"/>
+<meta name="twitter:description" content="Request a home tutor instantly. Verified tutors near you get notified and accept within 24 hours — just like booking Ola/Uber. CBSE, JEE, NEET. Starting ₹299/hr."/>
+<meta name="twitter:image"       content="https://www.iqpathshala.com/assets/og-image.png"/>
+
+<!-- ══ Google Analytics 4 + Google Ads ════════════════════════ -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-XXXXXXXXXX',{page_path:window.location.pathname,send_page_view:true});
+gtag('config','AW-XXXXXXXXXX');
+</script>
+
+<!-- ══ Microsoft Clarity (Heatmaps) ════════════════════════════ -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window,document,"clarity","script","CLARITY_PROJECT_ID");
+</script>
+
+<!-- ══ Facebook Pixel ══════════════════════════════════════════ -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','FB_PIXEL_ID');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=FB_PIXEL_ID&ev=PageView&noscript=1"/></noscript>
+
+<!-- ══ GEO — Generative Engine Optimization ════════════════════
+     Allows: GPTBot · ClaudeBot · PerplexityBot · Google-Extended
+     See robots.txt for full AI crawler allowlist
+     ══════════════════════════════════════════════════════════ -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"IQ Pathshala Home Tutor Request","description":"Request a verified home tutor instantly. Tutors near you accept within 24 hours — like Ola for tutoring.","provider":{"@type":"EducationalOrganization","name":"IQ Pathshala"},"serviceType":"Home Tutoring","areaServed":{"@type":"Country","name":"India"},"offers":{"@type":"Offer","priceCurrency":"INR","price":"299","priceSpecification":{"@type":"UnitPriceSpecification","price":"299","priceCurrency":"INR","unitText":"hour"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the home tutor request work?","acceptedAnswer":{"@type":"Answer","text":"It works like Ola or Uber for tutoring. You submit your address, subject and class. All verified tutors within 10 km get an instant notification. The first available tutor accepts your request — you confirm within 24 hours."}},{"@type":"Question","name":"What if no tutor accepts my request?","acceptedAnswer":{"@type":"Answer","text":"If no tutor accepts within the search window, our team manually assigns the best available tutor and WhatsApps you within 30 minutes with confirmed details."}},{"@type":"Question","name":"Can I choose which tutor comes to my home?","acceptedAnswer":{"@type":"Answer","text":"Yes. After a tutor accepts your request, you see their full profile — qualifications, ratings, reviews and distance. You can confirm or decline and request the next available tutor."}}]}</script>
+<script src="/assets/js/api.js"></script>
+</head>
+<body>
+<div class="page">
+
+<!-- NAV -->
+<nav>
+<a class="logo" href="index.html" style="display:flex;align-items:center;gap:10px;">
+<img src="logo.svg" style="height:40px;margin-right:10px;"/>
+<span class="logo-text"><span>IQ</span> Pathshala <span style="font-size:.65rem;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:400;letter-spacing:.05em;vertical-align:middle;">GLOBAL</span></span>
+</a>
+<ul>
+<li><a href="learn.html">🎓 Learn by Class</a></li>
+<li><a href="study-material.html">📚 Study Material</a></li>
+<li><a href="lesson.html">▶ Video Lessons</a></li>
+<li><a href="quiz.html">🧠 Practice & Quiz</a></li>
+<li><a href="tutors.html">👨‍🏫 Find Tutors</a></li>
+<li><a href="book-tutor.html" style="color:var(--blue);font-weight:600;">📅 Book Tutor</a></li>
+<li><a href="tutor-apply.html" style="color:var(--gold);font-weight:600;">Teach With Us</a></li>
+<li><a href="kids-activities.html" style="color:#4ecb71;font-weight:600;">🎮 Kids Zone</a></li>
+<li><a href="login.html" style="color:var(--cream);">Login</a></li>
+<li><a href="dashboard.html" style="color:var(--green);font-weight:600;">My Dashboard</a></li>
+<li><a class="nav-cta" href="book-tutor.html">Get Started</a></li>
+</ul>
+</nav>
+
+<!-- ══════════════════════════════════════
+     SCREEN 1 — REQUEST FORM
+══════════════════════════════════════ -->
+<div class="screen active" id="screen-form">
+<div class="hero-section" id="request">
+
+  <!-- Animated city background dots -->
+  <div class="city-dots" id="cityDots"></div>
+
+  <div class="hero-inner">
+    <!-- LEFT SIDE -->
+    <div class="hero-left">
+      <div class="hero-eyebrow"><div class="hero-eyebrow-dot"></div>Like Ola — but for Home Tutoring</div>
+      <h1 class="hero-h1">Request a <em>Home Tutor</em><br/>Nearby tutors <em>accept</em><br/>in minutes</h1>
+      <p class="hero-sub">Submit one request. Verified tutors in your city get instantly notified. The nearest available tutor accepts — you confirm. Simple as booking a cab.</p>
+
+      <div class="hero-how-row">
+        <div class="how-step">
+          <div class="how-num">1</div>
+          <div class="how-text">You fill in your <strong>subject, class & location</strong></div>
+        </div>
+        <div class="how-step">
+          <div class="how-num">2</div>
+          <div class="how-text">All <strong>verified tutors in your city</strong> get a ping instantly</div>
+        </div>
+        <div class="how-step">
+          <div class="how-num">3</div>
+          <div class="how-text">The <strong>nearest available tutor accepts</strong> your request</div>
+        </div>
+        <div class="how-step">
+          <div class="how-num">4</div>
+          <div class="how-text">You <strong>confirm & pay</strong> — tutor arrives at your home 🏠</div>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hs"><div class="hs-n">500+</div><div class="hs-l">Verified Tutors</div></div>
+        <div class="hs"><div class="hs-n">&lt;7min</div><div class="hs-l">Avg Accept Time</div></div>
+        <div class="hs"><div class="hs-n">₹299/hr</div><div class="hs-l">Starting Price</div></div>
+        <div class="hs"><div class="hs-n">4.9★</div><div class="hs-l">Average Rating</div></div>
+      </div>
+    </div>
+
+    <!-- REQUEST CARD -->
+    <div class="req-card" id="requestCard">
+      <div class="rc-title">📍 Find a Tutor Near You</div>
+      <div class="rc-sub">Fill in details → Nearby tutors notified instantly</div>
+
+      <!-- LOCATION -->
+      <div class="form-group">
+        <label class="form-label">📍 Your Address / Area</label>
+        <div class="location-row">
+          <input class="form-input" type="text" id="inputAddress" placeholder="e.g. Sector 18, Noida or Andheri West, Mumbai"/>
+          <button class="loc-btn" onclick="detectLocation()">🎯 Auto</button>
+        </div>
+      </div>
+
+      <div class="two-col-form">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">🎓 Board / Curriculum</label>
+          <select class="form-select" id="inputBoard">
+            <option value="">Select board</option>
+            <option>CBSE</option><option>ICSE</option><option>State Board</option>
+            <option>IB Diploma</option><option>Cambridge IGCSE</option><option>A-Levels</option>
+            <option>JEE Preparation</option><option>NEET Preparation</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">📚 Class / Grade</label>
+          <select class="form-select" id="inputClass">
+            <option value="">Select class</option>
+            <option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option>
+            <option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option>
+            <option>Class 10</option><option>Class 11</option><option>Class 12</option>
+          </select>
+        </div>
+      </div>
+      <div style="height:.8rem;"></div>
+
+      <div class="form-group">
+        <label class="form-label">📖 Subject(s) Needed</label>
+        <input class="form-input" type="text" id="inputSubject" placeholder="e.g. Mathematics, Physics, Chemistry"/>
+      </div>
+
+      <div class="two-col-form">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">👤 Your Name</label>
+          <input class="form-input" type="text" id="inputName" placeholder="Your full name"/>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">📱 WhatsApp Number</label>
+          <input class="form-input" type="tel" id="inputPhone" placeholder="+91 98765 43210"/>
+        </div>
+      </div>
+      <div style="height:.8rem;"></div>
+
+      <div class="form-group">
+        <label class="form-label">⏰ When do you need a tutor?</label>
+        <div class="urgency-row">
+          <div class="urgency-btn active" onclick="setUrgency(this,'today')">🔴 Today</div>
+          <div class="urgency-btn" onclick="setUrgency(this,'tomorrow')">🟡 Tomorrow</div>
+          <div class="urgency-btn" onclick="setUrgency(this,'thisweek')">🟢 This Week</div>
+          <div class="urgency-btn" onclick="setUrgency(this,'flexible')">📅 Flexible</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">💰 Budget (per hour)</label>
+        <select class="form-select" id="inputBudget">
+          <option>₹299 – ₹500/hour</option>
+          <option>₹500 – ₹800/hour</option>
+          <option>₹800 – ₹1,200/hour</option>
+          <option>₹1,200+ /hour</option>
+        </select>
+      </div>
+
+      <button class="submit-btn" onclick="submitRequest()">
+        🔍 Find Tutors Near Me →
+      </button>
+
+      <div style="display:flex;justify-content:center;gap:1rem;margin-top:1rem;flex-wrap:wrap;">
+        <div style="font-size:.68rem;color:var(--muted);display:flex;align-items:center;gap:.25rem;">🔒 100% free to request</div>
+        <div style="font-size:.68rem;color:var(--muted);display:flex;align-items:center;gap:.25rem;">✅ Verified tutors only</div>
+        <div style="font-size:.68rem;color:var(--muted);display:flex;align-items:center;gap:.25rem;">💬 WhatsApp confirmation</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SCREEN 2 — SEARCHING TUTORS
+══════════════════════════════════════ -->
+<div class="screen" id="screen-searching">
+<div class="searching-screen">
+  <div class="search-inner">
+    <div class="radar-wrap">
+      <div class="radar-ring rr1"></div>
+      <div class="radar-ring rr2"></div>
+      <div class="radar-ring rr3"></div>
+      <div class="radar-ring rr4"></div>
+      <div class="radar-center">
+        <div class="radar-icon">📍</div>
+      </div>
+      <!-- Tutor blips appear dynamically -->
+      <div id="blipsContainer"></div>
+    </div>
+
+    <div class="search-title">Finding tutors near you…</div>
+    <p class="search-sub">We're notifying all verified tutors within <strong style="color:var(--gold);">10 km</strong> of your location. The first available tutor will accept your request.</p>
+
+    <div class="search-timer">
+      <div class="timer-dot"></div>
+      <span>Searching — <strong id="searchCountdown">6:00</strong> remaining</span>
+    </div>
+
+    <div class="nearby-count" id="nearbyCount">
+      📡 Notifying tutors nearby…
+    </div>
+
+    <div class="searching-tutors-preview" id="tutorsPinging"></div>
+
+    <button class="cancel-search-btn" onclick="cancelSearch()">✕ Cancel Request</button>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SCREEN 3 — TUTOR FOUND
+══════════════════════════════════════ -->
+<div class="screen" id="screen-found">
+<div class="found-screen">
+  <div class="found-inner">
+    <div class="found-banner">
+      <div class="found-banner-icon">🎉</div>
+      <div class="found-banner-title">Tutor Found!</div>
+      <div class="found-banner-sub">A verified tutor near you has accepted your request</div>
+    </div>
+
+    <div class="tutor-profile-card">
+      <div class="tp-header">
+        <div class="tp-avatar">
+          👩‍🏫
+          <div class="tp-online"></div>
+        </div>
+        <div>
+          <div class="tp-name" id="foundTutorName">Ms. Priya Sharma</div>
+          <div class="tp-qual" id="foundTutorQual">M.Sc. Mathematics · 8 years experience</div>
+          <div class="tp-rating">
+            <span class="tp-stars">⭐⭐⭐⭐⭐</span>
+            <strong style="color:#fff;" id="foundTutorRating">4.9</strong>
+            <span style="color:var(--muted);" id="foundTutorReviews">(218 reviews)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tp-stats">
+        <div class="tp-stat"><div class="tp-stat-n" id="foundExp">8 yrs</div><div class="tp-stat-l">Experience</div></div>
+        <div class="tp-stat"><div class="tp-stat-n" id="foundStudents">340+</div><div class="tp-stat-l">Students</div></div>
+        <div class="tp-stat"><div class="tp-stat-n" id="foundRate">₹900/hr</div><div class="tp-stat-l">Rate</div></div>
+      </div>
+
+      <div class="tp-tags" id="foundTags">
+        <span class="tp-tag">CBSE</span><span class="tp-tag">Mathematics</span><span class="tp-tag">Class 10–12</span><span class="tp-tag">JEE</span>
+      </div>
+
+      <div class="tp-distance">
+        📍 <strong id="foundDist">2.3 km</strong> from your location
+      </div>
+      <div class="tp-eta">
+        🚗 Estimated arrival: <strong id="foundETA">~12 minutes</strong> after confirmation
+      </div>
+    </div>
+
+    <div class="accept-countdown">
+      <div class="ac-label">⏳ Accept within</div>
+      <div class="ac-timer" id="acceptTimer">24:00:00</div>
+      <div class="ac-sub">Tutor will move to next request if not confirmed</div>
+      <div class="ac-progress"><div class="ac-prog-fill" id="acceptProgFill" style="width:100%;"></div></div>
+    </div>
+
+    <div class="action-btns">
+      <button class="btn-accept" onclick="confirmBooking()">✅ Confirm Booking</button>
+      <button class="btn-decline" onclick="declineAndSearch()">🔄 Find Another</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SCREEN 4 — CONFIRMED
+══════════════════════════════════════ -->
+<div class="screen" id="screen-confirmed">
+<div class="confirmed-screen">
+  <div class="confirmed-inner">
+    <div class="conf-anim">🏠✅</div>
+    <div class="conf-title">Session Booked!</div>
+    <p class="conf-sub">Your home tutor has been confirmed. You'll receive a WhatsApp message with the tutor's contact and arrival details within 2 minutes.</p>
+
+    <div class="booking-ref">📋 Booking ID: <span id="bookingRefNum">IQ-HT-2026-XXXXX</span></div>
+
+    <div class="confirmed-details">
+      <div class="cd-row">
+        <div class="cd-icon">👩‍🏫</div>
+        <div class="cd-info">
+          <div class="cd-label">Your Tutor</div>
+          <div class="cd-val" id="confTutorName">Ms. Priya Sharma</div>
+        </div>
+      </div>
+      <div class="cd-row">
+        <div class="cd-icon">📚</div>
+        <div class="cd-info">
+          <div class="cd-label">Subject</div>
+          <div class="cd-val" id="confSubject">Mathematics · Class 10 · CBSE</div>
+        </div>
+      </div>
+      <div class="cd-row">
+        <div class="cd-icon">📍</div>
+        <div class="cd-info">
+          <div class="cd-label">Location</div>
+          <div class="cd-val" id="confAddress">Sector 18, Noida</div>
+        </div>
+      </div>
+      <div class="cd-row">
+        <div class="cd-icon">📅</div>
+        <div class="cd-info">
+          <div class="cd-label">Schedule</div>
+          <div class="cd-val" id="confSchedule">Today · First session to be confirmed</div>
+        </div>
+      </div>
+      <div class="cd-row">
+        <div class="cd-icon">🚗</div>
+        <div class="cd-info">
+          <div class="cd-label">Distance</div>
+          <div class="cd-val" id="confDist">2.3 km from your location</div>
+        </div>
+      </div>
+      <div class="cd-row">
+        <div class="cd-icon">💰</div>
+        <div class="cd-info">
+          <div class="cd-label">Rate</div>
+          <div class="cd-val" id="confRate">₹900/hour · Pay after first session</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="conf-actions">
+      <a class="btn-wa" id="confWaLink" href="https://wa.me/919876543210" target="_blank" rel="noopener">💬 Open WhatsApp</a>
+      <button class="btn-track" onclick="goTo('screen-form')">🏠 Book Another</button>
+      <a class="btn-home" href="dashboard.html">📊 Dashboard</a>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     HOW IT WORKS
+══════════════════════════════════════ -->
+<div class="how-section">
+  <div class="how-inner">
+    <div style="text-align:center;">
+      <div style="font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;color:#fff;margin-bottom:.5rem;">How It Works — <em style="color:var(--gold);">Like Ola for Tutors</em></div>
+      <p style="color:var(--muted);font-size:.9rem;max-width:500px;margin:0 auto;">The moment you submit a request, all verified tutors near you get a live notification. First to accept wins. You confirm — tutor arrives.</p>
+    </div>
+    <div class="how-steps-row">
+      <div class="how-step-card">
+        <div class="hsc-icon" style="background:var(--blue-d);border:2px solid rgba(74,158,255,.3);">
+          📝<div class="hsc-num">1</div>
+        </div>
+        <div class="hsc-title">You Submit Request</div>
+        <div class="hsc-desc">Fill in your address, subject, class and timing. Takes 60 seconds.</div>
+      </div>
+      <div class="how-step-card">
+        <div class="hsc-icon" style="background:var(--gold-d);border:2px solid var(--br2);">
+          📡<div class="hsc-num">2</div>
+        </div>
+        <div class="hsc-title">Tutors Get Notified</div>
+        <div class="hsc-desc">All verified tutors within 10 km get a live push notification with your request details.</div>
+      </div>
+      <div class="how-step-card">
+        <div class="hsc-icon" style="background:var(--orange-d);border:2px solid rgba(251,146,60,.3);">
+          ⚡<div class="hsc-num">3</div>
+        </div>
+        <div class="hsc-title">Nearest Tutor Accepts</div>
+        <div class="hsc-desc">The first available tutor near you taps Accept. You see their profile, distance and rating instantly.</div>
+      </div>
+      <div class="how-step-card">
+        <div class="hsc-icon" style="background:var(--green-d);border:2px solid rgba(78,203,113,.3);">
+          ✅<div class="hsc-num">4</div>
+        </div>
+        <div class="hsc-title">You Confirm</div>
+        <div class="hsc-desc">Like accepting a cab. You confirm within 24 hours — tutor is on the way to your home.</div>
+      </div>
+      <div class="how-step-card">
+        <div class="hsc-icon" style="background:var(--purple-d);border:2px solid rgba(167,139,250,.3);">
+          🏠<div class="hsc-num">5</div>
+        </div>
+        <div class="hsc-title">Tutor Arrives</div>
+        <div class="hsc-desc">Tutor comes to your home. Pay after the session. Rate them — just like Ola/Uber.</div>
+      </div>
+    </div>
+
+    <div class="trust-row">
+      <div class="trust-item">🔒 Background-verified tutors</div>
+      <div class="trust-item">⭐ Rated after every session</div>
+      <div class="trust-item">📍 Real-time location matching</div>
+      <div class="trust-item">💬 WhatsApp notifications</div>
+      <div class="trust-item">💳 Pay after session</div>
+      <div class="trust-item">🔄 Cancel anytime</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     NEARBY TUTORS MAP
+══════════════════════════════════════ -->
+<div class="map-section">
+  <div class="map-inner">
+    <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:#fff;margin-bottom:.3rem;">📍 Tutors <em style="color:var(--gold);">Near You</em></div>
+    <p style="color:var(--muted);font-size:.85rem;">Live availability of verified home tutors in your area</p>
+    <div class="map-grid">
+      <!-- MAP VISUAL -->
+      <div class="map-visual">
+        <svg class="map-grid-lines" style="position:absolute;inset:0;opacity:.07;">
+          <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(201,168,76,.5)" stroke-width="0.5"/></pattern></defs>
+          <rect width="100%" height="100%" fill="url(#grid)"/>
+        </svg>
+        <!-- Roads -->
+        <svg style="position:absolute;inset:0;opacity:.12;" width="100%" height="100%">
+          <line x1="0" y1="50%" x2="100%" y2="50%" stroke="#4a9eff" stroke-width="2"/>
+          <line x1="40%" y1="0" x2="40%" y2="100%" stroke="#4a9eff" stroke-width="2"/>
+          <line x1="75%" y1="0" x2="75%" y2="100%" stroke="#4a9eff" stroke-width="1"/>
+          <line x1="0" y1="30%" x2="100%" y2="30%" stroke="#4a9eff" stroke-width="1"/>
+          <line x1="0" y1="75%" x2="100%" y2="75%" stroke="#4a9eff" stroke-width="1"/>
+        </svg>
+
+        <!-- YOU -->
+        <div class="you-pin" style="left:40%;top:50%;transform:translate(-50%,-50%);">
+          <div class="you-icon">🏠</div>
+          <div class="you-label">YOU</div>
+        </div>
+
+        <!-- TUTOR PINS -->
+        <div class="map-tutor-pin" style="left:58%;top:35%;" onclick="selectMapTutor('Priya Sharma','2.3 km','₹900/hr','⭐ 4.9')">
+          <div style="position:relative;"><div class="mtp-pulse"></div><div class="mtp-icon">👩‍🏫</div></div>
+          <div class="mtp-label">Ms. Priya · 2.3km</div>
+        </div>
+        <div class="map-tutor-pin" style="left:22%;top:28%;" onclick="selectMapTutor('Rahul Gupta','3.1 km','₹700/hr','⭐ 4.8')">
+          <div class="mtp-icon green">👨‍🏫</div>
+          <div class="mtp-label">Mr. Rahul · 3.1km</div>
+        </div>
+        <div class="map-tutor-pin" style="left:70%;top:65%;" onclick="selectMapTutor('Anjali Singh','4.2 km','₹1,100/hr','⭐ 5.0')">
+          <div class="mtp-icon blue">👩‍💻</div>
+          <div class="mtp-label">Ms. Anjali · 4.2km</div>
+        </div>
+        <div class="map-tutor-pin" style="left:15%;top:65%;" style="opacity:.5" onclick="selectMapTutor('Amit Verma','5.0 km','₹600/hr','⭐ 4.6')">
+          <div class="mtp-icon" style="background:rgba(251,146,60,.2);border:2px solid var(--orange);box-shadow:none;">👨‍🔬</div>
+          <div class="mtp-label" style="color:var(--orange);">Mr. Amit · 5km · Busy</div>
+        </div>
+        <div class="map-tutor-pin" style="left:82%;top:22%;" onclick="selectMapTutor('Sunita Reddy','5.8 km','₹850/hr','⭐ 4.7')">
+          <div class="mtp-icon green">👩‍🎓</div>
+          <div class="mtp-label">Ms. Sunita · 5.8km</div>
+        </div>
+
+        <!-- Range circle -->
+        <div style="position:absolute;left:40%;top:50%;transform:translate(-50%,-50%);width:200px;height:200px;border-radius:50%;border:1px dashed rgba(74,158,255,.3);pointer-events:none;"></div>
+
+        <div style="position:absolute;bottom:.7rem;left:.7rem;font-size:.62rem;color:var(--muted);">
+          🟢 Available &nbsp; 🟠 Busy &nbsp; · Click any tutor pin
+        </div>
+      </div>
+
+      <!-- TUTOR LIST -->
+      <div class="tutor-list">
+        <div style="font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.3rem;">Tutors near your area</div>
+        <div class="tl-card available">
+          <div class="tl-avatar" style="background:var(--gold-d);border-color:var(--gold);">👩‍🏫</div>
+          <div class="tl-info"><div class="tl-name">Ms. Priya Sharma</div><div class="tl-sub">Maths · CBSE/JEE · M.Sc.</div></div>
+          <div class="tl-right"><div class="tl-dist">📍 2.3 km</div><div class="tl-price">₹900/hr</div><span class="tl-status status-avail">Available</span></div>
+        </div>
+        <div class="tl-card available">
+          <div class="tl-avatar" style="background:var(--green-d);border-color:var(--green);">👨‍🏫</div>
+          <div class="tl-info"><div class="tl-name">Mr. Rahul Gupta</div><div class="tl-sub">Science · CBSE · B.Tech</div></div>
+          <div class="tl-right"><div class="tl-dist">📍 3.1 km</div><div class="tl-price">₹700/hr</div><span class="tl-status status-avail">Available</span></div>
+        </div>
+        <div class="tl-card available">
+          <div class="tl-avatar" style="background:var(--blue-d);border-color:var(--blue);">👩‍💻</div>
+          <div class="tl-info"><div class="tl-name">Ms. Anjali Singh</div><div class="tl-sub">IB Diploma · All subjects</div></div>
+          <div class="tl-right"><div class="tl-dist">📍 4.2 km</div><div class="tl-price">₹1,100/hr</div><span class="tl-status status-avail">Available</span></div>
+        </div>
+        <div class="tl-card busy">
+          <div class="tl-avatar" style="background:rgba(251,146,60,.1);border-color:var(--orange);">👨‍🔬</div>
+          <div class="tl-info"><div class="tl-name">Mr. Amit Verma</div><div class="tl-sub">Physics · JEE/NEET · IIT</div></div>
+          <div class="tl-right"><div class="tl-dist">📍 5.0 km</div><div class="tl-price">₹600/hr</div><span class="tl-status status-busy">In Session</span></div>
+        </div>
+        <div class="tl-card available">
+          <div class="tl-avatar" style="background:var(--green-d);border-color:var(--green);">👩‍🎓</div>
+          <div class="tl-info"><div class="tl-name">Ms. Sunita Reddy</div><div class="tl-sub">English · Hindi · CBSE K-12</div></div>
+          <div class="tl-right"><div class="tl-dist">📍 5.8 km</div><div class="tl-price">₹850/hr</div><span class="tl-status status-avail">Available</span></div>
+        </div>
+
+        <button class="submit-btn" style="margin-top:.5rem;" onclick="window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>document.getElementById('inputAddress').focus(),400)">
+          📍 Request Tutor Now →
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+
+<!-- ══ AEO FAQ SECTION — Optimised for AI Overviews & Featured Snippets ══ -->
+<section class="faq-aeo-section" id="faq-aeo-section" aria-label="Frequently Asked Questions">
+  <div class="faq-aeo-inner">
+    <h2 class="faq-aeo-title">Frequently Asked <span>Questions</span></h2>
+    <p class="faq-aeo-sub">Everything you need to know about IQ Pathshala</p>
+    <div class="faq-aeo-list" itemscope itemtype="https://schema.org/FAQPage">
+
+      <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">
+          How does the home tutor request work? <span class="faq-arr">▼</span>
+        </div>
+        <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <div itemprop="text">It works like Ola or Uber for tutoring. You submit your address, subject and class. All verified tutors within 10 km get an instant notification. The first available tutor accepts your request — you confirm within 24 hours.</div>
+        </div>
+      </div>
+      <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">
+          What if no tutor accepts my request? <span class="faq-arr">▼</span>
+        </div>
+        <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <div itemprop="text">If no tutor accepts within the search window, our team manually assigns the best available tutor and WhatsApps you within 30 minutes with confirmed details.</div>
+        </div>
+      </div>
+      <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">
+          Can I choose which tutor comes to my home? <span class="faq-arr">▼</span>
+        </div>
+        <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <div itemprop="text">Yes. After a tutor accepts your request, you see their full profile — qualifications, ratings, reviews and distance. You can confirm or decline and request the next available tutor.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.faq-aeo-section{background:#111a2e;padding:3rem 5%;border-top:1px solid rgba(255,255,255,.07);}
+.faq-aeo-inner{max-width:800px;margin:0 auto;}
+.faq-aeo-title{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:900;color:#fff;margin-bottom:.4rem;}
+.faq-aeo-title span{color:#c9a84c;font-style:italic;}
+.faq-aeo-sub{font-size:.88rem;color:#8a9bb5;margin-bottom:1.5rem;}
+.faq-aeo-item{background:#162038;border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:.7rem;overflow:hidden;transition:border-color .2s;}
+.faq-aeo-item:hover,.faq-aeo-item.open{border-color:rgba(201,168,76,.3);}
+.faq-aeo-q{padding:1rem 1.2rem;font-size:.92rem;font-weight:700;color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;user-select:none;}
+.faq-aeo-q:hover{background:rgba(255,255,255,.02);}
+.faq-arr{color:#8a9bb5;transition:transform .2s;flex-shrink:0;font-size:.8rem;}
+.faq-aeo-item.open .faq-arr{transform:rotate(180deg);color:#c9a84c;}
+.faq-aeo-a{display:none;padding:0 1.2rem 1rem;font-size:.85rem;color:#8a9bb5;line-height:1.75;}
+.faq-aeo-item.open .faq-aeo-a{display:block;}
+</style>
+<script>
+// AEO FAQ accordion
+document.querySelectorAll('.faq-aeo-q').forEach(function(q){
+  q.addEventListener('click',function(){q.parentElement.classList.toggle('open');});
+});
+</script>
+<footer>
+<div>
+<div class="footer-logo-text"><span>IQ</span> Pathshala <span style="font-size:.75rem;color:var(--muted);font-weight:400;">GLOBAL</span></div>
+<p style="color:var(--muted);font-size:.88rem;margin-top:.8rem;line-height:1.7;max-width:260px;">Empowering students worldwide through expert, personalised tutoring across 20+ international curricula in 40+ countries.</p>
+<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;">
+  <span style="font-size:1.1rem;">🇮🇳</span><span style="font-size:1.1rem;">🇬🇧</span><span style="font-size:1.1rem;">🇺🇸</span><span style="font-size:1.1rem;">🇦🇺</span><span style="font-size:1.1rem;">🇦🇪</span><span style="font-size:1.1rem;">🇸🇬</span><span style="font-size:1.1rem;">🇨🇦</span>
+</div>
+</div>
+<div>
+<h4>Curricula</h4>
+<ul>
+<li><a href="#international">🌐 IB Diploma</a></li>
+<li><a href="#international">🇬🇧 Cambridge IGCSE</a></li>
+<li><a href="#international">🇬🇧 A-Levels</a></li>
+<li><a href="#international">🇺🇸 AP Courses</a></li>
+<li><a href="#international">🇺🇸 SAT / ACT</a></li>
+<li><a href="#international">🇦🇺 VCE / HSC</a></li>
+<li><a href="#programs">🇮🇳 CBSE / ICSE / JEE</a></li>
+</ul>
+</div>
+<div>
+<h4>Resources</h4>
+<ul>
+<li><a href="study-material.html">📚 Free Study Material</a></li>
+<li><a href="#global-courses">Course Catalogue</a></li>
+<li><a href="#">Blog</a></li>
+<li><a href="tutor-apply.html">Teach With Us</a></li>
+<li><a href="tutor-dashboard.html">Tutor Dashboard</a></li>
+</ul>
+</div>
+<div>
+<h4>Support</h4>
+<ul>
+<li><a href="#contact">Contact Us</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="privacy.html">Privacy Policy</a></li>
+<li><a href="terms.html">Terms of Service</a></li>
+<li><a href="mailto:hello@iqpathshala.com">hello@iqpathshala.com</a></li>
+</ul>
+</div>
+</footer>
+
+<!-- TUTOR NOTIFICATION MODAL (simulates tutor side) -->
+<div class="tutor-notif-overlay" id="tutorNotifOverlay">
+  <div class="tutor-notif-card">
+    <div class="tn-header">
+      <div class="tn-ping">📲</div>
+      <div class="tn-title">New Tuition Request!</div>
+      <div class="tn-sub">A student near you needs a home tutor</div>
+    </div>
+    <div class="tn-request-details">
+      <div class="tn-dr"><div class="tn-di">📚</div><div><div class="tn-dl">Subject</div><div class="tn-dv" id="tnSubject">Mathematics · Class 10 · CBSE</div></div></div>
+      <div class="tn-dr"><div class="tn-di">📍</div><div><div class="tn-dl">Location</div><div class="tn-dv" id="tnLocation">Sector 18, Noida · 2.3 km from you</div></div></div>
+      <div class="tn-dr"><div class="tn-di">⏰</div><div><div class="tn-dl">When</div><div class="tn-dv" id="tnWhen">Today · Flexible timing</div></div></div>
+      <div class="tn-dr"><div class="tn-di">💰</div><div><div class="tn-dl">Budget</div><div class="tn-dv" id="tnBudget">₹800 – ₹1,200/hour</div></div></div>
+    </div>
+    <div class="tn-countdown">
+      <div class="tn-timer" id="tnTimer">24:00:00</div>
+      <div class="tn-timer-label">Accept before time runs out</div>
+      <div class="tn-prog"><div class="tn-prog-fill" id="tnProgFill" style="width:100%;"></div></div>
+    </div>
+    <div class="tn-actions">
+      <button class="tn-accept" onclick="tutorAccepts()">✅ Accept Request</button>
+      <button class="tn-decline" onclick="tutorDeclines()">✕ Decline</button>
+    </div>
+  </div>
+</div>
+
+<!-- DEMO TOGGLE -->
+<div class="demo-toggle">
+  <button class="dt-btn active" id="btnStudentView" onclick="setDemoView('student')">👨‍🎓 Student View</button>
+  <button class="dt-btn" id="btnTutorView" onclick="setDemoView('tutor')">👨‍🏫 Tutor View</button>
+</div>
+
+<!-- LEAD WIDGET -->
+<div id="ld0">
+  <div id="lp0" style="background:#162038;border:1px solid rgba(201,168,76,.35);border-radius:16px;padding:1.2rem;width:260px;box-shadow:0 20px 60px rgba(0,0,0,.6);">
+    <div style="font-family:'Playfair Display',serif;font-size:.95rem;font-weight:900;color:#fff;margin-bottom:.2rem;">🏠 Find Home Tutor</div>
+    <div style="font-size:.68rem;color:#8a9bb5;margin-bottom:.8rem;">Tutors near you notified instantly</div>
+    <input id="ln0" type="text" placeholder="Your Name" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.8rem;padding:.45rem .75rem;margin-bottom:.4rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
+    <input id="lph0" type="tel" placeholder="WhatsApp Number" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.8rem;padding:.45rem .75rem;margin-bottom:.8rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
+    <button onclick="sL0()" style="width:100%;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.82rem;font-weight:800;padding:.55rem;border-radius:50px;border:none;cursor:pointer;">Find Tutors →</button>
+  </div>
+  <button onclick="tL0()" id="ltb0">🏠 Find Tutor</button>
+</div>
+<a href="https://wa.me/919876543210?text=Hi+I+need+a+home+tutor" target="_blank" rel="noopener" style="position:fixed;bottom:5rem;left:1.5rem;z-index:9999;background:#25d366;color:#fff;font-size:.76rem;font-weight:700;padding:.58rem 1rem;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:.35rem;box-shadow:0 8px 24px rgba(37,211,102,.36);">💬 WhatsApp</a>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   GLOBAL STATE
+═══════════════════════════════════════════════════════ */
+var G = {
+  urgency: 'today',
+  demoView: 'student',
+  searchTimer: null,
+  acceptTimer: null,
+  tnTimer: null,
+  searchSec: 360,
+  acceptSec: 86400,
+  tnSec: 86400,
+  request: {},
+};
+
+var TUTORS = [
+  {name:'Ms. Priya Sharma', qual:'M.Sc. Mathematics · 8 yrs', rating:'4.9', reviews:'(218 reviews)', exp:'8 yrs', students:'340+', rate:'₹900/hr', dist:'2.3 km', eta:'~12 min', tags:['CBSE','Maths','Class 10–12','JEE'], avatar:'👩‍🏫'},
+  {name:'Mr. Rahul Gupta',  qual:'B.Tech · Science · 6 yrs', rating:'4.8', reviews:'(184 reviews)', exp:'6 yrs', students:'290+', rate:'₹700/hr', dist:'3.1 km', eta:'~15 min', tags:['CBSE','Science','Class 6–10'], avatar:'👨‍🏫'},
+  {name:'Ms. Anjali Singh', qual:'IB Examiner · All Subjects', rating:'5.0', reviews:'(156 reviews)', exp:'10 yrs', students:'420+', rate:'₹1,100/hr', dist:'4.2 km', eta:'~18 min', tags:['IB','IGCSE','All Subjects'], avatar:'👩‍💻'},
+  {name:'Ms. Sunita Reddy', qual:'M.A. English · 5 yrs', rating:'4.7', reviews:'(122 reviews)', exp:'5 yrs', students:'210+', rate:'₹850/hr', dist:'5.8 km', eta:'~22 min', tags:['English','Hindi','CBSE K–12'], avatar:'👩‍🎓'},
+];
+
+/* ═══════════════════════════════════════════════════════
+   SCREEN NAVIGATION
+═══════════════════════════════════════════════════════ */
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ═══════════════════════════════════════════════════════
+   BG CITY DOTS
+═══════════════════════════════════════════════════════ */
+(function() {
+  var c = document.getElementById('cityDots');
+  var colors = ['rgba(201,168,76,.4)','rgba(74,158,255,.3)','rgba(78,203,113,.3)'];
+  for(var i=0;i<20;i++) {
+    var d = document.createElement('div');
+    d.className = 'city-dot';
+    var sz = 4 + Math.random()*8;
+    d.style.cssText = 'left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;width:'+sz+'px;height:'+sz+'px;background:'+colors[i%3]+';animation-delay:'+Math.random()*3+'s;animation-duration:'+(2+Math.random()*2)+'s;';
+    c.appendChild(d);
+  }
+})();
+
+/* ═══════════════════════════════════════════════════════
+   URGENCY
+═══════════════════════════════════════════════════════ */
+function setUrgency(el, val) {
+  document.querySelectorAll('.urgency-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  G.urgency = val;
+}
+
+/* ═══════════════════════════════════════════════════════
+   DETECT LOCATION
+═══════════════════════════════════════════════════════ */
+function detectLocation() {
+  var btn = document.querySelector('.loc-btn');
+  btn.textContent = '⏳';
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(function(pos) {
+      document.getElementById('inputAddress').value = 'Your current location ('+pos.coords.latitude.toFixed(4)+', '+pos.coords.longitude.toFixed(4)+')';
+      btn.textContent = '✅';
+      setTimeout(() => btn.textContent = '🎯 Auto', 2000);
+    }, function() {
+      document.getElementById('inputAddress').value = 'Sector 18, Noida, Uttar Pradesh';
+      btn.textContent = '🎯 Auto';
+    });
+  } else {
+    document.getElementById('inputAddress').value = 'Sector 18, Noida, Uttar Pradesh';
+    btn.textContent = '🎯 Auto';
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   SUBMIT REQUEST
+═══════════════════════════════════════════════════════ */
+function submitRequest() {
+  var addr = document.getElementById('inputAddress').value;
+  var board = document.getElementById('inputBoard').value;
+  var cls = document.getElementById('inputClass').value;
+  var subj = document.getElementById('inputSubject').value;
+  var name = document.getElementById('inputName').value;
+  var phone = document.getElementById('inputPhone').value;
+  var budget = document.getElementById('inputBudget').value;
+
+  if (!addr || !board || !cls || !subj || !name || !phone) {
+    // Highlight empty fields
+    [['inputAddress',addr],['inputBoard',board],['inputClass',cls],['inputSubject',subj],['inputName',name],['inputPhone',phone]].forEach(function(pair) {
+      var el = document.getElementById(pair[0]);
+      if(!pair[1]) { el.style.borderColor='var(--red)'; setTimeout(()=>el.style.borderColor='',2000); }
+    });
+    return;
+  }
+
+  G.request = {addr, board, cls, subj, name, phone, budget, urgency: G.urgency};
+
+  // Update tutor notification details
+  document.getElementById('tnSubject').textContent = subj + ' · ' + cls + ' · ' + board;
+  document.getElementById('tnLocation').textContent = addr + ' · ~2.3 km from tutor';
+  document.getElementById('tnWhen').textContent = G.urgency === 'today' ? 'Today · Flexible timing' : G.urgency === 'tomorrow' ? 'Tomorrow' : 'This week · Flexible';
+  document.getElementById('tnBudget').textContent = budget;
+
+  goTo('screen-searching');
+  startSearching();
+}
+
+/* ═══════════════════════════════════════════════════════
+   SEARCHING ANIMATION
+═══════════════════════════════════════════════════════ */
+function startSearching() {
+  G.searchSec = 360;
+  clearInterval(G.searchTimer);
+
+  var pinging = document.getElementById('tutorsPinging');
+  var blips = document.getElementById('blipsContainer');
+  pinging.innerHTML = '';
+  blips.innerHTML = '';
+
+  var tutorOrder = TUTORS.slice().sort(() => Math.random()-.5);
+
+  // Show tutors being notified one by one
+  tutorOrder.forEach(function(t, i) {
+    setTimeout(function() {
+      var item = document.createElement('div');
+      item.className = 'stp-item';
+      item.style.animationDelay = (i*0.2)+'s';
+      item.innerHTML = '<div class="stp-avatar">'+t.avatar+'</div><div class="stp-info"><div class="stp-name">'+t.name+'</div><div class="stp-dist">'+t.dist+' away · '+t.rate+'</div></div><span class="stp-status stp-notified">📡 Notified</span>';
+      pinging.appendChild(item);
+
+      // Add map blip
+      var blip = document.createElement('div');
+      blip.className = 'tutor-blip';
+      blip.style.cssText = 'left:'+(50+Math.cos(i*1.5)*35)+'%;top:'+(50+Math.sin(i*1.5)*35)+'%;animation-delay:'+(.2*i)+'s;';
+      blips.appendChild(blip);
+    }, i * 800);
+
+    // Change to "checking" after notified
+    setTimeout(function() {
+      var items = pinging.querySelectorAll('.stp-item');
+      if(items[i]) items[i].querySelector('.stp-status').className = 'stp-status stp-checking';
+      if(items[i]) items[i].querySelector('.stp-status').textContent = '⏳ Checking…';
+    }, i * 800 + 2000);
+  });
+
+  // Update nearby count
+  var countEl = document.getElementById('nearbyCount');
+  var cnt = 0;
+  var countIntvl = setInterval(function() {
+    cnt++;
+    countEl.textContent = '📡 ' + cnt + ' tutors notified nearby…';
+    if(cnt >= 5) clearInterval(countIntvl);
+  }, 900);
+
+  // Countdown timer
+  G.searchTimer = setInterval(function() {
+    G.searchSec--;
+    var m = Math.floor(G.searchSec/60);
+    var s = G.searchSec%60;
+    document.getElementById('searchCountdown').textContent = m+':'+(s<10?'0':'')+s;
+    if(G.searchSec <= 0) { clearInterval(G.searchTimer); noTutorsFound(); }
+  }, 1000);
+
+  // After 6s, tutor accepts — show found screen
+  setTimeout(function() {
+    clearInterval(G.searchTimer);
+    clearInterval(countIntvl);
+
+    // If tutor view is active, show notification panel
+    if(G.demoView === 'tutor') {
+      showTutorNotification();
+    } else {
+      // Auto-simulate tutor accepting in 4 more seconds
+      setTimeout(showTutorFound, 4000);
+    }
+  }, 6000);
+}
+
+function cancelSearch() {
+  clearInterval(G.searchTimer);
+  goTo('screen-form');
+}
+
+function noTutorsFound() {
+  if(typeof IQP!=='undefined')IQP.notify.info('No tutors online right now. We\'ve notified our team — you\'ll receive a WhatsApp within 30 minutes!');else console.log('No tutors available');
+  goTo('screen-form');
+}
+
+/* ═══════════════════════════════════════════════════════
+   TUTOR FOUND SCREEN
+═══════════════════════════════════════════════════════ */
+function showTutorFound() {
+  var t = TUTORS[Math.floor(Math.random()*TUTORS.length)];
+  document.getElementById('foundTutorName').textContent = t.name;
+  document.getElementById('foundTutorQual').textContent = t.qual;
+  document.getElementById('foundTutorRating').textContent = t.rating;
+  document.getElementById('foundTutorReviews').textContent = t.reviews;
+  document.getElementById('foundExp').textContent = t.exp;
+  document.getElementById('foundStudents').textContent = t.students;
+  document.getElementById('foundRate').textContent = t.rate;
+  document.getElementById('foundDist').textContent = t.dist;
+  document.getElementById('foundETA').textContent = t.eta + ' after confirmation';
+  document.querySelector('.tp-avatar').textContent = t.avatar;
+  document.getElementById('foundTags').innerHTML = t.tags.map(tg=>'<span class="tp-tag">'+tg+'</span>').join('');
+
+  goTo('screen-found');
+  startAcceptTimer();
+
+  // Save for confirmed screen
+  G.foundTutor = t;
+}
+
+/* ═══════════════════════════════════════════════════════
+   ACCEPT TIMER (student side)
+═══════════════════════════════════════════════════════ */
+function startAcceptTimer() {
+  G.acceptSec = 86400; // 24 hours
+  clearInterval(G.acceptTimer);
+  G.acceptTimer = setInterval(function() {
+    G.acceptSec--;
+    var h = Math.floor(G.acceptSec/3600);
+    var m = Math.floor((G.acceptSec%3600)/60);
+    var s = G.acceptSec%60;
+    document.getElementById('acceptTimer').textContent = h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    var pct = (G.acceptSec/86400)*100;
+    document.getElementById('acceptProgFill').style.width = pct+'%';
+    if(G.acceptSec <= 0) {
+      clearInterval(G.acceptTimer);
+      if(typeof IQP!=='undefined')IQP.notify.warning('Time expired. Finding another tutor…');else console.log('Time expired');
+      goTo('screen-searching');
+      startSearching();
+    }
+  }, 1000);
+}
+
+function confirmBooking() {
+  clearInterval(G.acceptTimer);
+  var t = G.foundTutor || TUTORS[0];
+  var bookingId = 'IQ-HT-2026-' + Math.random().toString(36).substr(2,5).toUpperCase();
+  document.getElementById('bookingRefNum').textContent = bookingId;
+  document.getElementById('confTutorName').textContent = t.name;
+  document.getElementById('confSubject').textContent = (G.request.subj||'Mathematics') + ' · ' + (G.request.cls||'Class 10') + ' · ' + (G.request.board||'CBSE');
+  document.getElementById('confAddress').textContent = G.request.addr || 'Sector 18, Noida';
+  document.getElementById('confSchedule').textContent = G.urgency === 'today' ? 'Today · Time to be confirmed via WhatsApp' : 'Schedule via WhatsApp';
+  document.getElementById('confDist').textContent = t.dist + ' from your location';
+  document.getElementById('confRate').textContent = t.rate + ' · Pay after first session';
+  document.getElementById('confWaLink').href = 'https://wa.me/919876543210?text=Hi!+My+booking+ID+is+'+bookingId+'+for+home+tutor+'+encodeURIComponent(t.name);
+  goTo('screen-confirmed');
+  confetti();
+}
+
+function declineAndSearch() {
+  clearInterval(G.acceptTimer);
+  goTo('screen-searching');
+  startSearching();
+}
+
+/* ═══════════════════════════════════════════════════════
+   TUTOR NOTIFICATION (tutor view)
+═══════════════════════════════════════════════════════ */
+function showTutorNotification() {
+  G.tnSec = 86400;
+  document.getElementById('tutorNotifOverlay').classList.add('show');
+  clearInterval(G.tnTimer);
+  G.tnTimer = setInterval(function() {
+    G.tnSec--;
+    var h = Math.floor(G.tnSec/3600);
+    var m = Math.floor((G.tnSec%3600)/60);
+    var s = G.tnSec%60;
+    document.getElementById('tnTimer').textContent = h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    document.getElementById('tnProgFill').style.width = (G.tnSec/86400*100)+'%';
+    if(G.tnSec <= 0) {
+      clearInterval(G.tnTimer);
+      document.getElementById('tutorNotifOverlay').classList.remove('show');
+      (typeof IQP!=='undefined'?IQP.notify.success:console.log)('Request expired — student has been assigned to another tutor.');
+    }
+  }, 1000);
+}
+
+function tutorAccepts() {
+  clearInterval(G.tnTimer);
+  document.getElementById('tutorNotifOverlay').classList.remove('show');
+  // Switch to student view and show found screen
+  G.demoView = 'student';
+  document.getElementById('btnStudentView').classList.add('active');
+  document.getElementById('btnTutorView').classList.remove('active');
+  showTutorFound();
+}
+
+function tutorDeclines() {
+  clearInterval(G.tnTimer);
+  document.getElementById('tutorNotifOverlay').classList.remove('show');
+  // Keep searching for next tutor
+  setTimeout(showTutorFound, 3000);
+}
+
+/* ═══════════════════════════════════════════════════════
+   DEMO VIEW TOGGLE
+═══════════════════════════════════════════════════════ */
+function setDemoView(view) {
+  G.demoView = view;
+  document.getElementById('btnStudentView').classList.toggle('active', view==='student');
+  document.getElementById('btnTutorView').classList.toggle('active', view==='tutor');
+  if(view === 'tutor') {
+    // Show what tutor sees — their notification panel
+    var isSearching = document.getElementById('screen-searching').classList.contains('active');
+    if(!isSearching) {
+      showTutorNotification();
+    }
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   MAP TUTOR SELECT
+═══════════════════════════════════════════════════════ */
+function selectMapTutor(name, dist, rate, rating) {
+  // Show toast confirmation instead of blocking confirm()
+  if(typeof IQP!=='undefined'){
+    IQP.notify.success('📍 Selected: '+name+' ('+dist+' · '+rate+')');
+  }
+  window.scrollTo({top:0, behavior:'smooth'});
+  setTimeout(function() {
+    var addr = document.getElementById('inputAddress');
+    if(addr) addr.focus();
+    if(document.getElementById('selTutorName')) document.getElementById('selTutorName').textContent = name;
+  }, 400);
+}
+
+/* ═══════════════════════════════════════════════════════
+   CONFETTI
+═══════════════════════════════════════════════════════ */
+function confetti() {
+  var cl=['#c9a84c','#4ecb71','#4a9eff','#a78bfa','#f472b6','#fb923c'];
+  for(var i=0;i<80;i++) {
+    (function(i){
+      setTimeout(function(){
+        var e=document.createElement('div');
+        e.className='cf';
+        e.style.cssText='left:'+Math.random()*100+'vw;width:'+(6+Math.random()*9)+'px;height:'+(6+Math.random()*9)+'px;background:'+cl[Math.floor(Math.random()*cl.length)]+';animation-duration:'+(1.5+Math.random()*2)+'s;border-radius:'+(Math.random()>0.5?'50%':'3px')+';';
+        document.body.appendChild(e);
+        setTimeout(function(){e.remove();},4000);
+      }, i*30);
+    })(i);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   LEAD WIDGET
+═══════════════════════════════════════════════════════ */
+function tL0(){var p=document.getElementById('lp0'),b=document.getElementById('ltb0'),s=p.style.display==='none';p.style.display=s?'block':'none';b.textContent=s?'✕ Close':'🏠 Find Tutor';}
+function sL0(){var n=document.getElementById('ln0').value,ph=document.getElementById('lph0').value;if(!n||!ph){(typeof IQP!=='undefined'?IQP.notify.error:console.warn)('Please enter name and number.');return;}document.getElementById('lp0').innerHTML='<div style="text-align:center;padding:.8rem;"><div style="font-size:2rem;margin-bottom:.4rem;">🎉</div><div style="font-family:Playfair Display,serif;font-size:1rem;font-weight:900;color:#fff;">Thanks, '+n+'!</div><div style="font-size:.72rem;color:#8a9bb5;margin-top:.3rem;line-height:1.6;">Notifying tutors near you now!</div></div>';setTimeout(function(){document.getElementById('lp0').style.display='none';},4000);}
+
+/* Analytics */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');
+</script>
+
+<!-- ══ GOOGLE ADS CONVERSION TRACKING ══════════════════════════ -->
+<script>
+(function(){
+  function gconv(label,val){
+    if(typeof gtag==='undefined')return;
+    gtag('event','conversion',{send_to:'AW-XXXXXXXXXX/'+label,value:val||1,currency:'INR'});
+  }
+  window.addEventListener('load',function(){
+    // Track demo bookings
+    document.querySelectorAll('a[href*="book-tutor"],button').forEach(function(el){
+      var txt=(el.innerText||'').toLowerCase();
+      if(txt.includes('demo')||txt.includes('book')||txt.includes('find tutor')){
+        el.addEventListener('click',function(){gconv('DEMO_BOOK',0);});
+      }
+    });
+    // Track lead form submits
+    document.querySelectorAll('form').forEach(function(f){
+      f.addEventListener('submit',function(){gconv('LEAD_FORM',0);});
+    });
+    // Track WhatsApp clicks
+    document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
+      a.addEventListener('click',function(){gconv('WA_CLICK',0);});
+    });
+  });
+})();
+</script>
+</body>
+</html>

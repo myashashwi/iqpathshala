@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Parent Dashboard — Track Your Child's Learning Progress | IQ Pathshala</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"IQ Pathshala Parent Dashboard","description":"Monitor your child's learning progress, activity history and performance.","url":"https://www.iqpathshala.com/parent-dashboard.html","applicationCategory":"EducationApplication","provider":{"@type":"EducationalOrganization","name":"IQ Pathshala"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#0a1628;--sf:#111a2e;--sf2:#162038;--sf3:#1a2640;--br:rgba(255,255,255,.07);--br2:rgba(201,168,76,.25);--gold:#c9a84c;--gold-l:#e8c96a;--gold-d:rgba(201,168,76,.12);--cream:#f5f0e8;--muted:#8a9bb5;--green:#4ecb71;--green-d:rgba(78,203,113,.12);--blue:#4a9eff;--blue-d:rgba(74,158,255,.12);--purple:#a78bfa;--purple-d:rgba(167,139,250,.12);--orange:#fb923c;--orange-d:rgba(251,146,60,.12);--red:#e05c5c;--r:14px;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--navy);color:var(--cream);min-height:100vh;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.85rem 2rem;background:rgba(10,22,40,.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--br);}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;}
+.logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold-l));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.88rem;color:var(--navy);}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;}.logo-text span{color:var(--gold);}
+.nav-r{display:flex;align-items:center;gap:.8rem;}
+.nav-link{color:var(--muted);font-size:.8rem;text-decoration:none;transition:color .2s;}.nav-link:hover{color:var(--gold);}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-size:.78rem;font-weight:800;padding:.45rem 1.1rem;border-radius:50px;text-decoration:none;}
+.page{padding-top:58px;}
+.container{max-width:1100px;margin:0 auto;padding:2rem 1.5rem;}
+.sh{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;color:#fff;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;}
+.sh em{font-style:italic;color:var(--gold);}
+.sh-badge{font-size:.63rem;font-weight:700;padding:.18rem .5rem;background:var(--gold-d);color:var(--gold);border-radius:50px;}
+/* HERO */
+.par-hero{background:linear-gradient(135deg,var(--sf2),var(--navy),rgba(201,168,76,.05));border:1px solid var(--br);border-radius:20px;padding:2rem 2.5rem;margin-bottom:2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;position:relative;overflow:hidden;}
+.par-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(201,168,76,.07),transparent 65%);}
+.child-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--gold-d),rgba(201,168,76,.25));border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:2.5rem;flex-shrink:0;}
+.child-info{flex:1;position:relative;z-index:1;}
+.child-name{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:#fff;}
+.child-class{font-size:.85rem;color:var(--muted);margin-top:.2rem;}
+.hero-stats{display:flex;gap:1.5rem;flex-wrap:wrap;position:relative;z-index:1;}
+.hs{text-align:center;}
+.hs-n{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;color:var(--gold);}
+.hs-l{font-size:.67rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap;position:relative;z-index:1;}
+.btn-p{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-size:.82rem;font-weight:800;padding:.55rem 1.3rem;border-radius:50px;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.3rem;transition:all .2s;}
+.btn-p:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,168,76,.3);}
+.btn-o{background:transparent;color:var(--cream);font-size:.82rem;font-weight:600;padding:.55rem 1.1rem;border-radius:50px;border:1px solid var(--br);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.3rem;transition:all .2s;}
+.btn-o:hover{border-color:var(--gold);color:var(--gold);}
+/* STATS GRID */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem;margin-bottom:2rem;}
+.stat-card{background:var(--sf2);border:1px solid var(--br);border-radius:var(--r);padding:1.2rem;text-align:center;cursor:default;transition:all .2s;}
+.stat-card:hover{border-color:var(--gold);transform:translateY(-2px);}
+.stat-icon{font-size:1.7rem;margin-bottom:.4rem;}
+.stat-n{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;color:var(--gold);}
+.stat-l{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:.15rem;}
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 300px;gap:1.5rem;margin-bottom:2rem;}
+/* ACTIVITY LOG */
+.act-log{display:flex;flex-direction:column;gap:.6rem;}
+.act-item{display:flex;align-items:center;gap:.8rem;padding:.8rem 1rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);border-radius:11px;}
+.act-icon{font-size:1.4rem;flex-shrink:0;}
+.act-info{flex:1;}.act-name{font-size:.85rem;font-weight:600;color:var(--cream);}
+.act-meta{font-size:.7rem;color:var(--muted);margin-top:.1rem;}
+.act-badge{font-size:.65rem;font-weight:700;padding:.18rem .5rem;border-radius:50px;}
+/* PROGRESS BARS */
+.subj-prog{display:flex;flex-direction:column;gap:.8rem;margin-bottom:1.5rem;}
+.sp-row{background:var(--sf2);border:1px solid var(--br);border-radius:10px;padding:.9rem 1.1rem;}
+.sp-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.45rem;}
+.sp-name{font-size:.85rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:.4rem;}
+.sp-pct{font-size:.85rem;font-weight:700;}
+.pb{height:5px;background:rgba(255,255,255,.08);border-radius:50px;overflow:hidden;}
+.pbf{height:100%;border-radius:50px;}
+/* WEEKLY CHART */
+.weekly{background:var(--sf2);border:1px solid var(--br);border-radius:var(--r);padding:1.2rem;margin-bottom:1.5rem;}
+.bars{display:flex;align-items:flex-end;gap:7px;height:80px;margin-top:.8rem;}
+.bar-w{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.bar-v{width:100%;border-radius:4px 4px 0 0;background:var(--gold-d);transition:height .6s ease;cursor:pointer;}
+.bar-v:hover{background:var(--gold);}
+.bar-v.today{background:linear-gradient(to top,var(--gold),var(--gold-l));}
+.bar-l{font-size:.58rem;color:var(--muted);}
+.bar-val{font-size:.58rem;color:var(--gold);font-weight:700;min-height:.7rem;}
+/* SIDE CARDS */
+.side-card{background:var(--sf2);border:1px solid var(--br);border-radius:var(--r);padding:1.2rem;margin-bottom:1rem;}
+/* KIDS LINK */
+.kids-link{display:flex;align-items:center;gap:.8rem;background:linear-gradient(135deg,rgba(78,203,113,.15),rgba(78,203,113,.08));border:1px solid rgba(78,203,113,.3);border-radius:var(--r);padding:1.1rem 1.3rem;text-decoration:none;margin-bottom:1rem;transition:all .2s;}
+.kids-link:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(78,203,113,.2);}
+/* NOTIFICATIONS */
+.notif{display:flex;flex-direction:column;gap:.5rem;}
+.notif-item{display:flex;align-items:flex-start;gap:.7rem;padding:.75rem .9rem;border-radius:10px;background:rgba(255,255,255,.03);border-left:3px solid;}
+.ni-icon{font-size:1.1rem;flex-shrink:0;margin-top:.1rem;}
+.ni-text{font-size:.8rem;color:var(--cream);line-height:1.5;}
+.ni-time{font-size:.65rem;color:var(--muted);margin-top:.2rem;}
+/* BADGES */
+.badges-row{display:flex;flex-wrap:wrap;gap:.6rem;}
+.badge-item{display:flex;flex-direction:column;align-items:center;gap:.25rem;width:72px;}
+.badge-icon{width:52px;height:52px;border-radius:50%;background:var(--gold-d);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.5rem;}
+.badge-icon.locked{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08);filter:grayscale(1);opacity:.4;}
+.badge-name{font-size:.6rem;font-weight:700;color:var(--muted);text-align:center;}
+/* ALERTS */
+.alert-box{background:linear-gradient(135deg,rgba(78,203,113,.1),rgba(78,203,113,.05));border:1px solid rgba(78,203,113,.3);border-radius:var(--r);padding:1rem 1.2rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:.8rem;}
+.alert-icon{font-size:1.5rem;flex-shrink:0;}
+.alert-text{font-size:.85rem;color:var(--cream);line-height:1.6;}
+/* CHILD SWITCHER */
+.child-pills{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap;}
+.cp{padding:.4rem 1rem;border-radius:50px;font-size:.8rem;font-weight:600;border:1px solid var(--br);color:var(--muted);cursor:pointer;transition:all .18s;background:transparent;display:flex;align-items:center;gap:.4rem;}
+.cp.active{background:var(--gold-d);border-color:var(--br2);color:var(--gold);}
+/* SCHEDULE */
+.sched-list{display:flex;flex-direction:column;gap:.5rem;}
+.sched-item{display:flex;align-items:center;gap:.8rem;padding:.7rem .9rem;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.04);}
+.si-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.si-info{flex:1;}.si-t{font-size:.83rem;font-weight:600;color:#fff;}.si-s{font-size:.7rem;color:var(--muted);margin-top:.1rem;}
+.si-time{font-size:.7rem;color:var(--gold);white-space:nowrap;}
+@media(max-width:900px){.two-col{grid-template-columns:1fr;}.par-hero{padding:1.5rem;}}
+@media(max-width:600px){.container{padding:1rem;}.stats-grid{grid-template-columns:repeat(2,1fr);}}
+</style>
+
+<!-- ══ SEO — Meta Tags ════════════════════════════════════════ -->
+<meta name="description" content="Monitor your child's learning on IQ Pathshala. See stars earned, subjects covered, activities completed, badges won and upcoming sessions. Real-time progress tracking."/>
+<meta name="keywords" content="parent dashboard kids learning, track child learning progress, child education tracker India, parent education portal India"/>
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"/>
+<meta name="revisit-after" content="3 days"/>
+<meta name="author" content="IQ Pathshala"/>
+<meta name="language" content="English"/>
+<meta name="geo.region" content="IN"/>
+<meta name="geo.placename" content="India"/>
+<meta name="geo.position" content="20.5937;78.9629"/>
+<meta name="ICBM" content="20.5937, 78.9629"/>
+<link rel="canonical" href="https://www.iqpathshala.com/parent-dashboard.html"/>
+<link rel="alternate" hreflang="en-IN"      href="https://www.iqpathshala.com/parent-dashboard.html"/>
+<link rel="alternate" hreflang="en"         href="https://www.iqpathshala.com/parent-dashboard.html"/>
+<link rel="alternate" hreflang="x-default"  href="https://www.iqpathshala.com/parent-dashboard.html"/>
+
+<!-- ══ Open Graph (Facebook, LinkedIn, WhatsApp previews) ═════ -->
+<meta property="og:type"         content="website"/>
+<meta property="og:url"          content="https://www.iqpathshala.com/parent-dashboard.html"/>
+<meta property="og:title"        content="Parent Dashboard — Track Your Child's Learning Progress"/>
+<meta property="og:description"  content="Monitor your child's learning on IQ Pathshala. See stars earned, subjects covered, activities completed, badges won and upcoming sessions. Real-time progress tracking."/>
+<meta property="og:image"        content="https://www.iqpathshala.com/assets/og-image.png"/>
+<meta property="og:image:width"  content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt"    content="IQ Pathshala — India's Best Online Tutoring Platform"/>
+<meta property="og:locale"       content="en_IN"/>
+<meta property="og:site_name"    content="IQ Pathshala"/>
+
+<!-- ══ Twitter Card ════════════════════════════════════════════ -->
+<meta name="twitter:card"        content="summary_large_image"/>
+<meta name="twitter:site"        content="@iqpathshala"/>
+<meta name="twitter:creator"     content="@iqpathshala"/>
+<meta name="twitter:title"       content="Parent Dashboard — Track Your Child's Learning Progress"/>
+<meta name="twitter:description" content="Monitor your child's learning on IQ Pathshala. See stars earned, subjects covered, activities completed, badges won and upcoming sessions. Real-time progress tracking."/>
+<meta name="twitter:image"       content="https://www.iqpathshala.com/assets/og-image.png"/>
+
+<!-- ══ Google Analytics 4 + Google Ads ════════════════════════ -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-XXXXXXXXXX',{page_path:window.location.pathname,send_page_view:true});
+gtag('config','AW-XXXXXXXXXX');
+</script>
+
+<!-- ══ Microsoft Clarity (Heatmaps) ════════════════════════════ -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window,document,"clarity","script","CLARITY_PROJECT_ID");
+</script>
+
+<!-- ══ Facebook Pixel ══════════════════════════════════════════ -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','FB_PIXEL_ID');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=FB_PIXEL_ID&ev=PageView&noscript=1"/></noscript>
+
+<!-- ══ GEO — Generative Engine Optimization ════════════════════
+     Allows: GPTBot · ClaudeBot · PerplexityBot · Google-Extended
+     See robots.txt for full AI crawler allowlist
+     ══════════════════════════════════════════════════════════ -->
+<script src="/assets/js/api.js"></script>
+</head>
+<body>
+<div class="page">
+<nav>
+<a class="logo" href="index.html" style="display:flex;align-items:center;gap:10px;">
+<img src="logo.svg" style="height:40px;margin-right:10px;"/>
+<span class="logo-text"><span>IQ</span> Pathshala <span style="font-size:.65rem;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:400;letter-spacing:.05em;vertical-align:middle;">GLOBAL</span></span>
+</a>
+<ul>
+<li><a href="learn.html">🎓 Learn by Class</a></li>
+<li><a href="study-material.html">📚 Study Material</a></li>
+<li><a href="lesson.html">▶ Video Lessons</a></li>
+<li><a href="quiz.html">🧠 Practice & Quiz</a></li>
+<li><a href="tutors.html">👨‍🏫 Find Tutors</a></li>
+<li><a href="book-tutor.html" style="color:var(--blue);font-weight:600;">📅 Book Tutor</a></li>
+<li><a href="tutor-request.html" style="color:#fb923c;font-weight:700;">🚕 Find Home Tutor</a></li>
+<li><a href="tutor-apply.html" style="color:var(--gold);font-weight:600;">Teach With Us</a></li>
+<li><a href="kids-activities.html" style="color:#4ecb71;font-weight:600;">🎮 Kids Zone</a></li>
+<li><a href="login.html" style="color:var(--cream);">Login</a></li>
+<li><a href="dashboard.html" style="color:var(--green);font-weight:600;">My Dashboard</a></li>
+<li><a class="nav-cta" href="book-tutor.html">Get Started</a></li>
+</ul>
+</nav>
+
+<div class="container">
+
+<!-- ALERT -->
+<div class="alert-box">
+  <div class="alert-icon">🎉</div>
+  <div class="alert-text"><strong>Arjun completed 5 activities today!</strong> He earned 95 stars and finished the Maths Times Tables. Keep encouraging him!</div>
+</div>
+
+<!-- CHILD SWITCHER -->
+<div class="sh">Your <em>Children</em></div>
+<div class="child-pills">
+  <button class="cp active" onclick="switchChild(this,'Arjun')">😎 Arjun · Class 5</button>
+  <button class="cp" onclick="switchChild(this,'Priya')">👧 Priya · Class 2</button>
+  <button class="cp" onclick="switchChild(this,'Rohan')">👦 Rohan · Class 8</button>
+  <button class="cp" style="color:var(--green);border-color:rgba(78,203,113,.3);" onclick="addChild()">+ Add Child</button>
+</div>
+
+<!-- HERO -->
+<div class="par-hero">
+  <div style="display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;">
+    <div class="child-avatar">😎</div>
+    <div class="child-info">
+      <div class="child-name" id="childName">Arjun Kumar</div>
+      <div class="child-class">Class 5 · CBSE · Age 10</div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem;">
+        <span style="font-size:.68rem;font-weight:700;padding:.18rem .55rem;border-radius:50px;background:var(--gold-d);color:var(--gold);">⭐ 2,840 Stars</span>
+        <span style="font-size:.68rem;font-weight:700;padding:.18rem .55rem;border-radius:50px;background:var(--green-d);color:var(--green);">🔥 14 Day Streak</span>
+        <span style="font-size:.68rem;font-weight:700;padding:.18rem .55rem;border-radius:50px;background:var(--blue-d);color:var(--blue);">🏆 9 Badges</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hs"><div class="hs-n">47</div><div class="hs-l">Lessons Done</div></div>
+    <div class="hs"><div class="hs-n">84%</div><div class="hs-l">Avg Score</div></div>
+    <div class="hs"><div class="hs-n">38h</div><div class="hs-l">Study Time</div></div>
+  </div>
+  <div class="hero-actions">
+    <a class="btn-p" href="book-tutor.html">📅 Book Tutor for Arjun</a>
+    <a class="btn-o" href="kids-activities.html">🎮 Open Kids Zone</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-grid">
+  <div class="stat-card"><div class="stat-icon">📚</div><div class="stat-n">47</div><div class="stat-l">Lessons Done</div></div>
+  <div class="stat-card"><div class="stat-icon">✏️</div><div class="stat-n">312</div><div class="stat-l">Exercises</div></div>
+  <div class="stat-card"><div class="stat-icon">🎮</div><div class="stat-n">89</div><div class="stat-l">Activities</div></div>
+  <div class="stat-card"><div class="stat-icon">⭐</div><div class="stat-n">2,840</div><div class="stat-l">Stars Earned</div></div>
+  <div class="stat-card"><div class="stat-icon">🔥</div><div class="stat-n">14</div><div class="stat-l">Day Streak</div></div>
+  <div class="stat-card"><div class="stat-icon">⏱️</div><div class="stat-n">38h</div><div class="stat-l">Total Study Time</div></div>
+</div>
+
+<!-- WEEKLY ACTIVITY CHART -->
+<div class="weekly">
+  <div class="sh" style="margin-bottom:0;">This <em>Week</em> <span class="sh-badge">Minutes Studied per Day</span></div>
+  <div class="bars" id="weekBars"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.8rem;flex-wrap:wrap;gap:.5rem;">
+    <span style="font-size:.78rem;color:var(--muted);">Total this week: <strong style="color:var(--gold);">4h 35m</strong> — <span style="color:var(--green);">↑ 22% vs last week</span></span>
+    <span style="font-size:.75rem;color:var(--muted);">Best day: Wednesday (75 min)</span>
+  </div>
+</div>
+
+<!-- TWO COL -->
+<div class="two-col">
+<div>
+  <!-- SUBJECT PROGRESS -->
+  <div class="sh">Subject <em>Progress</em></div>
+  <div class="subj-prog">
+    <div class="sp-row">
+      <div class="sp-top"><span class="sp-name">📐 Mathematics</span><span class="sp-pct" style="color:var(--blue);">62%</span></div>
+      <div class="pb"><div class="pbf" style="width:62%;background:linear-gradient(90deg,var(--blue),#7ab8ff);"></div></div>
+      <div style="font-size:.7rem;color:var(--muted);margin-top:.3rem;">Last activity: Fractions · 2 hrs ago</div>
+    </div>
+    <div class="sp-row">
+      <div class="sp-top"><span class="sp-name">⚗️ Science</span><span class="sp-pct" style="color:var(--green);">78%</span></div>
+      <div class="pb"><div class="pbf" style="width:78%;background:linear-gradient(90deg,var(--green),#7de098);"></div></div>
+      <div style="font-size:.7rem;color:var(--muted);margin-top:.3rem;">Last activity: Plants · Yesterday</div>
+    </div>
+    <div class="sp-row">
+      <div class="sp-top"><span class="sp-name">🌍 Social Science</span><span class="sp-pct" style="color:var(--orange);">45%</span></div>
+      <div class="pb"><div class="pbf" style="width:45%;background:linear-gradient(90deg,var(--orange),#fdb07a);"></div></div>
+      <div style="font-size:.7rem;color:var(--muted);margin-top:.3rem;">Last activity: India Map · 3 days ago</div>
+    </div>
+    <div class="sp-row">
+      <div class="sp-top"><span class="sp-name">📖 English</span><span class="sp-pct" style="color:var(--purple);">55%</span></div>
+      <div class="pb"><div class="pbf" style="width:55%;background:linear-gradient(90deg,var(--purple),#c4b5fd);"></div></div>
+      <div style="font-size:.7rem;color:var(--muted);margin-top:.3rem;">Last activity: Spelling Game · Today</div>
+    </div>
+    <div class="sp-row">
+      <div class="sp-top"><span class="sp-name">🇮🇳 Hindi</span><span class="sp-pct" style="color:#f472b6;">40%</span></div>
+      <div class="pb"><div class="pbf" style="width:40%;background:linear-gradient(90deg,#f472b6,#f9a8d4);"></div></div>
+      <div style="font-size:.7rem;color:var(--muted);margin-top:.3rem;">Last activity: Varnamala · Today</div>
+    </div>
+  </div>
+
+  <!-- KIDS ACTIVITY LOG -->
+  <div class="sh">Today's <em>Activity Log</em> <span class="sh-badge">Kids Zone</span></div>
+  <div class="act-log">
+    <div class="act-item">
+      <div class="act-icon">🔤</div>
+      <div class="act-info">
+        <div class="act-name">Spelling Game — Level 2</div>
+        <div class="act-meta">8 words spelled correctly · 80 stars earned · 12 min</div>
+      </div>
+      <span class="act-badge" style="background:var(--green-d);color:var(--green);">✓ Done</span>
+    </div>
+    <div class="act-item">
+      <div class="act-icon">➕</div>
+      <div class="act-info">
+        <div class="act-name">Maths — 7 Times Table</div>
+        <div class="act-meta">All 12 rows completed · 50 stars earned · 8 min</div>
+      </div>
+      <span class="act-badge" style="background:var(--green-d);color:var(--green);">✓ Done</span>
+    </div>
+    <div class="act-item">
+      <div class="act-icon">🇮🇳</div>
+      <div class="act-info">
+        <div class="act-name">Hindi Varnamala — Vyanjan</div>
+        <div class="act-meta">14 letters tapped · 70 stars earned · 10 min</div>
+      </div>
+      <span class="act-badge" style="background:var(--green-d);color:var(--green);">✓ Done</span>
+    </div>
+    <div class="act-item">
+      <div class="act-icon">🔍</div>
+      <div class="act-info">
+        <div class="act-name">Word Search — Level 2</div>
+        <div class="act-meta">4/5 words found · 60 stars earned · 9 min</div>
+      </div>
+      <span class="act-badge" style="background:var(--gold-d);color:var(--gold);">⭐ In Progress</span>
+    </div>
+    <div class="act-item">
+      <div class="act-icon">🎨</div>
+      <div class="act-info">
+        <div class="act-name">Colouring — Lion Scene</div>
+        <div class="act-meta">Picture saved · 20 stars earned · 7 min</div>
+      </div>
+      <span class="act-badge" style="background:var(--green-d);color:var(--green);">✓ Done</span>
+    </div>
+  </div>
+</div>
+
+<!-- RIGHT SIDEBAR -->
+<div>
+  <!-- BADGES -->
+  <div class="side-card">
+    <div class="sh" style="margin-bottom:.8rem;">Recent <em>Badges</em></div>
+    <div class="badges-row">
+      <div class="badge-item"><div class="badge-icon">🔥</div><div class="badge-name">Streak Starter</div></div>
+      <div class="badge-item"><div class="badge-icon">📐</div><div class="badge-name">Math Wizard</div></div>
+      <div class="badge-item"><div class="badge-icon">🧬</div><div class="badge-name">Science Buff</div></div>
+      <div class="badge-item"><div class="badge-icon">⚡</div><div class="badge-name">Speed Learner</div></div>
+      <div class="badge-item"><div class="badge-icon">🎯</div><div class="badge-name">Quiz Ace</div></div>
+      <div class="badge-item"><div class="badge-icon locked">🏆</div><div class="badge-name">Board Ready</div></div>
+      <div class="badge-item"><div class="badge-icon locked">👑</div><div class="badge-name">Top of Class</div></div>
+      <div class="badge-item"><div class="badge-icon locked">💯</div><div class="badge-name">Perfect Score</div></div>
+    </div>
+  </div>
+
+  <!-- UPCOMING SESSIONS -->
+  <div class="side-card">
+    <div class="sh" style="margin-bottom:.8rem;">Upcoming <em>Sessions</em></div>
+    <div class="sched-list">
+      <div class="sched-item"><div class="si-dot" style="background:var(--blue);"></div><div class="si-info"><div class="si-t">Maths — Fractions</div><div class="si-s">with Mr. Ramesh Kumar</div></div><div class="si-time">Today 5PM</div></div>
+      <div class="sched-item"><div class="si-dot" style="background:var(--green);"></div><div class="si-info"><div class="si-t">Science — Plants</div><div class="si-s">with Ms. Priya Singh</div></div><div class="si-time">Wed 4PM</div></div>
+      <div class="sched-item"><div class="si-dot" style="background:var(--gold);"></div><div class="si-info"><div class="si-t">Mock Test — Full Science</div><div class="si-s">Timed · 45 mins</div></div><div class="si-time">Fri 10AM</div></div>
+    </div>
+    <a href="book-tutor.html" class="btn-p" style="width:100%;justify-content:center;margin-top:.9rem;font-size:.8rem;">+ Book New Session</a>
+  </div>
+
+  <!-- NOTIFICATIONS -->
+  <div class="side-card">
+    <div class="sh" style="margin-bottom:.8rem;">🔔 <em>Notifications</em></div>
+    <div class="notif">
+      <div class="notif-item" style="border-left-color:var(--green);">
+        <div class="ni-icon">🏆</div>
+        <div><div class="ni-text">Arjun earned the <strong>Speed Learner</strong> badge!</div><div class="ni-time">2 hours ago</div></div>
+      </div>
+      <div class="notif-item" style="border-left-color:var(--gold);">
+        <div class="ni-icon">⭐</div>
+        <div><div class="ni-text">14-day study streak achieved! Amazing consistency.</div><div class="ni-time">Today morning</div></div>
+      </div>
+      <div class="notif-item" style="border-left-color:var(--blue);">
+        <div class="ni-icon">📅</div>
+        <div><div class="ni-text">Session with Mr. Ramesh confirmed for Today 5PM.</div><div class="ni-time">Yesterday</div></div>
+      </div>
+      <div class="notif-item" style="border-left-color:var(--orange);">
+        <div class="ni-icon">📊</div>
+        <div><div class="ni-text">Social Science progress is below target. Consider booking extra support.</div><div class="ni-time">3 days ago</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KIDS ZONE SHORTCUT -->
+  <a class="kids-link" href="kids-activities.html">
+    <span style="font-size:2rem;">🎮</span>
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-weight:900;color:#fff;font-size:.95rem;">Open Kids Activity Zone</div>
+      <div style="font-size:.72rem;color:var(--green);margin-top:.15rem;">11 fun learning activities for Class 1–3</div>
+    </div>
+    <span style="color:var(--green);font-size:1.1rem;margin-left:auto;">→</span>
+  </a>
+</div>
+</div>
+
+<!-- SETTINGS PANEL -->
+<div class="sh">⚙️ Parent <em>Settings</em></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-bottom:2rem;">
+  <div style="background:var(--sf2);border:1px solid var(--br);border-radius:var(--r);padding:1.2rem;">
+    <div style="font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.7rem;">📱 Notifications</div>
+    <div style="display:flex;flex-direction:column;gap:.5rem;">
+      <label style="display:flex;align-items:center;justify-content:space-between;font-size:.85rem;color:var(--cream);cursor:pointer;">Daily progress report<input type="checkbox" checked style="accent-color:var(--gold);width:16px;height:16px;"/></label>
+      <label style="display:flex;align-items:center;justify-content:space-between;font-size:.85rem;color:var(--cream);cursor:pointer;">Badge earned alerts<input type="checkbox" checked style="accent-color:var(--gold);width:16px;height:16px;"/></label>
+      <label style="display:flex;align-items:center;justify-content:space-between;font-size:.85rem;color:var(--cream);cursor:pointer;">Session reminders<input type="checkbox" checked style="accent-color:var(--gold);width:16px;height:16px;"/></label>
+      <label style="display:flex;align-items:center;justify-content:space-between;font-size:.85rem;color:var(--cream);cursor:pointer;">Weekly summary via WhatsApp<input type="checkbox" checked style="accent-color:var(--gold);width:16px;height:16px;"/></label>
+    </div>
+  </div>
+  <div style="background:var(--sf2);border:1px solid var(--br);border-radius:var(--r);padding:1.2rem;">
+    <div style="font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.7rem;">⏰ Study Goals</div>
+    <div style="display:flex;flex-direction:column;gap:.6rem;">
+      <div>
+        <div style="font-size:.8rem;color:var(--muted);margin-bottom:.3rem;">Daily study target</div>
+        <select style="width:100%;background:var(--sf3);border:1px solid var(--br);color:var(--cream);font-size:.82rem;padding:.45rem .8rem;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;outline:none;cursor:pointer;">
+          <option>30 minutes/day</option><option selected>45 minutes/day</option><option>60 minutes/day</option><option>90 minutes/day</option>
+        </select>
+      </div>
+      <div>
+        <div style="font-size:.8rem;color:var(--muted);margin-bottom:.3rem;">Weekly activities goal</div>
+        <select style="width:100%;background:var(--sf3);border:1px solid var(--br);color:var(--cream);font-size:.82rem;padding:.45rem .8rem;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;outline:none;cursor:pointer;">
+          <option>10 activities/week</option><option selected>15 activities/week</option><option>20 activities/week</option>
+        </select>
+      </div>
+      <button class="btn-p" style="font-size:.78rem;justify-content:center;">💾 Save Goals</button>
+    </div>
+  </div>
+  <div style="background:var(--sf2);border:1px solid var(--br);border-radius:var(--r);padding:1.2rem;">
+    <div style="font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.7rem;">📊 Download Report</div>
+    <div style="font-size:.82rem;color:var(--muted);line-height:1.7;margin-bottom:.8rem;">Download a detailed PDF report of your child's learning progress, activity history and quiz scores.</div>
+    <button class="btn-p" style="font-size:.78rem;justify-content:center;width:100%;" onclick="downloadReport()">📄 Download PDF Report</button>
+    <button class="btn-o" style="font-size:.78rem;justify-content:center;width:100%;margin-top:.5rem;" onclick="shareReport()">📤 Share via WhatsApp</button>
+  </div>
+</div>
+
+</div><!-- end container -->
+</div><!-- end page -->
+
+<script>
+var DAYS=['Su','Mo','Tu','We','Th','Fr','Sa'],MINS=[0,45,60,30,75,50,0],today=new Date().getDay();
+var b=document.getElementById('weekBars');var mx=Math.max(...MINS)||1;
+MINS.forEach(function(m,i){var h=Math.round((m/mx)*72)||2;b.innerHTML+='<div class="bar-w"><div class="bar-val">'+(m?m+'m':'')+'</div><div class="bar-v'+(i===today?' today':'');b.innerHTML+='" style="height:'+h+'px;" title="'+DAYS[i]+': '+m+' min"></div><div class="bar-l">'+DAYS[i]+'</div></div>';});
+
+function switchChild(el,name){document.querySelectorAll('.cp').forEach(function(b){b.classList.remove('active');});el.classList.add('active');document.getElementById('childName').textContent=name+' Kumar';}
+function addChild(){if(typeof IQP!=='undefined')IQP.notify.info('Add Child feature: Contact us on WhatsApp to add multiple children.');else (typeof IQP!=='undefined'?IQP.notify.info:console.log)('Contact us on WhatsApp to add multiple children.');}
+async function downloadReport(){if(typeof IQP!=='undefined')IQP.notify.info('Generating PDF report... (feature coming soon)');else (typeof IQP!=='undefined'?IQP.notify.info:console.log)('Report download coming soon!');}
+function shareReport(){window.open('https://wa.me/919876543210?text=Hi!+Can+you+share+Arjun\'s+weekly+progress+report+from+IQ+Pathshala?','_blank');}
+</script>
+
+<!-- ══ AEO FAQ — Optimised for AI Overviews & Featured Snippets ══ -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can parents track their child's learning?","acceptedAnswer":{"@type":"Answer","text":"The IQ Pathshala parent dashboard shows real-time subject progress, daily activity logs, stars and XP earned, badges won, upcoming sessions and weekly WhatsApp summary reports."}},{"@type":"Question","name":"Can parents add multiple children?","acceptedAnswer":{"@type":"Answer","text":"Yes. Parents can add and switch between multiple children's profiles. Each child has a separate progress tracker, activity history and badge collection."}},{"@type":"Question","name":"Do parents get WhatsApp notifications?","acceptedAnswer":{"@type":"Answer","text":"Yes. Parents receive WhatsApp notifications for session reminders, badges earned, daily progress summaries and important updates about their child's learning."}}]}</script>
+<section class="faq-aeo-section" id="faq-aeo-section" aria-label="Frequently Asked Questions">
+  <div class="faq-aeo-inner">
+    <h2 class="faq-aeo-title">Frequently Asked <span>Questions</span></h2>
+    <p class="faq-aeo-sub">Everything you need to know</p>
+    <div class="faq-aeo-list" itemscope itemtype="https://schema.org/FAQPage">
+
+    <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">How can parents track their child's learning? <span class="faq-arr">▼</span></div>
+      <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">The IQ Pathshala parent dashboard shows real-time subject progress, daily activity logs, stars and XP earned, badges won, upcoming sessions and weekly WhatsApp summary reports.</div></div>
+    </div>
+    <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">Can parents add multiple children? <span class="faq-arr">▼</span></div>
+      <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">Yes. Parents can add and switch between multiple children's profiles. Each child has a separate progress tracker, activity history and badge collection.</div></div>
+    </div>
+    <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">Do parents get WhatsApp notifications? <span class="faq-arr">▼</span></div>
+      <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">Yes. Parents receive WhatsApp notifications for session reminders, badges earned, daily progress summaries and important updates about their child's learning.</div></div>
+    </div>
+    </div>
+  </div>
+</section>
+<style>
+.faq-aeo-section{background:#111a2e;padding:3rem 5%;border-top:1px solid rgba(255,255,255,.07);}
+.faq-aeo-inner{max-width:800px;margin:0 auto;}
+.faq-aeo-title{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:900;color:#fff;margin-bottom:.4rem;}
+.faq-aeo-title span{color:#c9a84c;font-style:italic;}
+.faq-aeo-sub{font-size:.88rem;color:#8a9bb5;margin-bottom:1.5rem;}
+.faq-aeo-item{background:#162038;border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:.7rem;overflow:hidden;transition:border-color .2s;}
+.faq-aeo-item:hover,.faq-aeo-item.open{border-color:rgba(201,168,76,.3);}
+.faq-aeo-q{padding:1rem 1.2rem;font-size:.92rem;font-weight:700;color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;user-select:none;}
+.faq-aeo-q:hover{background:rgba(255,255,255,.02);}
+.faq-arr{color:#8a9bb5;transition:transform .2s;flex-shrink:0;font-size:.8rem;}
+.faq-aeo-item.open .faq-arr{transform:rotate(180deg);color:#c9a84c;}
+.faq-aeo-a{display:none;padding:0 1.2rem 1rem;font-size:.85rem;color:#8a9bb5;line-height:1.75;}
+.faq-aeo-item.open .faq-aeo-a{display:block;}
+</style>
+<script>
+document.querySelectorAll('.faq-aeo-q').forEach(function(q){
+  q.addEventListener('click',function(){q.parentElement.classList.toggle('open');});
+});
+</script>
+<footer>
+<div>
+<div class="footer-logo-text"><span>IQ</span> Pathshala <span style="font-size:.75rem;color:var(--muted);font-weight:400;">GLOBAL</span></div>
+<p style="color:var(--muted);font-size:.88rem;margin-top:.8rem;line-height:1.7;max-width:260px;">Empowering students worldwide through expert, personalised tutoring across 20+ international curricula in 40+ countries.</p>
+<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;">
+  <span style="font-size:1.1rem;">🇮🇳</span><span style="font-size:1.1rem;">🇬🇧</span><span style="font-size:1.1rem;">🇺🇸</span><span style="font-size:1.1rem;">🇦🇺</span><span style="font-size:1.1rem;">🇦🇪</span><span style="font-size:1.1rem;">🇸🇬</span><span style="font-size:1.1rem;">🇨🇦</span>
+</div>
+</div>
+<div>
+<h4>Curricula</h4>
+<ul>
+<li><a href="#international">🌐 IB Diploma</a></li>
+<li><a href="#international">🇬🇧 Cambridge IGCSE</a></li>
+<li><a href="#international">🇬🇧 A-Levels</a></li>
+<li><a href="#international">🇺🇸 AP Courses</a></li>
+<li><a href="#international">🇺🇸 SAT / ACT</a></li>
+<li><a href="#international">🇦🇺 VCE / HSC</a></li>
+<li><a href="#programs">🇮🇳 CBSE / ICSE / JEE</a></li>
+</ul>
+</div>
+<div>
+<h4>Resources</h4>
+<ul>
+<li><a href="study-material.html">📚 Free Study Material</a></li>
+<li><a href="#global-courses">Course Catalogue</a></li>
+<li><a href="#">Blog</a></li>
+<li><a href="tutor-apply.html">Teach With Us</a></li>
+<li><a href="tutor-dashboard.html">Tutor Dashboard</a></li>
+</ul>
+</div>
+<div>
+<h4>Support</h4>
+<ul>
+<li><a href="#contact">Contact Us</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="privacy.html">Privacy Policy</a></li>
+<li><a href="terms.html">Terms of Service</a></li>
+<li><a href="mailto:hello@iqpathshala.com">hello@iqpathshala.com</a></li>
+</ul>
+</div>
+</footer>
+<div id="ld0" style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;">
+<div id="lp0" style="display:none;background:#162038;border:1px solid rgba(201,168,76,.35);border-radius:16px;padding:1.2rem;width:260px;box-shadow:0 20px 60px rgba(0,0,0,.6);">
+<div style="font-family:'Playfair Display',serif;font-size:.95rem;font-weight:900;color:#fff;margin-bottom:.2rem;">Book Free Demo 🎁</div>
+<div style="font-size:.68rem;color:#8a9bb5;margin-bottom:.8rem;">No payment · Expert tutor in 5 min</div>
+<input id="ln0" type="text" placeholder="Your Name" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.8rem;padding:.45rem .75rem;margin-bottom:.4rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
+<input id="lph0" type="tel" placeholder="WhatsApp Number" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.8rem;padding:.45rem .75rem;margin-bottom:.8rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
+<button onclick="sL0()" style="width:100%;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.82rem;font-weight:800;padding:.55rem;border-radius:50px;border:none;cursor:pointer;">Get Free Demo →</button></div>
+<button onclick="tL0()" id="ltb0" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.8rem;font-weight:800;padding:.6rem 1.2rem;border-radius:50px;border:none;cursor:pointer;box-shadow:0 8px 28px rgba(201,168,76,.4);display:flex;align-items:center;gap:.4rem;">🎁 Free Demo</button>
+</div>
+<a href="https://wa.me/919876543210?text=Hi+I+want+a+free+demo+on+IQ+Pathshala" target="_blank" rel="noopener" style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9999;background:#25d366;color:#fff;font-size:.76rem;font-weight:700;padding:.58rem 1rem;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:.35rem;box-shadow:0 8px 24px rgba(37,211,102,.36);">💬 WhatsApp</a>
+<script>
+function tL0(){var p=document.getElementById('lp0'),b=document.getElementById('ltb0'),s=p.style.display==='none';p.style.display=s?'block':'none';b.textContent=s?'✕ Close':'🎁 Free Demo';}
+function sL0(){var n=document.getElementById('ln0').value,ph=document.getElementById('lph0').value;if(!n||!ph){if(typeof IQP!=='undefined')IQP.notify.error('Please fill in your name and WhatsApp number.');else if(typeof IQP!=='undefined')IQP.notify.error('Please enter your name and WhatsApp number.');else console.warn('Missing name/phone');return;}try{fetch('/api/contact/book-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,phone:ph,source:window.location.pathname})}).catch(()=>{});}catch(e){}if(typeof gtag!=='undefined'){gtag('event','generate_lead',{event_category:'lead',value:1});}document.getElementById('lp0').innerHTML='<div style="text-align:center;padding:1rem;"><div style="font-size:2rem;margin-bottom:.4rem;">🎉</div><div style="font-family:Playfair Display,serif;font-size:1rem;font-weight:900;color:#fff;margin-bottom:.3rem;">Thanks, '+n+'!</div><div style="font-size:.72rem;color:#8a9bb5;line-height:1.6;">We'll WhatsApp you within 30 min for your free demo.</div></div>';setTimeout(function(){document.getElementById('lp0').style.display='none';},5000);}
+setTimeout(function(){if(!sessionStorage.getItem('ld_s')){document.getElementById('lp0').style.display='block';sessionStorage.setItem('ld_s','1');}},35000);
+document.addEventListener('mouseleave',function(e){if(e.clientY<=0&&!sessionStorage.getItem('ld_e')){document.getElementById('lp0').style.display='block';sessionStorage.setItem('ld_e','1');}});
+</script>
+
+<!-- ══ GOOGLE ADS CONVERSION TRACKING ══════════════════════════ -->
+<script>
+(function(){
+  function gconv(label,val){
+    if(typeof gtag==='undefined')return;
+    gtag('event','conversion',{send_to:'AW-XXXXXXXXXX/'+label,value:val||1,currency:'INR'});
+  }
+  window.addEventListener('load',function(){
+    // Track demo bookings
+    document.querySelectorAll('a[href*="book-tutor"],button').forEach(function(el){
+      var txt=(el.innerText||'').toLowerCase();
+      if(txt.includes('demo')||txt.includes('book')||txt.includes('find tutor')){
+        el.addEventListener('click',function(){gconv('DEMO_BOOK',0);});
+      }
+    });
+    // Track lead form submits
+    document.querySelectorAll('form').forEach(function(f){
+      f.addEventListener('submit',function(){gconv('LEAD_FORM',0);});
+    });
+    // Track WhatsApp clicks
+    document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
+      a.addEventListener('click',function(){gconv('WA_CLICK',0);});
+    });
+  });
+})();
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', async function(){
+  if(typeof IQP==='undefined') return;
+  var user = IQP.auth.getUser();
+  if(!user) return;
+  try{
+    var data = await IQP.dashboard.getParentData();
+    if(!data || !data.success) return;
+    // Update child stats if elements exist
+    if(data.children && data.children.length){
+      var ch = data.children[0];
+      document.querySelectorAll('[data-child-name]').forEach(function(el){el.textContent=ch.name||'';});
+      document.querySelectorAll('[data-child-streak]').forEach(function(el){el.textContent=ch.streak||0;});
+      document.querySelectorAll('[data-child-sessions]').forEach(function(el){el.textContent=ch.totalSessions||0;});
+    }
+  }catch(e){console.warn('Parent dashboard API:', e.message);}
+});
+</script>
+</body>
+</html>
