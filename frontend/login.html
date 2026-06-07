@@ -232,7 +232,7 @@ async function forgotPass(){
 }
 
 function googleLogin(){IQP.notify.info('Google login coming soon! Set up GOOGLE_CLIENT_ID in .env');}
-function whatsappLogin(){window.open('https://wa.me/919876543210?text=Hi+I+want+to+login+to+IQ+Pathshala','_blank');}
+function whatsappLogin(){window.open('https://wa.me/919569363985?text=Hi+I+want+to+login+to+IQ+Pathshala','_blank');}
 document.getElementById('loginPass').addEventListener('keypress',function(e){if(e.key==='Enter')handleLogin();});
 </script>
 
@@ -331,7 +331,7 @@ document.querySelectorAll('.faq-aeo-q').forEach(function(q){
 </div>
 <button onclick="tL0()" id="ltb0" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.8rem;font-weight:800;padding:.6rem 1.2rem;border-radius:50px;border:none;cursor:pointer;box-shadow:0 8px 28px rgba(201,168,76,.4);display:flex;align-items:center;gap:.4rem;">🎁 Free Demo</button>
 </div>
-<a href="https://wa.me/919876543210?text=Hi+I+want+a+free+demo+on+IQ+Pathshala" target="_blank" rel="noopener" style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9999;background:#25d366;color:#fff;font-size:.76rem;font-weight:700;padding:.58rem 1rem;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:.35rem;box-shadow:0 8px 24px rgba(37,211,102,.36);">💬 WhatsApp</a>
+<a href="https://wa.me/919569363985?text=Hi+I+want+a+free+demo+on+IQ+Pathshala" target="_blank" rel="noopener" style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9999;background:#25d366;color:#fff;font-size:.76rem;font-weight:700;padding:.58rem 1rem;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:.35rem;box-shadow:0 8px 24px rgba(37,211,102,.36);">💬 WhatsApp</a>
 <script>
 function tL0(){var p=document.getElementById('lp0'),b=document.getElementById('ltb0'),s=p.style.display==='none';p.style.display=s?'block':'none';b.textContent=s?'✕ Close':'🎁 Free Demo';}
 function sL0(){var n=document.getElementById('ln0').value,ph=document.getElementById('lph0').value;if(!n||!ph){(typeof IQP!=='undefined'?IQP.notify.error:console.warn)('Please enter your name and WhatsApp number.');return;}if(typeof gtag!=='undefined'){gtag('event','generate_lead',{event_category:'lead',value:1});}document.getElementById('lp0').innerHTML='<div style="text-align:center;padding:1rem;"><div style="font-size:2rem;">🎉</div><div style="font-family:Playfair Display,serif;font-size:1rem;font-weight:900;color:#fff;margin:.3rem 0;">Thanks, '+n+'!</div><div style="font-size:.72rem;color:#8a9bb5;line-height:1.6;">We'll WhatsApp you within 30 min for your free demo class.</div></div>';setTimeout(function(){document.getElementById('lp0').style.display='none';},5000);}

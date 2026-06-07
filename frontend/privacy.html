@@ -197,7 +197,7 @@ fbq('init','FB_PIXEL_ID');fbq('track','PageView');
   </div>
   <div class="section">
     <h2><span>10.</span> Contact</h2>
-    <p>IQ Pathshala · privacy@iqpathshala.com · +91 98765 43210<br/>For GDPR enquiries: gdpr@iqpathshala.com</p>
+    <p>IQ Pathshala · privacy@iqpathshala.com · +91 95693 63985<br/>For GDPR enquiries: gdpr@iqpathshala.com</p>
   </div>
 </div>
 
@@ -253,7 +253,7 @@ document.querySelectorAll('.faq-aeo-q').forEach(function(q){
 </div>
 <button onclick="tL0()" id="ltb0" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.82rem;font-weight:800;padding:.65rem 1.3rem;border-radius:50px;border:none;cursor:pointer;box-shadow:0 8px 30px rgba(201,168,76,.4);display:flex;align-items:center;gap:.4rem;">🎁 Free Demo</button>
 </div>
-<a href="https://wa.me/919876543210?text=Hi+I+want+a+free+demo+on+IQ+Pathshala" target="_blank" rel="noopener" style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9999;background:#25d366;color:#fff;font-size:.78rem;font-weight:700;padding:.62rem 1.1rem;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:.4rem;box-shadow:0 8px 28px rgba(37,211,102,.38);">💬 WhatsApp</a>
+<a href="https://wa.me/919569363985?text=Hi+I+want+a+free+demo+on+IQ+Pathshala" target="_blank" rel="noopener" style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9999;background:#25d366;color:#fff;font-size:.78rem;font-weight:700;padding:.62rem 1.1rem;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:.4rem;box-shadow:0 8px 28px rgba(37,211,102,.38);">💬 WhatsApp</a>
 <script>
 function tL0(){var p=document.getElementById('lp0'),b=document.getElementById('ltb0'),s=p.style.display==='none';p.style.display=s?'block':'none';b.textContent=s?'✕ Close':'🎁 Free Demo';}
 function sL0(){var n=document.getElementById('ln0').value,ph=document.getElementById('lph0').value;if(!n||!ph){if(typeof IQP!=='undefined')IQP.notify.error('Please fill in your name and WhatsApp number.');else if(typeof IQP!=='undefined')IQP.notify.error('Please enter your name and WhatsApp number.');else console.warn('Missing name/phone');return;}try{fetch('/api/contact/book-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,phone:ph,source:window.location.pathname})}).catch(()=>{});}catch(e){}if(typeof gtag!=='undefined'){gtag('event','generate_lead',{event_category:'lead',value:1});}document.getElementById('lp0').innerHTML='<div style="text-align:center;padding:1.2rem;"><div style="font-size:2.5rem;margin-bottom:.5rem;">🎉</div><div style="font-family:Playfair Display,serif;font-size:1.1rem;font-weight:900;color:#fff;margin-bottom:.4rem;">Thanks, '+n+'!</div><div style="font-size:.77rem;color:#8a9bb5;line-height:1.6;">Our team will WhatsApp you within 30 min for your FREE demo.</div></div>';setTimeout(function(){document.getElementById('lp0').style.display='none';},5000);}

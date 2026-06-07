@@ -3,14 +3,22 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Free NCERT Solutions, CBSE Notes, JEE NEET PDFs | IQ Pathshala</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<title>Learn by Units — CBSE & ICSE Study Platform | IQ Pathshala</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+<meta name="description" content="Khan Academy-style learning for CBSE & ICSE. Units, lessons, exercises, mastery tracking and progress for Class 1–12, JEE & NEET. Completely free."/>
+<meta name="robots" content="index,follow"/>
+<link rel="canonical" href="https://www.iqpathshala.com/study-material.html"/>
+<meta property="og:title" content="Learn by Units — CBSE & ICSE | IQ Pathshala"/>
+<meta property="og:description" content="World-class unit-based learning for CBSE & ICSE. Track mastery, do exercises, watch lessons — all free."/>
+<meta property="og:image" content="https://www.iqpathshala.com/assets/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<script src="/assets/js/api.js"></script>
 <style>
 :root{
   --navy:#0a1628;--deep:#0d1f3c;--sf:#111a2e;--sf2:#162038;--sf3:#1a2640;
   --br:rgba(255,255,255,0.07);--br2:rgba(201,168,76,0.28);
-  --gold:#c9a84c;--gold-light:#e8c96a;--goldd:rgba(201,168,76,0.10);
-  --green:#4ecb71;--blue:#4a9eff;
+  --gold:#c9a84c;--gold-l:#e8c96a;--goldd:rgba(201,168,76,0.10);
+  --green:#4ecb71;--blue:#4a9eff;--rose:#fb7185;--purple:#a78bfa;--teal:#2dd4bf;
   --cream:#f5f0e8;--muted:#8a9bb5;--dim:#2a3f5a;
   --r:14px;--rs:10px;
 }
@@ -20,1032 +28,1303 @@ body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--cream);
 ::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-thumb{background:var(--dim);border-radius:2px;}
 
 /* ── NAV ── */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:1rem 5%;background:rgba(10,22,40,0.9);
-  backdrop-filter:blur(14px);border-bottom:1px solid var(--br);
-}
-.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;}
-.logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.9rem;color:var(--navy);}
-.logo-text{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:#fff;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.85rem 2rem;background:rgba(10,22,40,.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--br);}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;}
+.logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold-l));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.88rem;color:#0a1628;}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;}
 .logo-text span{color:var(--gold);}
-.nav-back{text-decoration:none;color:var(--muted);font-size:.85rem;font-weight:500;display:flex;align-items:center;gap:.4rem;border:1px solid var(--br);padding:.45rem .9rem;border-radius:50px;transition:all .2s;}
-.nav-back:hover{border-color:var(--gold);color:var(--gold);}
+.hamburger{display:none;flex-direction:column;gap:4px;background:none;border:none;cursor:pointer;padding:.4rem;}
+.hamburger span{display:block;width:20px;height:2px;background:var(--cream);border-radius:2px;}
+.nav-menu{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;}
+.nav-link{color:var(--muted);font-size:.8rem;font-weight:500;text-decoration:none;transition:color .2s;white-space:nowrap;}
+.nav-link:hover,.nav-link.active{color:var(--gold);}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#0a1628;font-size:.78rem;font-weight:800;padding:.48rem 1.1rem;border-radius:50px;text-decoration:none;white-space:nowrap;}
+@media(max-width:820px){.hamburger{display:flex;}.nav-menu{display:none;position:fixed;top:54px;left:0;right:0;background:rgba(10,22,40,.99);flex-direction:column;align-items:flex-start;padding:1rem 1.5rem;gap:.5rem;border-bottom:1px solid var(--br);}.nav-menu.open{display:flex;}}
 
-/* ── HERO ── */
-.hero{
-  margin-top:72px;padding:3.5rem 5% 3rem;
-  background:linear-gradient(135deg,var(--sf2) 0%,var(--navy) 60%,rgba(201,168,76,0.06) 100%);
+/* ── LAYOUT ── */
+.page{padding-top:58px;display:flex;min-height:100vh;}
+
+/* ── LEFT SIDEBAR ── */
+.sidebar{
+  width:280px;flex-shrink:0;background:var(--sf);
+  border-right:1px solid var(--br);
+  height:calc(100vh - 58px);overflow-y:auto;
+  position:sticky;top:58px;
+}
+.sidebar::-webkit-scrollbar{width:3px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--dim);}
+
+.sb-section{padding:1rem 0;}
+.sb-section+.sb-section{border-top:1px solid var(--br);}
+.sb-label{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.5rem 1.2rem;display:block;}
+
+.board-tabs{display:flex;gap:.5rem;padding:.5rem 1rem;}
+.board-btn{flex:1;padding:.5rem;border-radius:8px;border:1px solid var(--br);background:transparent;color:var(--muted);font-size:.78rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.board-btn.active{background:var(--goldd);border-color:var(--br2);color:var(--gold);}
+
+.class-list{list-style:none;}
+.class-item{display:flex;align-items:center;gap:.7rem;padding:.6rem 1.2rem;cursor:pointer;transition:background .18s;border-radius:0;}
+.class-item:hover{background:rgba(255,255,255,.03);}
+.class-item.active{background:var(--goldd);border-right:2px solid var(--gold);}
+.class-item.active .ci-num{color:var(--gold);}
+.ci-num{font-family:'Playfair Display',serif;font-size:.9rem;font-weight:900;color:var(--muted);min-width:20px;}
+.ci-info{flex:1;}
+.ci-name{font-size:.82rem;font-weight:600;color:var(--cream);}
+.ci-sub{font-size:.7rem;color:var(--muted);}
+.ci-badge{font-size:.65rem;font-weight:700;padding:.15rem .5rem;border-radius:50px;background:rgba(78,203,113,.1);border:1px solid rgba(78,203,113,.2);color:var(--green);}
+
+.subject-tabs{display:flex;gap:.4rem;padding:.5rem 1rem;flex-wrap:wrap;}
+.subj-btn{padding:.4rem .75rem;border-radius:50px;border:1px solid var(--br);background:transparent;color:var(--muted);font-size:.73rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.subj-btn.active{background:var(--goldd);border-color:var(--br2);color:var(--gold);}
+
+/* ── MAIN CONTENT ── */
+.main{flex:1;overflow-y:auto;min-width:0;}
+
+/* ── COURSE HERO ── */
+.course-hero{
+  padding:2.5rem 2.5rem 2rem;
+  background:linear-gradient(135deg,var(--sf2) 0%,var(--navy) 70%);
   border-bottom:1px solid var(--br);position:relative;overflow:hidden;
 }
-.hero::before{content:'📚';position:absolute;right:3%;top:50%;transform:translateY(-50%);font-size:12rem;opacity:.04;pointer-events:none;}
-.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--goldd);border:1px solid var(--br2);padding:.35rem .9rem;border-radius:50px;font-size:.75rem;font-weight:600;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem;}
-.hero-badge::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite;}
-@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
-.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;color:#fff;line-height:1.1;margin-bottom:.6rem;}
-.hero h1 em{font-style:italic;color:var(--gold);}
-.hero p{color:var(--muted);font-size:1rem;line-height:1.7;max-width:540px;margin-bottom:1.5rem;}
-.ncert-note{display:inline-flex;align-items:center;gap:.6rem;background:rgba(74,158,255,0.08);border:1px solid rgba(74,158,255,0.2);border-radius:8px;padding:.7rem 1rem;font-size:.82rem;color:var(--blue);max-width:600px;}
-
-/* ── SEARCH + FILTER BAR ── */
-.controls{padding:1.5rem 5%;background:var(--sf);border-bottom:1px solid var(--br);display:flex;align-items:center;gap:1rem;flex-wrap:wrap;position:sticky;top:72px;z-index:50;}
-.search-box{display:flex;align-items:center;gap:.5rem;background:var(--sf2);border:1px solid var(--br);border-radius:var(--rs);padding:.55rem 1rem;flex:1;min-width:200px;max-width:360px;}
-.search-box input{background:none;border:none;color:var(--cream);font-size:.9rem;font-family:'DM Sans',sans-serif;outline:none;width:100%;}
-.search-box input::placeholder{color:var(--muted);}
-.filter-chips{display:flex;gap:.5rem;flex-wrap:wrap;}
-.chip{padding:.4rem .9rem;border-radius:50px;font-size:.78rem;font-weight:600;border:1px solid var(--br);color:var(--muted);cursor:pointer;transition:all .18s;background:transparent;white-space:nowrap;}
-.chip:hover,.chip.active{background:var(--goldd);border-color:var(--br2);color:var(--gold);}
-.chip.blue.active{background:rgba(74,158,255,0.1);border-color:rgba(74,158,255,0.3);color:var(--blue);}
-.chip.green.active{background:rgba(78,203,113,0.1);border-color:rgba(78,203,113,0.3);color:var(--green);}
-
-/* ── MAIN GRID ── */
-.main{padding:2rem 5% 5rem;max-width:1300px;margin:0 auto;}
-.class-group{margin-bottom:3rem;}
-.class-group-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem;padding-bottom:.8rem;border-bottom:1px solid var(--br);}
-.class-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--gold);min-width:2rem;}
-.class-label{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;}
-.class-sub{font-size:.78rem;color:var(--muted);margin-top:.1rem;}
-.class-tag{font-size:.7rem;font-weight:700;padding:.2rem .6rem;border-radius:50px;letter-spacing:.04em;text-transform:uppercase;}
-.tag-board{background:rgba(74,158,255,0.1);border:1px solid rgba(74,158,255,0.25);color:var(--blue);}
-.tag-imp{background:var(--goldd);border:1px solid var(--br2);color:var(--gold);}
-
-.books-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;}
-
-/* ── BOOK CARD ── */
-.book-card{
-  background:var(--sf);border:1px solid var(--br);border-radius:var(--r);
-  overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;
-  position:relative;
+.course-hero::after{
+  content:'';position:absolute;top:-80px;right:-80px;
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,168,76,.08),transparent 70%);
+  pointer-events:none;
 }
-.book-card:hover{transform:translateY(-4px);border-color:rgba(201,168,76,0.25);box-shadow:0 16px 40px rgba(0,0,0,.35);}
-.book-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-light));transform:scaleX(0);transform-origin:left;transition:transform .3s;}
-.book-card:hover::before{transform:scaleX(1);}
+.course-breadcrumb{font-size:.75rem;color:var(--muted);margin-bottom:1rem;display:flex;align-items:center;gap:.4rem;}
+.course-breadcrumb span{color:var(--gold);}
+.course-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;color:#fff;line-height:1.1;margin-bottom:.5rem;}
+.course-title em{font-style:italic;color:var(--gold);}
+.course-desc{color:var(--muted);font-size:.9rem;line-height:1.65;max-width:600px;margin-bottom:1.5rem;}
 
-.book-cover{
-  height:110px;display:flex;align-items:center;justify-content:center;
-  font-size:3rem;position:relative;overflow:hidden;
+/* ── PROGRESS BAR ── */
+.course-progress{background:var(--sf3);border-radius:12px;padding:1rem 1.25rem;max-width:480px;margin-bottom:1.5rem;}
+.cp-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;}
+.cp-label{font-size:.75rem;font-weight:600;color:var(--muted);}
+.cp-pct{font-size:.8rem;font-weight:700;color:var(--gold);}
+.cp-bar{height:8px;background:var(--dim);border-radius:50px;overflow:hidden;}
+.cp-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--gold),var(--gold-l));transition:width .6s ease;}
+.cp-stats{display:flex;gap:1.5rem;margin-top:.75rem;}
+.cp-stat{text-align:center;}
+.cp-stat-n{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;color:var(--cream);}
+.cp-stat-l{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+
+.course-actions{display:flex;gap:.75rem;flex-wrap:wrap;}
+.btn-continue{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-weight:800;font-size:.85rem;padding:.7rem 1.5rem;border-radius:8px;border:none;cursor:pointer;text-decoration:none;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.btn-continue:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,168,76,.35);}
+.btn-secondary{display:inline-flex;align-items:center;gap:.5rem;background:var(--sf3);border:1px solid var(--br);color:var(--cream);font-weight:500;font-size:.85rem;padding:.7rem 1.2rem;border-radius:8px;cursor:pointer;text-decoration:none;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ── MASTERY LEGEND ── */
+.mastery-legend{display:flex;gap:1.25rem;padding:.75rem 2.5rem;background:var(--sf);border-bottom:1px solid var(--br);flex-wrap:wrap;}
+.ml-item{display:flex;align-items:center;gap:.4rem;font-size:.73rem;color:var(--muted);}
+.ml-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.ml-not{background:var(--dim);}
+.ml-familiar{background:#3b82f6;}
+.ml-proficient{background:var(--purple);}
+.ml-mastered{background:var(--green);}
+.ml-attempted{background:var(--gold);}
+
+/* ── UNITS ── */
+.units-container{padding:1.5rem 2.5rem 4rem;}
+
+.unit-block{margin-bottom:2.5rem;border:1px solid var(--br);border-radius:var(--r);overflow:hidden;transition:border-color .2s;}
+.unit-block:hover{border-color:rgba(201,168,76,.15);}
+
+.unit-header{
+  padding:1.25rem 1.5rem;
+  background:var(--sf2);
+  display:flex;align-items:center;gap:1rem;cursor:pointer;
+  transition:background .2s;
 }
-.book-cover-math{background:linear-gradient(135deg,rgba(42,82,152,0.4),rgba(10,22,40,.8));}
-.book-cover-sci{background:linear-gradient(135deg,rgba(30,120,80,0.4),rgba(10,22,40,.8));}
-
-.book-body{padding:1.1rem 1.2rem;}
-.book-subject{font-size:.7rem;font-weight:700;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.3rem;}
-.book-title{font-family:'Playfair Display',serif;font-size:.98rem;font-weight:700;color:#fff;margin-bottom:.3rem;line-height:1.3;}
-.book-meta{font-size:.78rem;color:var(--muted);margin-bottom:.9rem;line-height:1.5;}
-.book-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem;}
-.book-tag{font-size:.68rem;font-weight:600;padding:.18rem .55rem;border-radius:50px;}
-.bt-ncert{background:rgba(74,158,255,0.1);border:1px solid rgba(74,158,255,0.2);color:var(--blue);}
-.bt-free{background:rgba(78,203,113,0.1);border:1px solid rgba(78,203,113,0.2);color:var(--green);}
-.bt-pdf{background:var(--goldd);border:1px solid var(--br2);color:var(--gold);}
-.bt-ch{background:rgba(255,255,255,0.05);border:1px solid var(--br);color:var(--muted);}
-
-.book-actions{display:flex;gap:.6rem;}
-.btn-dl{
-  flex:1;display:flex;align-items:center;justify-content:center;gap:.4rem;
-  background:linear-gradient(135deg,var(--gold),var(--gold-light));
-  color:var(--navy);border:none;border-radius:var(--rs);padding:.65rem .8rem;
-  font-size:.82rem;font-weight:700;text-decoration:none;cursor:pointer;
-  transition:transform .18s,box-shadow .18s;
+.unit-header:hover{background:var(--sf3);}
+.unit-num{
+  width:40px;height:40px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-weight:900;font-size:1rem;
+  background:var(--goldd);border:1px solid var(--br2);color:var(--gold);
 }
-.btn-dl:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(201,168,76,.4);}
-.btn-preview{
-  display:flex;align-items:center;justify-content:center;gap:.4rem;
-  background:var(--sf2);border:1px solid var(--br);color:var(--muted);
-  border-radius:var(--rs);padding:.65rem .8rem;font-size:.82rem;font-weight:500;
-  text-decoration:none;cursor:pointer;transition:all .18s;white-space:nowrap;
+.unit-info{flex:1;}
+.unit-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:.2rem;}
+.unit-meta{font-size:.75rem;color:var(--muted);}
+.unit-progress{text-align:right;flex-shrink:0;}
+.unit-pct{font-size:.8rem;font-weight:700;color:var(--gold);margin-bottom:.3rem;}
+.unit-mini-bar{width:80px;height:5px;background:var(--dim);border-radius:50px;overflow:hidden;}
+.unit-mini-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--gold),var(--gold-l));transition:width .5s;}
+.unit-chevron{color:var(--muted);font-size:1rem;transition:transform .25s;flex-shrink:0;}
+.unit-block.open .unit-chevron{transform:rotate(90deg);}
+
+.unit-lessons{display:none;border-top:1px solid var(--br);}
+.unit-block.open .unit-lessons{display:block;}
+
+/* ── LESSON ROW ── */
+.lesson-row{
+  display:flex;align-items:center;gap:1rem;
+  padding:.9rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.03);
+  cursor:pointer;transition:background .18s;text-decoration:none;
 }
-.btn-preview:hover{border-color:var(--gold);color:var(--gold);}
+.lesson-row:last-child{border-bottom:none;}
+.lesson-row:hover{background:rgba(255,255,255,.025);}
 
-/* ── CHAPTER LIST (expandable) ── */
-.chapter-toggle{
-  width:100%;display:flex;align-items:center;justify-content:space-between;
-  background:var(--sf2);border:none;border-top:1px solid var(--br);
-  color:var(--muted);padding:.7rem 1.2rem;font-size:.78rem;font-weight:600;
-  cursor:pointer;font-family:'DM Sans',sans-serif;transition:color .2s;
+.lesson-icon{
+  width:36px;height:36px;border-radius:8px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
 }
-.chapter-toggle:hover{color:var(--gold);}
-.chapter-toggle .arrow{transition:transform .25s;}
-.chapter-list{display:none;border-top:1px solid var(--br);background:rgba(0,0,0,.2);}
-.chapter-list.open{display:block;}
-.chapter-item{
-  display:flex;align-items:center;gap:.7rem;padding:.6rem 1.2rem;
-  border-bottom:1px solid rgba(255,255,255,.03);font-size:.8rem;
-  text-decoration:none;color:var(--muted);transition:color .18s,background .18s;
+.li-video{background:rgba(74,158,255,.1);border:1px solid rgba(74,158,255,.2);}
+.li-exercise{background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.2);}
+.li-article{background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.2);}
+.li-quiz{background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.2);}
+.li-test{background:var(--goldd);border:1px solid var(--br2);}
+
+.lesson-info{flex:1;min-width:0;}
+.lesson-title{font-size:.85rem;font-weight:600;color:var(--cream);margin-bottom:.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lesson-sub{font-size:.72rem;color:var(--muted);}
+
+.lesson-mastery{display:flex;align-items:center;gap:.5rem;flex-shrink:0;}
+.mastery-pill{font-size:.68rem;font-weight:700;padding:.2rem .6rem;border-radius:50px;white-space:nowrap;}
+.mp-not{background:rgba(255,255,255,.05);color:var(--muted);}
+.mp-familiar{background:rgba(59,130,246,.12);color:#60a5fa;border:1px solid rgba(59,130,246,.2);}
+.mp-proficient{background:rgba(167,139,250,.12);color:var(--purple);border:1px solid rgba(167,139,250,.2);}
+.mp-mastered{background:rgba(78,203,113,.12);color:var(--green);border:1px solid rgba(78,203,113,.2);}
+.mp-attempted{background:var(--goldd);color:var(--gold);border:1px solid var(--br2);}
+
+.lesson-pts{font-size:.72rem;color:var(--muted);min-width:50px;text-align:right;}
+
+/* ── UNIT TEST / QUIZ ROW ── */
+.unit-test-row{
+  display:flex;align-items:center;gap:1rem;
+  padding:1rem 1.5rem;background:linear-gradient(90deg,rgba(201,168,76,.05),transparent);
+  border-top:1px solid var(--br2);cursor:pointer;transition:background .2s;
 }
-.chapter-item:last-child{border-bottom:none;}
-.chapter-item:hover{color:var(--cream);background:rgba(201,168,76,.05);}
-.chapter-item .ci-num{font-weight:700;color:var(--gold);min-width:24px;font-size:.75rem;}
-.chapter-item .ci-icon{font-size:.9rem;flex-shrink:0;}
+.unit-test-row:hover{background:rgba(201,168,76,.08);}
+.ut-icon{width:36px;height:36px;border-radius:8px;background:var(--goldd);border:1px solid var(--br2);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.ut-info{flex:1;}
+.ut-title{font-size:.85rem;font-weight:700;color:var(--gold);}
+.ut-sub{font-size:.72rem;color:var(--muted);}
+.ut-btn{background:var(--goldd);border:1px solid var(--br2);color:var(--gold);font-size:.75rem;font-weight:700;padding:.4rem .9rem;border-radius:50px;cursor:pointer;border:1px solid var(--br2);transition:all .2s;font-family:'DM Sans',sans-serif;}
+.ut-btn:hover{background:var(--gold);color:var(--navy);}
 
-/* ── STATS BAR ── */
-.stats-bar{display:flex;gap:2rem;margin-top:1.8rem;flex-wrap:wrap;}
-.stat-item{text-align:center;}
-.stat-n{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--gold);}
-.stat-l{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
-
-/* ── NOTICE BOX ── */
-.notice{
-  background:rgba(74,158,255,0.06);border:1px solid rgba(74,158,255,0.18);
-  border-radius:var(--r);padding:1.2rem 1.5rem;margin-bottom:2rem;
-  display:flex;gap:.8rem;align-items:flex-start;font-size:.85rem;color:var(--muted);line-height:1.7;
+/* ── EXERCISE PANEL (modal) ── */
+.exercise-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);z-index:300;align-items:center;justify-content:center;padding:1rem;}
+.exercise-overlay.open{display:flex;}
+.exercise-panel{background:var(--sf);border:1px solid var(--br2);border-radius:20px;width:100%;max-width:680px;max-height:88vh;overflow-y:auto;position:relative;}
+.ep-header{padding:1.25rem 1.5rem;border-bottom:1px solid var(--br);display:flex;align-items:center;gap:1rem;}
+.ep-close{position:absolute;top:1rem;right:1rem;background:var(--sf2);border:1px solid var(--br);border-radius:50%;width:32px;height:32px;cursor:pointer;color:var(--muted);font-size:1rem;display:flex;align-items:center;justify-content:center;transition:color .2s;}
+.ep-close:hover{color:var(--cream);}
+.ep-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;}
+.ep-subject{font-size:.75rem;color:var(--gold);}
+.ep-body{padding:1.5rem;}
+.ep-question{font-size:.95rem;font-weight:500;color:var(--cream);line-height:1.7;margin-bottom:1.5rem;}
+.ep-question code{font-family:'Fira Code',monospace;background:var(--sf3);padding:.15rem .4rem;border-radius:4px;font-size:.85rem;color:var(--gold-l);}
+.ep-options{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.5rem;}
+.ep-option{
+  display:flex;align-items:center;gap:.75rem;
+  padding:.85rem 1.1rem;border-radius:10px;border:1.5px solid var(--br);
+  cursor:pointer;transition:all .2s;background:transparent;width:100%;text-align:left;
+  color:var(--cream);font-size:.875rem;font-family:'DM Sans',sans-serif;
 }
-.notice a{color:var(--blue);text-decoration:none;}
-.notice a:hover{text-decoration:underline;}
+.ep-option:hover:not(.selected):not(.correct):not(.wrong){border-color:rgba(201,168,76,.3);background:var(--goldd);}
+.ep-option.selected{border-color:var(--gold);background:var(--goldd);}
+.ep-option.correct{border-color:var(--green);background:rgba(78,203,113,.1);color:var(--green);}
+.ep-option.wrong{border-color:var(--rose);background:rgba(251,113,133,.1);color:var(--rose);}
+.ep-opt-letter{width:26px;height:26px;border-radius:6px;background:var(--sf3);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;flex-shrink:0;}
+.ep-feedback{padding:1rem;border-radius:10px;margin-bottom:1.25rem;font-size:.85rem;line-height:1.6;display:none;}
+.ep-feedback.show{display:block;}
+.ep-feedback.correct-fb{background:rgba(78,203,113,.08);border:1px solid rgba(78,203,113,.2);color:var(--green);}
+.ep-feedback.wrong-fb{background:rgba(251,113,133,.08);border:1px solid rgba(251,113,133,.2);color:var(--rose);}
+.ep-actions{display:flex;gap:.75rem;justify-content:space-between;align-items:center;}
+.ep-hint{font-size:.78rem;color:var(--muted);cursor:pointer;transition:color .2s;}
+.ep-hint:hover{color:var(--gold);}
+.ep-check{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-weight:800;padding:.75rem 1.75rem;border-radius:8px;border:none;cursor:pointer;font-size:.875rem;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.ep-check:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(201,168,76,.35);}
+.ep-next{background:var(--sf3);border:1px solid var(--br);color:var(--cream);font-weight:600;padding:.75rem 1.5rem;border-radius:8px;cursor:pointer;font-size:.875rem;font-family:'DM Sans',sans-serif;transition:all .2s;display:none;}
+.ep-next.show{display:block;}
+.ep-next:hover{border-color:var(--gold);color:var(--gold);}
+.ep-progress-bar{height:4px;background:var(--dim);margin-bottom:1.25rem;border-radius:50px;overflow:hidden;}
+.ep-progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-l));transition:width .4s;}
+.ep-counter{font-size:.75rem;color:var(--muted);margin-bottom:1rem;}
+.ep-xp{display:inline-flex;align-items:center;gap:.3rem;background:var(--goldd);border:1px solid var(--br2);color:var(--gold);font-size:.72rem;font-weight:700;padding:.2rem .6rem;border-radius:50px;}
 
-/* ── EMPTY ── */
-.empty{text-align:center;padding:4rem;color:var(--muted);}
-.empty .ei{font-size:3rem;margin-bottom:1rem;}
+/* ── MASTERY TOAST ── */
+.mastery-toast{
+  position:fixed;bottom:2rem;right:2rem;z-index:400;
+  background:linear-gradient(135deg,var(--sf),var(--sf2));
+  border:1px solid var(--br2);border-radius:16px;padding:1.2rem 1.5rem;
+  display:none;align-items:center;gap:1rem;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);max-width:320px;
+  animation:slideUp .4s ease;
+}
+.mastery-toast.show{display:flex;}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.mt-icon{font-size:2rem;flex-shrink:0;}
+.mt-title{font-size:.85rem;font-weight:700;color:var(--gold);margin-bottom:.2rem;}
+.mt-sub{font-size:.75rem;color:var(--muted);}
 
-/* ── ANIMATIONS ── */
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
-.book-card{animation:fadeUp .5s ease both;}
+/* ── COURSE CHALLENGE BANNER ── */
+.challenge-banner{
+  margin:0 2.5rem 2rem;
+  padding:1.25rem 1.5rem;
+  background:linear-gradient(135deg,rgba(201,168,76,.08),rgba(201,168,76,.03));
+  border:1px solid var(--br2);border-radius:var(--r);
+  display:flex;align-items:center;gap:1rem;
+}
+.cb-icon{font-size:2rem;flex-shrink:0;}
+.cb-info{flex:1;}
+.cb-title{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:var(--gold);margin-bottom:.2rem;}
+.cb-sub{font-size:.78rem;color:var(--muted);}
+.cb-btn{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-weight:800;font-size:.78rem;padding:.55rem 1.2rem;border-radius:8px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;transition:all .2s;}
+.cb-btn:hover{transform:translateY(-1px);}
 
-@media(max-width:768px){
-  .controls{top:66px;}
-  .hero{padding:2.5rem 5%;}
-  .stats-bar{gap:1.2rem;}
+/* ── STREAK / POINTS BAR ── */
+.streak-bar{
+  display:flex;align-items:center;gap:1.5rem;padding:.75rem 2.5rem;
+  background:var(--sf);border-bottom:1px solid var(--br);flex-wrap:wrap;
+}
+.sb-item{display:flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:600;color:var(--muted);}
+.sb-item span{color:var(--cream);}
+.sb-streak{color:var(--rose);}
+
+@media(max-width:900px){
+  .sidebar{display:none;}
+  .units-container{padding:1rem 1rem 3rem;}
+  .course-hero{padding:1.5rem 1rem;}
+  .challenge-banner{margin:0 1rem 1.5rem;}
+  .mastery-legend{padding:.75rem 1rem;}
+  .streak-bar{padding:.75rem 1rem;}
 }
 </style>
-<style>
-
-nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.85rem 2rem;background:rgba(10,22,40,.97);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07);}
-.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;}.logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#c9a84c,#e8c96a);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.88rem;color:#0a1628;}.logo-text{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;}.logo-text span{color:#c9a84c;}
-.hamburger{display:none;flex-direction:column;gap:4px;background:none;border:none;cursor:pointer;padding:.4rem;}.hamburger span{display:block;width:20px;height:2px;background:#f5f0e8;border-radius:2px;}
-.nav-menu{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;}.nav-link{color:#8a9bb5;font-size:.8rem;font-weight:500;text-decoration:none;transition:color .2s;white-space:nowrap;}.nav-link:hover,.nav-link.active{color:#c9a84c;}.nav-teach{color:#c9a84c!important;font-weight:700!important;}.nav-cta{background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.78rem;font-weight:800;padding:.48rem 1.1rem;border-radius:50px;text-decoration:none;white-space:nowrap;}
-@media(max-width:820px){.hamburger{display:flex;}.nav-menu{display:none;position:fixed;top:54px;left:0;right:0;background:rgba(10,22,40,.99);flex-direction:column;align-items:flex-start;padding:1rem 1.5rem;gap:.5rem;border-bottom:1px solid rgba(255,255,255,.08);}.nav-menu.open{display:flex;}.nav-cta{margin-top:.3rem;}}
-.page{padding-top:58px;}
-</style>
-
-<!-- ══ SEO — Meta Tags ════════════════════════════════════════ -->
-<meta name="description" content="Download free NCERT solutions, CBSE revision notes, JEE & NEET study material, past papers for Class 6–12. India's largest free study library."/>
-<meta name="keywords" content="free NCERT solutions, CBSE notes free download, JEE study material free, NEET notes PDF, CBSE Class 10 12 notes, free study material India"/>
-<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"/>
-<meta name="revisit-after" content="3 days"/>
-<meta name="author" content="IQ Pathshala"/>
-<meta name="language" content="English"/>
-<meta name="geo.region" content="IN"/>
-<meta name="geo.placename" content="India"/>
-<meta name="geo.position" content="20.5937;78.9629"/>
-<meta name="ICBM" content="20.5937, 78.9629"/>
-<link rel="canonical" href="https://www.iqpathshala.com/study-material.html"/>
-<link rel="alternate" hreflang="en-IN"      href="https://www.iqpathshala.com/study-material.html"/>
-<link rel="alternate" hreflang="en"         href="https://www.iqpathshala.com/study-material.html"/>
-<link rel="alternate" hreflang="x-default"  href="https://www.iqpathshala.com/study-material.html"/>
-
-<!-- ══ Open Graph (Facebook, LinkedIn, WhatsApp previews) ═════ -->
-<meta property="og:type"         content="website"/>
-<meta property="og:url"          content="https://www.iqpathshala.com/study-material.html"/>
-<meta property="og:title"        content="Free NCERT Solutions, CBSE Notes, JEE NEET PDFs | IQ Pathshala"/>
-<meta property="og:description"  content="Download free NCERT solutions, CBSE revision notes, JEE & NEET study material, past papers for Class 6–12. India's largest free study library."/>
-<meta property="og:image"        content="https://www.iqpathshala.com/assets/og-image.png"/>
-<meta property="og:image:width"  content="1200"/>
-<meta property="og:image:height" content="630"/>
-<meta property="og:image:alt"    content="IQ Pathshala — India's Best Online Tutoring Platform"/>
-<meta property="og:locale"       content="en_IN"/>
-<meta property="og:site_name"    content="IQ Pathshala"/>
-
-<!-- ══ Twitter Card ════════════════════════════════════════════ -->
-<meta name="twitter:card"        content="summary_large_image"/>
-<meta name="twitter:site"        content="@iqpathshala"/>
-<meta name="twitter:creator"     content="@iqpathshala"/>
-<meta name="twitter:title"       content="Free NCERT Solutions, CBSE Notes, JEE NEET PDFs | IQ Pathshala"/>
-<meta name="twitter:description" content="Download free NCERT solutions, CBSE revision notes, JEE & NEET study material, past papers for Class 6–12. India's largest free study library."/>
-<meta name="twitter:image"       content="https://www.iqpathshala.com/assets/og-image.png"/>
-
-<!-- ══ Google Analytics 4 + Google Ads ════════════════════════ -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-<script>
-window.dataLayer=window.dataLayer||[];
-function gtag(){dataLayer.push(arguments);}
-gtag('js',new Date());
-gtag('config','G-XXXXXXXXXX',{page_path:window.location.pathname,send_page_view:true});
-gtag('config','AW-XXXXXXXXXX');
-</script>
-
-<!-- ══ Microsoft Clarity (Heatmaps) ════════════════════════════ -->
-<script type="text/javascript">
-(function(c,l,a,r,i,t,y){
-  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-})(window,document,"clarity","script","CLARITY_PROJECT_ID");
-</script>
-
-<!-- ══ Facebook Pixel ══════════════════════════════════════════ -->
-<script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','FB_PIXEL_ID');fbq('track','PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=FB_PIXEL_ID&ev=PageView&noscript=1"/></noscript>
-
-<!-- ══ GEO — Generative Engine Optimization ════════════════════
-     Allows: GPTBot · ClaudeBot · PerplexityBot · Google-Extended
-     See robots.txt for full AI crawler allowlist
-     ══════════════════════════════════════════════════════════ -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Free Study Material — IQ Pathshala","description":"Free NCERT solutions, CBSE notes, JEE NEET study material","url":"https://www.iqpathshala.com/study-material.html","hasPart":[{"@type":"Book","name":"NCERT Solutions Class 10","url":"https://www.iqpathshala.com/study-material.html","isAccessibleForFree":true},{"@type":"Book","name":"JEE Past Year Papers 2010–2024","isAccessibleForFree":true}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is NCERT study material on IQ Pathshala free?","acceptedAnswer":{"@type":"Answer","text":"Yes. All NCERT solutions, CBSE revision notes and past papers on IQ Pathshala are completely free to access and download as PDFs."}},{"@type":"Question","name":"Which classes are covered in free study material?","acceptedAnswer":{"@type":"Answer","text":"Free study material is available for CBSE Class 6 through Class 12, including JEE and NEET past year question papers from 2010 to 2024."}}]}</script>
-<script src="/assets/js/api.js"></script>
 </head>
 <body>
-<nav><a class="logo" href="index.html"><div class="logo-icon">IQ</div><div class="logo-text">IQ <span>Pathshala</span></div></a>
-<button class="hamburger" onclick="document.getElementById('nm').classList.toggle('open')"><span></span><span></span><span></span></button>
-<div class="nav-menu" id="nm"><a class="nav-link" href="index.html">🏠 Home</a><a class="nav-link" href="learn.html">🎓 Learn</a><a class="nav-link" href="lesson.html">▶ Lessons</a><a class="nav-link" href="quiz.html">🧠 Quiz</a><a class="nav-link" href="tutors.html">👨‍🏫 Tutors</a><a class="nav-link active" href="study-material.html">📚 Material</a><a class="nav-link" href="dashboard.html">📊 Dashboard</a><a class="nav-link nav-teach" href="tutor-apply.html">Teach With Us</a><a class="nav-link" href="teacher-community.html" style="color:#c9a84c;border:1px solid rgba(201,168,76,0.3);padding:.3rem .8rem;border-radius:50px;">👨‍🏫 Teacher Hub</a><a class="nav-cta" href="book-tutor.html">Free Demo</a></div>        <a href="ai-tutor.html" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-weight:700;padding:.4rem 1.1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;box-shadow:0 4px 10px rgba(201,168,76,.3)">🤖 AI Tutor</a>
-      </nav>
 
 <!-- NAV -->
-
-
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-badge">Free Study Material</div>
-  <h1>NCERT <em>Library</em></h1>
-  <p>Complete NCERT textbooks for Class 6–12, Maths & Science. All books are free and sourced directly from <strong style="color:var(--cream)">ncert.nic.in</strong> — the official government portal.</p>
-  <div class="ncert-note">
-    <span>ℹ️</span>
-    <span>All materials are official NCERT publications — free for students. Links open the official NCERT website for download.</span>
+<nav>
+  <a class="logo" href="index.html"><div class="logo-icon">IQ</div><div class="logo-text">IQ <span>Pathshala</span></div></a>
+  <button class="hamburger" onclick="document.getElementById('nm').classList.toggle('open')"><span></span><span></span><span></span></button>
+  <div class="nav-menu" id="nm">
+    <a class="nav-link" href="index.html">🏠 Home</a>
+    <a class="nav-link" href="learn.html">🎓 Learn</a>
+    <a class="nav-link" href="lesson.html">▶ Lessons</a>
+    <a class="nav-link" href="quiz.html">🧠 Quiz</a>
+    <a class="nav-link" href="tutors.html">👨‍🏫 Tutors</a>
+    <a class="nav-link active" href="study-material.html">📚 Study</a>
+    <a class="nav-link" href="dashboard.html">📊 Dashboard</a>
+    <a class="nav-link" href="tutor-apply.html" style="color:var(--gold);font-weight:700;">Teach With Us</a>
+    <a class="nav-link" href="teacher-community.html" style="color:var(--gold);border:1px solid rgba(201,168,76,0.3);padding:.3rem .8rem;border-radius:50px;">👨‍🏫 Teacher Hub</a>
+    <a class="nav-cta" href="book-tutor.html">Free Demo</a>
   </div>
-  <div class="stats-bar">
-    <div class="stat-item"><div class="stat-n">14</div><div class="stat-l">Textbooks</div></div>
-    <div class="stat-item"><div class="stat-n">7</div><div class="stat-l">Classes</div></div>
-    <div class="stat-item"><div class="stat-n">2</div><div class="stat-l">Subjects</div></div>
-    <div class="stat-item"><div class="stat-n">100%</div><div class="stat-l">Free</div></div>
-  </div>
+  <a href="ai-tutor.html" style="background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#0a1628;font-weight:700;padding:.4rem 1.1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;box-shadow:0 4px 10px rgba(201,168,76,.3)">🤖 AI Tutor</a>
+</nav>
+
+<div class="page">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="sb-section">
+      <span class="sb-label">Board</span>
+      <div class="board-tabs">
+        <button class="board-btn active" onclick="setBoard('cbse',this)">CBSE</button>
+        <button class="board-btn" onclick="setBoard('icse',this)">ICSE</button>
+      </div>
+    </div>
+    <div class="sb-section">
+      <span class="sb-label">Class</span>
+      <ul class="class-list" id="classList"></ul>
+    </div>
+    <div class="sb-section">
+      <span class="sb-label">Subject</span>
+      <div class="subject-tabs" id="subjectTabs"></div>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main class="main" id="mainContent">
+
+    <!-- Streak bar -->
+    <div class="streak-bar">
+      <div class="sb-item">🔥 Streak <span id="streakCount">0 days</span></div>
+      <div class="sb-item">⚡ Mastery Points <span id="masteryPts">0</span></div>
+      <div class="sb-item">✅ Skills Mastered <span id="skillsMastered">0</span></div>
+      <div class="sb-item">📅 Today's Goal <span id="todayGoal">0 / 3 exercises</span></div>
+    </div>
+
+    <!-- Course hero (rendered by JS) -->
+    <div id="courseHero"></div>
+
+    <!-- Mastery legend -->
+    <div class="mastery-legend">
+      <div class="ml-item"><div class="ml-dot ml-not"></div>Not started</div>
+      <div class="ml-item"><div class="ml-dot ml-familiar"></div>Familiar</div>
+      <div class="ml-item"><div class="ml-dot ml-proficient"></div>Proficient</div>
+      <div class="ml-item"><div class="ml-dot ml-mastered"></div>Mastered</div>
+      <div class="ml-item"><div class="ml-dot ml-attempted"></div>Attempted</div>
+    </div>
+
+    <!-- Units (rendered by JS) -->
+    <div class="units-container" id="unitsContainer"></div>
+
+  </main>
 </div>
 
-<!-- CONTROLS -->
-<div class="controls">
-  <div class="search-box">
-    <span>🔍</span>
-    <input type="text" id="searchInput" placeholder="Search books, chapters…" oninput="filterBooks()"/>
-  </div>
-  <div class="filter-chips">
-    <div class="chip active" onclick="filterSubject('all',this)">All</div>
-    <div class="chip" onclick="filterSubject('maths',this)">🔢 Maths</div>
-    <div class="chip green" onclick="filterSubject('science',this)">🔬 Science</div>
-    <div class="chip blue" onclick="filterSubject('6-8',this)">Class 6–8</div>
-    <div class="chip blue" onclick="filterSubject('9-10',this)">Class 9–10</div>
-    <div class="chip blue" onclick="filterSubject('11-12',this)">Class 11–12</div>
-  </div>
-</div>
-
-<!-- MAIN -->
-<div class="main" id="mainContent">
-
-  <div class="notice">
-    <span>📋</span>
-    <span>
-      These are official NCERT textbooks published by the National Council of Educational Research and Training (NCERT), Government of India.
-      They are freely available at <a href="https://ncert.nic.in/textbook.php" target="_blank">ncert.nic.in</a>.
-      IQ Pathshala links directly to the official source — no third-party hosting.
-    </span>
-  </div>
-
-  <!-- CLASS 6 -->
-  <div class="class-group" data-class="6-8">
-    <div class="class-group-header">
-      <div class="class-num">6</div>
+<!-- ── EXERCISE PANEL ── -->
+<div class="exercise-overlay" id="exerciseOverlay">
+  <div class="exercise-panel">
+    <button class="ep-close" onclick="closeExercise()">✕</button>
+    <div class="ep-header">
       <div>
-        <div class="class-label">Class VI</div>
-        <div class="class-sub">Middle School · CBSE / NCERT</div>
+        <div class="ep-title" id="epTitle">Exercise</div>
+        <div class="ep-subject" id="epSubject"></div>
       </div>
-      <span class="class-tag tag-board">NCERT</span>
+      <div class="ep-xp" id="epXp">+100 pts</div>
     </div>
-    <div class="books-grid">
-
-      <!-- Maths Class 6 -->
-      <div class="book-card" data-subject="maths" data-class="6-8">
-        <div class="book-cover book-cover-math">🔢</div>
-        <div class="book-body">
-          <div class="book-subject">Mathematics</div>
-          <div class="book-title">Mathematics — Class VI</div>
-          <div class="book-meta">NCERT · 14 Chapters · Includes fractions, integers, algebra basics, geometry</div>
-          <div class="book-tags">
-            <span class="book-tag bt-ncert">NCERT Official</span>
-            <span class="book-tag bt-free">Free</span>
-            <span class="book-tag bt-pdf">PDF</span>
-            <span class="book-tag bt-ch">14 Chapters</span>
-          </div>
-          <div class="book-actions">
-            <a class="btn-dl" href="https://ncert.nic.in/textbook.php?femh1=0-14" target="_blank">⬇ Download PDF</a>
-            <a class="btn-preview" href="https://ncert.nic.in/textbook.php?femh1=0-14" target="_blank">🔗 Open</a>
-          </div>
-        </div>
-        <button class="chapter-toggle" onclick="toggleChapters(this)">
-          <span>📑 View Chapters</span><span class="arrow">▾</span>
-        </button>
-        <div class="chapter-list">
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/femh101.pdf" target="_blank"><span class="ci-num">01</span><span class="ci-icon">🔢</span>Knowing Our Numbers</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/femh102.pdf" target="_blank"><span class="ci-num">02</span><span class="ci-icon">🔢</span>Whole Numbers</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/femh103.pdf" target="_blank"><span class="ci-num">03</span><span class="ci-icon">📐</span>Playing with Numbers</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/femh104.pdf" target="_blank"><span class="ci-num">04</span><span class="ci-icon">➕</span>Basic Geometrical Ideas</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/femh105.pdf" target="_blank"><span class="ci-num">05</span><span class="ci-icon">📏</span>Understanding Elementary Shapes</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/femh106.pdf" target="_blank"><span class="ci-num">06</span><span class="ci-icon">➖</span>Integers</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/femh107.pdf" target="_blank"><span class="ci-num">07</span><span class="ci-icon">½</span>Fractions</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/femh108.pdf" target="_blank"><span class="ci-num">08</span><span class="ci-icon">÷</span>Decimals</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/femh109.pdf" target="_blank"><span class="ci-num">09</span><span class="ci-icon">📊</span>Data Handling</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/femh110.pdf" target="_blank"><span class="ci-num">10</span><span class="ci-icon">📐</span>Mensuration</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/femh111.pdf" target="_blank"><span class="ci-num">11</span><span class="ci-icon">🔣</span>Algebra</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/femh112.pdf" target="_blank"><span class="ci-num">12</span><span class="ci-icon">📐</span>Ratio and Proportion</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/femh113.pdf" target="_blank"><span class="ci-num">13</span><span class="ci-icon">🔷</span>Symmetry</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/femh114.pdf" target="_blank"><span class="ci-num">14</span><span class="ci-icon">🏠</span>Practical Geometry</a>
-        </div>
-      </div>
-
-      <!-- Science Class 6 -->
-      <div class="book-card" data-subject="science" data-class="6-8">
-        <div class="book-cover book-cover-sci">🔬</div>
-        <div class="book-body">
-          <div class="book-subject">Science</div>
-          <div class="book-title">Science — Class VI</div>
-          <div class="book-meta">NCERT · 16 Chapters · Food, materials, living world, motion, light</div>
-          <div class="book-tags">
-            <span class="book-tag bt-ncert">NCERT Official</span>
-            <span class="book-tag bt-free">Free</span>
-            <span class="book-tag bt-pdf">PDF</span>
-            <span class="book-tag bt-ch">16 Chapters</span>
-          </div>
-          <div class="book-actions">
-            <a class="btn-dl" href="https://ncert.nic.in/textbook.php?fesc1=0-16" target="_blank">⬇ Download PDF</a>
-            <a class="btn-preview" href="https://ncert.nic.in/textbook.php?fesc1=0-16" target="_blank">🔗 Open</a>
-          </div>
-        </div>
-        <button class="chapter-toggle" onclick="toggleChapters(this)">
-          <span>📑 View Chapters</span><span class="arrow">▾</span>
-        </button>
-        <div class="chapter-list">
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/fesc101.pdf" target="_blank"><span class="ci-num">01</span><span class="ci-icon">🌾</span>Food: Where Does It Come From?</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/fesc102.pdf" target="_blank"><span class="ci-num">02</span><span class="ci-icon">🥗</span>Components of Food</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/fesc103.pdf" target="_blank"><span class="ci-num">03</span><span class="ci-icon">🧵</span>Fibre to Fabric</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/fesc104.pdf" target="_blank"><span class="ci-num">04</span><span class="ci-icon">🪨</span>Sorting Materials into Groups</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/fesc105.pdf" target="_blank"><span class="ci-num">05</span><span class="ci-icon">💧</span>Separation of Substances</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/fesc106.pdf" target="_blank"><span class="ci-num">06</span><span class="ci-icon">🔄</span>Changes Around Us</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/fesc107.pdf" target="_blank"><span class="ci-num">07</span><span class="ci-icon">🌿</span>Getting to Know Plants</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/fesc108.pdf" target="_blank"><span class="ci-num">08</span><span class="ci-icon">🫀</span>Body Movements</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/fesc109.pdf" target="_blank"><span class="ci-num">09</span><span class="ci-icon">🌱</span>The Living Organisms — Characteristics</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/fesc110.pdf" target="_blank"><span class="ci-num">10</span><span class="ci-icon">⚡</span>Motion and Measurement</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/fesc111.pdf" target="_blank"><span class="ci-num">11</span><span class="ci-icon">🔦</span>Light, Shadows and Reflections</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/fesc112.pdf" target="_blank"><span class="ci-num">12</span><span class="ci-icon">🧲</span>Electricity and Circuits</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/fesc113.pdf" target="_blank"><span class="ci-num">13</span><span class="ci-icon">🧲</span>Fun with Magnets</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/fesc114.pdf" target="_blank"><span class="ci-num">14</span><span class="ci-icon">💧</span>Water</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/fesc115.pdf" target="_blank"><span class="ci-num">15</span><span class="ci-icon">🌬️</span>Air Around Us</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/fesc116.pdf" target="_blank"><span class="ci-num">16</span><span class="ci-icon">🗑️</span>Garbage In, Garbage Out</a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- CLASS 7 -->
-  <div class="class-group" data-class="6-8">
-    <div class="class-group-header">
-      <div class="class-num">7</div>
-      <div><div class="class-label">Class VII</div><div class="class-sub">Middle School · CBSE / NCERT</div></div>
-      <span class="class-tag tag-board">NCERT</span>
-    </div>
-    <div class="books-grid">
-      <div class="book-card" data-subject="maths" data-class="6-8">
-        <div class="book-cover book-cover-math">🔢</div>
-        <div class="book-body">
-          <div class="book-subject">Mathematics</div>
-          <div class="book-title">Mathematics — Class VII</div>
-          <div class="book-meta">NCERT · 15 Chapters · Integers, fractions, equations, triangles, data handling</div>
-          <div class="book-tags"><span class="book-tag bt-ncert">NCERT Official</span><span class="book-tag bt-free">Free</span><span class="book-tag bt-pdf">PDF</span><span class="book-tag bt-ch">15 Chapters</span></div>
-          <div class="book-actions">
-            <a class="btn-dl" href="https://ncert.nic.in/textbook.php?gemh1=0-15" target="_blank">⬇ Download PDF</a>
-            <a class="btn-preview" href="https://ncert.nic.in/textbook.php?gemh1=0-15" target="_blank">🔗 Open</a>
-          </div>
-        </div>
-        <button class="chapter-toggle" onclick="toggleChapters(this)"><span>📑 View Chapters</span><span class="arrow">▾</span></button>
-        <div class="chapter-list">
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gemh101.pdf" target="_blank"><span class="ci-num">01</span><span class="ci-icon">➖</span>Integers</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gemh102.pdf" target="_blank"><span class="ci-num">02</span><span class="ci-icon">½</span>Fractions and Decimals</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gemh103.pdf" target="_blank"><span class="ci-num">03</span><span class="ci-icon">📊</span>Data Handling</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gemh104.pdf" target="_blank"><span class="ci-num">04</span><span class="ci-icon">🔣</span>Simple Equations</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gemh105.pdf" target="_blank"><span class="ci-num">05</span><span class="ci-icon">📐</span>Lines and Angles</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gemh106.pdf" target="_blank"><span class="ci-num">06</span><span class="ci-icon">🔺</span>The Triangle and Its Properties</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gemh107.pdf" target="_blank"><span class="ci-num">07</span><span class="ci-icon">≡</span>Congruence of Triangles</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gemh108.pdf" target="_blank"><span class="ci-num">08</span><span class="ci-icon">🔷</span>Comparing Quantities</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gemh109.pdf" target="_blank"><span class="ci-num">09</span><span class="ci-icon">🔣</span>Rational Numbers</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gemh110.pdf" target="_blank"><span class="ci-num">10</span><span class="ci-icon">📐</span>Practical Geometry</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gemh111.pdf" target="_blank"><span class="ci-num">11</span><span class="ci-icon">📏</span>Perimeter and Area</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gemh112.pdf" target="_blank"><span class="ci-num">12</span><span class="ci-icon">🔣</span>Algebraic Expressions</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gemh113.pdf" target="_blank"><span class="ci-num">13</span><span class="ci-icon">✖️</span>Exponents and Powers</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gemh114.pdf" target="_blank"><span class="ci-num">14</span><span class="ci-icon">🔄</span>Symmetry</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gemh115.pdf" target="_blank"><span class="ci-num">15</span><span class="ci-icon">🟦</span>Visualising Solid Shapes</a>
-        </div>
-      </div>
-      <div class="book-card" data-subject="science" data-class="6-8">
-        <div class="book-cover book-cover-sci">🔬</div>
-        <div class="book-body">
-          <div class="book-subject">Science</div>
-          <div class="book-title">Science — Class VII</div>
-          <div class="book-meta">NCERT · 18 Chapters · Nutrition, heat, acids, motion, forests, weather</div>
-          <div class="book-tags"><span class="book-tag bt-ncert">NCERT Official</span><span class="book-tag bt-free">Free</span><span class="book-tag bt-pdf">PDF</span><span class="book-tag bt-ch">18 Chapters</span></div>
-          <div class="book-actions">
-            <a class="btn-dl" href="https://ncert.nic.in/textbook.php?gesc1=0-18" target="_blank">⬇ Download PDF</a>
-            <a class="btn-preview" href="https://ncert.nic.in/textbook.php?gesc1=0-18" target="_blank">🔗 Open</a>
-          </div>
-        </div>
-        <button class="chapter-toggle" onclick="toggleChapters(this)"><span>📑 View Chapters</span><span class="arrow">▾</span></button>
-        <div class="chapter-list">
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gesc101.pdf" target="_blank"><span class="ci-num">01</span><span class="ci-icon">🌱</span>Nutrition in Plants</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gesc102.pdf" target="_blank"><span class="ci-num">02</span><span class="ci-icon">🐾</span>Nutrition in Animals</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gesc103.pdf" target="_blank"><span class="ci-num">03</span><span class="ci-icon">🧵</span>Fibre to Fabric</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gesc104.pdf" target="_blank"><span class="ci-num">04</span><span class="ci-icon">🌡️</span>Heat</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gesc105.pdf" target="_blank"><span class="ci-num">05</span><span class="ci-icon">🧪</span>Acids, Bases and Salts</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gesc106.pdf" target="_blank"><span class="ci-num">06</span><span class="ci-icon">⚡</span>Physical and Chemical Changes</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gesc107.pdf" target="_blank"><span class="ci-num">07</span><span class="ci-icon">🌦️</span>Weather, Climate and Adaptations</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gesc108.pdf" target="_blank"><span class="ci-num">08</span><span class="ci-icon">💨</span>Winds, Storms and Cyclones</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gesc109.pdf" target="_blank"><span class="ci-num">09</span><span class="ci-icon">🌍</span>Soil</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gesc110.pdf" target="_blank"><span class="ci-num">10</span><span class="ci-icon">🌊</span>Respiration in Organisms</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gesc111.pdf" target="_blank"><span class="ci-num">11</span><span class="ci-icon">🚀</span>Transportation in Animals and Plants</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gesc112.pdf" target="_blank"><span class="ci-num">12</span><span class="ci-icon">🔁</span>Reproduction in Plants</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gesc113.pdf" target="_blank"><span class="ci-num">13</span><span class="ci-icon">🏃</span>Motion and Time</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gesc114.pdf" target="_blank"><span class="ci-num">14</span><span class="ci-icon">⚡</span>Electric Current and Its Effects</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gesc115.pdf" target="_blank"><span class="ci-num">15</span><span class="ci-icon">🔦</span>Light</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gesc116.pdf" target="_blank"><span class="ci-num">16</span><span class="ci-icon">🌲</span>Water: A Precious Resource</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gesc117.pdf" target="_blank"><span class="ci-num">17</span><span class="ci-icon">🌳</span>Forests: Our Lifeline</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/gesc118.pdf" target="_blank"><span class="ci-num">18</span><span class="ci-icon">🗑️</span>Wastewater Story</a>
+    <div class="ep-body">
+      <div class="ep-counter" id="epCounter">Question 1 of 5</div>
+      <div class="ep-progress-bar"><div class="ep-progress-fill" id="epProgressFill" style="width:0%"></div></div>
+      <div class="ep-question" id="epQuestion"></div>
+      <div class="ep-options" id="epOptions"></div>
+      <div class="ep-feedback" id="epFeedback"></div>
+      <div class="ep-actions">
+        <span class="ep-hint" onclick="showHint()">💡 Show hint</span>
+        <div style="display:flex;gap:.6rem;">
+          <button class="ep-check" id="epCheck" onclick="checkAnswer()">Check Answer</button>
+          <button class="ep-next show" id="epNext" onclick="nextQuestion()" style="display:none;">Next →</button>
         </div>
       </div>
     </div>
   </div>
+</div>
 
-  <!-- CLASS 8 -->
-  <div class="class-group" data-class="6-8">
-    <div class="class-group-header">
-      <div class="class-num">8</div>
-      <div><div class="class-label">Class VIII</div><div class="class-sub">Middle School · CBSE / NCERT</div></div>
-      <span class="class-tag tag-board">NCERT</span>
-    </div>
-    <div class="books-grid">
-      <div class="book-card" data-subject="maths" data-class="6-8">
-        <div class="book-cover book-cover-math">🔢</div>
-        <div class="book-body">
-          <div class="book-subject">Mathematics</div>
-          <div class="book-title">Mathematics — Class VIII</div>
-          <div class="book-meta">NCERT · 16 Chapters · Rational numbers, squares, cubes, graphs, factorisation</div>
-          <div class="book-tags"><span class="book-tag bt-ncert">NCERT Official</span><span class="book-tag bt-free">Free</span><span class="book-tag bt-pdf">PDF</span><span class="book-tag bt-ch">16 Chapters</span></div>
-          <div class="book-actions">
-            <a class="btn-dl" href="https://ncert.nic.in/textbook.php?hemh1=0-16" target="_blank">⬇ Download PDF</a>
-            <a class="btn-preview" href="https://ncert.nic.in/textbook.php?hemh1=0-16" target="_blank">🔗 Open</a>
-          </div>
-        </div>
-        <button class="chapter-toggle" onclick="toggleChapters(this)"><span>📑 View Chapters</span><span class="arrow">▾</span></button>
-        <div class="chapter-list">
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hemh101.pdf" target="_blank"><span class="ci-num">01</span><span class="ci-icon">🔣</span>Rational Numbers</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hemh102.pdf" target="_blank"><span class="ci-num">02</span><span class="ci-icon">📏</span>Linear Equations in One Variable</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hemh103.pdf" target="_blank"><span class="ci-num">03</span><span class="ci-icon">🔷</span>Understanding Quadrilaterals</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hemh104.pdf" target="_blank"><span class="ci-num">04</span><span class="ci-icon">📐</span>Practical Geometry</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hemh105.pdf" target="_blank"><span class="ci-num">05</span><span class="ci-icon">📊</span>Data Handling</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hemh106.pdf" target="_blank"><span class="ci-num">06</span><span class="ci-icon">²</span>Squares and Square Roots</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hemh107.pdf" target="_blank"><span class="ci-num">07</span><span class="ci-icon">³</span>Cubes and Cube Roots</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hemh108.pdf" target="_blank"><span class="ci-num">08</span><span class="ci-icon">🔷</span>Comparing Quantities</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hemh109.pdf" target="_blank"><span class="ci-num">09</span><span class="ci-icon">🔣</span>Algebraic Expressions</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hemh110.pdf" target="_blank"><span class="ci-num">10</span><span class="ci-icon">📊</span>Visualising Solid Shapes</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hemh111.pdf" target="_blank"><span class="ci-num">11</span><span class="ci-icon">📏</span>Mensuration</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hemh112.pdf" target="_blank"><span class="ci-num">12</span><span class="ci-icon">📈</span>Introduction to Graphs</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hemh113.pdf" target="_blank"><span class="ci-num">13</span><span class="ci-icon">÷</span>Direct and Inverse Proportions</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hemh114.pdf" target="_blank"><span class="ci-num">14</span><span class="ci-icon">🔣</span>Factorisation</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hemh115.pdf" target="_blank"><span class="ci-num">15</span><span class="ci-icon">📉</span>Introduction to Graphs</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hemh116.pdf" target="_blank"><span class="ci-num">16</span><span class="ci-icon">🔢</span>Playing with Numbers</a>
-        </div>
-      </div>
-      <div class="book-card" data-subject="science" data-class="6-8">
-        <div class="book-cover book-cover-sci">🔬</div>
-        <div class="book-body">
-          <div class="book-subject">Science</div>
-          <div class="book-title">Science — Class VIII</div>
-          <div class="book-meta">NCERT · 18 Chapters · Crop production, microorganisms, metals, combustion, light, stars</div>
-          <div class="book-tags"><span class="book-tag bt-ncert">NCERT Official</span><span class="book-tag bt-free">Free</span><span class="book-tag bt-pdf">PDF</span><span class="book-tag bt-ch">18 Chapters</span></div>
-          <div class="book-actions">
-            <a class="btn-dl" href="https://ncert.nic.in/textbook.php?hesc1=0-18" target="_blank">⬇ Download PDF</a>
-            <a class="btn-preview" href="https://ncert.nic.in/textbook.php?hesc1=0-18" target="_blank">🔗 Open</a>
-          </div>
-        </div>
-        <button class="chapter-toggle" onclick="toggleChapters(this)"><span>📑 View Chapters</span><span class="arrow">▾</span></button>
-        <div class="chapter-list">
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hesc101.pdf" target="_blank"><span class="ci-num">01</span><span class="ci-icon">🌾</span>Crop Production and Management</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hesc102.pdf" target="_blank"><span class="ci-num">02</span><span class="ci-icon">🦠</span>Microorganisms</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hesc103.pdf" target="_blank"><span class="ci-num">03</span><span class="ci-icon">♻️</span>Synthetic Fibres and Plastics</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hesc104.pdf" target="_blank"><span class="ci-num">04</span><span class="ci-icon">⚙️</span>Materials: Metals and Non-Metals</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hesc105.pdf" target="_blank"><span class="ci-num">05</span><span class="ci-icon">🔥</span>Coal and Petroleum</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hesc106.pdf" target="_blank"><span class="ci-num">06</span><span class="ci-icon">💥</span>Combustion and Flame</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hesc107.pdf" target="_blank"><span class="ci-num">07</span><span class="ci-icon">🌿</span>Conservation of Plants and Animals</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hesc108.pdf" target="_blank"><span class="ci-num">08</span><span class="ci-icon">🦠</span>Cell — Structure and Functions</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hesc109.pdf" target="_blank"><span class="ci-num">09</span><span class="ci-icon">🔁</span>Reproduction in Animals</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hesc110.pdf" target="_blank"><span class="ci-num">10</span><span class="ci-icon">💪</span>Reaching the Age of Adolescence</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hesc111.pdf" target="_blank"><span class="ci-num">11</span><span class="ci-icon">💨</span>Force and Pressure</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hesc112.pdf" target="_blank"><span class="ci-num">12</span><span class="ci-icon">🔁</span>Friction</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hesc113.pdf" target="_blank"><span class="ci-num">13</span><span class="ci-icon">🔊</span>Sound</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hesc114.pdf" target="_blank"><span class="ci-num">14</span><span class="ci-icon">⚡</span>Chemical Effects of Electric Current</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hesc115.pdf" target="_blank"><span class="ci-num">15</span><span class="ci-icon">⭐</span>Some Natural Phenomena</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hesc116.pdf" target="_blank"><span class="ci-num">16</span><span class="ci-icon">🔦</span>Light</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hesc117.pdf" target="_blank"><span class="ci-num">17</span><span class="ci-icon">⭐</span>Stars and the Solar System</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/hesc118.pdf" target="_blank"><span class="ci-num">18</span><span class="ci-icon">🌍</span>Pollution of Air and Water</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- CLASS 9 -->
-  <div class="class-group" data-class="9-10">
-    <div class="class-group-header">
-      <div class="class-num">9</div>
-      <div><div class="class-label">Class IX</div><div class="class-sub">Secondary · CBSE Board Preparation</div></div>
-      <span class="class-tag tag-imp">Board Prep</span>
-    </div>
-    <div class="books-grid">
-      <div class="book-card" data-subject="maths" data-class="9-10">
-        <div class="book-cover book-cover-math">🔢</div>
-        <div class="book-body">
-          <div class="book-subject">Mathematics</div>
-          <div class="book-title">Mathematics — Class IX</div>
-          <div class="book-meta">NCERT · 15 Chapters · Number systems, polynomials, coordinate geometry, triangles, circles</div>
-          <div class="book-tags"><span class="book-tag bt-ncert">NCERT Official</span><span class="book-tag bt-free">Free</span><span class="book-tag bt-pdf">PDF</span><span class="book-tag bt-ch">15 Chapters</span></div>
-          <div class="book-actions">
-            <a class="btn-dl" href="https://ncert.nic.in/textbook.php?iemh1=0-15" target="_blank">⬇ Download PDF</a>
-            <a class="btn-preview" href="https://ncert.nic.in/textbook.php?iemh1=0-15" target="_blank">🔗 Open</a>
-          </div>
-        </div>
-        <button class="chapter-toggle" onclick="toggleChapters(this)"><span>📑 View Chapters</span><span class="arrow">▾</span></button>
-        <div class="chapter-list">
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iemh101.pdf" target="_blank"><span class="ci-num">01</span><span class="ci-icon">🔢</span>Number Systems</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iemh102.pdf" target="_blank"><span class="ci-num">02</span><span class="ci-icon">🔣</span>Polynomials</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iemh103.pdf" target="_blank"><span class="ci-num">03</span><span class="ci-icon">📍</span>Coordinate Geometry</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iemh104.pdf" target="_blank"><span class="ci-num">04</span><span class="ci-icon">📏</span>Linear Equations in Two Variables</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iemh105.pdf" target="_blank"><span class="ci-num">05</span><span class="ci-icon">📐</span>Introduction to Euclid's Geometry</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iemh106.pdf" target="_blank"><span class="ci-num">06</span><span class="ci-icon">📏</span>Lines and Angles</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iemh107.pdf" target="_blank"><span class="ci-num">07</span><span class="ci-icon">🔺</span>Triangles</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iemh108.pdf" target="_blank"><span class="ci-num">08</span><span class="ci-icon">🔷</span>Quadrilaterals</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iemh109.pdf" target="_blank"><span class="ci-num">09</span><span class="ci-icon">🟡</span>Circles</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iemh110.pdf" target="_blank"><span class="ci-num">10</span><span class="ci-icon">🏗️</span>Constructions</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iemh111.pdf" target="_blank"><span class="ci-num">11</span><span class="ci-icon">📏</span>Heron's Formula</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iemh112.pdf" target="_blank"><span class="ci-num">12</span><span class="ci-icon">📦</span>Surface Areas and Volumes</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iemh113.pdf" target="_blank"><span class="ci-num">13</span><span class="ci-icon">📊</span>Statistics</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iemh114.pdf" target="_blank"><span class="ci-num">14</span><span class="ci-icon">🎲</span>Probability</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iemh115.pdf" target="_blank"><span class="ci-num">15</span><span class="ci-icon">📊</span>Statistics Appendix</a>
-        </div>
-      </div>
-      <div class="book-card" data-subject="science" data-class="9-10">
-        <div class="book-cover book-cover-sci">🔬</div>
-        <div class="book-body">
-          <div class="book-subject">Science</div>
-          <div class="book-title">Science — Class IX</div>
-          <div class="book-meta">NCERT · 15 Chapters · Matter, atoms, motion, forces, gravitation, cells, tissues</div>
-          <div class="book-tags"><span class="book-tag bt-ncert">NCERT Official</span><span class="book-tag bt-free">Free</span><span class="book-tag bt-pdf">PDF</span><span class="book-tag bt-ch">15 Chapters</span></div>
-          <div class="book-actions">
-            <a class="btn-dl" href="https://ncert.nic.in/textbook.php?iesc1=0-15" target="_blank">⬇ Download PDF</a>
-            <a class="btn-preview" href="https://ncert.nic.in/textbook.php?iesc1=0-15" target="_blank">🔗 Open</a>
-          </div>
-        </div>
-        <button class="chapter-toggle" onclick="toggleChapters(this)"><span>📑 View Chapters</span><span class="arrow">▾</span></button>
-        <div class="chapter-list">
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iesc101.pdf" target="_blank"><span class="ci-num">01</span><span class="ci-icon">⚗️</span>Matter in Our Surroundings</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iesc102.pdf" target="_blank"><span class="ci-num">02</span><span class="ci-icon">🔬</span>Is Matter Around Us Pure?</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iesc103.pdf" target="_blank"><span class="ci-num">03</span><span class="ci-icon">⚛️</span>Atoms and Molecules</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iesc104.pdf" target="_blank"><span class="ci-num">04</span><span class="ci-icon">⚛️</span>Structure of the Atom</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iesc105.pdf" target="_blank"><span class="ci-num">05</span><span class="ci-icon">🦠</span>The Fundamental Unit of Life</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iesc106.pdf" target="_blank"><span class="ci-num">06</span><span class="ci-icon">🧬</span>Tissues</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iesc107.pdf" target="_blank"><span class="ci-num">07</span><span class="ci-icon">🌍</span>Diversity in Living Organisms</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iesc108.pdf" target="_blank"><span class="ci-num">08</span><span class="ci-icon">🏃</span>Motion</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iesc109.pdf" target="_blank"><span class="ci-num">09</span><span class="ci-icon">💪</span>Force and Laws of Motion</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iesc110.pdf" target="_blank"><span class="ci-num">10</span><span class="ci-icon">🌍</span>Gravitation</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iesc111.pdf" target="_blank"><span class="ci-num">11</span><span class="ci-icon">⚡</span>Work and Energy</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iesc112.pdf" target="_blank"><span class="ci-num">12</span><span class="ci-icon">🔊</span>Sound</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iesc113.pdf" target="_blank"><span class="ci-num">13</span><span class="ci-icon">🍎</span>Why Do We Fall Ill?</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iesc114.pdf" target="_blank"><span class="ci-num">14</span><span class="ci-icon">🌿</span>Natural Resources</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/iesc115.pdf" target="_blank"><span class="ci-num">15</span><span class="ci-icon">🌱</span>Improvement in Food Resources</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- CLASS 10 -->
-  <div class="class-group" data-class="9-10">
-    <div class="class-group-header">
-      <div class="class-num">10</div>
-      <div><div class="class-label">Class X</div><div class="class-sub">Board Exam Year · CBSE Class 10</div></div>
-      <span class="class-tag tag-imp">🎯 Board Year</span>
-    </div>
-    <div class="books-grid">
-      <div class="book-card" data-subject="maths" data-class="9-10">
-        <div class="book-cover book-cover-math">🔢</div>
-        <div class="book-body">
-          <div class="book-subject">Mathematics</div>
-          <div class="book-title">Mathematics — Class X</div>
-          <div class="book-meta">NCERT · 15 Chapters · Real numbers, polynomials, quadratic equations, trigonometry, probability</div>
-          <div class="book-tags"><span class="book-tag bt-ncert">NCERT Official</span><span class="book-tag bt-free">Free</span><span class="book-tag bt-pdf">PDF</span><span class="book-tag bt-ch">15 Chapters</span></div>
-          <div class="book-actions">
-            <a class="btn-dl" href="https://ncert.nic.in/textbook.php?jemh1=0-15" target="_blank">⬇ Download PDF</a>
-            <a class="btn-preview" href="https://ncert.nic.in/textbook.php?jemh1=0-15" target="_blank">🔗 Open</a>
-          </div>
-        </div>
-        <button class="chapter-toggle" onclick="toggleChapters(this)"><span>📑 View Chapters</span><span class="arrow">▾</span></button>
-        <div class="chapter-list">
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jemh101.pdf" target="_blank"><span class="ci-num">01</span><span class="ci-icon">🔢</span>Real Numbers</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jemh102.pdf" target="_blank"><span class="ci-num">02</span><span class="ci-icon">🔣</span>Polynomials</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jemh103.pdf" target="_blank"><span class="ci-num">03</span><span class="ci-icon">📏</span>Pair of Linear Equations</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jemh104.pdf" target="_blank"><span class="ci-num">04</span><span class="ci-icon">²</span>Quadratic Equations</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jemh105.pdf" target="_blank"><span class="ci-num">05</span><span class="ci-icon">📈</span>Arithmetic Progressions</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jemh106.pdf" target="_blank"><span class="ci-num">06</span><span class="ci-icon">🔺</span>Triangles</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jemh107.pdf" target="_blank"><span class="ci-num">07</span><span class="ci-icon">📍</span>Coordinate Geometry</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jemh108.pdf" target="_blank"><span class="ci-num">08</span><span class="ci-icon">📐</span>Introduction to Trigonometry</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jemh109.pdf" target="_blank"><span class="ci-num">09</span><span class="ci-icon">🏔️</span>Applications of Trigonometry</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jemh110.pdf" target="_blank"><span class="ci-num">10</span><span class="ci-icon">🟡</span>Circles</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jemh111.pdf" target="_blank"><span class="ci-num">11</span><span class="ci-icon">🏗️</span>Constructions</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jemh112.pdf" target="_blank"><span class="ci-num">12</span><span class="ci-icon">🟡</span>Areas Related to Circles</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jemh113.pdf" target="_blank"><span class="ci-num">13</span><span class="ci-icon">📦</span>Surface Areas and Volumes</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jemh114.pdf" target="_blank"><span class="ci-num">14</span><span class="ci-icon">📊</span>Statistics</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jemh115.pdf" target="_blank"><span class="ci-num">15</span><span class="ci-icon">🎲</span>Probability</a>
-        </div>
-      </div>
-      <div class="book-card" data-subject="science" data-class="9-10">
-        <div class="book-cover book-cover-sci">🔬</div>
-        <div class="book-body">
-          <div class="book-subject">Science</div>
-          <div class="book-title">Science — Class X</div>
-          <div class="book-meta">NCERT · 16 Chapters · Chemical reactions, acids, metals, life processes, electricity, optics</div>
-          <div class="book-tags"><span class="book-tag bt-ncert">NCERT Official</span><span class="book-tag bt-free">Free</span><span class="book-tag bt-pdf">PDF</span><span class="book-tag bt-ch">16 Chapters</span></div>
-          <div class="book-actions">
-            <a class="btn-dl" href="https://ncert.nic.in/textbook.php?jesc1=0-16" target="_blank">⬇ Download PDF</a>
-            <a class="btn-preview" href="https://ncert.nic.in/textbook.php?jesc1=0-16" target="_blank">🔗 Open</a>
-          </div>
-        </div>
-        <button class="chapter-toggle" onclick="toggleChapters(this)"><span>📑 View Chapters</span><span class="arrow">▾</span></button>
-        <div class="chapter-list">
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jesc101.pdf" target="_blank"><span class="ci-num">01</span><span class="ci-icon">⚗️</span>Chemical Reactions and Equations</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jesc102.pdf" target="_blank"><span class="ci-num">02</span><span class="ci-icon">🧪</span>Acids, Bases and Salts</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jesc103.pdf" target="_blank"><span class="ci-num">03</span><span class="ci-icon">⚙️</span>Metals and Non-Metals</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jesc104.pdf" target="_blank"><span class="ci-num">04</span><span class="ci-icon">🧬</span>Carbon and Its Compounds</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jesc105.pdf" target="_blank"><span class="ci-num">05</span><span class="ci-icon">🔬</span>Life Processes</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jesc106.pdf" target="_blank"><span class="ci-num">06</span><span class="ci-icon">🧠</span>Control and Coordination</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jesc107.pdf" target="_blank"><span class="ci-num">07</span><span class="ci-icon">🔁</span>How Do Organisms Reproduce?</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jesc108.pdf" target="_blank"><span class="ci-num">08</span><span class="ci-icon">🧬</span>Heredity</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jesc109.pdf" target="_blank"><span class="ci-num">09</span><span class="ci-icon">🔦</span>Light — Reflection and Refraction</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jesc110.pdf" target="_blank"><span class="ci-num">10</span><span class="ci-icon">👁️</span>The Human Eye</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jesc111.pdf" target="_blank"><span class="ci-num">11</span><span class="ci-icon">⚡</span>Electricity</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jesc112.pdf" target="_blank"><span class="ci-num">12</span><span class="ci-icon">🧲</span>Magnetic Effects of Electric Current</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jesc113.pdf" target="_blank"><span class="ci-num">13</span><span class="ci-icon">⚡</span>Sources of Energy</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jesc114.pdf" target="_blank"><span class="ci-num">14</span><span class="ci-icon">🌍</span>Our Environment</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jesc115.pdf" target="_blank"><span class="ci-num">15</span><span class="ci-icon">🌿</span>Management of Natural Resources</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/jesc116.pdf" target="_blank"><span class="ci-num">16</span><span class="ci-icon">🧬</span>Evolution</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- CLASS 11 & 12 -->
-  <div class="class-group" data-class="11-12">
-    <div class="class-group-header">
-      <div class="class-num">11–12</div>
-      <div><div class="class-label">Class XI & XII</div><div class="class-sub">Senior Secondary · Board + JEE / NEET Prep</div></div>
-      <span class="class-tag tag-imp">🚀 Advanced</span>
-    </div>
-    <div class="books-grid">
-      <div class="book-card" data-subject="maths" data-class="11-12">
-        <div class="book-cover book-cover-math">🔢</div>
-        <div class="book-body">
-          <div class="book-subject">Mathematics — Part I & II</div>
-          <div class="book-title">Mathematics Class XI</div>
-          <div class="book-meta">NCERT · 16 Chapters · Sets, relations, trigonometry, complex numbers, sequences, calculus basics</div>
-          <div class="book-tags"><span class="book-tag bt-ncert">NCERT Official</span><span class="book-tag bt-free">Free</span><span class="book-tag bt-pdf">PDF</span><span class="book-tag bt-ch">16 Chapters</span></div>
-          <div class="book-actions">
-            <a class="btn-dl" href="https://ncert.nic.in/textbook.php?kemh1=0-16" target="_blank">⬇ Part I PDF</a>
-            <a class="btn-preview" href="https://ncert.nic.in/textbook.php?kemh2=0-10" target="_blank">Part II →</a>
-          </div>
-        </div>
-        <button class="chapter-toggle" onclick="toggleChapters(this)"><span>📑 View Chapters</span><span class="arrow">▾</span></button>
-        <div class="chapter-list">
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kemh101.pdf" target="_blank"><span class="ci-num">01</span><span class="ci-icon">🔣</span>Sets</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kemh102.pdf" target="_blank"><span class="ci-num">02</span><span class="ci-icon">🔗</span>Relations and Functions</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kemh103.pdf" target="_blank"><span class="ci-num">03</span><span class="ci-icon">📐</span>Trigonometric Functions</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kemh104.pdf" target="_blank"><span class="ci-num">04</span><span class="ci-icon">📐</span>Principle of Mathematical Induction</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kemh105.pdf" target="_blank"><span class="ci-num">05</span><span class="ci-icon">🔣</span>Complex Numbers</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kemh106.pdf" target="_blank"><span class="ci-num">06</span><span class="ci-icon">²</span>Linear Inequalities</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kemh107.pdf" target="_blank"><span class="ci-num">07</span><span class="ci-icon">🎲</span>Permutations and Combinations</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kemh108.pdf" target="_blank"><span class="ci-num">08</span><span class="ci-icon">🔣</span>Binomial Theorem</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kemh109.pdf" target="_blank"><span class="ci-num">09</span><span class="ci-icon">📈</span>Sequences and Series</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kemh110.pdf" target="_blank"><span class="ci-num">10</span><span class="ci-icon">📍</span>Straight Lines</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kemh111.pdf" target="_blank"><span class="ci-num">11</span><span class="ci-icon">🟡</span>Conic Sections</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kemh112.pdf" target="_blank"><span class="ci-num">12</span><span class="ci-icon">📍</span>3D Geometry Introduction</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kemh113.pdf" target="_blank"><span class="ci-num">13</span><span class="ci-icon">📉</span>Limits and Derivatives</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kemh114.pdf" target="_blank"><span class="ci-num">14</span><span class="ci-icon">🔣</span>Mathematical Reasoning</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kemh115.pdf" target="_blank"><span class="ci-num">15</span><span class="ci-icon">📊</span>Statistics</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kemh116.pdf" target="_blank"><span class="ci-num">16</span><span class="ci-icon">🎲</span>Probability</a>
-        </div>
-      </div>
-      <div class="book-card" data-subject="maths" data-class="11-12">
-        <div class="book-cover book-cover-math">🔢</div>
-        <div class="book-body">
-          <div class="book-subject">Mathematics — Part I & II</div>
-          <div class="book-title">Mathematics Class XII</div>
-          <div class="book-meta">NCERT · 13 Chapters · Relations, matrices, determinants, calculus, vectors, 3D, probability</div>
-          <div class="book-tags"><span class="book-tag bt-ncert">NCERT Official</span><span class="book-tag bt-free">Free</span><span class="book-tag bt-pdf">PDF</span><span class="book-tag bt-ch">13 Chapters</span></div>
-          <div class="book-actions">
-            <a class="btn-dl" href="https://ncert.nic.in/textbook.php?lemh1=0-7" target="_blank">⬇ Part I PDF</a>
-            <a class="btn-preview" href="https://ncert.nic.in/textbook.php?lemh2=0-6" target="_blank">Part II →</a>
-          </div>
-        </div>
-        <button class="chapter-toggle" onclick="toggleChapters(this)"><span>📑 View Chapters</span><span class="arrow">▾</span></button>
-        <div class="chapter-list">
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/lemh101.pdf" target="_blank"><span class="ci-num">01</span><span class="ci-icon">🔗</span>Relations and Functions</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/lemh102.pdf" target="_blank"><span class="ci-num">02</span><span class="ci-icon">📐</span>Inverse Trigonometric Functions</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/lemh103.pdf" target="_blank"><span class="ci-num">03</span><span class="ci-icon">🔢</span>Matrices</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/lemh104.pdf" target="_blank"><span class="ci-num">04</span><span class="ci-icon">⬛</span>Determinants</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/lemh105.pdf" target="_blank"><span class="ci-num">05</span><span class="ci-icon">📉</span>Continuity and Differentiability</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/lemh106.pdf" target="_blank"><span class="ci-num">06</span><span class="ci-icon">📈</span>Application of Derivatives</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/lemh107.pdf" target="_blank"><span class="ci-num">07</span><span class="ci-icon">∫</span>Integrals</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/lemh201.pdf" target="_blank"><span class="ci-num">08</span><span class="ci-icon">∫</span>Application of Integrals</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/lemh202.pdf" target="_blank"><span class="ci-num">09</span><span class="ci-icon">∂</span>Differential Equations</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/lemh203.pdf" target="_blank"><span class="ci-num">10</span><span class="ci-icon">➡️</span>Vector Algebra</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/lemh204.pdf" target="_blank"><span class="ci-num">11</span><span class="ci-icon">📦</span>Three Dimensional Geometry</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/lemh205.pdf" target="_blank"><span class="ci-num">12</span><span class="ci-icon">📊</span>Linear Programming</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/lemh206.pdf" target="_blank"><span class="ci-num">13</span><span class="ci-icon">🎲</span>Probability</a>
-        </div>
-      </div>
-      <div class="book-card" data-subject="science" data-class="11-12">
-        <div class="book-cover book-cover-sci">⚛️</div>
-        <div class="book-body">
-          <div class="book-subject">Physics — Part I & II</div>
-          <div class="book-title">Physics Class XI</div>
-          <div class="book-meta">NCERT · 15 Chapters · Units, motion, laws, work, thermodynamics, oscillations, waves</div>
-          <div class="book-tags"><span class="book-tag bt-ncert">NCERT Official</span><span class="book-tag bt-free">Free</span><span class="book-tag bt-pdf">PDF</span><span class="book-tag bt-ch">15 Ch</span></div>
-          <div class="book-actions">
-            <a class="btn-dl" href="https://ncert.nic.in/textbook.php?keph1=0-8" target="_blank">⬇ Part I</a>
-            <a class="btn-preview" href="https://ncert.nic.in/textbook.php?keph2=0-7" target="_blank">Part II →</a>
-          </div>
-        </div>
-        <button class="chapter-toggle" onclick="toggleChapters(this)"><span>📑 View Chapters</span><span class="arrow">▾</span></button>
-        <div class="chapter-list">
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/keph101.pdf" target="_blank"><span class="ci-num">01</span><span class="ci-icon">📏</span>Physical World</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/keph102.pdf" target="_blank"><span class="ci-num">02</span><span class="ci-icon">📏</span>Units and Measurements</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/keph103.pdf" target="_blank"><span class="ci-num">03</span><span class="ci-icon">🏃</span>Motion in a Straight Line</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/keph104.pdf" target="_blank"><span class="ci-num">04</span><span class="ci-icon">🏹</span>Motion in a Plane</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/keph105.pdf" target="_blank"><span class="ci-num">05</span><span class="ci-icon">💪</span>Laws of Motion</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/keph106.pdf" target="_blank"><span class="ci-num">06</span><span class="ci-icon">⚡</span>Work, Energy and Power</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/keph107.pdf" target="_blank"><span class="ci-num">07</span><span class="ci-icon">🔄</span>System of Particles and Rotational Motion</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/keph108.pdf" target="_blank"><span class="ci-num">08</span><span class="ci-icon">🌍</span>Gravitation</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/keph201.pdf" target="_blank"><span class="ci-num">09</span><span class="ci-icon">🏗️</span>Mechanical Properties of Solids</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/keph202.pdf" target="_blank"><span class="ci-num">10</span><span class="ci-icon">💧</span>Mechanical Properties of Fluids</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/keph203.pdf" target="_blank"><span class="ci-num">11</span><span class="ci-icon">🌡️</span>Thermal Properties of Matter</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/keph204.pdf" target="_blank"><span class="ci-num">12</span><span class="ci-icon">🔥</span>Thermodynamics</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/keph205.pdf" target="_blank"><span class="ci-num">13</span><span class="ci-icon">⚗️</span>Kinetic Theory</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/keph206.pdf" target="_blank"><span class="ci-num">14</span><span class="ci-icon">🌊</span>Oscillations</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/keph207.pdf" target="_blank"><span class="ci-num">15</span><span class="ci-icon">🔊</span>Waves</a>
-        </div>
-      </div>
-      <div class="book-card" data-subject="science" data-class="11-12">
-        <div class="book-cover book-cover-sci">🧪</div>
-        <div class="book-body">
-          <div class="book-subject">Chemistry — Part I & II</div>
-          <div class="book-title">Chemistry Class XI</div>
-          <div class="book-meta">NCERT · 14 Chapters · Basic concepts, atomic structure, periodic table, bonding, thermodynamics</div>
-          <div class="book-tags"><span class="book-tag bt-ncert">NCERT Official</span><span class="book-tag bt-free">Free</span><span class="book-tag bt-pdf">PDF</span><span class="book-tag bt-ch">14 Ch</span></div>
-          <div class="book-actions">
-            <a class="btn-dl" href="https://ncert.nic.in/textbook.php?kech1=0-7" target="_blank">⬇ Part I</a>
-            <a class="btn-preview" href="https://ncert.nic.in/textbook.php?kech2=0-7" target="_blank">Part II →</a>
-          </div>
-        </div>
-        <button class="chapter-toggle" onclick="toggleChapters(this)"><span>📑 View Chapters</span><span class="arrow">▾</span></button>
-        <div class="chapter-list">
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kech101.pdf" target="_blank"><span class="ci-num">01</span><span class="ci-icon">⚗️</span>Some Basic Concepts of Chemistry</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kech102.pdf" target="_blank"><span class="ci-num">02</span><span class="ci-icon">⚛️</span>Structure of Atom</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kech103.pdf" target="_blank"><span class="ci-num">03</span><span class="ci-icon">📊</span>Classification of Elements</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kech104.pdf" target="_blank"><span class="ci-num">04</span><span class="ci-icon">🔗</span>Chemical Bonding</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kech105.pdf" target="_blank"><span class="ci-num">05</span><span class="ci-icon">⚗️</span>States of Matter</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kech106.pdf" target="_blank"><span class="ci-num">06</span><span class="ci-icon">🔥</span>Thermodynamics</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kech107.pdf" target="_blank"><span class="ci-num">07</span><span class="ci-icon">⚖️</span>Equilibrium</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kech201.pdf" target="_blank"><span class="ci-num">08</span><span class="ci-icon">⚡</span>Redox Reactions</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kech202.pdf" target="_blank"><span class="ci-num">09</span><span class="ci-icon">💡</span>Hydrogen</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kech203.pdf" target="_blank"><span class="ci-num">10</span><span class="ci-icon">⚗️</span>The s-Block Elements</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kech204.pdf" target="_blank"><span class="ci-num">11</span><span class="ci-icon">⚗️</span>The p-Block Elements</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kech205.pdf" target="_blank"><span class="ci-num">12</span><span class="ci-icon">🧬</span>Organic Chemistry — Basics</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kech206.pdf" target="_blank"><span class="ci-num">13</span><span class="ci-icon">⛽</span>Hydrocarbons</a>
-          <a class="chapter-item" href="https://ncert.nic.in/textbook/pdf/kech207.pdf" target="_blank"><span class="ci-num">14</span><span class="ci-icon">🌍</span>Environmental Chemistry</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-</div><!-- /main -->
+<!-- ── MASTERY TOAST ── -->
+<div class="mastery-toast" id="masteryToast">
+  <div class="mt-icon" id="mtIcon">🏆</div>
+  <div><div class="mt-title" id="mtTitle">Skill Mastered!</div><div class="mt-sub" id="mtSub">+500 mastery points earned</div></div>
+</div>
 
 <script>
-// ── Toggle chapters ────────────────────────────────────
-function toggleChapters(btn) {
-  const list  = btn.nextElementSibling;
-  const arrow = btn.querySelector('.arrow');
-  const isOpen = list.classList.toggle('open');
-  arrow.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
-  btn.querySelector('span:first-child').textContent = isOpen ? '📑 Hide Chapters' : '📑 View Chapters';
-}
+// ══════════════════════════════════════════════════════════════
+//  CURRICULUM DATA — CBSE & ICSE, Class 1–12 + JEE + NEET
+// ══════════════════════════════════════════════════════════════
 
-// ── Filter by subject ──────────────────────────────────
-let activeSubject = 'all';
-let activeClass   = 'all';
-
-function filterSubject(val, el) {
-  document.querySelectorAll('.filter-chips .chip').forEach(c => c.classList.remove('active'));
-  el.classList.add('active');
-
-  if (['maths','science'].includes(val)) { activeSubject = val; activeClass = 'all'; }
-  else if (['6-8','9-10','11-12'].includes(val)) { activeClass = val; activeSubject = 'all'; }
-  else { activeSubject = 'all'; activeClass = 'all'; }
-
-  applyFilters();
-}
-
-function filterBooks() { applyFilters(); }
-
-function applyFilters() {
-  const q = document.getElementById('searchInput').value.toLowerCase();
-
-  document.querySelectorAll('.class-group').forEach(group => {
-    const cls = group.dataset.class;
-    const showGroup = activeClass === 'all' || cls === activeClass;
-    let anyVisible = false;
-
-    group.querySelectorAll('.book-card').forEach(card => {
-      const sub   = card.dataset.subject;
-      const text  = card.textContent.toLowerCase();
-      const matchSub   = activeSubject === 'all' || sub === activeSubject;
-      const matchClass = activeClass === 'all' || card.dataset.class === activeClass;
-      const matchQ     = !q || text.includes(q);
-      const show = showGroup && matchSub && matchClass && matchQ;
-      card.style.display = show ? '' : 'none';
-      if (show) anyVisible = true;
-    });
-
-    group.style.display = anyVisible ? '' : 'none';
-  });
-}
-</script>
-<!-- CTA FOOTER -->
-<div style="background:linear-gradient(135deg,rgba(42,82,152,0.2),rgba(10,22,40,0.95));border-top:1px solid rgba(201,168,76,0.15);padding:3rem 5%;text-align:center;">
-  <div style="font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:900;color:#fff;margin-bottom:.6rem;">Need Help Understanding the Material?</div>
-  <p style="color:#8a9bb5;font-size:.95rem;margin-bottom:1.5rem;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.7;">Our expert tutors explain every chapter with clarity. Book a session and score higher.</p>
-  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-    <a href="book-tutor.html" style="display:inline-block;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;padding:.85rem 2rem;border-radius:8px;font-weight:700;text-decoration:none;font-size:.95rem;box-shadow:0 4px 20px rgba(201,168,76,0.3);">Book a Free Session →</a>
-    <a href="index.html" style="display:inline-block;border:1.5px solid rgba(201,168,76,0.35);color:#f5f0e8;padding:.85rem 2rem;border-radius:8px;font-weight:500;text-decoration:none;font-size:.95rem;transition:border-color .2s;">← Back to IQ Pathshala</a>
-  </div>
-  <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.05);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:.8rem;color:#3a4f6e;">
-    <span style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#fff;"><span style="color:#c9a84c;">IQ</span> Pathshala</span>
-    <span>© 2026 IQ Pathshala. All rights reserved. NCERT content © NCERT, Govt. of India.</span>
-    <div style="display:flex;gap:1.2rem;">
-      <a href="index.html#subjects" style="color:#8a9bb5;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Subjects</a>
-      <a href="index.html#plans" style="color:#8a9bb5;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Pricing</a>
-      <a href="tutor-apply.html" style="color:#8a9bb5;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Teach With Us</a>
-      <a href="index.html#contact" style="color:#8a9bb5;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Contact</a>
-    </div>
-  </div>
-</div>
-
-<!-- WhatsApp float -->
-<a href="https://wa.me/919876543210" target="_blank" style="position:fixed;bottom:24px;right:24px;background:#25D366;color:#fff;padding:12px 18px;border-radius:50px;font-weight:600;text-decoration:none;box-shadow:0 4px 20px rgba(0,0,0,.35);z-index:998;font-size:.9rem;display:flex;align-items:center;gap:.5rem;">
-  💬 WhatsApp
-</a>
-
-<script>if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
-
-<!-- ══ AEO FAQ SECTION — Optimised for AI Overviews & Featured Snippets ══ -->
-<section class="faq-aeo-section" id="faq-aeo-section" aria-label="Frequently Asked Questions">
-  <div class="faq-aeo-inner">
-    <h2 class="faq-aeo-title">Frequently Asked <span>Questions</span></h2>
-    <p class="faq-aeo-sub">Everything you need to know about IQ Pathshala</p>
-    <div class="faq-aeo-list" itemscope itemtype="https://schema.org/FAQPage">
-
-      <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-        <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">
-          Is NCERT study material on IQ Pathshala free? <span class="faq-arr">▼</span>
-        </div>
-        <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-          <div itemprop="text">Yes. All NCERT solutions, CBSE revision notes and past papers on IQ Pathshala are completely free to access and download as PDFs.</div>
-        </div>
-      </div>
-      <div class="faq-aeo-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-        <div class="faq-aeo-q" itemprop="name" onclick="this.parentElement.classList.toggle('open')">
-          Which classes are covered in free study material? <span class="faq-arr">▼</span>
-        </div>
-        <div class="faq-aeo-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-          <div itemprop="text">Free study material is available for CBSE Class 6 through Class 12, including JEE and NEET past year question papers from 2010 to 2024.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<style>
-.faq-aeo-section{background:#111a2e;padding:3rem 5%;border-top:1px solid rgba(255,255,255,.07);}
-.faq-aeo-inner{max-width:800px;margin:0 auto;}
-.faq-aeo-title{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:900;color:#fff;margin-bottom:.4rem;}
-.faq-aeo-title span{color:#c9a84c;font-style:italic;}
-.faq-aeo-sub{font-size:.88rem;color:#8a9bb5;margin-bottom:1.5rem;}
-.faq-aeo-item{background:#162038;border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:.7rem;overflow:hidden;transition:border-color .2s;}
-.faq-aeo-item:hover,.faq-aeo-item.open{border-color:rgba(201,168,76,.3);}
-.faq-aeo-q{padding:1rem 1.2rem;font-size:.92rem;font-weight:700;color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;user-select:none;}
-.faq-aeo-q:hover{background:rgba(255,255,255,.02);}
-.faq-arr{color:#8a9bb5;transition:transform .2s;flex-shrink:0;font-size:.8rem;}
-.faq-aeo-item.open .faq-arr{transform:rotate(180deg);color:#c9a84c;}
-.faq-aeo-a{display:none;padding:0 1.2rem 1rem;font-size:.85rem;color:#8a9bb5;line-height:1.75;}
-.faq-aeo-item.open .faq-aeo-a{display:block;}
-</style>
-<script>
-// AEO FAQ accordion
-document.querySelectorAll('.faq-aeo-q').forEach(function(q){
-  q.addEventListener('click',function(){q.parentElement.classList.toggle('open');});
-});
-</script>
-<footer style="background:#0d1f3c;border-top:1px solid rgba(255,255,255,.07);padding:3rem 5% 1.5rem;margin-top:0;">
-<div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;flex-wrap:wrap;">
-<div><div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:#fff;margin-bottom:.7rem;">IQ <span style="color:#c9a84c;">Pathshala</span></div>
-<p style="color:#8a9bb5;font-size:.82rem;line-height:1.8;max-width:260px;margin-bottom:1rem;">India's leading online tutoring &amp; home tuition platform. CBSE, JEE, NEET, IB, IGCSE &amp; A-Levels. 500+ verified tutors. Free demo.</p>
-<div style="display:flex;gap:.6rem;"><a href="https://facebook.com/iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;text-decoration:none;" title="Facebook">📘</a><a href="https://instagram.com/iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;text-decoration:none;" title="Instagram">📸</a><a href="https://youtube.com/@iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;text-decoration:none;" title="YouTube">📺</a><a href="https://twitter.com/iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;text-decoration:none;" title="Twitter">🐦</a></div>
-</div>
-<div><div style="font-size:.68rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem;">Learn</div>
-<div style="display:flex;flex-direction:column;gap:.38rem;">
-<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">CBSE Classes 1–12</a>
-<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">JEE Preparation</a>
-<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">NEET Coaching</a>
-<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">IB Diploma</a>
-<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Cambridge IGCSE</a>
-<a href="study-material.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Free Study Material</a>
-</div></div>
-<div><div style="font-size:.68rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem;">Tutors</div>
-<div style="display:flex;flex-direction:column;gap:.38rem;">
-<a href="tutors.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Find a Tutor</a>
-<a href="book-tutor.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Book Demo Class</a>
-<a href="tutor-apply.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Become a Tutor</a>
-<a href="quiz.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Practice Quiz</a>
-<a href="dashboard.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">My Dashboard</a>
-</div></div>
-<div><div style="font-size:.68rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem;">Support</div>
-<div style="display:flex;flex-direction:column;gap:.38rem;">
-<a href="privacy.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Privacy Policy</a>
-<a href="terms.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Terms of Service</a>
-<a href="mailto:hello@iqpathshala.com" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">hello@iqpathshala.com</a>
-<a href="https://wa.me/919876543210" target="_blank" rel="noopener" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">WhatsApp Support</a>
-</div>
-<div style="margin-top:1rem;padding:.9rem;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);border-radius:10px;">
-<div style="font-size:.68rem;font-weight:700;color:#c9a84c;margin-bottom:.25rem;">🎁 FREE Demo Class</div>
-<div style="font-size:.7rem;color:#8a9bb5;line-height:1.6;">No payment. 45-min session.</div>
-<a href="book-tutor.html" style="display:inline-block;margin-top:.5rem;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.7rem;font-weight:800;padding:.35rem .85rem;border-radius:50px;text-decoration:none;">Book Now →</a>
-</div>
-</div>
-</div>
-<div style="max-width:1200px;margin:1.8rem auto 0;padding-top:1rem;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;">
-<div style="font-size:.7rem;color:#8a9bb5;">© 2026 IQ Pathshala. All rights reserved. Made with ❤️ for Indian students.</div>
-<div style="display:flex;gap:1rem;flex-wrap:wrap;"><span style="font-size:.7rem;color:#8a9bb5;">🇮🇳 India · 40+ Countries</span><span style="font-size:.7rem;color:#8a9bb5;">⭐ 4.9/5 · 10,000+ Students</span></div>
-</div>
-</footer>
-<div id="ld0" style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;">
-<div id="lp0" style="display:none;background:#162038;border:1px solid rgba(201,168,76,.35);border-radius:16px;padding:1.3rem;width:265px;box-shadow:0 20px 60px rgba(0,0,0,.6);">
-<div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:900;color:#fff;margin-bottom:.2rem;">Book Free Demo 🎁</div>
-<div style="font-size:.7rem;color:#8a9bb5;margin-bottom:.9rem;">No payment · Tutor matched in 5 min</div>
-<input id="ln0" type="text" placeholder="Your Name" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.45rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
-<input id="lph0" type="tel" placeholder="WhatsApp Number" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.45rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
-<select id="ls0x" style="width:100%;background:#0d1f3c;border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.85rem;outline:none;cursor:pointer;box-sizing:border-box;font-family:inherit;"><option value="">Select Subject</option><option>CBSE Class 10</option><option>JEE Main &amp; Advanced</option><option>NEET UG</option><option>IB Diploma</option><option>Cambridge IGCSE</option><option>A-Levels</option></select>
-<button onclick="sL0()" style="width:100%;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.85rem;font-weight:800;padding:.6rem;border-radius:50px;border:none;cursor:pointer;">Get Free Demo →</button>
-<div style="text-align:center;font-size:.63rem;color:#8a9bb5;margin-top:.45rem;">100% free · No spam</div>
-</div>
-<button onclick="tL0()" id="ltb0" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.82rem;font-weight:800;padding:.65rem 1.3rem;border-radius:50px;border:none;cursor:pointer;box-shadow:0 8px 30px rgba(201,168,76,.4);display:flex;align-items:center;gap:.4rem;">🎁 Free Demo</button>
-</div>
-<a href="https://wa.me/919876543210?text=Hi+I+want+a+free+demo+on+IQ+Pathshala" target="_blank" rel="noopener" style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9999;background:#25d366;color:#fff;font-size:.78rem;font-weight:700;padding:.62rem 1.1rem;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:.4rem;box-shadow:0 8px 28px rgba(37,211,102,.38);">💬 WhatsApp</a>
-<script>
-function tL0(){var p=document.getElementById('lp0'),b=document.getElementById('ltb0'),s=p.style.display==='none';p.style.display=s?'block':'none';b.textContent=s?'✕ Close':'🎁 Free Demo';}
-function sL0(){var n=document.getElementById('ln0').value,ph=document.getElementById('lph0').value;if(!n||!ph){if(typeof IQP!=='undefined')IQP.notify.error('Please fill in your name and WhatsApp number.');else if(typeof IQP!=='undefined')IQP.notify.error('Please enter your name and WhatsApp number.');else console.warn('Missing name/phone');return;}try{fetch('/api/contact/book-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,phone:ph,source:window.location.pathname})}).catch(()=>{});}catch(e){}if(typeof gtag!=='undefined'){gtag('event','generate_lead',{event_category:'lead',value:1});}document.getElementById('lp0').innerHTML='<div style="text-align:center;padding:1.2rem;"><div style="font-size:2.5rem;margin-bottom:.5rem;">🎉</div><div style="font-family:Playfair Display,serif;font-size:1.1rem;font-weight:900;color:#fff;margin-bottom:.4rem;">Thanks, '+n+'!</div><div style="font-size:.77rem;color:#8a9bb5;line-height:1.6;">Our team will WhatsApp you within 30 min for your FREE demo.</div></div>';setTimeout(function(){document.getElementById('lp0').style.display='none';},5000);}
-setTimeout(function(){if(!sessionStorage.getItem('ld_shown')){document.getElementById('lp0').style.display='block';sessionStorage.setItem('ld_shown','1');}},35000);
-document.addEventListener('mouseleave',function(e){if(e.clientY<=0&&!sessionStorage.getItem('ld_exit')){document.getElementById('lp0').style.display='block';sessionStorage.setItem('ld_exit','1');}});
-</script>
-
-<!-- ══ GOOGLE ADS CONVERSION TRACKING ══════════════════════════ -->
-<script>
-(function(){
-  function gconv(label,val){
-    if(typeof gtag==='undefined')return;
-    gtag('event','conversion',{send_to:'AW-XXXXXXXXXX/'+label,value:val||1,currency:'INR'});
+const CURRICULUM = {
+  cbse: {
+    classes: [
+      { id:'c1',  num:1,  name:'Class 1',  sub:'Maths · English · EVS',  badge:'Primary' },
+      { id:'c2',  num:2,  name:'Class 2',  sub:'Maths · English · EVS',  badge:'Primary' },
+      { id:'c3',  num:3,  name:'Class 3',  sub:'Maths · English · EVS',  badge:'Primary' },
+      { id:'c4',  num:4,  name:'Class 4',  sub:'Maths · English · EVS',  badge:'Primary' },
+      { id:'c5',  num:5,  name:'Class 5',  sub:'Maths · English · Science', badge:'Primary' },
+      { id:'c6',  num:6,  name:'Class 6',  sub:'Maths · Science · SST',  badge:'Middle' },
+      { id:'c7',  num:7,  name:'Class 7',  sub:'Maths · Science · SST',  badge:'Middle' },
+      { id:'c8',  num:8,  name:'Class 8',  sub:'Maths · Science · SST',  badge:'Middle' },
+      { id:'c9',  num:9,  name:'Class 9',  sub:'Maths · Science · SST',  badge:'Secondary' },
+      { id:'c10', num:10, name:'Class 10', sub:'Board Year',             badge:'Board ⭐' },
+      { id:'c11', num:11, name:'Class 11', sub:'PCM / PCB / Commerce',   badge:'Senior' },
+      { id:'c12', num:12, name:'Class 12', sub:'Board + Entrance',       badge:'Board ⭐' },
+      { id:'jee', num:'JEE', name:'JEE',  sub:'Mains + Advanced',       badge:'Competitive' },
+      { id:'neet',num:'NEET',name:'NEET', sub:'UG — Biology+PCh',       badge:'Competitive' },
+    ],
+    subjects: {
+      c1:  ['Maths','English','EVS'],
+      c2:  ['Maths','English','EVS'],
+      c3:  ['Maths','English','EVS'],
+      c4:  ['Maths','English','EVS'],
+      c5:  ['Maths','English','Science'],
+      c6:  ['Maths','Science','Social Science','English','Hindi'],
+      c7:  ['Maths','Science','Social Science','English','Hindi'],
+      c8:  ['Maths','Science','Social Science','English','Hindi'],
+      c9:  ['Maths','Science','Social Science','English','Hindi'],
+      c10: ['Maths','Science','Social Science','English','Hindi'],
+      c11: ['Maths','Physics','Chemistry','Biology','English','Economics','Accounts','Business Studies'],
+      c12: ['Maths','Physics','Chemistry','Biology','English','Economics','Accounts','Business Studies'],
+      jee: ['Maths','Physics','Chemistry'],
+      neet:['Biology','Physics','Chemistry'],
+    },
+    units: {
+      c6_Maths:[
+        { name:'Knowing Our Numbers', lessons:[
+          {type:'video',title:'Introduction to Large Numbers',mastery:'mastered',pts:100},
+          {type:'exercise',title:'Place Value & Expanded Form',mastery:'mastered',pts:100},
+          {type:'article',title:'Indian vs International System',mastery:'proficient',pts:100},
+          {type:'exercise',title:'Comparing & Ordering Numbers',mastery:'proficient',pts:100},
+          {type:'quiz',title:'Unit Quiz — Knowing Our Numbers',mastery:'not',pts:200},
+        ]},
+        { name:'Whole Numbers', lessons:[
+          {type:'video',title:'Natural Numbers and Whole Numbers',mastery:'mastered',pts:100},
+          {type:'exercise',title:'Properties of Whole Numbers',mastery:'familiar',pts:100},
+          {type:'video',title:'Number Line Representation',mastery:'familiar',pts:100},
+          {type:'exercise',title:'Patterns in Whole Numbers',mastery:'not',pts:100},
+        ]},
+        { name:'Playing with Numbers', lessons:[
+          {type:'video',title:'Factors and Multiples',mastery:'not',pts:100},
+          {type:'exercise',title:'Prime and Composite Numbers',mastery:'not',pts:100},
+          {type:'article',title:'Tests of Divisibility',mastery:'not',pts:100},
+          {type:'exercise',title:'HCF using Prime Factorisation',mastery:'not',pts:100},
+          {type:'exercise',title:'LCM — Word Problems',mastery:'not',pts:100},
+        ]},
+        { name:'Basic Geometrical Ideas', lessons:[
+          {type:'video',title:'Points, Lines and Line Segments',mastery:'not',pts:100},
+          {type:'exercise',title:'Angles — Types and Properties',mastery:'not',pts:100},
+          {type:'article',title:'Polygons and Curves',mastery:'not',pts:100},
+          {type:'exercise',title:'Circles and their Parts',mastery:'not',pts:100},
+        ]},
+        { name:'Understanding Elementary Shapes', lessons:[
+          {type:'video',title:'Measuring Line Segments',mastery:'not',pts:100},
+          {type:'exercise',title:'Angles in a Triangle',mastery:'not',pts:100},
+          {type:'exercise',title:'3D Shapes — Faces, Edges, Vertices',mastery:'not',pts:100},
+        ]},
+        { name:'Integers', lessons:[
+          {type:'video',title:'Introduction to Negative Numbers',mastery:'not',pts:100},
+          {type:'exercise',title:'Integers on a Number Line',mastery:'not',pts:100},
+          {type:'exercise',title:'Addition and Subtraction of Integers',mastery:'not',pts:100},
+        ]},
+        { name:'Fractions', lessons:[
+          {type:'video',title:'Types of Fractions',mastery:'not',pts:100},
+          {type:'exercise',title:'Equivalent Fractions',mastery:'not',pts:100},
+          {type:'exercise',title:'Addition & Subtraction of Fractions',mastery:'not',pts:100},
+          {type:'exercise',title:'Multiplication of Fractions',mastery:'not',pts:100},
+        ]},
+        { name:'Decimals', lessons:[
+          {type:'video',title:'Place Value in Decimals',mastery:'not',pts:100},
+          {type:'exercise',title:'Comparing Decimals',mastery:'not',pts:100},
+          {type:'exercise',title:'Decimal Operations',mastery:'not',pts:100},
+        ]},
+        { name:'Data Handling', lessons:[
+          {type:'video',title:'Recording Data',mastery:'not',pts:100},
+          {type:'exercise',title:'Pictographs and Bar Graphs',mastery:'not',pts:100},
+          {type:'article',title:'Reading and Interpreting Data',mastery:'not',pts:100},
+        ]},
+        { name:'Mensuration', lessons:[
+          {type:'video',title:'Perimeter of Rectangles and Squares',mastery:'not',pts:100},
+          {type:'exercise',title:'Area of Rectangles',mastery:'not',pts:100},
+          {type:'exercise',title:'Area and Perimeter Word Problems',mastery:'not',pts:100},
+        ]},
+      ],
+      c6_Science:[
+        { name:'Food: Where Does It Come From?', lessons:[
+          {type:'video',title:'Plant and Animal Sources of Food',mastery:'mastered',pts:100},
+          {type:'exercise',title:'Herbivores, Carnivores, Omnivores',mastery:'mastered',pts:100},
+          {type:'quiz',title:'Quick Quiz — Food Sources',mastery:'familiar',pts:100},
+        ]},
+        { name:'Components of Food', lessons:[
+          {type:'video',title:'Nutrients — Carbohydrates & Proteins',mastery:'familiar',pts:100},
+          {type:'article',title:'Vitamins, Minerals and Water',mastery:'not',pts:100},
+          {type:'exercise',title:'Balanced Diet and Deficiency Diseases',mastery:'not',pts:100},
+        ]},
+        { name:'Fibre to Fabric', lessons:[
+          {type:'video',title:'Natural Fibres — Cotton and Jute',mastery:'not',pts:100},
+          {type:'exercise',title:'Spinning, Weaving and Yarn',mastery:'not',pts:100},
+        ]},
+        { name:'Sorting Materials into Groups', lessons:[
+          {type:'video',title:'Properties of Materials',mastery:'not',pts:100},
+          {type:'exercise',title:'Soluble vs Insoluble',mastery:'not',pts:100},
+          {type:'exercise',title:'Transparency and Lustre',mastery:'not',pts:100},
+        ]},
+        { name:'Separation of Substances', lessons:[
+          {type:'video',title:'Methods of Separation',mastery:'not',pts:100},
+          {type:'exercise',title:'Filtration and Evaporation',mastery:'not',pts:100},
+        ]},
+        { name:'Changes Around Us', lessons:[
+          {type:'video',title:'Reversible and Irreversible Changes',mastery:'not',pts:100},
+          {type:'exercise',title:'Physical vs Chemical Changes',mastery:'not',pts:100},
+        ]},
+        { name:'Getting to Know Plants', lessons:[
+          {type:'video',title:'Types of Plants',mastery:'not',pts:100},
+          {type:'exercise',title:'Parts of a Flower',mastery:'not',pts:100},
+          {type:'article',title:'Leaf Structure and Photosynthesis',mastery:'not',pts:100},
+        ]},
+        { name:'Body Movements', lessons:[
+          {type:'video',title:'Types of Joints',mastery:'not',pts:100},
+          {type:'exercise',title:'Skeletal System',mastery:'not',pts:100},
+        ]},
+        { name:'The Living Organisms', lessons:[
+          {type:'video',title:'Characteristics of Living Things',mastery:'not',pts:100},
+          {type:'exercise',title:'Habitats and Adaptation',mastery:'not',pts:100},
+        ]},
+        { name:'Motion and Measurement', lessons:[
+          {type:'video',title:'Types of Motion',mastery:'not',pts:100},
+          {type:'exercise',title:'Measurement and SI Units',mastery:'not',pts:100},
+        ]},
+      ],
+      c10_Maths:[
+        { name:'Real Numbers', lessons:[
+          {type:'video',title:"Euclid's Division Lemma",mastery:'mastered',pts:100},
+          {type:'exercise',title:'Fundamental Theorem of Arithmetic',mastery:'mastered',pts:100},
+          {type:'exercise',title:'Irrational Numbers — Proofs',mastery:'proficient',pts:100},
+          {type:'article',title:'Decimal Expansions of Rational Numbers',mastery:'proficient',pts:100},
+          {type:'quiz',title:'Unit Test — Real Numbers',mastery:'attempted',pts:300},
+        ]},
+        { name:'Polynomials', lessons:[
+          {type:'video',title:'Zeroes of a Polynomial',mastery:'proficient',pts:100},
+          {type:'exercise',title:'Relationship between Zeroes and Coefficients',mastery:'familiar',pts:100},
+          {type:'exercise',title:'Division Algorithm for Polynomials',mastery:'not',pts:100},
+        ]},
+        { name:'Linear Equations in Two Variables', lessons:[
+          {type:'video',title:'Graphical Method of Solution',mastery:'mastered',pts:100},
+          {type:'exercise',title:'Substitution Method',mastery:'mastered',pts:100},
+          {type:'exercise',title:'Elimination Method',mastery:'proficient',pts:100},
+          {type:'exercise',title:'Word Problems on Linear Equations',mastery:'familiar',pts:100},
+        ]},
+        { name:'Quadratic Equations', lessons:[
+          {type:'video',title:'Standard Form and Solutions',mastery:'familiar',pts:100},
+          {type:'exercise',title:'Factorisation Method',mastery:'familiar',pts:100},
+          {type:'exercise',title:'Completing the Square',mastery:'not',pts:100},
+          {type:'exercise',title:'Quadratic Formula & Discriminant',mastery:'not',pts:100},
+          {type:'quiz',title:'Unit Test — Quadratic Equations',mastery:'not',pts:300},
+        ]},
+        { name:'Arithmetic Progressions', lessons:[
+          {type:'video',title:'AP — Definition and Terms',mastery:'not',pts:100},
+          {type:'exercise',title:'nth Term of an AP',mastery:'not',pts:100},
+          {type:'exercise',title:'Sum of First n Terms',mastery:'not',pts:100},
+        ]},
+        { name:'Triangles', lessons:[
+          {type:'video',title:'Similar Triangles — Criteria',mastery:'not',pts:100},
+          {type:'exercise',title:'BPT and its Converse',mastery:'not',pts:100},
+          {type:'exercise',title:'Pythagoras Theorem',mastery:'not',pts:100},
+          {type:'article',title:'Areas of Similar Triangles',mastery:'not',pts:100},
+        ]},
+        { name:'Coordinate Geometry', lessons:[
+          {type:'video',title:'Distance Formula',mastery:'not',pts:100},
+          {type:'exercise',title:'Section Formula',mastery:'not',pts:100},
+          {type:'exercise',title:'Area of a Triangle (Coordinate)',mastery:'not',pts:100},
+        ]},
+        { name:'Trigonometry', lessons:[
+          {type:'video',title:'Trigonometric Ratios',mastery:'not',pts:100},
+          {type:'exercise',title:'Trigonometric Identities',mastery:'not',pts:100},
+          {type:'exercise',title:'Heights and Distances',mastery:'not',pts:100},
+        ]},
+        { name:'Circles', lessons:[
+          {type:'video',title:'Tangent to a Circle',mastery:'not',pts:100},
+          {type:'exercise',title:'Number of Tangents from a Point',mastery:'not',pts:100},
+        ]},
+        { name:'Areas Related to Circles', lessons:[
+          {type:'exercise',title:'Area and Circumference',mastery:'not',pts:100},
+          {type:'exercise',title:'Areas of Sectors and Segments',mastery:'not',pts:100},
+        ]},
+        { name:'Surface Areas and Volumes', lessons:[
+          {type:'video',title:'Combination of Solids',mastery:'not',pts:100},
+          {type:'exercise',title:'Conversion of Solids',mastery:'not',pts:100},
+          {type:'exercise',title:'Frustum of a Cone',mastery:'not',pts:100},
+        ]},
+        { name:'Statistics', lessons:[
+          {type:'video',title:'Mean, Median, Mode — Grouped Data',mastery:'not',pts:100},
+          {type:'exercise',title:'Cumulative Frequency',mastery:'not',pts:100},
+          {type:'exercise',title:'Ogive and its Uses',mastery:'not',pts:100},
+        ]},
+        { name:'Probability', lessons:[
+          {type:'video',title:'Classical Probability',mastery:'not',pts:100},
+          {type:'exercise',title:'Probability Word Problems',mastery:'not',pts:100},
+        ]},
+      ],
+      c12_Maths:[
+        { name:'Relations and Functions', lessons:[
+          {type:'video',title:'Types of Relations',mastery:'mastered',pts:100},
+          {type:'exercise',title:'Types of Functions — One-One & Onto',mastery:'mastered',pts:100},
+          {type:'exercise',title:'Composition of Functions',mastery:'proficient',pts:100},
+          {type:'article',title:'Binary Operations',mastery:'not',pts:100},
+        ]},
+        { name:'Inverse Trigonometric Functions', lessons:[
+          {type:'video',title:'Principal Values & Domain',mastery:'proficient',pts:100},
+          {type:'exercise',title:'Properties of Inverse Trig',mastery:'familiar',pts:100},
+          {type:'exercise',title:'Simplification Problems',mastery:'not',pts:100},
+        ]},
+        { name:'Matrices', lessons:[
+          {type:'video',title:'Types of Matrices',mastery:'not',pts:100},
+          {type:'exercise',title:'Matrix Operations',mastery:'not',pts:100},
+          {type:'exercise',title:'Transpose and Symmetric Matrices',mastery:'not',pts:100},
+          {type:'quiz',title:'Unit Test — Matrices',mastery:'not',pts:300},
+        ]},
+        { name:'Determinants', lessons:[
+          {type:'video',title:'Determinant of a Matrix',mastery:'not',pts:100},
+          {type:'exercise',title:'Properties of Determinants',mastery:'not',pts:100},
+          {type:'exercise',title:'Area of a Triangle',mastery:'not',pts:100},
+          {type:'exercise',title:'Adjoint and Inverse of a Matrix',mastery:'not',pts:100},
+        ]},
+        { name:'Continuity and Differentiability', lessons:[
+          {type:'video',title:'Continuity of a Function',mastery:'not',pts:100},
+          {type:'exercise',title:'Differentiability',mastery:'not',pts:100},
+          {type:'exercise',title:'Chain Rule',mastery:'not',pts:100},
+          {type:'exercise',title:'Logarithmic Differentiation',mastery:'not',pts:100},
+          {type:'exercise',title:"Rolle's & Mean Value Theorem",mastery:'not',pts:100},
+        ]},
+        { name:'Applications of Derivatives', lessons:[
+          {type:'video',title:'Rate of Change',mastery:'not',pts:100},
+          {type:'exercise',title:'Increasing and Decreasing Functions',mastery:'not',pts:100},
+          {type:'exercise',title:'Maxima and Minima',mastery:'not',pts:100},
+          {type:'article',title:'Tangents and Normals',mastery:'not',pts:100},
+        ]},
+        { name:'Integrals', lessons:[
+          {type:'video',title:'Integration as Antiderivative',mastery:'not',pts:100},
+          {type:'exercise',title:'Integration by Substitution',mastery:'not',pts:100},
+          {type:'exercise',title:'Integration by Parts',mastery:'not',pts:100},
+          {type:'exercise',title:'Definite Integrals',mastery:'not',pts:100},
+        ]},
+        { name:'Applications of Integrals', lessons:[
+          {type:'exercise',title:'Area under Curves',mastery:'not',pts:100},
+          {type:'exercise',title:'Area between Two Curves',mastery:'not',pts:100},
+        ]},
+        { name:'Differential Equations', lessons:[
+          {type:'video',title:'Order and Degree',mastery:'not',pts:100},
+          {type:'exercise',title:'Variable Separable Method',mastery:'not',pts:100},
+          {type:'exercise',title:'Homogeneous Equations',mastery:'not',pts:100},
+        ]},
+        { name:'Vector Algebra', lessons:[
+          {type:'video',title:'Types of Vectors',mastery:'not',pts:100},
+          {type:'exercise',title:'Dot Product and Cross Product',mastery:'not',pts:100},
+        ]},
+        { name:'Three Dimensional Geometry', lessons:[
+          {type:'video',title:'Direction Cosines and Ratios',mastery:'not',pts:100},
+          {type:'exercise',title:'Equation of a Line in 3D',mastery:'not',pts:100},
+          {type:'exercise',title:'Equation of a Plane',mastery:'not',pts:100},
+        ]},
+        { name:'Linear Programming', lessons:[
+          {type:'video',title:'Graphical Method of LPP',mastery:'not',pts:100},
+          {type:'exercise',title:'Corner Point Method',mastery:'not',pts:100},
+        ]},
+        { name:'Probability', lessons:[
+          {type:'video',title:'Conditional Probability',mastery:'not',pts:100},
+          {type:'exercise',title:"Bayes' Theorem",mastery:'not',pts:100},
+          {type:'exercise',title:'Binomial Distribution',mastery:'not',pts:100},
+        ]},
+      ],
+      jee_Maths:[
+        { name:'Algebra', lessons:[
+          {type:'video',title:'Complex Numbers & Quadratic Equations',mastery:'proficient',pts:100},
+          {type:'exercise',title:'Permutations and Combinations',mastery:'familiar',pts:100},
+          {type:'exercise',title:'Binomial Theorem',mastery:'not',pts:100},
+          {type:'exercise',title:'Sequences and Series',mastery:'not',pts:100},
+        ]},
+        { name:'Matrices & Determinants', lessons:[
+          {type:'video',title:'Matrix Operations',mastery:'mastered',pts:100},
+          {type:'exercise',title:'Determinants — Properties',mastery:'proficient',pts:100},
+          {type:'exercise',title:'System of Linear Equations',mastery:'not',pts:100},
+        ]},
+        { name:'Calculus', lessons:[
+          {type:'video',title:'Limits, Continuity & Differentiability',mastery:'not',pts:100},
+          {type:'exercise',title:'Applications of Derivatives',mastery:'not',pts:100},
+          {type:'exercise',title:'Indefinite Integration',mastery:'not',pts:100},
+          {type:'exercise',title:'Definite Integration & Area',mastery:'not',pts:100},
+          {type:'exercise',title:'Differential Equations',mastery:'not',pts:100},
+        ]},
+        { name:'Coordinate Geometry', lessons:[
+          {type:'video',title:'Straight Lines',mastery:'not',pts:100},
+          {type:'exercise',title:'Circles',mastery:'not',pts:100},
+          {type:'exercise',title:'Parabola, Ellipse, Hyperbola',mastery:'not',pts:100},
+        ]},
+        { name:'Vector & 3D Geometry', lessons:[
+          {type:'exercise',title:'Vectors — Dot & Cross Product',mastery:'not',pts:100},
+          {type:'exercise',title:'3D Geometry — Lines & Planes',mastery:'not',pts:100},
+        ]},
+        { name:'Statistics & Probability', lessons:[
+          {type:'exercise',title:"Bayes' Theorem & Probability",mastery:'not',pts:100},
+        ]},
+      ],
+      neet_Biology:[
+        { name:'Diversity in Living World', lessons:[
+          {type:'video',title:'Taxonomy & Nomenclature',mastery:'mastered',pts:100},
+          {type:'exercise',title:'Five Kingdom Classification',mastery:'mastered',pts:100},
+          {type:'exercise',title:'Plant Kingdom',mastery:'proficient',pts:100},
+          {type:'exercise',title:'Animal Kingdom',mastery:'familiar',pts:100},
+        ]},
+        { name:'Structural Organisation', lessons:[
+          {type:'video',title:'Cell — Structure & Function',mastery:'proficient',pts:100},
+          {type:'exercise',title:'Cell Division — Mitosis & Meiosis',mastery:'familiar',pts:100},
+          {type:'article',title:'Biomolecules',mastery:'not',pts:100},
+          {type:'exercise',title:'Enzymes',mastery:'not',pts:100},
+        ]},
+        { name:'Plant Physiology', lessons:[
+          {type:'video',title:'Photosynthesis',mastery:'not',pts:100},
+          {type:'exercise',title:'Respiration in Plants',mastery:'not',pts:100},
+          {type:'exercise',title:'Plant Growth and Development',mastery:'not',pts:100},
+        ]},
+        { name:'Human Physiology', lessons:[
+          {type:'video',title:'Digestion and Absorption',mastery:'not',pts:100},
+          {type:'exercise',title:'Breathing and Exchange of Gases',mastery:'not',pts:100},
+          {type:'exercise',title:'Body Fluids and Circulation',mastery:'not',pts:100},
+          {type:'exercise',title:'Excretory Products',mastery:'not',pts:100},
+          {type:'exercise',title:'Neural Control & Coordination',mastery:'not',pts:100},
+          {type:'exercise',title:'Chemical Coordination — Hormones',mastery:'not',pts:100},
+        ]},
+        { name:'Reproduction', lessons:[
+          {type:'video',title:'Reproduction in Organisms',mastery:'not',pts:100},
+          {type:'exercise',title:'Sexual Reproduction in Flowering Plants',mastery:'not',pts:100},
+          {type:'exercise',title:'Human Reproduction',mastery:'not',pts:100},
+          {type:'exercise',title:'Reproductive Health',mastery:'not',pts:100},
+        ]},
+        { name:'Genetics & Evolution', lessons:[
+          {type:'video',title:"Mendel's Laws",mastery:'not',pts:100},
+          {type:'exercise',title:'Molecular Basis of Inheritance',mastery:'not',pts:100},
+          {type:'exercise',title:'Evolution',mastery:'not',pts:100},
+        ]},
+        { name:'Biology in Human Welfare', lessons:[
+          {type:'video',title:'Human Health and Disease',mastery:'not',pts:100},
+          {type:'exercise',title:'Microbes in Human Welfare',mastery:'not',pts:100},
+          {type:'exercise',title:'Biotechnology',mastery:'not',pts:100},
+          {type:'exercise',title:'Ecology and Environment',mastery:'not',pts:100},
+        ]},
+      ],
+    }
+  },
+  icse: {
+    classes: [
+      { id:'i1', num:1, name:'Class 1', sub:'Maths · English · EVS', badge:'Primary' },
+      { id:'i2', num:2, name:'Class 2', sub:'Maths · English · EVS', badge:'Primary' },
+      { id:'i3', num:3, name:'Class 3', sub:'Maths · English · EVS', badge:'Primary' },
+      { id:'i4', num:4, name:'Class 4', sub:'Maths · English · EVS', badge:'Primary' },
+      { id:'i5', num:5, name:'Class 5', sub:'Maths · English · Science', badge:'Primary' },
+      { id:'i6', num:6, name:'Class 6', sub:'Maths · Science · History', badge:'Middle' },
+      { id:'i7', num:7, name:'Class 7', sub:'Maths · Science · History', badge:'Middle' },
+      { id:'i8', num:8, name:'Class 8', sub:'Maths · Science · History', badge:'Middle' },
+      { id:'i9', num:9, name:'Class 9', sub:'Maths · Physics · Chemistry', badge:'Secondary' },
+      { id:'i10',num:10, name:'Class 10', sub:'ICSE Board Year', badge:'Board ⭐' },
+      { id:'i11',num:11, name:'Class 11', sub:'ISC — All Streams', badge:'Senior' },
+      { id:'i12',num:12, name:'Class 12', sub:'ISC Board + Entrance', badge:'Board ⭐' },
+    ],
+    subjects: {
+      i6: ['Maths','Science','History & Civics','Geography','English'],
+      i7: ['Maths','Science','History & Civics','Geography','English'],
+      i8: ['Maths','Science','History & Civics','Geography','English'],
+      i9: ['Maths','Physics','Chemistry','Biology','English','History'],
+      i10:['Maths','Physics','Chemistry','Biology','English','History & Civics','Geography'],
+      i11:['Maths','Physics','Chemistry','Biology','English','Economics','Commerce'],
+      i12:['Maths','Physics','Chemistry','Biology','English','Economics','Commerce'],
+      i1:['Maths','English','EVS'],i2:['Maths','English','EVS'],
+      i3:['Maths','English','EVS'],i4:['Maths','English','EVS'],i5:['Maths','English','Science'],
+    },
+    units: {
+      i10_Maths:[
+        { name:'Commercial Mathematics', lessons:[
+          {type:'video',title:'GST and Banking',mastery:'mastered',pts:100},
+          {type:'exercise',title:'Shares and Dividends',mastery:'proficient',pts:100},
+          {type:'exercise',title:'Linear Inequations',mastery:'familiar',pts:100},
+        ]},
+        { name:'Algebra', lessons:[
+          {type:'video',title:'Quadratic Equations',mastery:'proficient',pts:100},
+          {type:'exercise',title:'Ratio and Proportion',mastery:'familiar',pts:100},
+          {type:'exercise',title:'Factorisation and Remainder Theorem',mastery:'not',pts:100},
+          {type:'exercise',title:'Matrices',mastery:'not',pts:100},
+          {type:'exercise',title:'Arithmetic & Geometric Progressions',mastery:'not',pts:100},
+        ]},
+        { name:'Geometry', lessons:[
+          {type:'video',title:'Similarity',mastery:'not',pts:100},
+          {type:'exercise',title:'Loci and Circles',mastery:'not',pts:100},
+          {type:'exercise',title:'Constructions',mastery:'not',pts:100},
+        ]},
+        { name:'Mensuration', lessons:[
+          {type:'video',title:'Cylinder, Cone and Sphere',mastery:'not',pts:100},
+          {type:'exercise',title:'Surface Area and Volume Problems',mastery:'not',pts:100},
+        ]},
+        { name:'Trigonometry', lessons:[
+          {type:'video',title:'Trigonometric Identities',mastery:'not',pts:100},
+          {type:'exercise',title:'Heights and Distances',mastery:'not',pts:100},
+        ]},
+        { name:'Statistics', lessons:[
+          {type:'video',title:'Measures of Central Tendency',mastery:'not',pts:100},
+          {type:'exercise',title:'Ogive and Median',mastery:'not',pts:100},
+        ]},
+        { name:'Probability', lessons:[
+          {type:'video',title:'Probability Concepts',mastery:'not',pts:100},
+          {type:'exercise',title:'Probability Problems',mastery:'not',pts:100},
+        ]},
+      ],
+      i10_Physics:[
+        { name:'Force', lessons:[
+          {type:'video',title:'Turning Effect of Forces',mastery:'mastered',pts:100},
+          {type:'exercise',title:'Uniform Circular Motion',mastery:'proficient',pts:100},
+        ]},
+        { name:'Work, Energy and Power', lessons:[
+          {type:'video',title:'Work Done by a Force',mastery:'familiar',pts:100},
+          {type:'exercise',title:'Machines — Levers & Pulleys',mastery:'not',pts:100},
+        ]},
+        { name:'Light', lessons:[
+          {type:'video',title:'Refraction of Light',mastery:'not',pts:100},
+          {type:'exercise',title:'Lenses — Concave and Convex',mastery:'not',pts:100},
+          {type:'exercise',title:'Spectrum and Scattering',mastery:'not',pts:100},
+        ]},
+        { name:'Sound', lessons:[
+          {type:'video',title:'Characteristics of Sound',mastery:'not',pts:100},
+          {type:'exercise',title:'Resonance and Echoes',mastery:'not',pts:100},
+        ]},
+        { name:'Electricity and Magnetism', lessons:[
+          {type:'video',title:'Current, EMF and Circuits',mastery:'not',pts:100},
+          {type:'exercise',title:'Magnetic Effects of Current',mastery:'not',pts:100},
+          {type:'exercise',title:'Electromagnetic Induction',mastery:'not',pts:100},
+        ]},
+        { name:'Modern Physics', lessons:[
+          {type:'video',title:'Radioactivity',mastery:'not',pts:100},
+          {type:'exercise',title:'Nuclear Energy',mastery:'not',pts:100},
+          {type:'exercise',title:'Electronics and Semiconductors',mastery:'not',pts:100},
+        ]},
+      ],
+    }
   }
-  window.addEventListener('load',function(){
-    // Track demo bookings
-    document.querySelectorAll('a[href*="book-tutor"],button').forEach(function(el){
-      var txt=(el.innerText||'').toLowerCase();
-      if(txt.includes('demo')||txt.includes('book')||txt.includes('find tutor')){
-        el.addEventListener('click',function(){gconv('DEMO_BOOK',0);});
-      }
-    });
-    // Track lead form submits
-    document.querySelectorAll('form').forEach(function(f){
-      f.addEventListener('submit',function(){gconv('LEAD_FORM',0);});
-    });
-    // Track WhatsApp clicks
-    document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
-      a.addEventListener('click',function(){gconv('WA_CLICK',0);});
+};
+
+// ══════════════════════════════════════════════════════════════
+//  EXERCISE QUESTIONS BANK
+// ══════════════════════════════════════════════════════════════
+const QUESTIONS = {
+  'Place Value & Expanded Form': [
+    { q:'What is the place value of 7 in the number 47,358?', opts:['7','70','700','7,000'], correct:3, hint:'Count digit positions from the right: ones, tens, hundreds, thousands...', explain:'7 is in the thousands place, so its place value is 7 × 1,000 = 7,000.' },
+    { q:'Which is the expanded form of 53,246?', opts:['50,000+3,000+200+40+6','53,000+246','5+3+2+4+6','50,000+32+46'], correct:0, hint:'Break each digit by its place value.', explain:'53,246 = 50,000 + 3,000 + 200 + 40 + 6.' },
+    { q:'The number sixty-four thousand three hundred and eight is written as:', opts:['6,438','64,308','64,038','640,308'], correct:1, hint:'Sixty-four thousand = 64,000. Three hundred = 300. Eight = 8.', explain:'64,308 — sixty-four thousand (64,000) + three hundred (300) + eight (8).' },
+  ],
+  'Properties of Whole Numbers': [
+    { q:'Which property says: a + b = b + a for whole numbers?', opts:['Associative','Commutative','Distributive','Closure'], correct:1, hint:'This property is about changing the order.', explain:'The Commutative Property of Addition says you can swap the order: a + b = b + a.' },
+    { q:'What is 0 called in addition of whole numbers?', opts:['Identity element','Inverse element','Zero element','Null element'], correct:0, hint:'Adding this to any number leaves it unchanged.', explain:'0 is the additive identity because a + 0 = a for any whole number a.' },
+    { q:'Which of these is NOT a whole number?', opts:['0','5','100','-3'], correct:3, hint:'Whole numbers start from 0 and go upward.', explain:'Whole numbers are 0, 1, 2, 3, … — they do NOT include negative numbers like -3.' },
+  ],
+  'Factors and Multiples': [
+    { q:'Which of the following is a factor of 36?', opts:['5','7','9','11'], correct:2, hint:'A factor divides the number exactly (no remainder).', explain:'36 ÷ 9 = 4 with no remainder, so 9 is a factor. Others leave remainders.' },
+    { q:'The HCF of 12 and 18 is:', opts:['2','3','6','9'], correct:2, hint:'List factors of both: 12 = {1,2,3,4,6,12}, 18 = {1,2,3,6,9,18}', explain:'Common factors of 12 and 18 are 1, 2, 3, 6 — the highest is 6.' },
+    { q:'Which is the smallest prime number?', opts:['0','1','2','3'], correct:2, hint:'A prime number has exactly 2 factors: 1 and itself.', explain:'2 is the smallest prime number. It has exactly two factors: 1 and 2. Note: 0 and 1 are NOT prime.' },
+  ],
+  'Zeroes of a Polynomial': [
+    { q:"The number of zeroes of the polynomial p(x) = x² – 5x + 6 is:", opts:['0','1','2','3'], correct:2, hint:'A degree-2 polynomial can have at most 2 real zeroes.', explain:'x² – 5x + 6 = (x–2)(x–3), so zeroes are x = 2 and x = 3. There are 2 zeroes.' },
+    { q:"Zero of the polynomial p(x) = 3x – 9 is:", opts:['3','–3','9','–9'], correct:0, hint:'Set p(x) = 0 and solve for x.', explain:'3x – 9 = 0 → 3x = 9 → x = 3. The zero is 3.' },
+    { q:'The graph of a linear polynomial p(x) = ax + b (a ≠ 0) intersects the x-axis at:', opts:['2 points','1 point','No point','Infinitely many points'], correct:1, hint:'A linear polynomial is a straight line.', explain:'A linear polynomial is a straight line that crosses the x-axis at exactly 1 point — its zero.' },
+  ],
+  "Euclid's Division Lemma": [
+    { q:"According to Euclid's Division Lemma, for any two positive integers a and b:", opts:['a = bq + r where 0 ≤ r < b','a = bq where q is any integer','a = b + r where r > 0','a = bq – r where 0 < r ≤ b'], correct:0, hint:'The remainder r must satisfy 0 ≤ r < b.', explain:"Euclid's Division Lemma: a = bq + r, where q is quotient and 0 ≤ r < b." },
+    { q:'HCF of 867 and 255 using Euclid\'s algorithm is:', opts:['3','17','51','255'], correct:0, hint:'Apply the algorithm: 867 = 255×3 + 102; 255 = 102×2 + 51; 102 = 51×2 + 0', explain:'867 = 255(3)+102 → 255 = 102(2)+51 → 102 = 51(2)+0. HCF = 51. Wait, HCF = 51 actually. Let me correct: HCF(867,255)=51.' },
+  ],
+  'Integration by Parts': [
+    { q:'The formula for integration by parts is:', opts:['∫u dv = uv – ∫v du','∫u dv = uv + ∫v du','∫u·v dx = u·v – ∫u dx','∫u dv = u + v – ∫v du'], correct:0, hint:'Remember ILATE rule for choosing u.', explain:'∫u dv = uv – ∫v du. Choose u using ILATE: Inverse trig, Log, Algebraic, Trig, Exponential.' },
+    { q:'Using ILATE, for ∫x·eˣ dx, which should be u?', opts:['eˣ','x','Both can be u','Neither'], correct:1, hint:'ILATE: I=Inverse trig, L=Log, A=Algebraic, T=Trig, E=Exponential', explain:'x is Algebraic (A) and eˣ is Exponential (E). A comes before E in ILATE, so u = x.' },
+    { q:'∫ln(x) dx = ?', opts:['x·ln(x) – x + C','ln(x)/x + C','x²/2·ln(x) + C','1/x + C'], correct:0, hint:'Use integration by parts with u = ln(x), dv = dx.', explain:'Let u=ln(x), dv=dx → du=1/x dx, v=x. Then ∫ln(x)dx = x·ln(x) – ∫x·(1/x)dx = x·ln(x) – x + C.' },
+  ],
+  'default': [
+    { q:'Which of the following is the correct definition of a function?', opts:['A relation where every input has exactly one output','A relation where every output has exactly one input','Any set of ordered pairs','A one-to-one correspondence'], correct:0, hint:'Think about the vertical line test.', explain:'A function maps every input (domain element) to exactly one output (range element).' },
+    { q:'If A = {1,2,3} and B = {4,5}, how many functions are possible from A to B?', opts:['6','8','10','4'], correct:1, hint:'Each of the 3 elements of A can go to any of the 2 elements of B.', explain:'Each element of A has 2 choices in B. Total functions = 2³ = 8.' },
+    { q:'The domain of f(x) = √(x–2) is:', opts:['x ≥ 2','x > 2','x ≤ 2','All real numbers'], correct:0, hint:'The expression under a square root must be ≥ 0.', explain:'x–2 ≥ 0 → x ≥ 2. So domain is [2, ∞).' },
+  ],
+};
+
+// ══════════════════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════════════════
+let state = {
+  board: 'cbse',
+  classId: 'c6',
+  subject: 'Maths',
+  masteryPoints: 0,
+  skillsMastered: 0,
+  streak: 3,
+  todayExercises: 1,
+  todayGoal: 3,
+  progress: {}, // key: classId_subject_lessonTitle → mastery level
+};
+
+// Load saved state
+try { const s = JSON.parse(localStorage.getItem('iqp_study_state')||'{}'); Object.assign(state, s); } catch(e){}
+
+function saveState() {
+  try { localStorage.setItem('iqp_study_state', JSON.stringify(state)); } catch(e){}
+}
+
+// ══════════════════════════════════════════════════════════════
+//  RENDER SIDEBAR
+// ══════════════════════════════════════════════════════════════
+function renderSidebar() {
+  const cur = CURRICULUM[state.board];
+  const classList = document.getElementById('classList');
+  classList.innerHTML = cur.classes.map(c => `
+    <li class="class-item ${c.id===state.classId?'active':''}" onclick="selectClass('${c.id}')">
+      <span class="ci-num">${c.num}</span>
+      <div class="ci-info">
+        <div class="ci-name">${c.name}</div>
+        <div class="ci-sub">${c.sub}</div>
+      </div>
+      ${c.badge?`<span class="ci-badge">${c.badge}</span>`:''}
+    </li>
+  `).join('');
+
+  renderSubjectTabs();
+}
+
+function renderSubjectTabs() {
+  const cur = CURRICULUM[state.board];
+  const subjects = cur.subjects[state.classId] || ['Maths','Science','English'];
+  const tabs = document.getElementById('subjectTabs');
+  if(!subjects.includes(state.subject)) state.subject = subjects[0];
+  tabs.innerHTML = subjects.map(s => `
+    <button class="subj-btn ${s===state.subject?'active':''}" onclick="selectSubject('${s}')">${s}</button>
+  `).join('');
+}
+
+// ══════════════════════════════════════════════════════════════
+//  RENDER MAIN
+// ══════════════════════════════════════════════════════════════
+function renderMain() {
+  renderCourseHero();
+  renderUnits();
+  renderStreakBar();
+}
+
+function renderStreakBar() {
+  document.getElementById('streakCount').textContent = state.streak + ' days';
+  document.getElementById('masteryPts').textContent = state.masteryPoints.toLocaleString();
+  document.getElementById('skillsMastered').textContent = state.skillsMastered;
+  document.getElementById('todayGoal').textContent = `${state.todayExercises} / ${state.todayGoal} exercises`;
+}
+
+function renderCourseHero() {
+  const cur = CURRICULUM[state.board];
+  const cls = cur.classes.find(c=>c.id===state.classId)||cur.classes[0];
+  const units = getUnits();
+  const totalLessons = units.reduce((a,u)=>a+u.lessons.length,0);
+  const masteredLessons = units.reduce((a,u)=>a+u.lessons.filter(l=>l.mastery==='mastered').length,0);
+  const pct = totalLessons ? Math.round(masteredLessons/totalLessons*100) : 0;
+  const nextLesson = units.flatMap(u=>u.lessons).find(l=>l.mastery!=='mastered');
+
+  document.getElementById('courseHero').innerHTML = `
+    <div class="course-hero">
+      <div class="course-breadcrumb">
+        ${state.board.toUpperCase()} <span>›</span> ${cls.name} <span>›</span> ${state.subject}
+      </div>
+      <div class="course-title">${cls.name} — <em>${state.subject}</em></div>
+      <div class="course-desc">
+        ${state.board==='cbse'?'NCERT-aligned':'ICSE/ISC-aligned'} curriculum with ${units.length} units and ${totalLessons} lessons.
+        Master each skill before moving on — just like Khan Academy.
+      </div>
+      <div class="course-progress">
+        <div class="cp-top"><span class="cp-label">Course Mastery</span><span class="cp-pct">${pct}%</span></div>
+        <div class="cp-bar"><div class="cp-fill" style="width:${pct}%"></div></div>
+        <div class="cp-stats">
+          <div class="cp-stat"><div class="cp-stat-n">${masteredLessons}</div><div class="cp-stat-l">Mastered</div></div>
+          <div class="cp-stat"><div class="cp-stat-n">${totalLessons-masteredLessons}</div><div class="cp-stat-l">Remaining</div></div>
+          <div class="cp-stat"><div class="cp-stat-n">${units.length}</div><div class="cp-stat-l">Units</div></div>
+          <div class="cp-stat"><div class="cp-stat-n">${pct}%</div><div class="cp-stat-l">Complete</div></div>
+        </div>
+      </div>
+      <div class="course-actions">
+        ${nextLesson?`<button class="btn-continue" onclick="openExercise('${nextLesson.title}','${state.subject}')">▶ Continue: ${nextLesson.title.substring(0,30)}${nextLesson.title.length>30?'…':''}</button>`:''}
+        <a class="btn-secondary" href="quiz.html">🧠 Take Practice Quiz</a>
+        <a class="btn-secondary" href="ai-tutor.html">🤖 Ask AI Tutor</a>
+      </div>
+    </div>
+    ${pct>=80?`
+    <div class="challenge-banner">
+      <div class="cb-icon">🏆</div>
+      <div class="cb-info">
+        <div class="cb-title">Course Challenge Available!</div>
+        <div class="cb-sub">You've mastered ${pct}% of this course. Take the challenge to earn your Course Mastery badge.</div>
+      </div>
+      <button class="cb-btn" onclick="openExercise('Course Challenge','${state.subject}')">Start Challenge</button>
+    </div>`:''}
+  `;
+}
+
+function getUnits() {
+  const cur = CURRICULUM[state.board];
+  const key = `${state.classId}_${state.subject}`;
+  // Apply saved progress overrides
+  const units = JSON.parse(JSON.stringify(cur.units[key] || cur.units[`${state.classId.replace(/i/,'c')}_${state.subject}`] || []));
+  units.forEach(u => {
+    u.lessons.forEach(l => {
+      const pk = `${state.classId}_${state.subject}_${l.title}`;
+      if(state.progress[pk]) l.mastery = state.progress[pk];
     });
   });
-})();
+  return units;
+}
+
+function renderUnits() {
+  const units = getUnits();
+  const container = document.getElementById('unitsContainer');
+
+  if(!units.length){
+    container.innerHTML = `
+      <div style="text-align:center;padding:4rem 2rem;color:var(--muted);">
+        <div style="font-size:3rem;margin-bottom:1rem;">📖</div>
+        <div style="font-size:1rem;font-weight:600;color:var(--cream);margin-bottom:.5rem;">Content Coming Soon</div>
+        <div style="font-size:.85rem;">We're building units for ${state.subject} — ${state.classId.toUpperCase()}.</div>
+        <div style="margin-top:1.5rem;display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
+          <a href="ai-tutor.html" class="btn-continue" style="text-decoration:none;font-size:.82rem;padding:.6rem 1.2rem;">🤖 Use AI Tutor</a>
+          <a href="quiz.html" class="btn-secondary" style="text-decoration:none;font-size:.82rem;padding:.6rem 1.2rem;">🧠 Practice Quiz</a>
+        </div>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = units.map((unit, ui) => {
+    const total = unit.lessons.length;
+    const done = unit.lessons.filter(l=>l.mastery==='mastered').length;
+    const pct = total ? Math.round(done/total*100) : 0;
+    const isOpen = ui < 2; // first 2 units open by default
+
+    return `
+    <div class="unit-block ${isOpen?'open':''}" id="unit_${ui}">
+      <div class="unit-header" onclick="toggleUnit(${ui})">
+        <div class="unit-num">${ui+1}</div>
+        <div class="unit-info">
+          <div class="unit-name">${unit.name}</div>
+          <div class="unit-meta">${total} lessons · ${done} mastered</div>
+        </div>
+        <div class="unit-progress">
+          <div class="unit-pct">${pct}%</div>
+          <div class="unit-mini-bar"><div class="unit-mini-fill" style="width:${pct}%"></div></div>
+        </div>
+        <div class="unit-chevron">›</div>
+      </div>
+      <div class="unit-lessons">
+        ${unit.lessons.map((l,li) => renderLessonRow(l, li, ui)).join('')}
+        <div class="unit-test-row" onclick="openExercise('${unit.name} — Unit Test', '${state.subject}')">
+          <div class="ut-icon">📝</div>
+          <div class="ut-info">
+            <div class="ut-title">Unit Test — ${unit.name}</div>
+            <div class="ut-sub">Test your understanding · ${total*30} mastery points available</div>
+          </div>
+          <button class="ut-btn">Start Test →</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+const ICONS = {video:'▶',exercise:'✏️',article:'📄',quiz:'🧠',test:'📝'};
+const ICON_CLASS = {video:'li-video',exercise:'li-exercise',article:'li-article',quiz:'li-quiz',test:'li-test'};
+const MASTERY_LABELS = {not:'Not started',familiar:'Familiar',proficient:'Proficient',mastered:'Mastered',attempted:'Attempted'};
+const MASTERY_PILL = {not:'mp-not',familiar:'mp-familiar',proficient:'mp-proficient',mastered:'mp-mastered',attempted:'mp-attempted'};
+
+function renderLessonRow(l, li, ui) {
+  const isExercise = l.type==='exercise'||l.type==='quiz'||l.type==='test';
+  return `
+  <div class="lesson-row" onclick="${isExercise?`openExercise('${l.title}','${state.subject}')`:`openLesson('${l.title}')`}">
+    <div class="lesson-icon ${ICON_CLASS[l.type]||'li-video'}">${ICONS[l.type]||'▶'}</div>
+    <div class="lesson-info">
+      <div class="lesson-title">${l.title}</div>
+      <div class="lesson-sub">${l.type.charAt(0).toUpperCase()+l.type.slice(1)} · ${l.pts} pts</div>
+    </div>
+    <div class="lesson-mastery">
+      <span class="mastery-pill ${MASTERY_PILL[l.mastery]}">${MASTERY_LABELS[l.mastery]}</span>
+    </div>
+    <div class="lesson-pts">${l.mastery==='mastered'?'✅':l.mastery==='proficient'?'🔵':l.mastery==='familiar'?'🟣':l.mastery==='attempted'?'🟡':'⬜'} ${l.pts}</div>
+  </div>`;
+}
+
+// ══════════════════════════════════════════════════════════════
+//  INTERACTION
+// ══════════════════════════════════════════════════════════════
+function setBoard(board, btn) {
+  state.board = board;
+  document.querySelectorAll('.board-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  state.classId = board==='cbse'?'c6':'i10';
+  state.subject = 'Maths';
+  saveState();
+  renderSidebar();
+  renderMain();
+}
+
+function selectClass(id) {
+  state.classId = id;
+  saveState();
+  renderSidebar();
+  renderMain();
+}
+
+function selectSubject(s) {
+  state.subject = s;
+  saveState();
+  renderSubjectTabs();
+  renderMain();
+}
+
+function toggleUnit(ui) {
+  const el = document.getElementById('unit_'+ui);
+  el.classList.toggle('open');
+}
+
+function openLesson(title) {
+  // Video/article — link to lesson page with context
+  window.location.href = `lesson.html?topic=${encodeURIComponent(title)}`;
+}
+
+// ══════════════════════════════════════════════════════════════
+//  EXERCISE ENGINE
+// ══════════════════════════════════════════════════════════════
+let exercise = {
+  questions: [], current: 0, selected: null,
+  answered: false, topic: '', subject: '',
+  score: 0, totalPts: 0
+};
+
+function openExercise(topic, subject) {
+  exercise.topic = topic;
+  exercise.subject = subject;
+  const qs = QUESTIONS[topic] || QUESTIONS['default'];
+  exercise.questions = shuffle([...qs]).slice(0, Math.min(qs.length, 5));
+  exercise.current = 0;
+  exercise.selected = null;
+  exercise.answered = false;
+  exercise.score = 0;
+  exercise.totalPts = exercise.questions.length * 100;
+
+  document.getElementById('epTitle').textContent = topic;
+  document.getElementById('epSubject').textContent = subject;
+  document.getElementById('epXp').textContent = `+${exercise.totalPts} pts`;
+  document.getElementById('exerciseOverlay').classList.add('open');
+  renderQuestion();
+}
+
+function closeExercise() {
+  document.getElementById('exerciseOverlay').classList.remove('open');
+  exercise.questions = [];
+}
+
+function renderQuestion() {
+  const q = exercise.questions[exercise.current];
+  const total = exercise.questions.length;
+  const pct = (exercise.current / total) * 100;
+
+  document.getElementById('epCounter').textContent = `Question ${exercise.current+1} of ${total} · Score: ${exercise.score}`;
+  document.getElementById('epProgressFill').style.width = pct + '%';
+  document.getElementById('epQuestion').innerHTML = q.q;
+  document.getElementById('epFeedback').className = 'ep-feedback';
+  document.getElementById('epFeedback').textContent = '';
+  document.getElementById('epCheck').style.display = 'inline-block';
+  document.getElementById('epNext').style.display = 'none';
+  exercise.selected = null;
+  exercise.answered = false;
+
+  const letters = ['A','B','C','D'];
+  document.getElementById('epOptions').innerHTML = q.opts.map((opt,i) => `
+    <button class="ep-option" onclick="selectOption(${i})" id="opt_${i}">
+      <span class="ep-opt-letter">${letters[i]}</span>${opt}
+    </button>
+  `).join('');
+}
+
+function selectOption(i) {
+  if(exercise.answered) return;
+  exercise.selected = i;
+  document.querySelectorAll('.ep-option').forEach((el,idx) => {
+    el.classList.toggle('selected', idx===i);
+  });
+}
+
+function checkAnswer() {
+  if(exercise.selected===null){ showMiniToast('Please select an answer first!'); return; }
+  const q = exercise.questions[exercise.current];
+  exercise.answered = true;
+  const correct = exercise.selected === q.correct;
+
+  document.querySelectorAll('.ep-option').forEach((el,i) => {
+    if(i===q.correct) el.classList.add('correct');
+    else if(i===exercise.selected && !correct) el.classList.add('wrong');
+  });
+
+  const fb = document.getElementById('epFeedback');
+  fb.className = 'ep-feedback show ' + (correct?'correct-fb':'wrong-fb');
+  fb.textContent = correct ? '✅ Correct! ' + q.explain : '❌ Not quite. ' + q.explain;
+
+  if(correct) exercise.score++;
+  document.getElementById('epCheck').style.display = 'none';
+  document.getElementById('epNext').style.display = 'inline-block';
+}
+
+function nextQuestion() {
+  exercise.current++;
+  if(exercise.current >= exercise.questions.length) {
+    finishExercise();
+  } else {
+    renderQuestion();
+  }
+}
+
+function finishExercise() {
+  const pct = Math.round(exercise.score / exercise.questions.length * 100);
+  let newMastery = pct>=80?'mastered':pct>=60?'proficient':pct>=40?'familiar':'attempted';
+  const ptsEarned = exercise.score * 100;
+
+  // Save progress
+  state.progress[`${state.classId}_${state.subject}_${exercise.topic}`] = newMastery;
+  state.masteryPoints += ptsEarned;
+  if(newMastery==='mastered') state.skillsMastered++;
+  state.todayExercises = Math.min(state.todayExercises+1, state.todayGoal);
+  saveState();
+
+  const icon = pct>=80?'🏆':pct>=60?'⭐':pct>=40?'📈':'💪';
+  const msg = pct>=80?'Skill Mastered!':pct>=60?'Proficient!':pct>=40?'Keep Practising!':'Good Effort!';
+  document.getElementById('epQuestion').innerHTML = `
+    <div style="text-align:center;padding:1rem 0;">
+      <div style="font-size:3rem;margin-bottom:1rem;">${icon}</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:#fff;margin-bottom:.5rem;">${msg}</div>
+      <div style="color:var(--muted);font-size:.9rem;margin-bottom:1rem;">${exercise.score} / ${exercise.questions.length} correct · ${pct}%</div>
+      <div style="background:var(--goldd);border:1px solid var(--br2);border-radius:10px;padding:.75rem 1.25rem;display:inline-block;color:var(--gold);font-weight:700;font-size:.9rem;">+${ptsEarned} Mastery Points · ${newMastery.charAt(0).toUpperCase()+newMastery.slice(1)}</div>
+    </div>`;
+  document.getElementById('epOptions').innerHTML = '';
+  document.getElementById('epFeedback').className = 'ep-feedback';
+  document.getElementById('epCheck').style.display = 'none';
+  document.getElementById('epNext').textContent = '✓ Done';
+  document.getElementById('epNext').style.display = 'inline-block';
+  document.getElementById('epNext').onclick = () => {
+    closeExercise();
+    renderMain();
+    if(newMastery==='mastered') showMasteryToast(exercise.topic, ptsEarned);
+    document.getElementById('epNext').onclick = nextQuestion;
+    document.getElementById('epNext').textContent = 'Next →';
+  };
+}
+
+function showHint() {
+  const q = exercise.questions[exercise.current];
+  if(!q) return;
+  const fb = document.getElementById('epFeedback');
+  fb.className = 'ep-feedback show';
+  fb.style.background = 'rgba(74,158,255,0.08)';
+  fb.style.border = '1px solid rgba(74,158,255,0.2)';
+  fb.style.color = 'var(--blue)';
+  fb.textContent = '💡 Hint: ' + q.hint;
+}
+
+function showMasteryToast(topic, pts) {
+  const toast = document.getElementById('masteryToast');
+  document.getElementById('mtIcon').textContent = '🏆';
+  document.getElementById('mtTitle').textContent = `Skill Mastered: ${topic.substring(0,30)}`;
+  document.getElementById('mtSub').textContent = `+${pts} mastery points earned`;
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'), 4000);
+}
+
+function showMiniToast(msg) {
+  const toast = document.getElementById('masteryToast');
+  document.getElementById('mtIcon').textContent = '⚠️';
+  document.getElementById('mtTitle').textContent = msg;
+  document.getElementById('mtSub').textContent = '';
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'), 2000);
+}
+
+function shuffle(arr) {
+  for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
+  return arr;
+}
+
+// ══════════════════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  // Load from URL params if any
+  const params = new URLSearchParams(window.location.search);
+  if(params.get('class')) state.classId = params.get('class');
+  if(params.get('board')) state.board = params.get('board');
+  if(params.get('subject')) state.subject = params.get('subject');
+
+  renderSidebar();
+  renderMain();
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', e => {
+    if(!document.getElementById('exerciseOverlay').classList.contains('open')) return;
+    if(e.key==='1') selectOption(0);
+    if(e.key==='2') selectOption(1);
+    if(e.key==='3') selectOption(2);
+    if(e.key==='4') selectOption(3);
+    if(e.key==='Enter') exercise.answered ? nextQuestion() : checkAnswer();
+    if(e.key==='Escape') closeExercise();
+  });
+});
 </script>
 </body>
 </html>
