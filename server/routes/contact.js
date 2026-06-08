@@ -24,14 +24,25 @@ router.post("/", apiLimiter, baseValidation, validate, async (req, res) => {
 });
 
 // POST /api/contact/book-demo
+// Handles both student demo bookings and institute demo bookings
 router.post("/book-demo", apiLimiter, [
-  body("studentName").trim().notEmpty().withMessage("Name required"),
   body("phone").trim().notEmpty().withMessage("Phone required"),
   body("email").isEmail().withMessage("Valid email required"),
 ], validate, async (req, res) => {
   try {
-    const demo = await BookDemo.create(req.body);
-    res.status(201).json({ success: true, message: "Demo booked! You will receive a WhatsApp confirmation shortly.", demo });
+    // Normalise field names — institute page sends ownerName, student page sends studentName
+    const data = { ...req.body };
+    if (!data.studentName && data.ownerName) data.studentName = data.ownerName;
+    if (!data.studentName) data.studentName = data.name || "Not provided";
+    const demo = await BookDemo.create(data);
+    const isInstitute = !!req.body.instituteName;
+    res.status(201).json({
+      success: true,
+      message: isInstitute
+        ? "Demo booked! Our team will WhatsApp you within 2 hours."
+        : "Demo booked! You will receive a WhatsApp confirmation shortly.",
+      demo,
+    });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }

@@ -26,6 +26,7 @@ import Signup           from "./pages/Signup";
 import TutorRequest     from "./pages/TutorRequest";
 import TutorDashboard   from "./pages/TutorDashboard";
 import GlobalComparison from "./pages/GlobalComparison";
+import AITutor         from "./pages/AITutor";
 
 export default function App() {
   return (
@@ -54,6 +55,7 @@ export default function App() {
           <Route path="/dashboard"          element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
           <Route path="/parent-dashboard"   element={<ProtectedRoute><ParentDashboard /></ProtectedRoute>} />
           <Route path="/tutor-dashboard"    element={<ProtectedRoute><TutorDashboard /></ProtectedRoute>} />
+          <Route path="/ai-tutor"           element={<AITutor />} />
           <Route path="*"                   element={<NotFound />} />
         </Routes>
         <Footer />

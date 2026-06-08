@@ -8,7 +8,8 @@
 const express = require("express");
 const router  = express.Router();
 const https   = require("https");
-const { protect } = require("../middleware/auth");
+const { protect }   = require("../middleware/auth");
+const optionalAuth = require("../middleware/optionalAuth");
 
 const MODEL = "claude-sonnet-4-20250514";
 
@@ -143,7 +144,7 @@ router.post("/chat", protect, (req, res) => {
 });
 
 // ── POST /api/ai/quiz ──────────────────────────────────────────────
-router.post("/quiz", protect, async (req, res) => {
+router.post("/quiz", optionalAuth, async (req, res) => {
   const key = getKey(req);
   if (!key) return res.status(400).json({ success: false, message: "No API key" });
 
@@ -178,7 +179,7 @@ Rules: ans is 0-indexed. Follow NCERT/CBSE. Use LaTeX ($...$) for any math. Make
 });
 
 // ── POST /api/ai/tool ──────────────────────────────────────────────
-router.post("/tool", protect, (req, res) => {
+router.post("/tool", optionalAuth, (req, res) => {
   const key = getKey(req);
   if (!key) return res.status(400).json({ success: false, message: "No API key" });
 

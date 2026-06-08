@@ -308,12 +308,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
     <a class="nav-link" href="quiz.html">🧠 Quiz</a>
     <a class="nav-link" href="tutors.html">👨‍🏫 Tutors</a>
     <a class="nav-link active" href="study-material.html">📚 Study</a>
-    <a class="nav-link" href="dashboard.html">📊 Dashboard</a>
-    <a class="nav-link" href="tutor-apply.html" style="color:var(--gold);font-weight:700;">Teach With Us</a>
+    <a class="nav-link" href="/dashboard">📊 Dashboard</a>
+    <a class="nav-link" href="tutor-apply.html" style="color:var(--gold);font-weight:700;">Teach With Us</a><a class="nav-link" href="institute.html" style="color:var(--teal,#2dd4bf);border:1px solid rgba(45,212,191,0.3);padding:.3rem .8rem;border-radius:50px;font-size:.78rem;">🏫 For Institutes</a>
     <a class="nav-link" href="teacher-community.html" style="color:var(--gold);border:1px solid rgba(201,168,76,0.3);padding:.3rem .8rem;border-radius:50px;">👨‍🏫 Teacher Hub</a>
     <a class="nav-cta" href="book-tutor.html">Free Demo</a>
   </div>
-  <a href="ai-tutor.html" style="background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#0a1628;font-weight:700;padding:.4rem 1.1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;box-shadow:0 4px 10px rgba(201,168,76,.3)">🤖 AI Tutor</a>
+  <a href="/ai-tutor" style="background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#0a1628;font-weight:700;padding:.4rem 1.1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;box-shadow:0 4px 10px rgba(201,168,76,.3)">🤖 AI Tutor</a>
 </nav>
 
 <div class="page">
@@ -999,7 +999,7 @@ function renderCourseHero() {
       <div class="course-actions">
         ${nextLesson?`<button class="btn-continue" onclick="openExercise('${nextLesson.title}','${state.subject}')">▶ Continue: ${nextLesson.title.substring(0,30)}${nextLesson.title.length>30?'…':''}</button>`:''}
         <a class="btn-secondary" href="quiz.html">🧠 Take Practice Quiz</a>
-        <a class="btn-secondary" href="ai-tutor.html">🤖 Ask AI Tutor</a>
+        <a class="btn-secondary" href="/ai-tutor">🤖 Ask AI Tutor</a>
       </div>
     </div>
     ${pct>=80?`
@@ -1039,7 +1039,7 @@ function renderUnits() {
         <div style="font-size:1rem;font-weight:600;color:var(--cream);margin-bottom:.5rem;">Content Coming Soon</div>
         <div style="font-size:.85rem;">We're building units for ${state.subject} — ${state.classId.toUpperCase()}.</div>
         <div style="margin-top:1.5rem;display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
-          <a href="ai-tutor.html" class="btn-continue" style="text-decoration:none;font-size:.82rem;padding:.6rem 1.2rem;">🤖 Use AI Tutor</a>
+          <a href="/ai-tutor" class="btn-continue" style="text-decoration:none;font-size:.82rem;padding:.6rem 1.2rem;">🤖 Use AI Tutor</a>
           <a href="quiz.html" class="btn-secondary" style="text-decoration:none;font-size:.82rem;padding:.6rem 1.2rem;">🧠 Practice Quiz</a>
         </div>
       </div>`;

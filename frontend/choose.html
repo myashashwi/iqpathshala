@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>IQ Education — Pathshala Tutorial · IQ Pathshala · International Curriculum</title>
+<meta name="description" content="Choose your learning path. Pathshala Tutorial for home tuition, IQ Pathshala for online learning, or International Curriculum for IB, IGCSE, A-Levels, SAT, AP."/>
+<link rel="canonical" href="https://www.iqpathshala.com/choose.html"/>
+<meta property="og:title" content="IQ Education — Three Ways to Learn"/>
+<meta property="og:description" content="Home tuition, online platform, or international curriculum. One family of brands, built for every student."/>
+<meta property="og:image" content="https://www.iqpathshala.com/assets/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#0a1628;--deep:#0d1f3c;--sf:#111a2e;--sf2:#162038;
+  --br:rgba(255,255,255,0.07);
+  --gold:#c9a84c;--gold-l:#e8c96a;--goldd:rgba(201,168,76,0.10);--goldb:rgba(201,168,76,0.25);
+  --teal:#2dd4bf;--teald:rgba(45,212,191,0.10);--tealb:rgba(45,212,191,0.25);
+  --purple:#a78bfa;--purpled:rgba(167,139,250,0.10);--purpleb:rgba(167,139,250,0.25);
+  --green:#4ecb71;--blue:#4a9eff;--rose:#fb7185;
+  --cream:#f5f0e8;--muted:#8a9bb5;--dim:#1e2d45;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--cream);overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-thumb{background:var(--dim);}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.85rem 2rem;
+  background:rgba(10,22,40,.97);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--br);
+}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;}
+.logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold-l));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.88rem;color:#0a1628;}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:#fff;}
+.logo-text span{color:var(--gold);}
+.nav-right{display:flex;align-items:center;gap:.75rem;}
+.nav-link{color:var(--muted);font-size:.8rem;font-weight:500;text-decoration:none;transition:color .2s;}
+.nav-link:hover{color:var(--gold);}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#0a1628;font-size:.8rem;font-weight:800;padding:.48rem 1.2rem;border-radius:50px;text-decoration:none;}
+
+/* ── HERO ── */
+.hero{
+  padding:110px 2rem 60px;
+  text-align:center;
+  position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(201,168,76,.06),transparent 60%), var(--navy);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+  background-size:60px 60px;pointer-events:none;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--goldd);border:1px solid var(--goldb);
+  padding:.4rem 1.1rem;border-radius:50px;
+  font-size:.72rem;font-weight:700;color:var(--gold);
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.5rem;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.4rem,6vw,4.5rem);
+  font-weight:900;line-height:1.05;
+  color:#fff;margin-bottom:1.25rem;
+  max-width:800px;margin-left:auto;margin-right:auto;
+}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero-sub{
+  font-size:1.05rem;color:var(--muted);
+  max-width:560px;margin:0 auto 1rem;line-height:1.7;
+}
+.hero-tagline{
+  font-size:.85rem;color:var(--muted);
+  margin-bottom:3rem;
+}
+.hero-tagline strong{color:var(--cream);}
+.scroll-hint{
+  display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  color:var(--muted);font-size:.75rem;animation:bounce 2s infinite;
+}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* ── BRAND CHOOSER ── */
+.chooser{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:0;
+  min-height:100vh;
+}
+@media(max-width:900px){.chooser{grid-template-columns:1fr;min-height:auto;}}
+
+.brand-panel{
+  position:relative;overflow:hidden;
+  padding:4rem 3rem 3rem;
+  display:flex;flex-direction:column;
+  justify-content:space-between;
+  min-height:100vh;
+  cursor:pointer;
+  transition:all .4s ease;
+  border-right:1px solid var(--br);
+}
+.brand-panel:last-child{border-right:none;}
+@media(max-width:900px){
+  .brand-panel{min-height:auto;padding:3rem 2rem;border-right:none;border-bottom:1px solid var(--br);}
+  .brand-panel:last-child{border-bottom:none;}
+}
+
+/* Panel Backgrounds */
+.panel-tutorial{background:linear-gradient(160deg,#0d1a2e 0%,#0a1628 100%);}
+.panel-online{background:linear-gradient(160deg,#0f1e38 0%,#0a1628 100%);}
+.panel-intl{background:linear-gradient(160deg,#130d28 0%,#0a1628 100%);}
+
+/* Hover glow */
+.panel-tutorial:hover{background:linear-gradient(160deg,#0f2040 0%,#0c1c34 100%);border-color:var(--goldb);}
+.panel-online:hover{background:linear-gradient(160deg,#0a2035 0%,#0c1c34 100%);border-color:var(--tealb);}
+.panel-intl:hover{background:linear-gradient(160deg,#16082e 0%,#0c1028 100%);border-color:var(--purpleb);}
+
+/* Glow orbs */
+.panel-glow{
+  position:absolute;width:400px;height:400px;border-radius:50%;
+  filter:blur(80px);pointer-events:none;opacity:0;
+  transition:opacity .5s;
+}
+.brand-panel:hover .panel-glow{opacity:1;}
+.panel-tutorial .panel-glow{background:rgba(201,168,76,.07);top:-100px;right:-100px;}
+.panel-online .panel-glow{background:rgba(45,212,191,.06);top:-100px;right:-100px;}
+.panel-intl .panel-glow{background:rgba(167,139,250,.06);top:-100px;right:-100px;}
+
+/* Brand badge */
+.brand-badge{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.35rem .9rem;border-radius:50px;
+  font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;
+  margin-bottom:2rem;width:fit-content;
+}
+.badge-tutorial{background:var(--goldd);border:1px solid var(--goldb);color:var(--gold);}
+.badge-online{background:var(--teald);border:1px solid var(--tealb);color:var(--teal);}
+.badge-intl{background:var(--purpled);border:1px solid var(--purpleb);color:var(--purple);}
+
+/* Brand number */
+.brand-number{
+  font-family:'Playfair Display',serif;
+  font-size:5rem;font-weight:900;line-height:1;
+  opacity:.06;position:absolute;top:2rem;right:2rem;
+}
+.brand-number-tutorial{color:var(--gold);}
+.brand-number-online{color:var(--teal);}
+.brand-number-intl{color:var(--purple);}
+
+/* Brand icon */
+.brand-icon{
+  font-size:3.5rem;margin-bottom:1.5rem;
+  display:block;
+  transition:transform .3s;
+}
+.brand-panel:hover .brand-icon{transform:scale(1.1) rotate(-3deg);}
+
+/* Brand name */
+.brand-name{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.6rem,2.5vw,2.2rem);
+  font-weight:900;color:#fff;
+  line-height:1.1;margin-bottom:.6rem;
+}
+.brand-name em{font-style:italic;}
+.brand-name-tutorial em{color:var(--gold);}
+.brand-name-online em{color:var(--teal);}
+.brand-name-intl em{color:var(--purple);}
+
+/* Brand tagline */
+.brand-tagline{
+  font-size:.85rem;font-weight:600;
+  margin-bottom:1rem;
+  letter-spacing:.02em;
+}
+.brand-tagline-tutorial{color:var(--gold);}
+.brand-tagline-online{color:var(--teal);}
+.brand-tagline-intl{color:var(--purple);}
+
+/* Brand desc */
+.brand-desc{
+  font-size:.875rem;color:var(--muted);
+  line-height:1.75;margin-bottom:2rem;flex:1;
+}
+
+/* Features list */
+.brand-features{list-style:none;margin-bottom:2.5rem;display:flex;flex-direction:column;gap:.55rem;}
+.brand-features li{
+  display:flex;align-items:flex-start;gap:.6rem;
+  font-size:.82rem;color:var(--cream);line-height:1.4;
+}
+.feat-dot{
+  width:18px;height:18px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.65rem;flex-shrink:0;margin-top:.1rem;
+}
+.dot-tutorial{background:var(--goldd);border:1px solid var(--goldb);}
+.dot-online{background:var(--teald);border:1px solid var(--tealb);}
+.dot-intl{background:var(--purpled);border:1px solid var(--purpleb);}
+
+/* CTA Button */
+.brand-cta{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.9rem 1.25rem;border-radius:12px;
+  font-weight:700;font-size:.875rem;
+  text-decoration:none;
+  transition:all .25s;position:relative;z-index:1;
+  border:none;cursor:pointer;font-family:'DM Sans',sans-serif;width:100%;
+}
+.cta-tutorial{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#0a1628;}
+.cta-tutorial:hover{box-shadow:0 8px 28px rgba(201,168,76,.4);transform:translateY(-2px);}
+.cta-online{background:linear-gradient(135deg,#2dd4bf,#06b6d4);color:#0a1628;}
+.cta-online:hover{box-shadow:0 8px 28px rgba(45,212,191,.35);transform:translateY(-2px);}
+.cta-intl{background:linear-gradient(135deg,#a78bfa,#8b5cf6);color:#fff;}
+.cta-intl:hover{box-shadow:0 8px 28px rgba(167,139,250,.35);transform:translateY(-2px);}
+.cta-arrow{font-size:1.1rem;transition:transform .2s;}
+.brand-cta:hover .cta-arrow{transform:translateX(4px);}
+
+/* Sub-cta */
+.brand-subcta{
+  text-align:center;margin-top:.75rem;
+  font-size:.73rem;color:var(--muted);
+}
+.brand-subcta a{text-decoration:none;font-weight:600;}
+.brand-subcta a.tutorial-a{color:var(--gold);}
+.brand-subcta a.online-a{color:var(--teal);}
+.brand-subcta a.intl-a{color:var(--purple);}
+
+/* Divider lines between panels */
+.panel-divider{
+  display:none;
+  height:1px;background:linear-gradient(90deg,transparent,var(--br),transparent);
+  margin:0;
+}
+@media(max-width:900px){.panel-divider{display:block;}}
+
+/* ── COMPARISON TABLE ── */
+.compare-section{
+  padding:80px 2rem;
+  background:var(--sf);border-top:1px solid var(--br);
+}
+.compare-inner{max-width:1000px;margin:auto;}
+.sec-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;display:block;}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:900;color:#fff;line-height:1.12;margin-bottom:.5rem;}
+.sec-title em{font-style:italic;color:var(--gold);}
+.sec-sub{color:var(--muted);font-size:.9rem;line-height:1.7;margin-bottom:2.5rem;max-width:520px;}
+
+.compare-table{width:100%;border-collapse:collapse;font-size:.85rem;}
+.compare-table thead tr{border-bottom:1px solid var(--br);}
+.compare-table th{padding:.875rem 1rem;text-align:left;font-size:.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;}
+.compare-table th:nth-child(2){color:var(--gold);}
+.compare-table th:nth-child(3){color:var(--teal);}
+.compare-table th:nth-child(4){color:var(--purple);}
+.compare-table td{padding:.75rem 1rem;border-bottom:1px solid rgba(255,255,255,.03);color:var(--muted);vertical-align:top;}
+.compare-table td:first-child{color:var(--cream);font-weight:500;}
+.compare-table tr:last-child td{border-bottom:none;}
+.compare-table tbody tr:hover{background:rgba(255,255,255,.02);}
+.check-g{color:var(--green);font-weight:700;}
+.check-m{color:var(--muted);}
+.check-b{color:var(--blue);font-weight:600;}
+
+/* ── FAQ ── */
+.faq-section{padding:80px 2rem;max-width:720px;margin:auto;}
+.faq-item{border-bottom:1px solid var(--br);padding:1.25rem 0;cursor:pointer;}
+.faq-q{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.9rem;font-weight:600;color:var(--cream);}
+.faq-icon{color:var(--gold);font-size:1rem;transition:transform .25s;flex-shrink:0;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-a{font-size:.83rem;color:var(--muted);line-height:1.7;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .25s;}
+.faq-item.open .faq-a{max-height:200px;padding-top:.75rem;}
+
+/* ── GLOBAL CTA ── */
+.global-cta{
+  padding:80px 2rem;text-align:center;
+  background:linear-gradient(135deg,rgba(201,168,76,.06),rgba(167,139,250,.04));
+  border-top:1px solid var(--br);
+}
+.global-cta h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;color:#fff;margin-bottom:1rem;}
+.global-cta h2 em{font-style:italic;color:var(--gold);}
+.global-cta p{color:var(--muted);max-width:500px;margin:0 auto 2.5rem;line-height:1.7;}
+.cta-group{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-gold{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#0a1628;font-weight:800;font-size:.9rem;padding:.85rem 2rem;border-radius:10px;text-decoration:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;box-shadow:0 6px 24px rgba(201,168,76,.3);}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(201,168,76,.45);}
+.btn-teal{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--teal),#06b6d4);color:#0a1628;font-weight:800;font-size:.9rem;padding:.85rem 2rem;border-radius:10px;text-decoration:none;transition:all .2s;}
+.btn-teal:hover{transform:translateY(-2px);}
+.btn-purple{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--purple),#8b5cf6);color:#fff;font-weight:800;font-size:.9rem;padding:.85rem 2rem;border-radius:10px;text-decoration:none;transition:all .2s;}
+.btn-purple:hover{transform:translateY(-2px);}
+
+/* ── FOOTER ── */
+footer{background:rgba(5,12,25,.9);border-top:1px solid var(--br);padding:3rem 2rem 2rem;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;}
+footer h4{font-family:'Playfair Display',serif;color:#fff;font-size:.95rem;margin-bottom:1rem;}
+footer ul{list-style:none;}
+footer li{margin-bottom:.55rem;}
+footer a{text-decoration:none;color:var(--muted);font-size:.83rem;transition:color .2s;}
+footer a:hover{color:var(--gold);}
+.footer-logo{font-family:'Playfair Display',serif;font-weight:700;color:#fff;font-size:1.05rem;}
+.footer-logo span{color:var(--gold);}
+.footer-desc{font-size:.8rem;color:var(--muted);line-height:1.8;margin-top:.5rem;max-width:230px;}
+.footer-bottom{padding:1.5rem 2rem;border-top:1px solid rgba(255,255,255,.05);display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.78rem;flex-wrap:wrap;gap:.5rem;}
+@media(max-width:768px){footer{grid-template-columns:1fr 1fr;}.footer-bottom{flex-direction:column;text-align:center;}}
+@media(max-width:480px){footer{grid-template-columns:1fr;}.chooser{gap:0;}.brand-panel{min-height:auto;}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="index.html">
+    <div class="logo-icon">IQ</div>
+    <div class="logo-text">IQ <span>Education</span></div>
+  </a>
+  <div class="nav-right">
+    <a class="nav-link" href="index.html">Platform</a>
+    <a class="nav-link" href="tutors.html">Find a Tutor</a>
+    <a class="nav-link" href="teacher-community.html">Community</a>
+    <a class="nav-link" href="institute.html">For Institutes</a>
+    <a class="nav-cta" href="book-tutor.html">Free Demo</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">🌍 One Family · Three Paths</div>
+  <h1>Learn Your Way,<br/><em>Grow Without Limits</em></h1>
+  <p class="hero-sub">Whether you want a tutor at home, world-class online learning, or an international curriculum — IQ Education has a path built exactly for you.</p>
+  <p class="hero-tagline">Trusted by <strong>2,400+ students</strong> across India and globally · <strong>340+ teachers</strong> · <strong>CBSE · ICSE · IB · IGCSE · A-Levels · SAT</strong></p>
+  <div class="scroll-hint">↓ <span>Choose your path</span></div>
+</div>
+
+<!-- 3-PANEL BRAND CHOOSER -->
+<div class="chooser">
+
+  <!-- ── PANEL 1: PATHSHALA TUTORIAL ── -->
+  <div class="brand-panel panel-tutorial" onclick="window.location.href='tutor-request.html'">
+    <div class="panel-glow"></div>
+    <div class="brand-number brand-number-tutorial">01</div>
+
+    <div>
+      <div class="brand-badge badge-tutorial">🏠 Home Tuition</div>
+      <div class="brand-icon">🎓</div>
+      <div class="brand-name">Pathshala <em>Tutorial</em></div>
+      <div class="brand-tagline brand-tagline-tutorial">A tutor at your doorstep in 24 hours</div>
+      <div class="brand-desc">
+        India's Ola/Uber for home tuition. Request a qualified teacher — they come to your home, your schedule, your pace. Personal, trusted, and accountable. CBSE · ICSE · State Board.
+      </div>
+      <ul class="brand-features">
+        <li><span class="feat-dot dot-tutorial">✓</span>Verified tutors visit your home</li>
+        <li><span class="feat-dot dot-tutorial">✓</span>Request in 60 seconds — accepted in 24 hrs</li>
+        <li><span class="feat-dot dot-tutorial">✓</span>CBSE, ICSE, State Board — Class 1 to 12</li>
+        <li><span class="feat-dot dot-tutorial">✓</span>One-on-one, personalised teaching</li>
+        <li><span class="feat-dot dot-tutorial">✓</span>Weekly progress reports for parents</li>
+        <li><span class="feat-dot dot-tutorial">✓</span>Pay per session — no lock-in</li>
+        <li><span class="feat-dot dot-tutorial">✓</span>Background-verified, experienced tutors</li>
+      </ul>
+    </div>
+
+    <div>
+      <button class="brand-cta cta-tutorial" onclick="event.stopPropagation();window.location.href='tutor-request.html'">
+        <span>Request a Home Tutor →</span>
+        <span class="cta-arrow">›</span>
+      </button>
+      <div class="brand-subcta">Or <a class="tutorial-a" href="tutors.html">browse all tutors</a> · <a class="tutorial-a" href="tutor-apply.html">Become a tutor</a></div>
+    </div>
+  </div>
+
+  <!-- ── PANEL 2: IQ PATHSHALA ONLINE ── -->
+  <div class="brand-panel panel-online" onclick="window.location.href='index.html'">
+    <div class="panel-glow"></div>
+    <div class="brand-number brand-number-online">02</div>
+
+    <div>
+      <div class="brand-badge badge-online">💻 Online Platform</div>
+      <div class="brand-icon">🚀</div>
+      <div class="brand-name">IQ <em>Pathshala</em></div>
+      <div class="brand-tagline brand-tagline-online">India's world-class online learning platform</div>
+      <div class="brand-desc">
+        Khan Academy-style learning for CBSE & ICSE. Live classes, AI tutor, mastery tracking, unit-based curriculum, online tests, and a thriving teacher community. Learn anytime, anywhere.
+      </div>
+      <ul class="brand-features">
+        <li><span class="feat-dot dot-online">✓</span>Khan Academy-style unit learning</li>
+        <li><span class="feat-dot dot-online">✓</span>AI Tutor — doubt solving 24/7</li>
+        <li><span class="feat-dot dot-online">✓</span>Live classes + recorded lectures</li>
+        <li><span class="feat-dot dot-online">✓</span>CBSE & ICSE, Class 1–12 + JEE + NEET</li>
+        <li><span class="feat-dot dot-online">✓</span>Mastery points & progress tracking</li>
+        <li><span class="feat-dot dot-online">✓</span>340+ teacher community & resources</li>
+        <li><span class="feat-dot dot-online">✓</span>Institute management tools built-in</li>
+      </ul>
+    </div>
+
+    <div>
+      <button class="brand-cta cta-online" onclick="event.stopPropagation();window.location.href='index.html'">
+        <span>Start Learning Online →</span>
+        <span class="cta-arrow">›</span>
+      </button>
+      <div class="brand-subcta">Or <a class="online-a" href="study-material.html">explore curriculum</a> · <a class="online-a" href="ai-tutor.html">try AI tutor free</a></div>
+    </div>
+  </div>
+
+  <!-- ── PANEL 3: INTERNATIONAL CURRICULUM ── -->
+  <div class="brand-panel panel-intl" onclick="window.location.href='global-comparison.html'">
+    <div class="panel-glow"></div>
+    <div class="brand-number brand-number-intl">03</div>
+
+    <div>
+      <div class="brand-badge badge-intl">🌍 International</div>
+      <div class="brand-icon">🏛️</div>
+      <div class="brand-name">IQ <em>Global</em></div>
+      <div class="brand-tagline brand-tagline-intl">IB · IGCSE · A-Levels · SAT · AP</div>
+      <div class="brand-desc">
+        World-class tutors and curriculum for international boards. Expert teachers for IB Diploma, Cambridge IGCSE, A-Levels, SAT, ACT, and AP. Trusted by Indian and NRI families globally.
+      </div>
+      <ul class="brand-features">
+        <li><span class="feat-dot dot-intl">✓</span>IB Diploma Programme (DP) — all subjects</li>
+        <li><span class="feat-dot dot-intl">✓</span>Cambridge IGCSE & A-Levels</li>
+        <li><span class="feat-dot dot-intl">✓</span>SAT, ACT, AP — US college prep</li>
+        <li><span class="feat-dot dot-intl">✓</span>Online + home tuition globally</li>
+        <li><span class="feat-dot dot-intl">✓</span>Native English-speaking tutors available</li>
+        <li><span class="feat-dot dot-intl">✓</span>University application guidance</li>
+        <li><span class="feat-dot dot-intl">✓</span>Trusted by NRI families in 20+ countries</li>
+      </ul>
+    </div>
+
+    <div>
+      <button class="brand-cta cta-intl" onclick="event.stopPropagation();window.location.href='global-comparison.html'">
+        <span>Explore International Curriculum →</span>
+        <span class="cta-arrow">›</span>
+      </button>
+      <div class="brand-subcta">Or <a class="intl-a" href="book-tutor.html">book a free demo</a> · <a class="intl-a" href="compare-chinese-apps.html">compare boards</a></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- COMPARISON TABLE -->
+<div class="compare-section">
+  <div class="compare-inner">
+    <span class="sec-label">Side by Side</span>
+    <div class="sec-title">Which Path Is <em>Right for You?</em></div>
+    <p class="sec-sub">Here's a quick comparison to help you choose — or mix and match!</p>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>🎓 Pathshala Tutorial</th>
+          <th>🚀 IQ Pathshala</th>
+          <th>🏛️ IQ Global</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Learning Format</td><td>Home tuition (in-person)</td><td>Online platform</td><td>Online + home globally</td></tr>
+        <tr><td>Curriculum</td><td>CBSE · ICSE · State Board</td><td>CBSE · ICSE · JEE · NEET</td><td>IB · IGCSE · A-Levels · SAT · AP</td></tr>
+        <tr><td>Classes</td><td>Class 1–12</td><td>Class 1–12 + JEE + NEET</td><td>Grade 6–12 + College prep</td></tr>
+        <tr><td>AI Tutor</td><td class="check-m">—</td><td class="check-g">✓ 24/7</td><td class="check-g">✓ 24/7</td></tr>
+        <tr><td>Live Classes</td><td class="check-g">✓ At your home</td><td class="check-g">✓ Online HD</td><td class="check-g">✓ Online HD</td></tr>
+        <tr><td>Recorded Lectures</td><td class="check-m">—</td><td class="check-g">✓ Full library</td><td class="check-g">✓ Full library</td></tr>
+        <tr><td>Mastery Tracking</td><td class="check-m">—</td><td class="check-g">✓ Khan Academy-style</td><td class="check-g">✓ Built-in</td></tr>
+        <tr><td>Fee Collection</td><td class="check-b">Pay per session</td><td class="check-b">Monthly subscription</td><td class="check-b">Monthly / package</td></tr>
+        <tr><td>Best For</td><td>Students who need personal attention at home</td><td>Students who love self-paced digital learning</td><td>Students targeting global universities</td></tr>
+        <tr><td>Start</td><td class="check-g">Request in 60 seconds</td><td class="check-g">Free to join</td><td class="check-g">Free demo call</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq-section">
+  <span class="sec-label" style="display:block;margin-bottom:.5rem;">Common Questions</span>
+  <div class="sec-title" style="margin-bottom:.5rem;">FAQ</div>
+  <p style="color:var(--muted);font-size:.85rem;margin-bottom:2rem;">Everything you need to know before choosing.</p>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">Can I use more than one path? <span class="faq-icon">+</span></div>
+    <div class="faq-a">Absolutely! Many students use Pathshala Tutorial for one-on-one coaching at home while also using IQ Pathshala online to practice units and track mastery. They complement each other perfectly.</div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">How is Pathshala Tutorial different from regular home tuition? <span class="faq-icon">+</span></div>
+    <div class="faq-a">Like Ola/Uber — you request a tutor, nearby verified teachers get notified, the best match accepts and visits you. Weekly reports, rating system, and easy replacement if you're not satisfied. No middlemen, no brokers.</div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">Is IQ Pathshala free? <span class="faq-icon">+</span></div>
+    <div class="faq-a">Yes — the core platform including Khan Academy-style unit learning, AI Tutor (limited), quiz, and community is free to join. Live classes, full AI Tutor access, and recorded lectures are part of paid batches starting ₹999/month.</div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">Which international boards do you cover? <span class="faq-icon">+</span></div>
+    <div class="faq-a">IQ Global covers IB Diploma (all HL/SL subjects), Cambridge IGCSE, Cambridge A-Levels, SAT (Math + Evidence-Based Reading), ACT, and AP (Calculus, Physics, Chemistry, Biology, Economics). More boards being added.</div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">Do you serve NRI and overseas students? <span class="faq-icon">+</span></div>
+    <div class="faq-a">Yes! IQ Global and IQ Pathshala Online are fully available globally. We serve NRI families in UAE, UK, USA, Singapore, Canada, and Australia. All classes are online so timezone flexibility is built in.</div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">Can I run my own coaching institute on IQ Pathshala? <span class="faq-icon">+</span></div>
+    <div class="faq-a">Yes! Our Institute Plan lets you run your full coaching business — batches, fees, attendance, tests, live classes, your own branded app — all on IQ Pathshala. Visit the Institute page for details.</div>
+  </div>
+</div>
+
+<!-- GLOBAL CTA -->
+<div class="global-cta">
+  <div style="font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem;">Start Today — Free</div>
+  <h2>Not Sure Where to <em>Start?</em></h2>
+  <p>Talk to us on WhatsApp. We'll help you pick the right path and get you started in under 30 minutes.</p>
+  <div class="cta-group">
+    <a class="btn-gold" href="tutor-request.html">🎓 Request Home Tutor</a>
+    <a class="btn-teal" href="index.html">🚀 Start Online Learning</a>
+    <a class="btn-purple" href="book-tutor.html">🌍 Book International Demo</a>
+  </div>
+  <div style="margin-top:1.5rem;">
+    <a href="https://wa.me/919569363985?text=Hi!%20I%20need%20help%20choosing%20the%20right%20learning%20path%20for%20my%20child" target="_blank" style="color:var(--green);font-size:.82rem;font-weight:600;text-decoration:none;">💬 Or WhatsApp us: +91 9569363985</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo"><span>IQ</span> Education</div>
+    <div class="footer-desc">Three paths. One goal — making every student achieve their best.</div>
+  </div>
+  <div>
+    <h4>🎓 Pathshala Tutorial</h4>
+    <ul>
+      <li><a href="tutor-request.html">Request a Tutor</a></li>
+      <li><a href="tutors.html">Browse Tutors</a></li>
+      <li><a href="tutor-apply.html">Become a Tutor</a></li>
+      <li><a href="teacher-community.html">Teacher Hub</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>🚀 IQ Pathshala</h4>
+    <ul>
+      <li><a href="index.html">Platform Home</a></li>
+      <li><a href="study-material.html">Study by Unit</a></li>
+      <li><a href="ai-tutor.html">AI Tutor</a></li>
+      <li><a href="institute.html">For Institutes</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>🌍 IQ Global</h4>
+    <ul>
+      <li><a href="global-comparison.html">International Boards</a></li>
+      <li><a href="book-tutor.html">Book Demo</a></li>
+      <li><a href="compare-chinese-apps.html">Compare Boards</a></li>
+      <li><a href="https://wa.me/919569363985" target="_blank">WhatsApp Us</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span class="footer-logo"><span>IQ</span> Education</span>
+  <span>© 2026 IQ Education. All rights reserved.</span>
+</div>
+
+<!-- WhatsApp float -->
+<a href="https://wa.me/919569363985?text=Hi!%20I%20want%20to%20know%20more%20about%20IQ%20Education" target="_blank" style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9999;background:#25d366;color:#fff;font-weight:700;padding:.62rem 1.1rem;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:.4rem;box-shadow:0 8px 28px rgba(37,211,102,.38);font-size:.78rem;">💬 WhatsApp</a>
+
+<script>
+function toggleFaq(el){
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+  if(!isOpen) el.classList.add('open');
+}
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; }
+  });
+},{threshold:.1});
+document.querySelectorAll('.brand-panel,.compare-table,.faq-item').forEach(el => {
+  el.style.opacity='0'; el.style.transform='translateY(20px)';
+  el.style.transition='opacity .6s ease, transform .6s ease';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>

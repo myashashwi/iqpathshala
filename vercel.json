@@ -7,6 +7,13 @@
       "use": "@vercel/node"
     },
     {
+      "src": "client/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "build"
+      }
+    },
+    {
       "src": "frontend/**",
       "use": "@vercel/static"
     }
@@ -17,9 +24,42 @@
       "dest": "server/index.js"
     },
     {
+      "src": "/dashboard(.*)",
+      "dest": "client/build/index.html"
+    },
+    {
+      "src": "/parent-dashboard(.*)",
+      "dest": "client/build/index.html"
+    },
+    {
+      "src": "/tutor-dashboard(.*)",
+      "dest": "client/build/index.html"
+    },
+    {
+      "src": "/ai-tutor(.*)",
+      "dest": "client/build/index.html"
+    },
+    {
+      "src": "/login(.*)",
+      "dest": "client/build/index.html"
+    },
+    {
+      "src": "/signup(.*)",
+      "dest": "client/build/index.html"
+    },
+    {
+      "src": "/static/(.*)",
+      "dest": "client/build/static/$1",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      }
+    },
+    {
       "src": "/assets/(.*)",
       "dest": "frontend/assets/$1",
-      "headers": { "Cache-Control": "public, max-age=31536000, immutable" }
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      }
     },
     {
       "src": "/(favicon\\.svg|manifest\\.json|robots\\.txt|sw\\.js|sitemap.*|logo\\.png|logo\\.svg)",
@@ -28,7 +68,9 @@
     {
       "src": "/([a-zA-Z0-9_-]+)\\.html",
       "dest": "frontend/$1.html",
-      "headers": { "Cache-Control": "public, max-age=300, must-revalidate" }
+      "headers": {
+        "Cache-Control": "public, max-age=300, must-revalidate"
+      }
     },
     {
       "src": "/",
@@ -44,9 +86,18 @@
     {
       "source": "/api/(.*)",
       "headers": [
-        { "key": "Access-Control-Allow-Origin", "value": "https://iqpathshala.in" },
-        { "key": "Access-Control-Allow-Methods", "value": "GET,POST,PUT,DELETE,OPTIONS" },
-        { "key": "Access-Control-Allow-Headers", "value": "Content-Type,Authorization" }
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "https://iqpathshala.vercel.app"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET,POST,PUT,DELETE,OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "Content-Type,Authorization,x-ai-key"
+        }
       ]
     }
   ],
