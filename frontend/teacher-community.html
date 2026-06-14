@@ -1,1100 +1,1198 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Teacher Community — IQ Pathshala | Educator Network India</title>
-<meta name="description" content="Join India's most active teacher community. Share resources, find teaching jobs, discuss pedagogy, and grow your career with 340+ educators on IQ Pathshala."/>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Teacher Community — IQ Pathshala | India's Educator Social Network</title>
+<meta name="description" content="Follow your favourite teachers. Watch mini lessons, read blogs, join discussions, find jobs and grow as an educator on India's most active teacher community."/>
 <link rel="canonical" href="https://www.iqpathshala.com/teacher-community.html"/>
-<meta property="og:type" content="website"/>
-<meta property="og:url" content="https://www.iqpathshala.com/teacher-community.html"/>
-<meta property="og:title" content="Teacher Community — IQ Pathshala | India's Educator Network"/>
-<meta property="og:description" content="Join India's most active teacher community. Share resources, find teaching jobs, and grow with 340+ educators."/>
+<meta property="og:title" content="Teacher Community — IQ Pathshala"/>
+<meta property="og:description" content="India's educator social network. Follow teachers, watch lessons, read blogs, find teaching jobs."/>
 <meta property="og:image" content="https://www.iqpathshala.com/assets/og-image.png"/>
-<meta property="og:image:width" content="1200"/>
-<meta property="og:image:height" content="630"/>
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Teacher Community — IQ Pathshala"/>
-<meta name="twitter:description" content="India's most active educator network — profiles, forum, resources, jobs, events & blogs."/>
-<meta name="twitter:image" content="https://www.iqpathshala.com/assets/og-image.png"/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+<script src="/assets/js/api.js"></script>
 <style>
-:root {
-  --navy: #0a1628;
-  --deep: #0d1f3c;
-  --deep2: #0f2444;
-  --gold: #c9a84c;
-  --gold-light: #e8c96a;
-  --gold-dim: rgba(201,168,76,0.12);
-  --gold-border: rgba(201,168,76,0.25);
-  --cream: #f5f0e8;
-  --white: #ffffff;
-  --muted: #8a9bb5;
-  --muted2: #6b7c96;
-  --surface: rgba(255,255,255,0.04);
-  --surface2: rgba(255,255,255,0.07);
-  --border: rgba(255,255,255,0.08);
-  --border2: rgba(201,168,76,0.2);
-  --green: #4ecb71;
-  --blue: #4a9eff;
-  --teal: #2dd4bf;
-  --rose: #fb7185;
+:root{
+  --navy:#0a1628;--deep:#0d1f3c;--sf:#111a2e;--sf2:#162038;--sf3:#1a2640;
+  --br:rgba(255,255,255,0.07);--br2:rgba(201,168,76,0.28);
+  --gold:#c9a84c;--gl:#e8c96a;--gd:rgba(201,168,76,0.10);
+  --teal:#2dd4bf;--td:rgba(45,212,191,0.10);--tb:rgba(45,212,191,0.25);
+  --purple:#a78bfa;--green:#4ecb71;--blue:#4a9eff;--rose:#fb7185;--orange:#fb923c;
+  --cream:#f5f0e8;--muted:#8a9bb5;--dim:#1e2d45;--dim2:#243652;
 }
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--cream);overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-thumb{background:var(--dim);}
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { font-family: 'DM Sans', sans-serif; background: var(--navy); color: var(--cream); overflow-x: hidden; }
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.75rem 2rem;background:rgba(10,22,40,.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--br);}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;}
+.logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gl));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.88rem;color:#0a1628;}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;}
+.logo-text span{color:var(--gold);}
+.hamburger{display:none;flex-direction:column;gap:4px;background:none;border:none;cursor:pointer;padding:.4rem;}
+.hamburger span{display:block;width:20px;height:2px;background:var(--cream);border-radius:2px;}
+.nav-menu{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;}
+.nav-link{color:var(--muted);font-size:.8rem;font-weight:500;text-decoration:none;transition:color .2s;white-space:nowrap;}
+.nav-link:hover,.nav-link.active{color:var(--gold);}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gl));color:#0a1628;font-size:.78rem;font-weight:800;padding:.48rem 1.1rem;border-radius:50px;text-decoration:none;}
+@media(max-width:820px){.hamburger{display:flex;}.nav-menu{display:none;position:fixed;top:58px;left:0;right:0;background:rgba(10,22,40,.99);flex-direction:column;align-items:flex-start;padding:1rem 1.5rem;gap:.5rem;border-bottom:1px solid var(--br);}.nav-menu.open{display:flex;}}
 
-/* ── NAV (matches tutors.html style) ── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 5%; height: 64px;
-  background: rgba(10,22,40,0.92);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
-}
-.logo { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
-.logo-icon {
-  width: 38px; height: 38px;
-  background: linear-gradient(135deg, var(--gold), var(--gold-light));
-  border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  font-family: 'Playfair Display', serif;
-  font-weight: 900; font-size: 1rem; color: var(--navy);
-}
-.logo-text { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--white); }
-.logo-text span { color: var(--gold); }
-.nav-menu { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
-.nav-link { color: var(--muted); font-size: .8rem; font-weight: 500; text-decoration: none; transition: color .2s; white-space: nowrap; }
-.nav-link:hover, .nav-link.active { color: var(--gold); }
-.nav-hub {
-  color: var(--gold) !important; font-weight: 700;
-  border: 1px solid var(--gold-border);
-  padding: .3rem .85rem; border-radius: 50px;
-  font-size: .8rem;
-}
-.nav-cta {
-  background: linear-gradient(135deg, var(--gold), var(--gold-light));
-  color: var(--navy); font-size: .78rem; font-weight: 800;
-  padding: .48rem 1.1rem; border-radius: 50px; text-decoration: none;
-  white-space: nowrap;
-}
-.hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: .4rem; }
-.hamburger span { display: block; width: 22px; height: 2px; background: var(--cream); border-radius: 2px; transition: all .3s; }
+/* ── LAYOUT ── */
+.app-layout{display:grid;grid-template-columns:260px 1fr 300px;gap:0;min-height:100vh;padding-top:58px;}
+@media(max-width:1100px){.app-layout{grid-template-columns:240px 1fr;}.right-sidebar{display:none;}}
+@media(max-width:760px){.app-layout{grid-template-columns:1fr;}.left-sidebar{display:none;}.bottom-nav{display:flex;}}
 
-/* ── HERO ── */
-.hero {
-  padding: 110px 5% 70px;
-  position: relative; overflow: hidden;
-  background: radial-gradient(ellipse 70% 80% at 50% 0%, rgba(201,168,76,0.07) 0%, transparent 70%), var(--navy);
+/* ── LEFT SIDEBAR ── */
+.left-sidebar{
+  position:sticky;top:58px;height:calc(100vh - 58px);
+  overflow-y:auto;background:var(--sf);
+  border-right:1px solid var(--br);padding:1.25rem 1rem;
 }
-.hero-grid {
-  position: absolute; inset: 0; opacity: .03;
-  background-image: linear-gradient(var(--gold) 1px, transparent 1px),
-    linear-gradient(90deg, var(--gold) 1px, transparent 1px);
-  background-size: 60px 60px;
-}
-.hero-inner { position: relative; z-index: 1; max-width: 1200px; margin: auto; text-align: center; }
-.breadcrumb { font-size: .78rem; color: var(--muted); margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; gap: .4rem; }
-.breadcrumb a { color: var(--gold); text-decoration: none; }
-.hero-badge {
-  display: inline-flex; align-items: center; gap: .5rem;
-  background: var(--gold-dim); border: 1px solid var(--gold-border);
-  padding: .4rem 1.1rem; border-radius: 50px;
-  font-size: .78rem; font-weight: 600; color: var(--gold);
-  letter-spacing: .07em; text-transform: uppercase; margin-bottom: 1.5rem;
-}
-.hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(2.8rem, 6vw, 4.5rem);
-  font-weight: 900; line-height: 1.08; color: var(--white);
-  margin-bottom: 1.25rem;
-}
-.hero h1 em { font-style: italic; color: var(--gold); }
-.hero-sub { font-size: 1.05rem; color: var(--muted); line-height: 1.7; max-width: 560px; margin: 0 auto 2.5rem; }
-.hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem; }
-.btn-gold {
-  padding: .85rem 2rem; border-radius: 8px;
-  background: linear-gradient(135deg, var(--gold), var(--gold-light));
-  color: var(--navy); font-weight: 700; font-size: .95rem;
-  border: none; cursor: pointer; text-decoration: none;
-  transition: transform .2s, box-shadow .2s;
-  box-shadow: 0 4px 20px rgba(201,168,76,0.3);
-}
-.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.45); }
-.btn-outline {
-  padding: .85rem 2rem; border-radius: 8px;
-  border: 1.5px solid var(--gold-border);
-  color: var(--cream); font-size: .95rem; font-weight: 500;
-  background: transparent; cursor: pointer; text-decoration: none;
-  transition: border-color .2s, color .2s;
-}
-.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
-.hero-stats {
-  display: flex; gap: 2.5rem; justify-content: center; flex-wrap: wrap;
-  padding: 2rem; background: var(--surface);
-  border: 1px solid var(--border); border-radius: 16px;
-  max-width: 700px; margin: 0 auto;
-}
-.stat { text-align: center; }
-.stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: var(--gold); display: block; }
-.stat-label { font-size: .78rem; color: var(--muted); font-weight: 500; }
+.left-sidebar::-webkit-scrollbar{width:3px;}
+.sb-profile{text-align:center;padding:1.25rem 1rem;border-bottom:1px solid var(--br);margin-bottom:1rem;}
+.sb-av{width:60px;height:60px;border-radius:50%;margin:0 auto .75rem;background:linear-gradient(135deg,var(--gold),var(--gl));display:flex;align-items:center;justify-content:center;font-size:1.5rem;border:2px solid var(--br2);}
+.sb-name{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.15rem;}
+.sb-role{font-size:.72rem;color:var(--gold);}
+.sb-stats{display:flex;justify-content:center;gap:1.25rem;margin-top:.75rem;}
+.sb-stat{text-align:center;}
+.sb-stat-n{font-weight:700;font-size:.85rem;color:#fff;}
+.sb-stat-l{font-size:.62rem;color:var(--muted);}
 
-/* ── STICKY TABS ── */
-.sticky-tabs {
-  position: sticky; top: 64px; z-index: 90;
-  background: rgba(10,22,40,0.97); backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-}
-.tabs-inner { max-width: 1200px; margin: auto; display: flex; padding: 0 5%; overflow-x: auto; }
-.tabs-inner::-webkit-scrollbar { display: none; }
-.c-tab {
-  font-size: .82rem; font-weight: 500; color: var(--muted);
-  padding: 1rem 1.1rem; border-bottom: 2px solid transparent;
-  cursor: pointer; transition: all .2s; text-decoration: none;
-  white-space: nowrap; display: block;
-}
-.c-tab:hover { color: var(--cream); }
-.c-tab.active { color: var(--gold); border-bottom-color: var(--gold); font-weight: 600; }
+.sb-nav{list-style:none;display:flex;flex-direction:column;gap:.25rem;}
+.sb-nav-item{display:flex;align-items:center;gap:.7rem;padding:.6rem .875rem;border-radius:10px;cursor:pointer;transition:all .2s;font-size:.83rem;font-weight:500;color:var(--muted);border:none;background:transparent;width:100%;text-align:left;font-family:'DM Sans',sans-serif;text-decoration:none;}
+.sb-nav-item:hover{background:rgba(255,255,255,.04);color:var(--cream);}
+.sb-nav-item.active{background:var(--gd);color:var(--gold);font-weight:600;}
+.sb-nav-item .nav-icon{font-size:1rem;width:20px;text-align:center;flex-shrink:0;}
+.sb-nav-badge{margin-left:auto;background:var(--rose);color:#fff;font-size:.6rem;font-weight:700;padding:.1rem .45rem;border-radius:50px;}
+.sb-section-label{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.875rem .875rem .4rem;margin-top:.5rem;}
 
-/* ── SECTION SHARED ── */
-section { padding: 72px 5%; }
-.section-inner { max-width: 1200px; margin: auto; }
-.sec-label { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: .6rem; }
-.sec-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem,3.5vw,2.5rem); font-weight: 900; line-height: 1.15; color: var(--white); margin-bottom: .75rem; }
-.sec-sub { color: var(--muted); font-size: .95rem; line-height: 1.7; max-width: 520px; }
-.sec-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.5rem; }
+.create-btn{width:100%;padding:.75rem;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gl));color:#0a1628;font-weight:800;font-size:.85rem;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;margin-bottom:1.25rem;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:.4rem;}
+.create-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,168,76,.35);}
 
-/* ── SEARCH BAR ── */
-.search-row { display: flex; gap: .75rem; margin-bottom: 2rem; flex-wrap: wrap; }
-.search-input {
-  flex: 1; min-width: 200px;
-  padding: .7rem 1.1rem; border-radius: 8px;
-  border: 1px solid var(--border); background: var(--surface2);
-  color: var(--cream); font-size: .875rem; font-family: 'DM Sans', sans-serif; outline: none;
-  transition: border .2s;
-}
-.search-input::placeholder { color: var(--muted); }
-.search-input:focus { border-color: var(--gold-border); }
-.filter-sel {
-  padding: .7rem 1rem; border-radius: 8px;
-  border: 1px solid var(--border); background: var(--surface2);
-  color: var(--cream); font-size: .82rem; font-family: 'DM Sans', sans-serif; outline: none; cursor: pointer;
-}
-.filter-sel option { background: var(--deep2); }
+/* ── MAIN FEED ── */
+.main-feed{background:var(--navy);min-height:calc(100vh - 58px);border-right:1px solid var(--br);}
 
-/* ── TEACHER DIRECTORY ── */
-#directory { background: rgba(255,255,255,0.015); }
-.teachers-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(260px,1fr)); gap: 1.25rem; }
-.teacher-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 16px; padding: 1.5rem; position: relative;
-  transition: all .25s; cursor: pointer;
-}
-.teacher-card:hover { border-color: var(--gold-border); background: var(--surface2); transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,0.3); }
-.online-dot { position: absolute; top: 1.2rem; right: 1.2rem; width: 9px; height: 9px; border-radius: 50%; background: var(--green); border: 2px solid var(--navy); }
-.t-avatar {
-  width: 58px; height: 58px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
-  margin-bottom: 1rem; border: 2px solid var(--gold-border);
-  background: var(--gold-dim);
-}
-.t-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: .2rem; }
-.t-subject { font-size: .72rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: .07em; margin-bottom: .6rem; }
-.t-bio { font-size: .82rem; color: var(--muted); line-height: 1.55; margin-bottom: .875rem; }
-.t-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .875rem; }
-.t-tag { font-size: .68rem; font-weight: 600; padding: .2rem .6rem; border-radius: 50px; background: var(--gold-dim); color: var(--gold); border: 1px solid var(--gold-border); }
-.t-footer { display: flex; justify-content: space-between; align-items: center; padding-top: .875rem; border-top: 1px solid var(--border); }
-.t-rating { font-size: .8rem; color: var(--muted); font-weight: 500; }
-.connect-btn {
-  background: linear-gradient(135deg, var(--gold), var(--gold-light));
-  color: var(--navy); font-size: .75rem; font-weight: 700;
-  padding: .35rem .9rem; border-radius: 50px; border: none; cursor: pointer;
-  transition: opacity .2s;
-}
-.connect-btn:hover { opacity: .85; }
+/* ── STORIES ── */
+.stories-bar{padding:1rem 1.25rem;border-bottom:1px solid var(--br);overflow-x:auto;white-space:nowrap;background:var(--sf);}
+.stories-bar::-webkit-scrollbar{display:none;}
+.stories-inner{display:inline-flex;gap:.875rem;align-items:flex-start;}
+.story-item{display:inline-flex;flex-direction:column;align-items:center;gap:.4rem;cursor:pointer;flex-shrink:0;}
+.story-ring{width:58px;height:58px;border-radius:50%;padding:2.5px;background:linear-gradient(135deg,var(--gold),var(--purple),var(--teal));position:relative;}
+.story-ring.unseen{background:linear-gradient(135deg,#e91e8c,#fd5f20,#f7b500);}
+.story-ring.live-ring{background:linear-gradient(135deg,var(--rose),#ff6b35);animation:pulseBorder 1.5s infinite;}
+@keyframes pulseBorder{0%,100%{opacity:1}50%{opacity:.6}}
+.story-av{width:100%;height:100%;border-radius:50%;background:var(--sf2);display:flex;align-items:center;justify-content:center;font-size:1.2rem;border:2px solid var(--navy);}
+.story-name{font-size:.62rem;color:var(--muted);max-width:62px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.story-live-badge{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);background:var(--rose);color:#fff;font-size:.55rem;font-weight:800;padding:.08rem .4rem;border-radius:50px;text-transform:uppercase;letter-spacing:.04em;}
+.story-add{width:58px;height:58px;border-radius:50%;background:var(--sf2);border:2px dashed var(--br2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;cursor:pointer;flex-shrink:0;}
 
-/* ── FORUM ── */
-.posts-list { display: flex; flex-direction: column; gap: 1rem; }
-.post-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 14px; padding: 1.4rem; cursor: pointer; transition: all .2s;
-}
-.post-card:hover { border-color: var(--gold-border); background: var(--surface2); }
-.post-top { display: flex; align-items: center; gap: .75rem; margin-bottom: .875rem; }
-.post-av { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .95rem; flex-shrink: 0; background: var(--gold-dim); }
-.post-author { font-size: .85rem; font-weight: 600; color: var(--white); }
-.post-time { font-size: .73rem; color: var(--muted); }
-.post-cat { font-size: .68rem; font-weight: 700; padding: .2rem .65rem; border-radius: 50px; text-transform: uppercase; letter-spacing: .05em; margin-left: auto; }
-.cat-math { background: rgba(201,168,76,0.12); color: var(--gold); border: 1px solid rgba(201,168,76,0.25); }
-.cat-sci { background: rgba(78,203,113,0.1); color: var(--green); border: 1px solid rgba(78,203,113,0.2); }
-.cat-tips { background: rgba(74,158,255,0.1); color: var(--blue); border: 1px solid rgba(74,158,255,0.2); }
-.cat-res { background: rgba(251,113,133,0.1); color: var(--rose); border: 1px solid rgba(251,113,133,0.2); }
-.cat-job { background: rgba(45,212,191,0.1); color: var(--teal); border: 1px solid rgba(45,212,191,0.2); }
-.post-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: .4rem; line-height: 1.35; }
-.post-preview { font-size: .83rem; color: var(--muted); line-height: 1.55; margin-bottom: .875rem; }
-.post-meta { display: flex; align-items: center; gap: 1.25rem; font-size: .78rem; color: var(--muted2); }
-.new-post-btn {
-  background: linear-gradient(135deg, var(--gold), var(--gold-light));
-  color: var(--navy); font-weight: 700; padding: .65rem 1.4rem;
-  border-radius: 8px; border: none; cursor: pointer;
-  font-size: .85rem; font-family: 'DM Sans', sans-serif; transition: opacity .2s;
-}
-.new-post-btn:hover { opacity: .85; }
+/* ── FEED TABS ── */
+.feed-tabs{display:flex;border-bottom:1px solid var(--br);background:var(--sf);padding:0 1.25rem;}
+.ft{padding:.875rem 1rem;font-size:.82rem;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;}
+.ft.active{color:var(--gold);border-bottom-color:var(--gold);}
 
-/* ── RESOURCES ── */
-#resources { background: rgba(255,255,255,0.015); }
-.resources-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(230px,1fr)); gap: 1.1rem; }
-.resource-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 14px; padding: 1.2rem; cursor: pointer; transition: all .2s;
-}
-.resource-card:hover { border-color: var(--gold-border); transform: translateY(-2px); }
-.r-icon { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin-bottom: .875rem; background: var(--gold-dim); }
-.r-type { font-size: .68rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: .3rem; }
-.r-name { font-weight: 600; font-size: .88rem; color: var(--white); margin-bottom: .3rem; line-height: 1.35; }
-.r-meta { font-size: .75rem; color: var(--muted); }
-.r-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; padding-top: .875rem; border-top: 1px solid var(--border); }
-.r-by { font-size: .72rem; color: var(--muted2); }
-.dl-btn {
-  background: var(--gold-dim); color: var(--gold); font-size: .72rem; font-weight: 700;
-  padding: .3rem .8rem; border-radius: 50px; border: 1px solid var(--gold-border); cursor: pointer; transition: all .2s;
-}
-.dl-btn:hover { background: var(--gold); color: var(--navy); }
+/* ── FEED CONTENT ── */
+.feed-content{padding:0;}
 
-/* ── JOB BOARD ── */
-.jobs-list { display: flex; flex-direction: column; gap: 1rem; }
-.job-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 14px; padding: 1.4rem;
-  display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start;
-  transition: all .2s;
-}
-.job-card:hover { border-color: var(--gold-border); background: var(--surface2); }
-.j-org { font-size: .72rem; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: .07em; margin-bottom: .3rem; }
-.j-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: .5rem; }
-.j-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .6rem; }
-.j-tag { font-size: .68rem; font-weight: 600; padding: .2rem .6rem; border-radius: 50px; }
-.jt-ft { background: rgba(74,158,255,0.1); color: var(--blue); border: 1px solid rgba(74,158,255,0.2); }
-.jt-pt { background: rgba(45,212,191,0.1); color: var(--teal); border: 1px solid rgba(45,212,191,0.2); }
-.jt-fr { background: rgba(201,168,76,0.1); color: var(--gold); border: 1px solid var(--gold-border); }
-.jt-sub { background: rgba(78,203,113,0.1); color: var(--green); border: 1px solid rgba(78,203,113,0.2); }
-.jt-sal { background: rgba(251,113,133,0.1); color: var(--rose); border: 1px solid rgba(251,113,133,0.2); }
-.j-meta { font-size: .78rem; color: var(--muted); display: flex; gap: 1rem; flex-wrap: wrap; }
-.j-date { font-size: .72rem; color: var(--muted2); margin-top: .4rem; }
-.apply-btn {
-  background: linear-gradient(135deg, var(--gold), var(--gold-light));
-  color: var(--navy); font-size: .8rem; font-weight: 800;
-  padding: .6rem 1.3rem; border-radius: 8px; border: none; cursor: pointer; transition: opacity .2s; white-space: nowrap;
-}
-.apply-btn:hover { opacity: .85; }
+/* ── POST CARD ── */
+.post-card{border-bottom:1px solid var(--br);padding:1.25rem;transition:background .18s;}
+.post-card:hover{background:rgba(255,255,255,.015);}
+.pc-header{display:flex;align-items:center;gap:.75rem;margin-bottom:.875rem;}
+.pc-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;border:2px solid var(--br2);background:var(--gd);cursor:pointer;}
+.pc-info{flex:1;}
+.pc-name{font-size:.875rem;font-weight:700;color:#fff;cursor:pointer;}
+.pc-name:hover{color:var(--gold);}
+.pc-meta{font-size:.72rem;color:var(--muted);display:flex;align-items:center;gap:.4rem;}
+.pc-follow-btn{background:var(--gd);border:1px solid var(--br2);color:var(--gold);font-size:.72rem;font-weight:700;padding:.28rem .75rem;border-radius:50px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;white-space:nowrap;}
+.pc-follow-btn:hover,.pc-follow-btn.following{background:var(--gold);color:#0a1628;}
+.pc-follow-btn.following::before{content:"✓ ";}
+.pc-opts{background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:1.1rem;padding:.2rem .4rem;}
 
-/* ── EVENTS ── */
-.events-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(300px,1fr)); gap: 1.25rem; }
-.event-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 16px; overflow: hidden; transition: all .25s;
-}
-.event-card:hover { border-color: var(--gold-border); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,0.35); }
-.event-banner { height: 110px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; position: relative; }
-.ev-date { position: absolute; top: 12px; left: 12px; background: rgba(10,22,40,0.85); border: 1px solid var(--gold-border); border-radius: 10px; padding: .4rem .7rem; text-align: center; }
-.ev-day { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 900; color: var(--white); line-height: 1; }
-.ev-mon { font-size: .6rem; font-weight: 700; color: var(--gold); text-transform: uppercase; }
-.ev-mode { position: absolute; top: 12px; right: 12px; font-size: .68rem; font-weight: 700; padding: .25rem .6rem; border-radius: 50px; }
-.mode-on { background: rgba(78,203,113,0.15); color: var(--green); border: 1px solid rgba(78,203,113,0.25); }
-.mode-off { background: rgba(201,168,76,0.12); color: var(--gold); border: 1px solid var(--gold-border); }
-.event-body { padding: 1.2rem; }
-.ev-type { font-size: .68rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: .07em; margin-bottom: .3rem; }
-.ev-title { font-family: 'Playfair Display', serif; font-size: .95rem; font-weight: 700; color: var(--white); margin-bottom: .4rem; line-height: 1.35; }
-.ev-speaker { font-size: .8rem; color: var(--muted); margin-bottom: .875rem; }
-.ev-footer { display: flex; justify-content: space-between; align-items: center; }
-.ev-seats { font-size: .75rem; color: var(--muted2); }
-.reg-btn {
-  background: var(--gold-dim); color: var(--gold);
-  font-size: .75rem; font-weight: 700; padding: .38rem .9rem;
-  border-radius: 50px; border: 1px solid var(--gold-border); cursor: pointer; transition: all .2s;
-}
-.reg-btn:hover { background: var(--gold); color: var(--navy); }
+.pc-category{display:inline-flex;align-items:center;gap:.3rem;font-size:.68rem;font-weight:700;padding:.2rem .65rem;border-radius:50px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.6rem;}
+.cat-math{background:rgba(201,168,76,.12);color:var(--gold);border:1px solid rgba(201,168,76,.25);}
+.cat-sci{background:rgba(78,203,113,.1);color:var(--green);border:1px solid rgba(78,203,113,.2);}
+.cat-tips{background:rgba(74,158,255,.1);color:var(--blue);border:1px solid rgba(74,158,255,.2);}
+.cat-resource{background:rgba(251,113,133,.1);color:var(--rose);border:1px solid rgba(251,113,133,.2);}
+.cat-job{background:rgba(45,212,191,.1);color:var(--teal);border:1px solid rgba(45,212,191,.25);}
+.cat-life{background:rgba(167,139,250,.1);color:var(--purple);border:1px solid rgba(167,139,250,.2);}
+.cat-physics{background:rgba(74,158,255,.1);color:var(--blue);border:1px solid rgba(74,158,255,.2);}
+.cat-bio{background:rgba(78,203,113,.1);color:var(--green);border:1px solid rgba(78,203,113,.2);}
+.cat-hist{background:rgba(251,146,60,.1);color:var(--orange);border:1px solid rgba(251,146,60,.2);}
 
-/* ── BLOG ── */
-.blog-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(300px,1fr)); gap: 1.25rem; }
-.blog-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 16px; overflow: hidden; cursor: pointer; transition: all .25s;
-}
-.blog-card:hover { border-color: var(--gold-border); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
-.blog-thumb { height: 140px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
-.blog-body { padding: 1.2rem; }
-.bl-cat { font-size: .68rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: .07em; margin-bottom: .4rem; }
-.bl-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--white); line-height: 1.35; margin-bottom: .5rem; }
-.bl-excerpt { font-size: .8rem; color: var(--muted); line-height: 1.55; margin-bottom: .875rem; }
-.bl-author { display: flex; align-items: center; gap: .5rem; font-size: .78rem; }
-.bl-av { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .75rem; background: var(--gold-dim); }
-.bl-name { font-weight: 600; color: var(--cream); }
-.bl-time { color: var(--muted); }
+.pc-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:.4rem;line-height:1.35;cursor:pointer;}
+.pc-title:hover{color:var(--gold);}
+.pc-text{font-size:.845rem;color:var(--muted);line-height:1.65;margin-bottom:.875rem;}
+.pc-text .hashtag{color:var(--blue);cursor:pointer;}
+.pc-text .hashtag:hover{text-decoration:underline;}
 
-/* ── JOIN CTA ── */
-.join-cta {
-  background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(42,82,152,0.1));
-  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-  padding: 72px 5%; text-align: center;
+/* ── VIDEO CARD ── */
+.pc-video{
+  border-radius:14px;overflow:hidden;margin-bottom:.875rem;
+  background:var(--sf2);position:relative;cursor:pointer;
 }
-.join-cta h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem,4vw,3rem); font-weight: 900; color: var(--white); margin-bottom: 1rem; }
-.join-cta h2 em { font-style: italic; color: var(--gold); }
-.join-cta p { color: var(--muted); max-width: 480px; margin: 0 auto 2rem; font-size: .95rem; line-height: 1.7; }
-.join-form { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; max-width: 460px; margin: auto; }
-.join-input {
-  flex: 1; min-width: 200px; padding: .85rem 1.1rem;
-  border: 1px solid var(--border); border-radius: 8px;
-  background: var(--surface2); color: var(--cream);
-  font-size: .875rem; font-family: 'DM Sans', sans-serif; outline: none;
+.pv-thumb{height:220px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;}
+.pv-play{
+  position:absolute;width:52px;height:52px;border-radius:50%;
+  background:rgba(10,22,40,.8);border:2px solid rgba(255,255,255,.3);
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+  transition:transform .2s;
 }
-.join-input::placeholder { color: var(--muted); }
-.join-input:focus { border-color: var(--gold-border); }
-.join-submit {
-  background: linear-gradient(135deg, var(--gold), var(--gold-light));
-  color: var(--navy); font-weight: 800; padding: .85rem 1.75rem;
-  border-radius: 8px; border: none; cursor: pointer;
-  font-size: .875rem; font-family: 'DM Sans', sans-serif;
-  transition: opacity .2s; white-space: nowrap;
-}
-.join-submit:hover { opacity: .85; }
+.pc-video:hover .pv-play{transform:scale(1.1);}
+.pv-duration{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.7);color:#fff;font-size:.65rem;font-weight:700;padding:.2rem .5rem;border-radius:4px;}
+.pv-live{position:absolute;top:10px;left:10px;background:var(--rose);color:#fff;font-size:.65rem;font-weight:800;padding:.2rem .6rem;border-radius:4px;text-transform:uppercase;letter-spacing:.05em;animation:pulseBorder 1.5s infinite;}
+.pv-info{padding:.875rem 1rem;}
+.pv-title{font-size:.85rem;font-weight:700;color:#fff;margin-bottom:.25rem;}
+.pv-sub{font-size:.72rem;color:var(--muted);}
 
-/* ── FOOTER (matches tutors.html exact style) ── */
-footer {
-  background: rgba(5,12,25,0.9); border-top: 1px solid var(--border);
-  padding: 3rem 5% 2rem;
-  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2.5rem;
-  max-width: 100%;
-}
-footer h4 { font-family: 'Playfair Display', serif; color: var(--white); font-size: .95rem; margin-bottom: 1rem; }
-footer ul { list-style: none; }
-footer li { margin-bottom: .55rem; }
-footer a { text-decoration: none; color: var(--muted); font-size: .83rem; transition: color .2s; }
-footer a:hover { color: var(--gold); }
-.footer-logo-text { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.1rem; color: var(--white); }
-.footer-logo-text span { color: var(--gold); }
-.footer-bottom {
-  padding: 1.5rem 5%;
-  border-top: 1px solid rgba(255,255,255,0.05);
-  display: flex; justify-content: space-between; align-items: center;
-  color: var(--muted); font-size: .8rem;
-}
+/* ── BLOG CARD ── */
+.pc-blog{border-radius:14px;overflow:hidden;margin-bottom:.875rem;background:var(--sf2);cursor:pointer;display:flex;gap:0;}
+.pb-thumb{width:110px;min-height:110px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:var(--sf3);flex-shrink:0;}
+.pb-info{padding:.875rem 1rem;display:flex;flex-direction:column;justify-content:space-between;}
+.pb-cat{font-size:.65rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.3rem;}
+.pb-title{font-size:.875rem;font-weight:700;color:#fff;line-height:1.35;margin-bottom:.3rem;}
+.pb-excerpt{font-size:.75rem;color:var(--muted);line-height:1.5;}
+.pb-read{font-size:.72rem;color:var(--teal);margin-top:.4rem;}
+
+/* ── IMAGE GRID ── */
+.pc-images{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-bottom:.875rem;border-radius:14px;overflow:hidden;}
+.pc-img{background:var(--sf2);height:130px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;cursor:pointer;transition:opacity .2s;}
+.pc-img:hover{opacity:.85;}
+.pc-img.single{grid-column:1/-1;height:200px;font-size:4rem;}
+
+/* ── ACTIONS ── */
+.pc-actions{display:flex;align-items:center;gap:0;border-top:1px solid var(--br);padding-top:.875rem;margin-top:.25rem;}
+.pca-btn{display:flex;align-items:center;gap:.4rem;background:none;border:none;color:var(--muted);font-size:.78rem;font-weight:500;cursor:pointer;padding:.4rem .75rem;border-radius:8px;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.pca-btn:hover{background:rgba(255,255,255,.04);color:var(--cream);}
+.pca-btn.liked{color:var(--rose);}
+.pca-btn.liked .pca-icon{transform:scale(1.15);}
+.pca-icon{font-size:1rem;transition:transform .2s;}
+.pca-save{margin-left:auto;}
+.pca-save.saved{color:var(--gold);}
+
+/* ── COMMENTS ── */
+.pc-comments{margin-top:.875rem;display:none;}
+.pc-comments.open{display:block;}
+.comment-input-row{display:flex;gap:.6rem;align-items:center;margin-bottom:.75rem;}
+.comment-av{width:32px;height:32px;border-radius:50%;background:var(--gd);border:1px solid var(--br2);display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0;}
+.comment-input{flex:1;background:var(--sf2);border:1px solid var(--br);border-radius:50px;padding:.5rem 1rem;font-size:.8rem;color:var(--cream);font-family:'DM Sans',sans-serif;outline:none;}
+.comment-input::placeholder{color:var(--muted);}
+.comment-input:focus{border-color:var(--br2);}
+.comment-send{background:var(--gd);border:1px solid var(--br2);color:var(--gold);padding:.4rem .8rem;border-radius:50px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.comment-item{display:flex;gap:.6rem;margin-bottom:.6rem;}
+.ci-body{background:var(--sf2);border-radius:12px;padding:.5rem .875rem;flex:1;}
+.ci-name{font-size:.75rem;font-weight:700;color:#fff;margin-bottom:.15rem;}
+.ci-text{font-size:.78rem;color:var(--muted);line-height:1.5;}
+.ci-time{font-size:.65rem;color:var(--muted);margin-top:.2rem;}
+
+/* ── REELS GRID ── */
+.reels-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;padding:.75rem;}
+.reel-item{aspect-ratio:9/16;background:var(--sf2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:2rem;cursor:pointer;position:relative;overflow:hidden;transition:all .2s;}
+.reel-item:hover{transform:scale(1.02);}
+.reel-play{position:absolute;bottom:.5rem;left:.5rem;font-size:.7rem;color:rgba(255,255,255,.7);}
+.reel-views{position:absolute;bottom:.5rem;right:.5rem;font-size:.65rem;color:rgba(255,255,255,.7);background:rgba(0,0,0,.5);padding:.1rem .4rem;border-radius:4px;}
+@media(max-width:600px){.reels-grid{grid-template-columns:repeat(2,1fr);}}
+
+/* ── TEACHER PROFILES GRID ── */
+.teachers-explore{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;padding:.75rem;}
+.te-card{background:var(--sf);border:1px solid var(--br);border-radius:14px;padding:1.1rem;text-align:center;transition:all .25s;cursor:pointer;}
+.te-card:hover{border-color:var(--br2);transform:translateY(-3px);}
+.te-av{width:52px;height:52px;border-radius:50%;margin:0 auto .6rem;background:var(--gd);border:2px solid var(--br2);display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+.te-name{font-weight:700;font-size:.85rem;color:#fff;margin-bottom:.2rem;}
+.te-subject{font-size:.7rem;color:var(--gold);margin-bottom:.4rem;}
+.te-bio{font-size:.72rem;color:var(--muted);line-height:1.4;margin-bottom:.75rem;}
+.te-stats{display:flex;justify-content:center;gap:1rem;margin-bottom:.75rem;font-size:.68rem;color:var(--muted);}
+.te-stats span{display:flex;flex-direction:column;align-items:center;gap:.1rem;}
+.te-stats b{color:#fff;font-size:.78rem;}
+.te-follow{width:100%;padding:.45rem;border-radius:50px;background:var(--gd);border:1px solid var(--br2);color:var(--gold);font-size:.75rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.te-follow:hover,.te-follow.following{background:var(--gold);color:#0a1628;border-color:var(--gold);}
+.te-follow.following::before{content:"✓ ";}
+.te-verified{color:var(--teal);font-size:.7rem;}
+
+/* ── RIGHT SIDEBAR ── */
+.right-sidebar{position:sticky;top:58px;height:calc(100vh - 58px);overflow-y:auto;padding:1.25rem;background:var(--navy);}
+.rs-section{margin-bottom:2rem;}
+.rs-title{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;}
+.rs-suggest{display:flex;align-items:center;gap:.75rem;margin-bottom:.875rem;}
+.rs-av{width:38px;height:38px;border-radius:50%;background:var(--gd);border:1px solid var(--br2);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;}
+.rs-info{flex:1;}
+.rs-name{font-size:.82rem;font-weight:600;color:#fff;}
+.rs-sub{font-size:.7rem;color:var(--muted);}
+.rs-follow{background:var(--gd);border:1px solid var(--br2);color:var(--gold);font-size:.72rem;font-weight:700;padding:.28rem .75rem;border-radius:50px;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;}
+.rs-follow:hover{background:var(--gold);color:#0a1628;}
+.trending-tag{display:inline-flex;align-items:center;gap:.4rem;background:var(--sf);border:1px solid var(--br);padding:.4rem .875rem;border-radius:50px;font-size:.75rem;color:var(--muted);cursor:pointer;margin:.25rem .25rem .25rem 0;transition:all .2s;}
+.trending-tag:hover{border-color:var(--br2);color:var(--gold);}
+.live-now{background:linear-gradient(135deg,rgba(251,113,133,.1),rgba(251,113,133,.05));border:1px solid rgba(251,113,133,.2);border-radius:12px;padding:1rem;margin-bottom:.75rem;cursor:pointer;transition:all .2s;}
+.live-now:hover{border-color:rgba(251,113,133,.4);}
+.ln-top{display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem;}
+.ln-live{background:var(--rose);color:#fff;font-size:.6rem;font-weight:800;padding:.1rem .4rem;border-radius:4px;text-transform:uppercase;letter-spacing:.05em;animation:pulseBorder 1.5s infinite;}
+.ln-name{font-size:.82rem;font-weight:700;color:#fff;}
+.ln-topic{font-size:.75rem;color:var(--muted);}
+.ln-viewers{font-size:.68rem;color:var(--rose);margin-top:.3rem;}
+
+/* ── BOTTOM NAV (mobile) ── */
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(10,22,40,.97);backdrop-filter:blur(18px);border-top:1px solid var(--br);padding:.5rem 0;justify-content:space-around;}
+.bn-item{display:flex;flex-direction:column;align-items:center;gap:.2rem;color:var(--muted);font-size:.6rem;cursor:pointer;padding:.3rem .6rem;border-radius:8px;}
+.bn-item.active{color:var(--gold);}
+.bn-icon{font-size:1.2rem;}
 
 /* ── MODAL ── */
-.modal-overlay {
-  display: none; position: fixed; inset: 0;
-  background: rgba(0,0,0,0.7); backdrop-filter: blur(6px);
-  z-index: 200; align-items: center; justify-content: center; padding: 1rem;
-}
-.modal-overlay.open { display: flex; }
-.modal {
-  background: var(--deep2); border: 1px solid var(--border2);
-  border-radius: 20px; padding: 2rem; max-width: 500px; width: 100%;
-  position: relative; max-height: 88vh; overflow-y: auto;
-}
-.modal-close {
-  position: absolute; top: 1rem; right: 1rem;
-  background: var(--surface2); border: 1px solid var(--border);
-  border-radius: 50%; width: 30px; height: 30px; cursor: pointer;
-  color: var(--muted); font-size: .875rem; display: flex; align-items: center; justify-content: center;
-  transition: color .2s;
-}
-.modal-close:hover { color: var(--cream); }
-.modal-title { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 700; color: var(--white); margin-bottom: 1.4rem; }
-.f-group { margin-bottom: 1rem; }
-.f-label { font-size: .78rem; font-weight: 600; color: var(--muted); display: block; margin-bottom: .4rem; text-transform: uppercase; letter-spacing: .05em; }
-.f-input, .f-select, .f-textarea {
-  width: 100%; padding: .72rem 1rem;
-  border: 1px solid var(--border); border-radius: 8px;
-  background: var(--surface); color: var(--cream);
-  font-size: .875rem; font-family: 'DM Sans', sans-serif; outline: none; transition: border .2s;
-}
-.f-input::placeholder, .f-textarea::placeholder { color: var(--muted2); }
-.f-input:focus, .f-select:focus, .f-textarea:focus { border-color: var(--gold-border); }
-.f-select option { background: var(--deep2); }
-.f-textarea { resize: vertical; min-height: 90px; }
-.f-submit {
-  width: 100%; padding: .875rem;
-  background: linear-gradient(135deg, var(--gold), var(--gold-light));
-  color: var(--navy); font-weight: 800; font-size: .9rem;
-  border: none; border-radius: 8px; cursor: pointer;
-  font-family: 'DM Sans', sans-serif; margin-top: .5rem; transition: opacity .2s;
-}
-.f-submit:hover { opacity: .85; }
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);z-index:300;align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--sf);border:1px solid var(--br2);border-radius:20px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;position:relative;}
+.modal-close{position:absolute;top:1rem;right:1rem;background:var(--sf2);border:1px solid var(--br);border-radius:50%;width:30px;height:30px;cursor:pointer;color:var(--muted);font-size:.875rem;display:flex;align-items:center;justify-content:center;}
+.modal-close:hover{color:var(--cream);}
+.modal-head{padding:1.25rem 1.5rem;border-bottom:1px solid var(--br);}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:#fff;}
+.modal-body{padding:1.25rem 1.5rem;}
+.f-group{margin-bottom:1rem;}
+.f-label{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:.4rem;}
+.f-input,.f-select,.f-textarea{width:100%;padding:.72rem 1rem;border:1px solid var(--br);border-radius:9px;background:var(--sf2);color:var(--cream);font-size:.875rem;font-family:'DM Sans',sans-serif;outline:none;transition:border .2s;}
+.f-input::placeholder,.f-textarea::placeholder{color:var(--muted);}
+.f-input:focus,.f-select:focus,.f-textarea:focus{border-color:var(--br2);}
+.f-select option{background:var(--sf2);}
+.f-textarea{resize:vertical;min-height:100px;}
+.f-type-tabs{display:flex;gap:.5rem;margin-bottom:1rem;}
+.f-type-btn{flex:1;padding:.5rem;border-radius:8px;border:1px solid var(--br);background:transparent;color:var(--muted);font-size:.78rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.f-type-btn.active{background:var(--gd);border-color:var(--br2);color:var(--gold);}
+.f-upload{border:2px dashed var(--br);border-radius:10px;padding:1.5rem;text-align:center;cursor:pointer;transition:border-color .2s;font-size:.82rem;color:var(--muted);}
+.f-upload:hover{border-color:var(--br2);color:var(--gold);}
+.f-submit{width:100%;padding:.875rem;background:linear-gradient(135deg,var(--gold),var(--gl));color:#0a1628;font-weight:800;font-size:.875rem;border:none;border-radius:10px;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:.5rem;transition:all .2s;}
+.f-submit:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,168,76,.35);}
 
-/* ── ANIMATIONS ── */
-@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
-@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
-.fade-up { animation: fadeUp .8s ease both; }
+/* ── TOAST ── */
+.toast{position:fixed;bottom:2rem;right:2rem;z-index:400;background:var(--sf);border:1px solid var(--br2);border-radius:12px;padding:.875rem 1.25rem;display:none;align-items:center;gap:.75rem;box-shadow:0 20px 60px rgba(0,0,0,.5);max-width:300px;animation:slideUp .35s ease;}
+.toast.show{display:flex;}
+@keyframes slideUp{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
 
-/* ── RESPONSIVE ── */
-@media(max-width:900px) {
-  footer { grid-template-columns: 1fr 1fr; }
-  .hamburger { display: flex; }
-  .nav-menu { display: none; position: absolute; top: 64px; left: 0; right: 0; background: rgba(10,22,40,0.98); border-bottom: 1px solid var(--border); flex-direction: column; padding: 1rem 5%; gap: .75rem; }
-  .nav-menu.open { display: flex; }
-  .job-card { grid-template-columns: 1fr; }
-}
-@media(max-width:600px) {
-  footer { grid-template-columns: 1fr; }
-  .footer-bottom { flex-direction: column; gap: .5rem; text-align: center; }
-}
+/* ── JOB BOARD ── */
+.job-card{background:var(--sf);border:1px solid var(--br);border-radius:12px;padding:1.1rem;margin-bottom:.75rem;transition:all .2s;}
+.job-card:hover{border-color:var(--br2);}
+.jc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.5rem;}
+.jc-org{font-size:.68rem;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.07em;}
+.jc-title{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.35rem;}
+.jc-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.5rem;}
+.jc-tag{font-size:.65rem;font-weight:600;padding:.15rem .5rem;border-radius:50px;}
+.jt-ft{background:rgba(74,158,255,.1);color:var(--blue);border:1px solid rgba(74,158,255,.2);}
+.jt-sal{background:rgba(78,203,113,.1);color:var(--green);border:1px solid rgba(78,203,113,.2);}
+.jt-sub{background:var(--gd);color:var(--gold);border:1px solid var(--br2);}
+.jc-meta{font-size:.72rem;color:var(--muted);}
+.apply-btn{background:linear-gradient(135deg,var(--gold),var(--gl));color:#0a1628;font-size:.75rem;font-weight:800;padding:.4rem 1rem;border-radius:8px;border:none;cursor:pointer;white-space:nowrap;font-family:'DM Sans',sans-serif;}
+
+/* ── RESOURCE CARD ── */
+.res-card{background:var(--sf);border:1px solid var(--br);border-radius:12px;padding:1rem;margin-bottom:.75rem;display:flex;gap:.875rem;align-items:flex-start;transition:all .2s;}
+.res-card:hover{border-color:var(--br2);}
+.rc-icon{width:40px;height:40px;border-radius:9px;background:var(--gd);border:1px solid var(--br2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.rc-info{flex:1;}
+.rc-type{font-size:.65rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.2rem;}
+.rc-name{font-size:.82rem;font-weight:600;color:#fff;margin-bottom:.2rem;}
+.rc-by{font-size:.7rem;color:var(--muted);}
+.dl-btn{background:var(--gd);border:1px solid var(--br2);color:var(--gold);font-size:.68rem;font-weight:700;padding:.28rem .75rem;border-radius:50px;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;margin-top:.3rem;}
+.dl-btn:hover{background:var(--gold);color:#0a1628;}
+
+/* ── EVENT CARD ── */
+.ev-card{background:var(--sf);border:1px solid var(--br);border-radius:12px;overflow:hidden;margin-bottom:.75rem;transition:all .2s;}
+.ev-card:hover{border-color:var(--br2);}
+.ev-banner{height:80px;display:flex;align-items:center;justify-content:center;font-size:2rem;position:relative;}
+.ev-date-badge{position:absolute;top:10px;left:10px;background:rgba(10,22,40,.85);border:1px solid var(--br2);border-radius:8px;padding:.3rem .6rem;text-align:center;}
+.ev-day{font-family:'Playfair Display',serif;font-size:1rem;font-weight:900;color:#fff;line-height:1;}
+.ev-mon{font-size:.58rem;font-weight:700;color:var(--gold);text-transform:uppercase;}
+.ev-mode{position:absolute;top:10px;right:10px;font-size:.62rem;font-weight:700;padding:.2rem .5rem;border-radius:50px;}
+.ev-on{background:rgba(78,203,113,.15);color:var(--green);border:1px solid rgba(78,203,113,.25);}
+.ev-off{background:var(--gd);color:var(--gold);border:1px solid var(--br2);}
+.ev-body{padding:.875rem;}
+.ev-type{font-size:.65rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.2rem;}
+.ev-title{font-size:.82rem;font-weight:700;color:#fff;margin-bottom:.2rem;line-height:1.35;}
+.ev-speaker{font-size:.72rem;color:var(--muted);margin-bottom:.6rem;}
+.ev-footer{display:flex;justify-content:space-between;align-items:center;}
+.ev-seats{font-size:.68rem;color:var(--muted);}
+.reg-btn{background:var(--gd);border:1px solid var(--br2);color:var(--gold);font-size:.7rem;font-weight:700;padding:.3rem .75rem;border-radius:50px;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.reg-btn:hover{background:var(--gold);color:#0a1628;}
+
+/* ── VIDEO MODAL ── */
+.video-modal{background:var(--navy);border:1px solid var(--br);border-radius:20px;width:100%;max-width:680px;max-height:90vh;overflow-y:auto;position:relative;}
+.vm-player{height:380px;background:var(--sf2);display:flex;align-items:center;justify-content:center;font-size:6rem;border-radius:16px 16px 0 0;position:relative;cursor:pointer;}
+.vm-play-btn{position:absolute;width:72px;height:72px;border-radius:50%;background:rgba(10,22,40,.8);border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:1.6rem;transition:transform .2s;}
+.vm-player:hover .vm-play-btn{transform:scale(1.08);}
+.vm-info{padding:1.25rem 1.5rem;}
+.vm-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:.5rem;}
+.vm-teacher{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;}
+
+@media(max-width:580px){.pc-blog{flex-direction:column;}.pb-thumb{width:100%;height:100px;}}
 </style>
 </head>
 <body>
 
 <!-- NAV -->
 <nav>
-  <a class="logo" href="index.html">
-    <div class="logo-icon">IQ</div>
-    <div class="logo-text">IQ <span>Pathshala</span></div>
-  </a>
-  <button class="hamburger" onclick="document.getElementById('nm').classList.toggle('open')">
-    <span></span><span></span><span></span>
-  </button>
+  <a class="logo" href="index.html"><div class="logo-icon">IQ</div><div class="logo-text">IQ <span>Pathshala</span></div></a>
+  <button class="hamburger" onclick="document.getElementById('nm').classList.toggle('open')"><span></span><span></span><span></span></button>
   <div class="nav-menu" id="nm">
     <a class="nav-link" href="index.html">🏠 Home</a>
     <a class="nav-link" href="learn.html">🎓 Learn</a>
-    <a class="nav-link" href="lesson.html">▶ Lessons</a>
     <a class="nav-link" href="quiz.html">🧠 Quiz</a>
     <a class="nav-link" href="tutors.html">👨‍🏫 Tutors</a>
-    <a class="nav-link" href="study-material.html">📚 Material</a>
-    <a class="nav-link" href="tutor-apply.html">Teach With Us</a>
-    <a class="nav-link nav-hub active" href="teacher-community.html">👨‍🏫 Teacher Hub</a>
+    <a class="nav-link" href="study-material.html">📚 Study</a>
+    <a class="nav-link active" href="teacher-community.html">🌟 Community</a>
+    <a class="nav-link" href="institute.html" style="color:var(--gold);">🏫 Institutes</a>
     <a class="nav-cta" href="book-tutor.html">Free Demo</a>
   </div>
 </nav>
 
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-grid"></div>
-  <div class="hero-inner fade-up">
-    <div class="breadcrumb">
-      <a href="index.html">IQ Pathshala</a> › Teacher Community
-    </div>
-    <div class="hero-badge">India's Educator Network</div>
-    <h1>Where <em>Great Teachers</em><br/>Connect & Grow</h1>
-    <p class="hero-sub">Share resources, find opportunities, discuss pedagogy, and build your teaching career alongside India's best educators.</p>
-    <div class="hero-btns">
-      <button class="btn-gold" onclick="openModal('joinModal')">Join for Free →</button>
-      <a href="#directory" class="btn-outline">Browse Teachers</a>
-    </div>
-    <div class="hero-stats">
-      <div class="stat"><span class="stat-num">340+</span><span class="stat-label">Teachers</span></div>
-      <div class="stat"><span class="stat-num">1,200+</span><span class="stat-label">Forum Posts</span></div>
-      <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Resources Shared</span></div>
-      <div class="stat"><span class="stat-num">45+</span><span class="stat-label">Open Jobs</span></div>
-      <div class="stat"><span class="stat-num">12</span><span class="stat-label">Live Events</span></div>
-    </div>
-  </div>
-</div>
+<!-- APP LAYOUT -->
+<div class="app-layout">
 
-<!-- STICKY TABS -->
-<div class="sticky-tabs">
-  <div class="tabs-inner">
-    <a href="#directory" class="c-tab active">🧑‍🏫 Directory</a>
-    <a href="#forum" class="c-tab">💬 Forum</a>
-    <a href="#resources" class="c-tab">📁 Resources</a>
-    <a href="#jobs" class="c-tab">💼 Jobs</a>
-    <a href="#events" class="c-tab">📅 Events</a>
-    <a href="#blog" class="c-tab">✍️ Blog</a>
-  </div>
-</div>
+  <!-- ══ LEFT SIDEBAR ══ -->
+  <aside class="left-sidebar">
+    <button class="create-btn" onclick="openModal('createModal')">✏️ Create Post</button>
 
-<!-- TEACHER DIRECTORY -->
-<section id="directory">
-<div class="section-inner">
-  <div class="sec-header">
-    <div>
-      <div class="sec-label">Community Members</div>
-      <div class="sec-title">Teacher Directory</div>
-      <p class="sec-sub">Connect with educators across subjects, classes, and cities.</p>
-    </div>
-    <button class="btn-gold" onclick="openModal('joinModal')" style="font-size:.85rem;padding:.65rem 1.4rem;">+ Add Your Profile</button>
-  </div>
-  <div class="search-row">
-    <input class="search-input" placeholder="Search by name, subject, or city…" type="text" oninput="filterTeachers(this.value)"/>
-    <select class="filter-sel" onchange="filterTeachersSub(this.value)">
-      <option value="">All Subjects</option>
-      <option>Mathematics</option><option>Physics</option><option>Chemistry</option>
-      <option>Biology</option><option>English</option><option>Social Science</option>
-    </select>
-  </div>
-  <div class="teachers-grid" id="teachersGrid">
-    <div class="teacher-card" data-search="arjun sharma mathematics jee delhi">
-      <div class="online-dot"></div>
-      <div class="t-avatar">👨‍🏫</div>
-      <div class="t-name">Arjun Sharma</div>
-      <div class="t-subject">Mathematics · JEE</div>
-      <div class="t-bio">IIT Delhi alumnus, 12 yrs coaching. Specialises in calculus and algebra shortcuts for JEE Mains & Advanced.</div>
-      <div class="t-tags"><span class="t-tag">JEE</span><span class="t-tag">Calculus</span><span class="t-tag">Class 11–12</span></div>
-      <div class="t-footer"><span class="t-rating">⭐ 4.9 · Delhi</span><button class="connect-btn">Connect</button></div>
-    </div>
-    <div class="teacher-card" data-search="kavita singh biology chemistry neet mumbai">
-      <div class="t-avatar">👩‍🔬</div>
-      <div class="t-name">Dr. Kavita Singh</div>
-      <div class="t-subject">Biology & Chemistry · NEET</div>
-      <div class="t-bio">AIIMS graduate turned educator. 9 yrs making NEET biology accessible and interesting for every batch.</div>
-      <div class="t-tags"><span class="t-tag">NEET</span><span class="t-tag">Biology</span><span class="t-tag">Org. Chem</span></div>
-      <div class="t-footer"><span class="t-rating">⭐ 4.8 · Mumbai</span><button class="connect-btn">Connect</button></div>
-    </div>
-    <div class="teacher-card" data-search="priya nair physics pune class 11 12">
-      <div class="online-dot"></div>
-      <div class="t-avatar">👩‍🏫</div>
-      <div class="t-name">Priya Nair</div>
-      <div class="t-subject">Physics · Class 11–12</div>
-      <div class="t-bio">NIT Calicut. Known for visual teaching methods, making complex physics concepts crystal clear in 8 yrs.</div>
-      <div class="t-tags"><span class="t-tag">Mechanics</span><span class="t-tag">Electrostatics</span><span class="t-tag">Board Prep</span></div>
-      <div class="t-footer"><span class="t-rating">⭐ 4.9 · Pune</span><button class="connect-btn">Connect</button></div>
-    </div>
-    <div class="teacher-card" data-search="suresh patil science social nagpur class 9 10">
-      <div class="t-avatar">👨‍🎓</div>
-      <div class="t-name">Suresh Patil</div>
-      <div class="t-subject">Science · Class 9–10</div>
-      <div class="t-bio">15 yrs school teaching. Expert at building strong Science and SST foundations in secondary classes.</div>
-      <div class="t-tags"><span class="t-tag">Class 9–10</span><span class="t-tag">SST</span><span class="t-tag">Science</span></div>
-      <div class="t-footer"><span class="t-rating">⭐ 4.7 · Nagpur</span><button class="connect-btn">Connect</button></div>
-    </div>
-    <div class="teacher-card" data-search="ritu verma english jaipur class 6 8">
-      <div class="online-dot"></div>
-      <div class="t-avatar">👩‍💻</div>
-      <div class="t-name">Ritu Verma</div>
-      <div class="t-subject">English · Class 6–10</div>
-      <div class="t-bio">Literature graduate. Expert at improving grammar, essay writing, and comprehension across middle school.</div>
-      <div class="t-tags"><span class="t-tag">Grammar</span><span class="t-tag">Literature</span><span class="t-tag">Class 6–8</span></div>
-      <div class="t-footer"><span class="t-rating">⭐ 4.8 · Jaipur</span><button class="connect-btn">Connect</button></div>
-    </div>
-    <div class="teacher-card" data-search="rohit gupta mathematics jee advanced kota">
-      <div class="t-avatar">👨‍💼</div>
-      <div class="t-name">Rohit Gupta</div>
-      <div class="t-subject">Mathematics · JEE Advanced</div>
-      <div class="t-bio">IIT Bombay. 500+ JEE selections over 15 yrs. Author of 3 maths problem books. Pattern recognition techniques.</div>
-      <div class="t-tags"><span class="t-tag">JEE Advanced</span><span class="t-tag">Number Theory</span><span class="t-tag">Geometry</span></div>
-      <div class="t-footer"><span class="t-rating">⭐ 5.0 · Kota</span><button class="connect-btn">Connect</button></div>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- FORUM -->
-<section id="forum">
-<div class="section-inner">
-  <div class="sec-header">
-    <div>
-      <div class="sec-label">Community Discussions</div>
-      <div class="sec-title">Teacher Forum</div>
-      <p class="sec-sub">Ask questions, share insights, debate pedagogy — a space built for educators.</p>
-    </div>
-    <button class="new-post-btn" onclick="openModal('postModal')">+ New Post</button>
-  </div>
-  <div class="posts-list">
-    <div class="post-card">
-      <div class="post-top">
-        <div class="post-av">👨‍🏫</div>
-        <div><div class="post-author">Arjun Sharma</div><div class="post-time">2 hours ago</div></div>
-        <span class="post-cat cat-math">Mathematics</span>
+    <div class="sb-profile">
+      <div class="sb-av">👨‍🏫</div>
+      <div class="sb-name">Your Profile</div>
+      <div class="sb-role">Mathematics · Delhi</div>
+      <div class="sb-stats">
+        <div class="sb-stat"><div class="sb-stat-n" id="followersCount">0</div><div class="sb-stat-l">Followers</div></div>
+        <div class="sb-stat"><div class="sb-stat-n" id="followingCount">0</div><div class="sb-stat-l">Following</div></div>
+        <div class="sb-stat"><div class="sb-stat-n" id="postsCount">0</div><div class="sb-stat-l">Posts</div></div>
       </div>
-      <div class="post-title">Best approach to teach integration by parts to weak students?</div>
-      <div class="post-preview">I've been struggling with a batch that finds integration confusing. What mnemonics or analogies do you use to make LIATE actually stick in memory?</div>
-      <div class="post-meta"><span>💬 14 replies</span><span>👍 32 likes</span><span>👁 218 views</span></div>
     </div>
-    <div class="post-card">
-      <div class="post-top">
-        <div class="post-av">👩‍🔬</div>
-        <div><div class="post-author">Dr. Kavita Singh</div><div class="post-time">5 hours ago</div></div>
-        <span class="post-cat cat-sci">Science</span>
-      </div>
-      <div class="post-title">How I helped 12 students crack NEET this year — my full teaching framework</div>
-      <div class="post-preview">Sharing my complete revision strategy including spaced repetition schedules, mock test frequency, and the one thing most teachers miss about NCERT…</div>
-      <div class="post-meta"><span>💬 28 replies</span><span>👍 94 likes</span><span>👁 640 views</span></div>
-    </div>
-    <div class="post-card">
-      <div class="post-top">
-        <div class="post-av">👩‍🏫</div>
-        <div><div class="post-author">Priya Nair</div><div class="post-time">1 day ago</div></div>
-        <span class="post-cat cat-tips">Tips</span>
-      </div>
-      <div class="post-title">Using Google Jamboard for live physics diagrams — worth it in 2025?</div>
-      <div class="post-preview">I've been experimenting with digital whiteboard tools for online classes. Here's my honest review after 6 months with Class 11 students…</div>
-      <div class="post-meta"><span>💬 9 replies</span><span>👍 47 likes</span><span>👁 390 views</span></div>
-    </div>
-    <div class="post-card">
-      <div class="post-top">
-        <div class="post-av">👨‍🎓</div>
-        <div><div class="post-author">Suresh Patil</div><div class="post-time">2 days ago</div></div>
-        <span class="post-cat cat-res">Resource</span>
-      </div>
-      <div class="post-title">Free CBSE Class 10 Science test paper pack — 2024–25 pattern (20 papers)</div>
-      <div class="post-preview">Uploading 20 chapter-wise test papers I personally curated for the new CBSE pattern. All editable Word format. Download link inside…</div>
-      <div class="post-meta"><span>💬 5 replies</span><span>👍 118 likes</span><span>📥 340 downloads</span></div>
-    </div>
-    <div class="post-card">
-      <div class="post-top">
-        <div class="post-av">👨‍💼</div>
-        <div><div class="post-author">Rohit Gupta</div><div class="post-time">3 days ago</div></div>
-        <span class="post-cat cat-job">Job</span>
-      </div>
-      <div class="post-title">Hiring: 2 experienced Maths teachers for Kota coaching institute — ₹70–90k/mo</div>
-      <div class="post-preview">Looking for teachers with at least 5 years JEE coaching experience. Full-time, accommodation provided. All details inside the post…</div>
-      <div class="post-meta"><span>💬 18 replies</span><span>👍 12 likes</span><span>👁 780 views</span></div>
-    </div>
-  </div>
-</div>
-</section>
 
-<!-- RESOURCES -->
-<section id="resources">
-<div class="section-inner">
-  <div class="sec-header">
-    <div>
-      <div class="sec-label">Shared by Teachers</div>
-      <div class="sec-title">Resource Library</div>
-      <p class="sec-sub">Notes, test papers, slides, and PDFs shared freely by our community.</p>
-    </div>
-    <button class="btn-gold" onclick="openModal('resourceModal')" style="font-size:.85rem;padding:.65rem 1.4rem;">+ Upload Resource</button>
-  </div>
-  <div class="resources-grid">
-    <div class="resource-card"><div class="r-icon">📄</div><div class="r-type">PDF · Test Paper</div><div class="r-name">JEE Mains 2025 Mock Paper Set 1</div><div class="r-meta">3 papers · Full syllabus</div><div class="r-footer"><span class="r-by">Rohit Gupta</span><button class="dl-btn">📥 Download</button></div></div>
-    <div class="resource-card"><div class="r-icon">🔬</div><div class="r-type">PDF · Notes</div><div class="r-name">NEET Biology Chapter Notes (Class 12)</div><div class="r-meta">48 pages · NCERT-based</div><div class="r-footer"><span class="r-by">Dr. Kavita Singh</span><button class="dl-btn">📥 Download</button></div></div>
-    <div class="resource-card"><div class="r-icon">⚡</div><div class="r-type">PPT · Slides</div><div class="r-name">Electrostatics Visual Explainer</div><div class="r-meta">24 slides · With animations</div><div class="r-footer"><span class="r-by">Priya Nair</span><button class="dl-btn">📥 Download</button></div></div>
-    <div class="resource-card"><div class="r-icon">📝</div><div class="r-type">DOCX · Test Papers</div><div class="r-name">CBSE Class 10 Science — 20 Tests</div><div class="r-meta">20 papers · Editable format</div><div class="r-footer"><span class="r-by">Suresh Patil</span><button class="dl-btn">📥 Download</button></div></div>
-    <div class="resource-card"><div class="r-icon">📖</div><div class="r-type">PDF · Workbook</div><div class="r-name">English Grammar Workbook (Class 8)</div><div class="r-meta">60 pages · Exercises + answers</div><div class="r-footer"><span class="r-by">Ritu Verma</span><button class="dl-btn">📥 Download</button></div></div>
-    <div class="resource-card"><div class="r-icon">🧮</div><div class="r-type">PDF · Formula Sheet</div><div class="r-name">JEE Advanced Maths Formula Bible</div><div class="r-meta">32 pages · All chapters</div><div class="r-footer"><span class="r-by">Arjun Sharma</span><button class="dl-btn">📥 Download</button></div></div>
-  </div>
-</div>
-</section>
-
-<!-- JOB BOARD -->
-<section id="jobs">
-<div class="section-inner">
-  <div class="sec-header">
-    <div>
-      <div class="sec-label">Career Opportunities</div>
-      <div class="sec-title">Job Board</div>
-      <p class="sec-sub">Full-time, part-time, and freelance teaching roles across India.</p>
-    </div>
-    <button class="btn-gold" onclick="openModal('jobModal')" style="font-size:.85rem;padding:.65rem 1.4rem;">+ Post a Job</button>
-  </div>
-  <div class="jobs-list">
-    <div class="job-card">
-      <div><div class="j-org">Kota Excellence Institute</div><div class="j-title">Senior JEE Mathematics Faculty</div><div class="j-tags"><span class="j-tag jt-ft">Full-time</span><span class="j-tag jt-sub">Mathematics</span><span class="j-tag jt-sal">₹70,000–90,000/mo</span></div><div class="j-meta"><span>📍 Kota, Rajasthan</span><span>🎓 5+ yrs exp</span><span>🏠 Accommodation</span></div><div class="j-date">Posted 2 days ago · 12 applicants</div></div>
-      <button class="apply-btn">Apply Now</button>
-    </div>
-    <div class="job-card">
-      <div><div class="j-org">LearnBridge Online</div><div class="j-title">Online Physics Tutor — Class 11 & 12</div><div class="j-tags"><span class="j-tag jt-pt">Part-time</span><span class="j-tag jt-sub">Physics</span><span class="j-tag jt-sal">₹800–1,200/hr</span></div><div class="j-meta"><span>📍 Remote</span><span>🎓 3+ yrs exp</span><span>🕐 10–15 hrs/week</span></div><div class="j-date">Posted 4 days ago · 7 applicants</div></div>
-      <button class="apply-btn">Apply Now</button>
-    </div>
-    <div class="job-card">
-      <div><div class="j-org">Delhi Public School — Noida</div><div class="j-title">Biology Teacher (CBSE, Class 9–12)</div><div class="j-tags"><span class="j-tag jt-ft">Full-time</span><span class="j-tag jt-sub">Biology</span><span class="j-tag jt-sal">₹45,000–60,000/mo</span></div><div class="j-meta"><span>📍 Noida, UP</span><span>🎓 B.Ed required</span><span>📅 June 2025</span></div><div class="j-date">Posted 1 week ago · 24 applicants</div></div>
-      <button class="apply-btn">Apply Now</button>
-    </div>
-    <div class="job-card">
-      <div><div class="j-org" style="color:var(--gold);">IQ Pathshala</div><div class="j-title">Freelance English Tutor — Class 6–10</div><div class="j-tags"><span class="j-tag jt-fr">Freelance</span><span class="j-tag jt-sub">English</span><span class="j-tag jt-sal">₹600–900/hr</span></div><div class="j-meta"><span>📍 Online / Hybrid</span><span>🎓 Any experience</span><span>📱 Flexible schedule</span></div><div class="j-date">Posted today · 3 applicants</div></div>
-      <button class="apply-btn" style="background:linear-gradient(135deg,var(--gold),var(--gold-light));">Apply Now</button>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- EVENTS -->
-<section id="events" style="background:rgba(255,255,255,0.015);">
-<div class="section-inner">
-  <div class="sec-header">
-    <div>
-      <div class="sec-label">Upcoming</div>
-      <div class="sec-title">Workshops & Events</div>
-      <p class="sec-sub">CPD workshops, webinars, and meetups designed for growing educators.</p>
-    </div>
-    <button class="btn-gold" onclick="openModal('eventModal')" style="font-size:.85rem;padding:.65rem 1.4rem;">+ Host Event</button>
-  </div>
-  <div class="events-grid">
-    <div class="event-card">
-      <div class="event-banner" style="background:linear-gradient(135deg,rgba(201,168,76,0.1),rgba(201,168,76,0.04));">🎯<div class="ev-date"><div class="ev-day">14</div><div class="ev-mon">Jun</div></div><span class="ev-mode mode-on">Online</span></div>
-      <div class="event-body"><div class="ev-type">Webinar</div><div class="ev-title">How to Structure a 90-min JEE Class for Max Retention</div><div class="ev-speaker">🎤 Rohit Gupta · IIT Bombay</div><div class="ev-footer"><span class="ev-seats">🪑 48 seats left</span><button class="reg-btn">Register Free</button></div></div>
-    </div>
-    <div class="event-card">
-      <div class="event-banner" style="background:linear-gradient(135deg,rgba(78,203,113,0.08),rgba(78,203,113,0.03));">🧠<div class="ev-date"><div class="ev-day">18</div><div class="ev-mon">Jun</div></div><span class="ev-mode mode-off">Offline</span></div>
-      <div class="event-body"><div class="ev-type">Workshop</div><div class="ev-title">NEET Biology: Teaching Genetics Without Confusion</div><div class="ev-speaker">🎤 Dr. Kavita Singh · Mumbai</div><div class="ev-footer"><span class="ev-seats">🪑 20 seats left</span><button class="reg-btn">Register</button></div></div>
-    </div>
-    <div class="event-card">
-      <div class="event-banner" style="background:linear-gradient(135deg,rgba(74,158,255,0.08),rgba(74,158,255,0.03));">💻<div class="ev-date"><div class="ev-day">22</div><div class="ev-mon">Jun</div></div><span class="ev-mode mode-on">Online</span></div>
-      <div class="event-body"><div class="ev-type">Masterclass</div><div class="ev-title">AI-Assisted Lesson Planning for Indian Classroom Teachers</div><div class="ev-speaker">🎤 Priya Nair · IQ Pathshala</div><div class="ev-footer"><span class="ev-seats">🪑 120 seats left</span><button class="reg-btn">Register Free</button></div></div>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- BLOG -->
-<section id="blog">
-<div class="section-inner">
-  <div class="sec-header">
-    <div>
-      <div class="sec-label">From Our Teachers</div>
-      <div class="sec-title">Teacher Blog</div>
-      <p class="sec-sub">Insights, case studies, and pedagogy pieces written by educators for educators.</p>
-    </div>
-    <button class="new-post-btn" onclick="openModal('blogModal')">+ Write Article</button>
-  </div>
-  <div class="blog-grid">
-    <div class="blog-card">
-      <div class="blog-thumb" style="background:linear-gradient(135deg,rgba(201,168,76,0.1),rgba(201,168,76,0.04));">📐</div>
-      <div class="blog-body"><div class="bl-cat">Pedagogy</div><div class="bl-title">Why Most Students Fear Maths — And How I Fixed It in 3 Months</div><div class="bl-excerpt">A data-driven look at maths anxiety in Indian classrooms and the step-by-step framework that transformed my batch's attitude…</div><div class="bl-author"><div class="bl-av">👨‍🏫</div><span class="bl-name">Arjun Sharma</span><span class="bl-time"> · 6 min read</span></div></div>
-    </div>
-    <div class="blog-card">
-      <div class="blog-thumb" style="background:linear-gradient(135deg,rgba(78,203,113,0.08),rgba(78,203,113,0.03));">🔬</div>
-      <div class="blog-body"><div class="bl-cat">Exam Strategy</div><div class="bl-title">The 90-Day NEET Sprint: My Complete Revision Blueprint</div><div class="bl-excerpt">How I designed a high-intensity revision schedule for the final 3 months before NEET that resulted in 12 selections this year…</div><div class="bl-author"><div class="bl-av">👩‍🔬</div><span class="bl-name">Dr. Kavita Singh</span><span class="bl-time"> · 9 min read</span></div></div>
-    </div>
-    <div class="blog-card">
-      <div class="blog-thumb" style="background:linear-gradient(135deg,rgba(74,158,255,0.08),rgba(74,158,255,0.03));">💡</div>
-      <div class="blog-body"><div class="bl-cat">EdTech</div><div class="bl-title">I Used AI to Plan an Entire Month of Physics Lessons. Here's What Happened.</div><div class="bl-excerpt">An honest experiment using AI tools to generate lesson plans, worksheets, and tests — where it helped and where it completely failed…</div><div class="bl-author"><div class="bl-av">👩‍🏫</div><span class="bl-name">Priya Nair</span><span class="bl-time"> · 7 min read</span></div></div>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- JOIN CTA -->
-<div class="join-cta">
-  <h2>Join India's Most <em>Active</em> Teaching Community</h2>
-  <p>Get early access to jobs, share resources, and connect with 340+ educators across the country. It's completely free.</p>
-  <div class="join-form">
-    <input class="join-input" placeholder="Your email address" type="email"/>
-    <button class="join-submit" onclick="openModal('joinModal')">Join Free →</button>
-  </div>
-</div>
-
-<!-- FOOTER -->
-<footer>
-  <div>
-    <div class="footer-logo-text"><span>IQ</span> Pathshala <span style="font-size:.7rem;color:var(--muted);font-weight:400;">GLOBAL</span></div>
-    <p style="color:var(--muted);font-size:.82rem;margin-top:.8rem;line-height:1.8;max-width:260px;">Empowering students and teachers worldwide through expert, personalised tutoring and community-first learning.</p>
-  </div>
-  <div>
-    <h4>Community</h4>
-    <ul>
-      <li><a href="#directory">Teacher Directory</a></li>
-      <li><a href="#forum">Discussion Forum</a></li>
-      <li><a href="#resources">Resource Library</a></li>
-      <li><a href="#jobs">Job Board</a></li>
-      <li><a href="#events">Events & Workshops</a></li>
+    <ul class="sb-nav">
+      <li><a class="sb-nav-item active" onclick="setFeed('home',this)" href="#"><span class="nav-icon">🏠</span>Home Feed</a></li>
+      <li><a class="sb-nav-item" onclick="setFeed('reels',this)" href="#"><span class="nav-icon">🎬</span>Lesson Reels<span class="sb-nav-badge">New</span></a></li>
+      <li><a class="sb-nav-item" onclick="setFeed('blogs',this)" href="#"><span class="nav-icon">✍️</span>Blogs & Articles</a></li>
+      <li><a class="sb-nav-item" onclick="setFeed('explore',this)" href="#"><span class="nav-icon">🔍</span>Explore Teachers</a></li>
+      <div class="sb-section-label">Community</div>
+      <li><a class="sb-nav-item" onclick="setFeed('forum',this)" href="#"><span class="nav-icon">💬</span>Discussion Forum</a></li>
+      <li><a class="sb-nav-item" onclick="setFeed('resources',this)" href="#"><span class="nav-icon">📁</span>Resources<span class="sb-nav-badge">500+</span></a></li>
+      <li><a class="sb-nav-item" onclick="setFeed('jobs',this)" href="#"><span class="nav-icon">💼</span>Job Board</a></li>
+      <li><a class="sb-nav-item" onclick="setFeed('events',this)" href="#"><span class="nav-icon">📅</span>Events</a></li>
+      <div class="sb-section-label">Account</div>
+      <li><a class="sb-nav-item" href="#"><span class="nav-icon">👤</span>My Profile</a></li>
+      <li><a class="sb-nav-item" href="#"><span class="nav-icon">🔔</span>Notifications<span class="sb-nav-badge">3</span></a></li>
+      <li><a class="sb-nav-item" href="#"><span class="nav-icon">💾</span>Saved Posts</a></li>
+      <li><a class="sb-nav-item" onclick="openModal('joinModal')" href="#"><span class="nav-icon">🎯</span>Join Community</a></li>
     </ul>
-  </div>
-  <div>
-    <h4>IQ Pathshala</h4>
-    <ul>
-      <li><a href="learn.html">Learn by Class</a></li>
-      <li><a href="tutors.html">Find Tutors</a></li>
-      <li><a href="study-material.html">Study Material</a></li>
-      <li><a href="quiz.html">Practice Quiz</a></li>
-      <li><a href="tutor-apply.html">Teach With Us</a></li>
-      <li><a href="book-tutor.html">Book Free Demo</a></li>
-    </ul>
-  </div>
-  <div>
-    <h4>Support</h4>
-    <ul>
-      <li><a href="privacy.html">Privacy Policy</a></li>
-      <li><a href="terms.html">Terms of Service</a></li>
-      <li><a href="mailto:hello@iqpathshala.com">hello@iqpathshala.com</a></li>
-      <li><a href="https://wa.me/919569363985" target="_blank">WhatsApp Support</a></li>
-    </ul>
-  </div>
-</footer>
-<div class="footer-bottom">
-  <span class="footer-logo-text"><span>IQ</span> Education</span>
-  <span>© 2026 IQ Education. All rights reserved.</span>
+  </aside>
+
+  <!-- ══ MAIN FEED ══ -->
+  <main class="main-feed">
+
+    <!-- Stories -->
+    <div class="stories-bar">
+      <div class="stories-inner">
+        <div class="story-item" onclick="openModal('createModal')">
+          <div class="story-add">➕</div>
+          <div class="story-name">Add Story</div>
+        </div>
+        <div class="story-item" onclick="showToast('▶ Playing Rohit\'s story')">
+          <div class="story-ring live-ring" style="position:relative;">
+            <div class="story-av">👨‍💼</div>
+            <div class="story-live-badge">Live</div>
+          </div>
+          <div class="story-name">Rohit G.</div>
+        </div>
+        <div class="story-item" onclick="showToast('▶ Playing Kavita\'s story')">
+          <div class="story-ring unseen"><div class="story-av">👩‍🔬</div></div>
+          <div class="story-name">Dr. Kavita</div>
+        </div>
+        <div class="story-item" onclick="showToast('▶ Playing Priya\'s story')">
+          <div class="story-ring unseen"><div class="story-av">👩‍🏫</div></div>
+          <div class="story-name">Priya N.</div>
+        </div>
+        <div class="story-item" onclick="showToast('▶ Playing Arjun\'s story')">
+          <div class="story-ring"><div class="story-av">👨‍🏫</div></div>
+          <div class="story-name">Arjun S.</div>
+        </div>
+        <div class="story-item" onclick="showToast('▶ Playing Ritu\'s story')">
+          <div class="story-ring unseen"><div class="story-av">👩‍💻</div></div>
+          <div class="story-name">Ritu V.</div>
+        </div>
+        <div class="story-item" onclick="showToast('▶ Playing Suresh\'s story')">
+          <div class="story-ring"><div class="story-av">👨‍🎓</div></div>
+          <div class="story-name">Suresh P.</div>
+        </div>
+        <div class="story-item" onclick="showToast('▶ Playing Meera\'s story')">
+          <div class="story-ring unseen"><div class="story-av">👩‍🎓</div></div>
+          <div class="story-name">Meera K.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feed Tabs -->
+    <div class="feed-tabs">
+      <div class="ft active" onclick="setFeed('home',this)">🏠 For You</div>
+      <div class="ft" onclick="setFeed('following',this)">👥 Following</div>
+      <div class="ft" onclick="setFeed('reels',this)">🎬 Reels</div>
+      <div class="ft" onclick="setFeed('blogs',this)">✍️ Blogs</div>
+      <div class="ft" onclick="setFeed('explore',this)">🔍 Explore</div>
+      <div class="ft" onclick="setFeed('forum',this)">💬 Forum</div>
+      <div class="ft" onclick="setFeed('jobs',this)">💼 Jobs</div>
+      <div class="ft" onclick="setFeed('resources',this)">📁 Resources</div>
+      <div class="ft" onclick="setFeed('events',this)">📅 Events</div>
+    </div>
+
+    <!-- Feed Content -->
+    <div class="feed-content" id="feedContent"></div>
+
+  </main>
+
+  <!-- ══ RIGHT SIDEBAR ══ -->
+  <aside class="right-sidebar">
+
+    <div class="rs-section">
+      <div class="rs-title">🔴 Live Right Now</div>
+      <div class="live-now" onclick="openVideoModal('JEE Integration by Parts — Live Q&A','Rohit Gupta','👨‍💼','IIT Bombay · JEE Maths')">
+        <div class="ln-top"><span class="ln-live">Live</span><span class="ln-name">Rohit Gupta</span></div>
+        <div class="ln-topic">JEE Integration by Parts — Live Q&A</div>
+        <div class="ln-viewers">👁 342 watching</div>
+      </div>
+      <div class="live-now" onclick="openVideoModal('NEET Cell Division — Last 10 Days Strategy','Dr. Kavita Singh','👩‍🔬','AIIMS Graduate · NEET Biology')">
+        <div class="ln-top"><span class="ln-live">Live</span><span class="ln-name">Dr. Kavita Singh</span></div>
+        <div class="ln-topic">NEET Cell Division — Last 10 Days Strategy</div>
+        <div class="ln-viewers">👁 218 watching</div>
+      </div>
+    </div>
+
+    <div class="rs-section">
+      <div class="rs-title">👥 Suggested Teachers</div>
+      <div id="suggestedTeachers"></div>
+    </div>
+
+    <div class="rs-section">
+      <div class="rs-title">🔥 Trending Topics</div>
+      <div id="trendingTags"></div>
+    </div>
+
+    <div class="rs-section">
+      <div class="rs-title">📅 Upcoming Events</div>
+      <div id="upcomingEvents"></div>
+    </div>
+
+  </aside>
 </div>
 
-<!-- WhatsApp Float (matches all other pages) -->
-<a href="https://wa.me/919569363985?text=Hi+I+want+to+join+the+IQ+Pathshala+Teacher+Community" target="_blank" rel="noopener" style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9999;background:#25d366;color:#fff;font-size:.78rem;font-weight:700;padding:.62rem 1.1rem;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:.4rem;box-shadow:0 8px 28px rgba(37,211,102,.38);">💬 WhatsApp</a>
+<!-- BOTTOM NAV (mobile) -->
+<div class="bottom-nav" id="bottomNav">
+  <div class="bn-item active" onclick="setFeed('home',this)"><span class="bn-icon">🏠</span>Home</div>
+  <div class="bn-item" onclick="setFeed('reels',this)"><span class="bn-icon">🎬</span>Reels</div>
+  <div class="bn-item" onclick="openModal('createModal')"><span class="bn-icon">➕</span>Post</div>
+  <div class="bn-item" onclick="setFeed('explore',this)"><span class="bn-icon">🔍</span>Explore</div>
+  <div class="bn-item" onclick="setFeed('jobs',this)"><span class="bn-icon">💼</span>Jobs</div>
+</div>
 
-<!-- MODALS -->
-<!-- Join Community -->
+<!-- WhatsApp float -->
+<a href="https://wa.me/919569363985" target="_blank" style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;background:#25d366;color:#fff;font-weight:700;padding:.62rem 1.1rem;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:.4rem;box-shadow:0 8px 28px rgba(37,211,102,.38);font-size:.78rem;">💬 WhatsApp</a>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+<!-- CREATE POST MODAL -->
+<div class="modal-overlay" id="createModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('createModal')">✕</button>
+    <div class="modal-head"><div class="modal-title">✏️ Create Post</div></div>
+    <div class="modal-body">
+      <div class="f-type-tabs">
+        <button class="f-type-btn active" onclick="setCreateType('blog',this)">📝 Blog</button>
+        <button class="f-type-btn" onclick="setCreateType('video',this)">🎬 Mini Video</button>
+        <button class="f-type-btn" onclick="setCreateType('tip',this)">💡 Quick Tip</button>
+        <button class="f-type-btn" onclick="setCreateType('resource',this)">📁 Resource</button>
+      </div>
+      <div class="f-group"><label class="f-label">Title / Topic</label><input id="cp-title" class="f-input" placeholder="e.g. 5 tricks to solve integration fast" type="text"/></div>
+      <div class="f-group"><label class="f-label">Category</label>
+        <select id="cp-cat" class="f-select">
+          <option>Mathematics</option><option>Physics</option><option>Chemistry</option>
+          <option>Biology</option><option>English</option><option>Social Science</option>
+          <option>Teaching Tips</option><option>Career</option><option>EdTech</option>
+          <option>Exam Strategy</option><option>Student Wellbeing</option>
+        </select>
+      </div>
+      <div class="f-group" id="cp-content-group"><label class="f-label">Content</label><textarea id="cp-content" class="f-textarea" placeholder="Write your blog post, tip or explanation here…"></textarea></div>
+      <div class="f-group" id="cp-upload-group" style="display:none;"><label class="f-label">Upload Video / Thumbnail</label><div class="f-upload" onclick="showToast('📎 File upload ready after backend setup')">📎 Click to upload video or thumbnail<br/><span style="font-size:.68rem;">MP4, MOV · Max 100MB</span></div></div>
+      <div class="f-group" id="cp-resource-group" style="display:none;"><label class="f-label">File or Drive Link</label><input id="cp-link" class="f-input" placeholder="Google Drive / Dropbox link" type="text"/></div>
+      <div class="f-group"><label class="f-label">Tags (comma separated)</label><input id="cp-tags" class="f-input" placeholder="#JEE #Calculus #Integration" type="text"/></div>
+      <button class="f-submit" onclick="submitPost()">🚀 Publish Post</button>
+    </div>
+  </div>
+</div>
+
+<!-- JOIN MODAL -->
 <div class="modal-overlay" id="joinModal">
   <div class="modal">
     <button class="modal-close" onclick="closeModal('joinModal')">✕</button>
-    <div class="modal-title">👩‍🏫 Join the Teacher Community</div>
-    <div class="f-group"><label class="f-label">Full Name</label><input class="f-input" placeholder="e.g. Priya Sharma" type="text"/></div>
-    <div class="f-group"><label class="f-label">Email</label><input class="f-input" placeholder="you@example.com" type="email"/></div>
-    <div class="f-group"><label class="f-label">WhatsApp Number</label><input class="f-input" placeholder="+91 9569363985" type="tel"/></div>
-    <div class="f-group"><label class="f-label">Subject(s) You Teach</label><input class="f-input" placeholder="e.g. Mathematics, Physics" type="text"/></div>
-    <div class="f-group"><label class="f-label">Teaching Class / Level</label><select class="f-select"><option>Select class</option><option>Class 6–8</option><option>Class 9–10</option><option>Class 11–12</option><option>JEE</option><option>NEET</option><option>Multiple</option></select></div>
-    <div class="f-group"><label class="f-label">City</label><input class="f-input" placeholder="e.g. Delhi, Mumbai, Kota…" type="text"/></div>
-    <div class="f-group"><label class="f-label">Short Bio</label><textarea class="f-textarea" placeholder="Tell the community about yourself…"></textarea></div>
-    <button class="f-submit">🎉 Join Free</button>
+    <div class="modal-head"><div class="modal-title">👩‍🏫 Join the Community</div></div>
+    <div class="modal-body">
+      <div class="f-group"><label class="f-label">Full Name</label><input id="jm-name" class="f-input" placeholder="Your name" type="text"/></div>
+      <div class="f-group"><label class="f-label">Email</label><input id="jm-email" class="f-input" placeholder="you@example.com" type="email"/></div>
+      <div class="f-group"><label class="f-label">WhatsApp</label><input id="jm-phone" class="f-input" placeholder="+91 9XXXXXXXXX" type="tel"/></div>
+      <div class="f-group"><label class="f-label">Subject(s)</label><input id="jm-subjects" class="f-input" placeholder="Mathematics, Physics…" type="text"/></div>
+      <div class="f-group"><label class="f-label">City</label><input id="jm-city" class="f-input" placeholder="Delhi, Mumbai, Kota…" type="text"/></div>
+      <div class="f-group"><label class="f-label">Short Bio</label><textarea id="jm-bio" class="f-textarea" style="min-height:70px;" placeholder="Tell the community about yourself…"></textarea></div>
+      <button class="f-submit" onclick="submitJoin()">🎉 Join Free</button>
+    </div>
   </div>
 </div>
 
-<!-- New Forum Post -->
-<div class="modal-overlay" id="postModal">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('postModal')">✕</button>
-    <div class="modal-title">💬 Start a Discussion</div>
-    <div class="f-group"><label class="f-label">Your Name</label><input id="p-author" class="f-input" placeholder="Your name" type="text"/></div>
-    <div class="f-group"><label class="f-label">Email</label><input id="p-email" class="f-input" placeholder="you@example.com" type="email"/></div>
-    <div class="f-group"><label class="f-label">Title</label><input id="p-title" class="f-input" placeholder="What's your question or topic?" type="text"/></div>
-    <div class="f-group"><label class="f-label">Category</label><select id="p-category" class="f-select"><option>Mathematics</option><option>Science</option><option>Teaching Tips</option><option>Resources</option><option>Jobs</option><option>General</option></select></div>
-    <div class="f-group"><label class="f-label">Content</label><textarea id="p-content" class="f-textarea" placeholder="Share your thoughts, questions, or insights…"></textarea></div>
-    <button class="f-submit" data-modal="postModal" data-endpoint="forum">📢 Post</button>
-  </div>
-</div>
-
-<!-- Upload Resource -->
-<div class="modal-overlay" id="resourceModal">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('resourceModal')">✕</button>
-    <div class="modal-title">📁 Upload a Resource</div>
-    <div class="f-group"><label class="f-label">Your Name</label><input id="r-author" class="f-input" placeholder="Your full name" type="text"/></div>
-    <div class="f-group"><label class="f-label">Email</label><input id="r-email" class="f-input" placeholder="you@example.com" type="email"/></div>
-    <div class="f-group"><label class="f-label">Resource Title</label><input id="r-title" class="f-input" placeholder="e.g. JEE Maths Formula Sheet 2025" type="text"/></div>
-    <div class="f-group"><label class="f-label">Type</label><select id="r-type" class="f-select"><option>PDF Notes</option><option>Test Paper</option><option>PPT Slides</option><option>Video Link</option><option>Other</option></select></div>
-    <div class="f-group"><label class="f-label">Subject</label><select id="r-subject" class="f-select"><option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>English</option><option>SST</option></select></div>
-    <div class="f-group"><label class="f-label">Class / Level</label><select id="r-level" class="f-select"><option>Class 6–8</option><option>Class 9–10</option><option>Class 11–12</option><option>JEE</option><option>NEET</option></select></div>
-    <div class="f-group"><label class="f-label">Description</label><textarea id="r-description" class="f-textarea" placeholder="What's in this resource?" style="min-height:70px;"></textarea></div>
-    <div class="f-group"><label class="f-label">File or Drive Link</label><input id="r-fileLink" class="f-input" placeholder="Google Drive / Dropbox link" type="text"/></div>
-    <button class="f-submit" data-modal="resourceModal" data-endpoint="resource">📤 Upload Resource</button>
-  </div>
-</div>
-
-<!-- Post Job -->
-<div class="modal-overlay" id="jobModal">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('jobModal')">✕</button>
-    <div class="modal-title">💼 Post a Job</div>
-    <div class="f-group"><label class="f-label">Job Title</label><input id="jb-title" class="f-input" placeholder="e.g. Senior Physics Teacher" type="text"/></div>
-    <div class="f-group"><label class="f-label">Organisation / Institute</label><input id="jb-org" class="f-input" placeholder="e.g. Sunrise Academy, Jaipur" type="text"/></div>
-    <div class="f-group"><label class="f-label">Job Type</label><select id="jb-type" class="f-select"><option>Full-time</option><option>Part-time</option><option>Freelance</option><option>Contract</option></select></div>
-    <div class="f-group"><label class="f-label">Subject</label><input id="jb-subject" class="f-input" placeholder="e.g. Mathematics (JEE)" type="text"/></div>
-    <div class="f-group"><label class="f-label">Salary / Rate</label><input id="jb-salary" class="f-input" placeholder="e.g. ₹50,000–70,000/month" type="text"/></div>
-    <div class="f-group"><label class="f-label">Location</label><input id="jb-location" class="f-input" placeholder="City or Remote" type="text"/></div>
-    <div class="f-group"><label class="f-label">Job Description</label><textarea id="jb-desc" class="f-textarea" placeholder="Role details, eligibility, perks…"></textarea></div>
-    <div class="f-group"><label class="f-label">Contact / Apply Email</label><input id="jb-email" class="f-input" placeholder="hr@institute.com" type="email"/></div>
-    <button class="f-submit" data-modal="jobModal" data-endpoint="job">📋 Post Job</button>
-  </div>
-</div>
-
-<!-- Host Event -->
-<div class="modal-overlay" id="eventModal">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('eventModal')">✕</button>
-    <div class="modal-title">📅 Host an Event</div>
-    <div class="f-group"><label class="f-label">Your Email</label><input id="ev-email" class="f-input" placeholder="you@example.com" type="email"/></div>
-    <div class="f-group"><label class="f-label">Event Title</label><input id="ev-title" class="f-input" placeholder="e.g. Workshop on Active Learning" type="text"/></div>
-    <div class="f-group"><label class="f-label">Type</label><select id="ev-type" class="f-select"><option>Webinar</option><option>Workshop</option><option>Masterclass</option><option>Meetup</option></select></div>
-    <div class="f-group"><label class="f-label">Mode</label><select id="ev-mode" class="f-select"><option>Online</option><option>Offline</option><option>Hybrid</option></select></div>
-    <div class="f-group"><label class="f-label">Date & Time</label><input id="ev-date" class="f-input" type="datetime-local"/></div>
-    <div class="f-group"><label class="f-label">Speaker / Host Name</label><input id="ev-speaker" class="f-input" placeholder="Your name & credentials" type="text"/></div>
-    <div class="f-group"><label class="f-label">Seats Available</label><input id="ev-seats" class="f-input" placeholder="e.g. 50" type="number"/></div>
-    <div class="f-group"><label class="f-label">Description</label><textarea id="ev-desc" class="f-textarea" placeholder="What will attendees learn?"></textarea></div>
-    <button class="f-submit" data-modal="eventModal" data-endpoint="event">🚀 Submit Event</button>
-  </div>
-</div>
-
-<!-- Write Blog -->
-<div class="modal-overlay" id="blogModal">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('blogModal')">✕</button>
-    <div class="modal-title">✍️ Write an Article</div>
-    <div class="f-group"><label class="f-label">Your Name</label><input id="bl-author" class="f-input" placeholder="Your full name" type="text"/></div>
-    <div class="f-group"><label class="f-label">Email</label><input id="bl-email" class="f-input" placeholder="you@example.com" type="email"/></div>
-    <div class="f-group"><label class="f-label">Article Title</label><input id="bl-title" class="f-input" placeholder="e.g. 5 Ways I Improved Student Focus" type="text"/></div>
-    <div class="f-group"><label class="f-label">Category</label><select id="bl-category" class="f-select"><option>Pedagogy</option><option>Exam Strategy</option><option>EdTech</option><option>Career</option><option>Student Wellbeing</option></select></div>
-    <div class="f-group"><label class="f-label">Summary (1–2 lines)</label><input id="bl-summary" class="f-input" placeholder="What's this article about?" type="text"/></div>
-    <div class="f-group"><label class="f-label">Article Content</label><textarea id="bl-content" class="f-textarea" placeholder="Write your article here…" style="min-height:140px;"></textarea></div>
-    <button class="f-submit" data-modal="blogModal" data-endpoint="blog">📨 Submit for Review</button>
+<!-- VIDEO MODAL -->
+<div class="modal-overlay" id="videoModal">
+  <div class="video-modal">
+    <button class="modal-close" onclick="closeModal('videoModal')" style="background:rgba(10,22,40,.8);">✕</button>
+    <div class="vm-player" id="vmPlayer" onclick="togglePlay()">
+      <div id="vmThumb" style="font-size:6rem;">📐</div>
+      <div class="vm-play-btn" id="vmPlayBtn">▶</div>
+    </div>
+    <div class="vm-info">
+      <div class="vm-title" id="vmTitle">Video Title</div>
+      <div class="vm-teacher">
+        <div style="width:38px;height:38px;border-radius:50%;background:var(--gd);border:1px solid var(--br2);display:flex;align-items:center;justify-content:center;" id="vmTeacherAv">👨‍💼</div>
+        <div><div style="font-size:.85rem;font-weight:700;color:#fff;" id="vmTeacherName">Teacher</div><div style="font-size:.72rem;color:var(--muted);" id="vmTeacherRole">Subject</div></div>
+        <button class="pc-follow-btn" style="margin-left:auto;" onclick="toggleFollow(this)">Follow</button>
+      </div>
+      <div style="display:flex;gap:1rem;">
+        <button class="pca-btn" onclick="likeVideo(this)"><span class="pca-icon">🤍</span> <span class="like-count">1.2k</span></button>
+        <button class="pca-btn" onclick="showToast('💬 Comments loading…')"><span class="pca-icon">💬</span> 48</button>
+        <button class="pca-btn" onclick="showToast('🔗 Link copied!')"><span class="pca-icon">📤</span> Share</button>
+      </div>
+    </div>
   </div>
 </div>
 
 <script>
-// Modal
-function openModal(id){document.getElementById(id).classList.add('open');}
-function closeModal(id){document.getElementById(id).classList.remove('open');}
-document.querySelectorAll('.modal-overlay').forEach(o=>{
-  o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');});
-});
-
-// ── Form payload builders ───────────────────────────────────────────
-const payloads = {
-  join: () => ({
-    name:     document.getElementById('j-name')?.value.trim(),
-    email:    document.getElementById('j-email')?.value.trim(),
-    phone:    document.getElementById('j-phone')?.value.trim(),
-    subjects: document.getElementById('j-subjects')?.value.trim(),
-    level:    document.getElementById('j-level')?.value,
-    city:     document.getElementById('j-city')?.value.trim(),
-    bio:      document.getElementById('j-bio')?.value.trim(),
-  }),
-  forum: () => ({
-    author:   document.getElementById('p-author')?.value.trim(),
-    email:    document.getElementById('p-email')?.value.trim(),
-    title:    document.getElementById('p-title')?.value.trim(),
-    category: document.getElementById('p-category')?.value,
-    content:  document.getElementById('p-content')?.value.trim(),
-  }),
-  resource: () => ({
-    author:      document.getElementById('r-author')?.value.trim(),
-    email:       document.getElementById('r-email')?.value.trim(),
-    title:       document.getElementById('r-title')?.value.trim(),
-    type:        document.getElementById('r-type')?.value,
-    subject:     document.getElementById('r-subject')?.value,
-    level:       document.getElementById('r-level')?.value,
-    description: document.getElementById('r-description')?.value.trim(),
-    fileLink:    document.getElementById('r-fileLink')?.value.trim(),
-  }),
-  job: () => ({
-    jobTitle:     document.getElementById('jb-title')?.value.trim(),
-    organisation: document.getElementById('jb-org')?.value.trim(),
-    jobType:      document.getElementById('jb-type')?.value,
-    subject:      document.getElementById('jb-subject')?.value.trim(),
-    salary:       document.getElementById('jb-salary')?.value.trim(),
-    location:     document.getElementById('jb-location')?.value.trim(),
-    description:  document.getElementById('jb-desc')?.value.trim(),
-    contactEmail: document.getElementById('jb-email')?.value.trim(),
-  }),
-  event: () => ({
-    email:       document.getElementById('ev-email')?.value.trim(),
-    title:       document.getElementById('ev-title')?.value.trim(),
-    type:        document.getElementById('ev-type')?.value,
-    mode:        document.getElementById('ev-mode')?.value,
-    eventDate:   document.getElementById('ev-date')?.value,
-    speaker:     document.getElementById('ev-speaker')?.value.trim(),
-    seats:       document.getElementById('ev-seats')?.value,
-    description: document.getElementById('ev-desc')?.value.trim(),
-  }),
-  blog: () => ({
-    author:   document.getElementById('bl-author')?.value.trim(),
-    email:    document.getElementById('bl-email')?.value.trim(),
-    title:    document.getElementById('bl-title')?.value.trim(),
-    category: document.getElementById('bl-category')?.value,
-    summary:  document.getElementById('bl-summary')?.value.trim(),
-    content:  document.getElementById('bl-content')?.value.trim(),
-  }),
+// ══════════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════════
+let state = {
+  following: new Set(JSON.parse(localStorage.getItem('iqp_following')||'[]')),
+  likes:     new Set(JSON.parse(localStorage.getItem('iqp_likes')||'[]')),
+  saved:     new Set(JSON.parse(localStorage.getItem('iqp_saved')||'[]')),
+  followers: parseInt(localStorage.getItem('iqp_followers')||'0'),
+  posts:     JSON.parse(localStorage.getItem('iqp_posts')||'[]'),
 };
 
-// ── Show inline error/success toast ─────────────────────────────────
-function showToast(msg, ok) {
-  let t = document.getElementById('comm-toast');
-  if (!t) {
-    t = document.createElement('div');
-    t.id = 'comm-toast';
-    t.style.cssText = 'position:fixed;bottom:2rem;right:2rem;z-index:9999;padding:.85rem 1.4rem;border-radius:10px;font-size:.875rem;font-weight:600;max-width:340px;box-shadow:0 8px 32px rgba(0,0,0,0.4);transition:opacity .3s;';
-    document.body.appendChild(t);
+function saveState(){
+  localStorage.setItem('iqp_following', JSON.stringify([...state.following]));
+  localStorage.setItem('iqp_likes', JSON.stringify([...state.likes]));
+  localStorage.setItem('iqp_saved', JSON.stringify([...state.saved]));
+  localStorage.setItem('iqp_followers', state.followers);
+  localStorage.setItem('iqp_posts', JSON.stringify(state.posts));
+}
+
+function updateProfileStats(){
+  document.getElementById('followingCount').textContent = state.following.size;
+  document.getElementById('followersCount').textContent = state.followers;
+  document.getElementById('postsCount').textContent = state.posts.length;
+}
+
+// ══════════════════════════════════════════════════════
+//  DATA
+// ══════════════════════════════════════════════════════
+const TEACHERS = [
+  {id:'rohit',  av:'👨‍💼', name:'Rohit Gupta',     subj:'JEE Maths',        city:'Kota',    exp:'IIT Bombay · 15 yrs', followers:12400, posts:234},
+  {id:'kavita', av:'👩‍🔬', name:'Dr. Kavita Singh', subj:'NEET Biology',     city:'Mumbai',  exp:'AIIMS Graduate · 9 yrs', followers:9800, posts:187},
+  {id:'priya',  av:'👩‍🏫', name:'Priya Nair',       subj:'Physics 11–12',   city:'Pune',    exp:'NIT Calicut · 8 yrs', followers:7200, posts:156},
+  {id:'arjun',  av:'👨‍🏫', name:'Arjun Sharma',    subj:'Maths 9–12',      city:'Delhi',   exp:'IIT Delhi · 12 yrs', followers:11000, posts:203},
+  {id:'ritu',   av:'👩‍💻', name:'Ritu Verma',       subj:'English 6–10',    city:'Jaipur',  exp:'MA English · 10 yrs', followers:5600, posts:98},
+  {id:'suresh', av:'👨‍🎓', name:'Suresh Patil',     subj:'Science 9–10',    city:'Nagpur',  exp:'B.Sc · 15 yrs', followers:4200, posts:76},
+  {id:'meera',  av:'👩‍🎓', name:'Meera Krishnan',   subj:'Chemistry',       city:'Chennai', exp:'IIT Madras · 11 yrs', followers:8700, posts:142},
+  {id:'vikram', av:'👨‍🔬', name:'Vikram Rao',       subj:'Physics JEE',     city:'Hyderabad',exp:'NIT Warangal · 9 yrs', followers:6300, posts:115},
+];
+
+const FEED_POSTS = [
+  {id:'p1', teacher:'rohit', type:'video', cat:'math', catLabel:'Mathematics',
+   title:'3 Integration Tricks JEE Students Must Know',
+   text:'Been teaching JEE Maths for 15 years and these 3 tricks come up every single year in the exam. Save this post! 📌 #JEE #Integration #Calculus',
+   emoji:'📐', bg:'linear-gradient(135deg,rgba(201,168,76,.15),rgba(201,168,76,.05))',
+   duration:'8:24', views:'12.4k', likes:847, comments:92, time:'2 hours ago'},
+
+  {id:'p2', teacher:'kavita', type:'blog', cat:'sci', catLabel:'Biology',
+   title:'Why 70% of NEET Students Fail Genetics — And How to Fix It',
+   text:"I've coached 500+ NEET students and genetics is where most lose marks. The problem isn't the content — it's the sequence they study it in. Here's my 3-week genetics mastery plan… #NEET #Biology #Genetics",
+   emoji:'🔬', bg:'linear-gradient(135deg,rgba(78,203,113,.1),rgba(78,203,113,.03))',
+   readTime:'6 min read', likes:1240, comments:148, time:'5 hours ago', featured:true},
+
+  {id:'p3', teacher:'priya', type:'tip', cat:'tips', catLabel:'Teaching Tips',
+   title:'The "Pause & Predict" Technique That Changed My Physics Classes',
+   text:"Instead of explaining the whole concept, I stop midway and ask students to predict what happens next. Engagement goes from 30% to 90%. Try it tomorrow. It takes 0 extra prep time. #TeachingTips #Physics #ActiveLearning",
+   emoji:'💡', bg:'',
+   likes:673, comments:54, time:'1 day ago'},
+
+  {id:'p4', teacher:'arjun', type:'video', cat:'math', catLabel:'Mathematics',
+   title:'Quadratic Equations — Visual Approach That Sticks Forever',
+   text:'Students forget formulas. But they never forget a visual. Watch how I explain the discriminant using just a graph — no algebra needed until the end. 🎯 #Maths #Quadratic #CBSE',
+   emoji:'🧮', bg:'linear-gradient(135deg,rgba(74,158,255,.1),rgba(74,158,255,.03))',
+   duration:'12:05', views:'8.7k', likes:534, comments:67, time:'2 days ago'},
+
+  {id:'p5', teacher:'meera', type:'blog', cat:'sci', catLabel:'Chemistry',
+   title:'Organic Chemistry Reactions — My Complete Mind Map (Free Download)',
+   text:"After 11 years of teaching Organic Chemistry, I've mapped every reaction students need for Class 12 and JEE onto one A3 sheet. Completely free — download link in comments. 📄 #Chemistry #OrganicChemistry #JEE",
+   emoji:'⚗️', bg:'linear-gradient(135deg,rgba(167,139,250,.1),rgba(167,139,250,.03))',
+   readTime:'4 min read', likes:2100, comments:234, time:'3 days ago'},
+
+  {id:'p6', teacher:'ritu', type:'tip', cat:'tips', catLabel:'English Tips',
+   title:'Grammar in Context — Stop Drilling Rules, Start Reading Stories',
+   text:"Every English teacher drills grammar rules. I use short stories instead. Students absorb grammar naturally — the same way they learned to speak. Grade 6–10 teachers, try this approach for one week. #English #Grammar #Teaching",
+   emoji:'📚', bg:'',
+   likes:445, comments:38, time:'3 days ago'},
+
+  {id:'p7', teacher:'vikram', type:'video', cat:'physics', catLabel:'Physics',
+   title:'Electrostatics Made Visual — Class 12 Full Chapter in 20 Minutes',
+   text:'A lot of students fear electrostatics. Coulomb\'s law, electric field, Gauss\'s theorem — I\'ve broken the entire chapter into 6 visual mental models. Zero formulas until you understand the concept. ⚡ #Physics #Electrostatics #Class12',
+   emoji:'⚡', bg:'linear-gradient(135deg,rgba(74,158,255,.12),rgba(74,158,255,.04))',
+   duration:'19:45', views:'15.2k', likes:1120, comments:145, time:'4 days ago'},
+
+  {id:'p8', teacher:'suresh', type:'blog', cat:'hist', catLabel:'History',
+   title:'How I Made Indian History Interesting for 9th Graders — My 5-Act Storytelling Method',
+   text:"Dates and events = boring. Stories = unforgettable. I teach the entire CBSE History syllabus as a 5-act drama. Students remember characters, motivations, conflicts. Not just facts. #History #CBSE #Storytelling",
+   emoji:'🏛️', bg:'linear-gradient(135deg,rgba(251,146,60,.1),rgba(251,146,60,.03))',
+   readTime:'8 min read', likes:678, comments:89, time:'5 days ago'},
+];
+
+// ══════════════════════════════════════════════════════
+//  RENDER FUNCTIONS
+// ══════════════════════════════════════════════════════
+function getTeacher(id){ return TEACHERS.find(t=>t.id===id)||TEACHERS[0]; }
+
+function renderFeed(posts){
+  return posts.map(p=>{
+    const t = getTeacher(p.teacher);
+    const isFollowing = state.following.has(p.teacher);
+    const isLiked = state.likes.has(p.id);
+    const isSaved = state.saved.has(p.id);
+
+    let mediaHTML = '';
+    if(p.type==='video'){
+      mediaHTML = `<div class="pc-video" onclick="openVideoModal('${p.title}','${t.name}','${t.av}','${t.exp}')">
+        <div class="pv-thumb" style="background:${p.bg||'var(--sf2)'}">
+          <span>${p.emoji}</span>
+          <div class="pv-play">▶</div>
+          <div class="pv-duration">${p.duration}</div>
+        </div>
+        <div class="pv-info"><div class="pv-title">${p.title}</div><div class="pv-sub">👁 ${p.views} views</div></div>
+      </div>`;
+    } else if(p.type==='blog'){
+      mediaHTML = `<div class="pc-blog" onclick="showToast('📖 Opening blog post…')">
+        <div class="pb-thumb" style="background:${p.bg||'var(--sf2)'}"><span>${p.emoji}</span></div>
+        <div class="pb-info">
+          <div><div class="pb-cat">${p.catLabel}</div>
+          <div class="pb-title">${p.title}</div>
+          <div class="pb-excerpt">${p.text.substring(0,80)}…</div></div>
+          <div class="pb-read">📖 ${p.readTime||'5 min read'}</div>
+        </div>
+      </div>`;
+    }
+
+    const textWithHashtags = (p.text||'').replace(/#(\w+)/g,'<span class="hashtag" onclick="showToast(\'🔍 Searching #$1…\')">#$1</span>');
+
+    return `<div class="post-card" id="post_${p.id}">
+      <div class="pc-header">
+        <div class="pc-av" onclick="showToast('👤 Opening ${t.name}\'s profile…')">${t.av}</div>
+        <div class="pc-info">
+          <div class="pc-name" onclick="showToast('👤 Opening ${t.name}\'s profile…')">${t.name} ${p.featured?'<span style="color:var(--teal);font-size:.65rem;">✓ Featured</span>':''}</div>
+          <div class="pc-meta">${t.subj} · ${t.city} · ${p.time}</div>
+        </div>
+        <button class="pc-follow-btn ${isFollowing?'following':''}" onclick="toggleFollowTeacher('${p.teacher}',this)">
+          ${isFollowing?'Following':'Follow'}
+        </button>
+        <button class="pc-opts" onclick="showToast('⚙️ Options menu')">⋯</button>
+      </div>
+      <span class="pc-category cat-${p.cat}">${p.catLabel}</span>
+      ${p.type!=='blog'?`<div class="pc-title" onclick="showToast('📖 Opening post…')">${p.title}</div>`:''}
+      <div class="pc-text">${textWithHashtags}</div>
+      ${mediaHTML}
+      <div class="pc-actions">
+        <button class="pca-btn ${isLiked?'liked':''}" onclick="toggleLike('${p.id}',this)">
+          <span class="pca-icon">${isLiked?'❤️':'🤍'}</span> <span class="like-n">${isLiked?p.likes+1:p.likes}</span>
+        </button>
+        <button class="pca-btn" onclick="toggleComments('${p.id}')">
+          <span class="pca-icon">💬</span> ${p.comments}
+        </button>
+        <button class="pca-btn" onclick="sharePost('${p.id}')">
+          <span class="pca-icon">📤</span> Share
+        </button>
+        <button class="pca-btn pca-save ${isSaved?'saved':''}" onclick="toggleSave('${p.id}',this)">
+          <span class="pca-icon">${isSaved?'🔖':'🏷️'}</span>
+        </button>
+      </div>
+      <div class="pc-comments" id="comments_${p.id}">
+        <div class="comment-input-row">
+          <div class="comment-av">😊</div>
+          <input class="comment-input" placeholder="Add a comment…" id="ci_${p.id}" onkeydown="if(event.key==='Enter')addComment('${p.id}')"/>
+          <button class="comment-send" onclick="addComment('${p.id}')">Post</button>
+        </div>
+        <div id="comment-list-${p.id}"></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderReels(){
+  const reels=[
+    {emoji:'📐',bg:'linear-gradient(135deg,#0d2040,#162038)',title:'Integration by Parts in 60s',views:'24k',teacher:'Rohit'},
+    {emoji:'🔬',bg:'linear-gradient(135deg,#0a2018,#0d1628)',title:'Meiosis vs Mitosis Visual',views:'18k',teacher:'Dr. Kavita'},
+    {emoji:'⚡',bg:'linear-gradient(135deg,#0d1e38,#0a1628)',title:'Ohm\'s Law — 3 Tricks',views:'31k',teacher:'Priya'},
+    {emoji:'🧪',bg:'linear-gradient(135deg,#180d28,#0a1628)',title:'Organic Reactions in 90s',views:'14k',teacher:'Meera'},
+    {emoji:'📖',bg:'linear-gradient(135deg,#0a200d,#0a1628)',title:'Active/Passive Voice Fast',views:'9k',teacher:'Ritu'},
+    {emoji:'🏛️',bg:'linear-gradient(135deg,#200d0a,#0a1628)',title:'Mughal Empire Timeline',views:'7k',teacher:'Suresh'},
+    {emoji:'🎯',bg:'linear-gradient(135deg,#1a1628,#0a1628)',title:'Probability Shortcuts JEE',views:'22k',teacher:'Arjun'},
+    {emoji:'⚗️',bg:'linear-gradient(135deg,#0d1838,#0a1628)',title:'Chemical Bonding Types',views:'11k',teacher:'Vikram'},
+    {emoji:'📊',bg:'linear-gradient(135deg,#0a1a28,#0a1628)',title:'Statistics Class 10 Full',views:'16k',teacher:'Arjun'},
+  ];
+  return `<div style="padding:.875rem 1.25rem;border-bottom:1px solid var(--br);">
+    <div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:.25rem;">🎬 Lesson Reels</div>
+    <div style="font-size:.78rem;color:var(--muted);">Short, powerful lessons from India's best teachers</div>
+  </div>
+  <div class="reels-grid">
+    ${reels.map(r=>`
+      <div class="reel-item" style="background:${r.bg};" onclick="openVideoModal('${r.title}','${r.teacher}','📐','Subject Expert')">
+        <span style="font-size:2.5rem;">${r.emoji}</span>
+        <div class="reel-play">${r.title.substring(0,20)}…</div>
+        <div class="reel-views">👁 ${r.views}</div>
+      </div>`).join('')}
+  </div>`;
+}
+
+function renderExplore(){
+  return `<div style="padding:.875rem 1.25rem;border-bottom:1px solid var(--br);">
+    <div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:.25rem;">🔍 Discover Teachers</div>
+    <div style="font-size:.78rem;color:var(--muted);">Follow teachers to see their posts in your feed</div>
+  </div>
+  <div class="teachers-explore">
+    ${TEACHERS.map(t=>{
+      const isFollowing = state.following.has(t.id);
+      return `<div class="te-card">
+        <div class="te-av">${t.av}</div>
+        <div class="te-name">${t.name} <span class="te-verified">✓</span></div>
+        <div class="te-subject">${t.subj} · ${t.city}</div>
+        <div class="te-bio">${t.exp}</div>
+        <div class="te-stats">
+          <span><b>${(t.followers/1000).toFixed(1)}k</b>Followers</span>
+          <span><b>${t.posts}</b>Posts</span>
+        </div>
+        <button class="te-follow ${isFollowing?'following':''}" onclick="toggleFollowTeacher('${t.id}',this)">
+          ${isFollowing?'Following':'Follow'}
+        </button>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function renderForum(){
+  const posts=[
+    {cat:'math',catLabel:'Mathematics',av:'👨‍🏫',author:'Arjun Sharma',time:'2 hrs ago',title:'Best approach to teach integration by parts to weak students?',text:'I\'ve been struggling with a batch that finds integration confusing. What mnemonics or analogies do you use to make LIATE stick?',replies:14,likes:32,views:218},
+    {cat:'sci',catLabel:'Science',av:'👩‍🔬',author:'Dr. Kavita Singh',time:'5 hrs ago',title:'How I helped 12 students crack NEET this year — my full teaching framework',text:'Sharing my complete revision strategy including spaced repetition schedules, mock test frequency, and the one thing most teachers miss about NCERT…',replies:28,likes:94,views:640},
+    {cat:'tips',catLabel:'Teaching Tips',av:'👩‍🏫',author:'Priya Nair',time:'1 day ago',title:'Using Google Jamboard for live physics diagrams — worth it in 2025?',text:'I\'ve been experimenting with digital whiteboard tools for online classes. Here\'s my honest review after 6 months with Class 11 students…',replies:9,likes:47,views:390},
+    {cat:'resource',catLabel:'Resource',av:'👨‍🎓',author:'Suresh Patil',time:'2 days ago',title:'Free CBSE Class 10 Science test paper pack — 2024–25 pattern (20 papers)',text:'Uploading 20 chapter-wise test papers I personally curated for the new CBSE pattern. All editable Word format. Download link inside…',replies:5,likes:118,views:780},
+    {cat:'job',catLabel:'Job',av:'👨‍💼',author:'Rohit Gupta',time:'3 days ago',title:'Hiring: 2 experienced Maths teachers for Kota coaching institute — ₹70–90k/mo',text:'Looking for teachers with at least 5 years JEE coaching experience. Full-time, accommodation provided. All details inside the post…',replies:18,likes:12,views:980},
+  ];
+  return `<div style="display:flex;justify-content:space-between;align-items:center;padding:.875rem 1.25rem;border-bottom:1px solid var(--br);">
+    <div><div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#fff;">💬 Discussion Forum</div><div style="font-size:.78rem;color:var(--muted);margin-top:.15rem;">Ask questions, share insights, help fellow teachers</div></div>
+    <button class="create-btn" style="width:auto;padding:.5rem 1rem;font-size:.78rem;margin:0;" onclick="openModal('createModal')">+ New Post</button>
+  </div>
+  ${posts.map(p=>`<div class="post-card">
+    <div class="pc-header">
+      <div class="pc-av">${p.av}</div>
+      <div class="pc-info"><div class="pc-name">${p.author}</div><div class="pc-meta">${p.time}</div></div>
+      <span class="pc-category cat-${p.cat}">${p.catLabel}</span>
+    </div>
+    <div class="pc-title" onclick="showToast('💬 Opening discussion…')">${p.title}</div>
+    <div class="pc-text">${p.text}</div>
+    <div class="pc-actions">
+      <button class="pca-btn"><span class="pca-icon">🤍</span> ${p.likes}</button>
+      <button class="pca-btn" onclick="showToast('💬 Opening ${p.replies} replies…')"><span class="pca-icon">💬</span> ${p.replies} replies</button>
+      <button class="pca-btn"><span class="pca-icon">👁</span> ${p.views}</button>
+    </div>
+  </div>`).join('')}`;
+}
+
+function renderResources(){
+  const res=[
+    {icon:'📄',type:'PDF · Test Paper',name:'JEE Mains 2025 Mock Paper Set 1',meta:'3 papers · Full syllabus',by:'Rohit Gupta',downloads:'1.2k'},
+    {icon:'🔬',type:'PDF · Notes',name:'NEET Biology Chapter Notes (Class 12)',meta:'48 pages · NCERT-based',by:'Dr. Kavita Singh',downloads:'980'},
+    {icon:'⚡',type:'PPT · Slides',name:'Electrostatics Visual Explainer',meta:'24 slides · With animations',by:'Priya Nair',downloads:'654'},
+    {icon:'📝',type:'DOCX · Test Papers',name:'CBSE Class 10 Science — 20 Tests',meta:'20 papers · Editable',by:'Suresh Patil',downloads:'2.1k'},
+    {icon:'📖',type:'PDF · Workbook',name:'English Grammar Workbook (Class 8)',meta:'60 pages · With answers',by:'Ritu Verma',downloads:'445'},
+    {icon:'🧮',type:'PDF · Formula Sheet',name:'JEE Advanced Maths Formula Bible',meta:'32 pages · All chapters',by:'Arjun Sharma',downloads:'3.4k'},
+    {icon:'⚗️',type:'PDF · Mind Map',name:'Organic Chemistry Reaction Map',meta:'A3 · All reactions',by:'Meera Krishnan',downloads:'2.8k'},
+    {icon:'⚙️',type:'PDF · Notes',name:'Mechanics Complete Notes — JEE',meta:'56 pages · Solved examples',by:'Vikram Rao',downloads:'1.6k'},
+  ];
+  return `<div style="display:flex;justify-content:space-between;align-items:center;padding:.875rem 1.25rem;border-bottom:1px solid var(--br);">
+    <div><div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#fff;">📁 Resource Library</div><div style="font-size:.78rem;color:var(--muted);margin-top:.15rem;">500+ free resources shared by teachers</div></div>
+    <button class="create-btn" style="width:auto;padding:.5rem 1rem;font-size:.78rem;margin:0;" onclick="openModal('createModal')">+ Upload</button>
+  </div>
+  <div style="padding:.875rem;">
+    ${res.map(r=>`<div class="res-card">
+      <div class="rc-icon">${r.icon}</div>
+      <div class="rc-info">
+        <div class="rc-type">${r.type}</div>
+        <div class="rc-name">${r.name}</div>
+        <div class="rc-by">by ${r.by} · 📥 ${r.downloads} downloads</div>
+        <div class="rc-meta" style="font-size:.7rem;color:var(--muted);">${r.meta}</div>
+        <button class="dl-btn" onclick="showToast('📥 Downloading ${r.name}…')">📥 Download Free</button>
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+
+function renderJobs(){
+  const jobs=[
+    {org:'Kota Excellence Institute',title:'Senior JEE Mathematics Faculty',tags:[{cls:'jt-ft',l:'Full-time'},{cls:'jt-sub',l:'Maths'},{cls:'jt-sal',l:'₹70k–90k/mo'}],meta:'📍 Kota · 🎓 5+ yrs · 🏠 Accommodation',date:'2 days ago · 12 applicants'},
+    {org:'LearnBridge Online',title:'Online Physics Tutor — Class 11 & 12',tags:[{cls:'jt-ft',l:'Part-time'},{cls:'jt-sub',l:'Physics'},{cls:'jt-sal',l:'₹800–1200/hr'}],meta:'📍 Remote · 🎓 3+ yrs · 🕐 10–15 hrs/week',date:'4 days ago · 7 applicants'},
+    {org:'Delhi Public School — Noida',title:'Biology Teacher (CBSE, Class 9–12)',tags:[{cls:'jt-ft',l:'Full-time'},{cls:'jt-sub',l:'Biology'},{cls:'jt-sal',l:'₹45k–60k/mo'}],meta:'📍 Noida · 🎓 B.Ed required · 📅 June joining',date:'1 week ago · 24 applicants'},
+    {org:'IQ Pathshala',title:'Freelance English Tutor — Class 6–10',tags:[{cls:'jt-ft',l:'Freelance'},{cls:'jt-sub',l:'English'},{cls:'jt-sal',l:'₹600–900/hr'}],meta:'📍 Online/Hybrid · 🎓 Any exp · 📱 Flexible',date:'Today · 3 applicants',gold:true},
+    {org:'Sunrise Academy, Jaipur',title:'NEET Biology Faculty',tags:[{cls:'jt-ft',l:'Full-time'},{cls:'jt-sub',l:'Biology'},{cls:'jt-sal',l:'₹55k–75k/mo'}],meta:'📍 Jaipur · 🎓 MBBS/AIIMS preferred',date:'3 days ago · 16 applicants'},
+    {org:'EdTech Startup (Remote)',title:'Content Creator — Science Videos',tags:[{cls:'jt-ft',l:'Contract'},{cls:'jt-sub',l:'Science'},{cls:'jt-sal',l:'₹40k–60k/mo'}],meta:'📍 Remote · 🎓 Teaching exp + video skills',date:'5 days ago · 8 applicants'},
+  ];
+  return `<div style="display:flex;justify-content:space-between;align-items:center;padding:.875rem 1.25rem;border-bottom:1px solid var(--br);">
+    <div><div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#fff;">💼 Teaching Job Board</div><div style="font-size:.78rem;color:var(--muted);margin-top:.15rem;">45+ open positions across India</div></div>
+    <button class="create-btn" style="width:auto;padding:.5rem 1rem;font-size:.78rem;margin:0;" onclick="showToast('📋 Post a Job form coming soon')">+ Post Job</button>
+  </div>
+  <div style="padding:.875rem;">
+    ${jobs.map(j=>`<div class="job-card">
+      <div class="jc-top">
+        <div><div class="jc-org">${j.org}</div><div class="jc-title">${j.title}</div></div>
+        <button class="apply-btn" onclick="showToast('✅ Applied to ${j.title}')">Apply</button>
+      </div>
+      <div class="jc-tags">${j.tags.map(t=>`<span class="jc-tag ${t.cls}">${t.l}</span>`).join('')}</div>
+      <div class="jc-meta">${j.meta}</div>
+      <div class="jc-meta" style="margin-top:.3rem;">${j.date}</div>
+    </div>`).join('')}
+  </div>`;
+}
+
+function renderEvents(){
+  const evs=[
+    {banner:'🎯',bg:'rgba(201,168,76,.08)',day:'14',mon:'Jun',mode:'Online',modeClass:'ev-on',type:'Webinar',title:'How to Structure a 90-min JEE Class',speaker:'🎤 Rohit Gupta · IIT Bombay',seats:'48 seats left'},
+    {banner:'🧠',bg:'rgba(78,203,113,.06)',day:'18',mon:'Jun',mode:'Offline',modeClass:'ev-off',type:'Workshop',title:'NEET Biology: Teaching Genetics Without Confusion',speaker:'🎤 Dr. Kavita Singh · Mumbai',seats:'20 seats left'},
+    {banner:'💻',bg:'rgba(74,158,255,.06)',day:'22',mon:'Jun',mode:'Online',modeClass:'ev-on',type:'Masterclass',title:'AI-Assisted Lesson Planning for Indian Teachers',speaker:'🎤 Priya Nair · IQ Pathshala',seats:'120 seats left'},
+    {banner:'📊',bg:'rgba(167,139,250,.06)',day:'25',mon:'Jun',mode:'Online',modeClass:'ev-on',type:'Workshop',title:'Data-Driven Teaching — Using Analytics to Improve Results',speaker:'🎤 Arjun Sharma · Delhi',seats:'60 seats left'},
+    {banner:'🏆',bg:'rgba(251,146,60,.06)',day:'30',mon:'Jun',mode:'Online',modeClass:'ev-on',type:'Panel Discussion',title:'The Future of Coaching Institutes in the AI Age',speaker:'🎤 Multiple speakers',seats:'200 seats left'},
+  ];
+  return `<div style="display:flex;justify-content:space-between;align-items:center;padding:.875rem 1.25rem;border-bottom:1px solid var(--br);">
+    <div><div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#fff;">📅 Events & Workshops</div><div style="font-size:.78rem;color:var(--muted);margin-top:.15rem;">CPD workshops and webinars for educators</div></div>
+    <button class="create-btn" style="width:auto;padding:.5rem 1rem;font-size:.78rem;margin:0;" onclick="showToast('📅 Host an Event form coming soon')">+ Host</button>
+  </div>
+  <div style="padding:.875rem;">
+    ${evs.map(e=>`<div class="ev-card">
+      <div class="ev-banner" style="background:${e.bg};">
+        <span style="font-size:2rem;">${e.banner}</span>
+        <div class="ev-date-badge"><div class="ev-day">${e.day}</div><div class="ev-mon">${e.mon}</div></div>
+        <span class="ev-mode ${e.modeClass}">${e.mode}</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-type">${e.type}</div>
+        <div class="ev-title">${e.title}</div>
+        <div class="ev-speaker">${e.speaker}</div>
+        <div class="ev-footer"><span class="ev-seats">🪑 ${e.seats}</span><button class="reg-btn" onclick="showToast('✅ Registered for ${e.title}')">Register Free</button></div>
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+
+// ══════════════════════════════════════════════════════
+//  FEED SWITCHING
+// ══════════════════════════════════════════════════════
+function setFeed(type, el){
+  // Update active states
+  document.querySelectorAll('.ft, .sb-nav-item, .bn-item').forEach(b=>{
+    if(b.classList.contains('ft')||b.classList.contains('sb-nav-item')||b.classList.contains('bn-item'))
+      b.classList.remove('active');
+  });
+  if(el) el.classList.add('active');
+
+  const feed = document.getElementById('feedContent');
+  switch(type){
+    case 'home':      feed.innerHTML = renderFeed(FEED_POSTS); break;
+    case 'following': feed.innerHTML = renderFeed(FEED_POSTS.filter(p=>state.following.has(p.teacher))||[]) || '<div style="padding:3rem;text-align:center;color:var(--muted);">Follow some teachers to see their posts here! 👆<br/><br/><button class="create-btn" style="width:auto;margin:1rem auto 0;" onclick="setFeed(\'explore\')">Discover Teachers →</button></div>'; break;
+    case 'reels':     feed.innerHTML = renderReels(); break;
+    case 'blogs':     feed.innerHTML = renderFeed(FEED_POSTS.filter(p=>p.type==='blog')); break;
+    case 'explore':   feed.innerHTML = renderExplore(); break;
+    case 'forum':     feed.innerHTML = renderForum(); break;
+    case 'resources': feed.innerHTML = renderResources(); break;
+    case 'jobs':      feed.innerHTML = renderJobs(); break;
+    case 'events':    feed.innerHTML = renderEvents(); break;
   }
-  t.textContent = msg;
-  t.style.background = ok ? '#16a34a' : '#dc2626';
-  t.style.color = '#fff';
-  t.style.opacity = '1';
-  clearTimeout(t._timer);
-  t._timer = setTimeout(() => t.style.opacity = '0', 4000);
+  window.scrollTo({top:document.querySelector('.stories-bar')?.offsetTop||0,behavior:'smooth'});
 }
 
-// ── Wire all community form submits ─────────────────────────────────
-document.querySelectorAll('.f-submit[data-endpoint]').forEach(btn => {
-  const origText = btn.textContent;
-  btn.addEventListener('click', async () => {
-    const endpoint = btn.dataset.endpoint;
-    const modalId  = btn.dataset.modal;
-    const body     = payloads[endpoint]?.();
+// ══════════════════════════════════════════════════════
+//  INTERACTIONS
+// ══════════════════════════════════════════════════════
+function toggleFollowTeacher(id, btn){
+  if(state.following.has(id)){
+    state.following.delete(id);
+    btn.textContent = 'Follow';
+    btn.classList.remove('following');
+    showToast('👋 Unfollowed');
+  } else {
+    state.following.add(id);
+    btn.textContent = 'Following';
+    btn.classList.add('following');
+    state.followers++;
+    const t = getTeacher(id);
+    showToast(`✅ Following ${t.name}`);
+  }
+  saveState();
+  updateProfileStats();
+}
 
-    // Basic client-side required check
-    const emptyField = Object.entries(body).find(([k,v]) => !v && ['name','email','phone','subjects','title','content','author','contactEmail','jobTitle','organisation','subject','speaker','fileLink'].includes(k));
-    if (emptyField) {
-      showToast(`⚠️ Please fill in: ${emptyField[0]}`, false);
-      return;
-    }
+function toggleLike(postId, btn){
+  if(state.likes.has(postId)){
+    state.likes.delete(postId);
+    btn.classList.remove('liked');
+    btn.querySelector('.pca-icon').textContent = '🤍';
+    const n = btn.querySelector('.like-n');
+    if(n) n.textContent = parseInt(n.textContent)-1;
+  } else {
+    state.likes.add(postId);
+    btn.classList.add('liked');
+    btn.querySelector('.pca-icon').textContent = '❤️';
+    const n = btn.querySelector('.like-n');
+    if(n) n.textContent = parseInt(n.textContent)+1;
+  }
+  saveState();
+}
 
-    // Loading state
-    btn.textContent = '⏳ Submitting…';
-    btn.disabled = true;
-    btn.style.opacity = '0.7';
+function toggleSave(postId, btn){
+  if(state.saved.has(postId)){
+    state.saved.delete(postId);
+    btn.classList.remove('saved');
+    btn.querySelector('.pca-icon').textContent = '🏷️';
+    showToast('🗑️ Removed from saved');
+  } else {
+    state.saved.add(postId);
+    btn.classList.add('saved');
+    btn.querySelector('.pca-icon').textContent = '🔖';
+    showToast('🔖 Saved to collection');
+  }
+  saveState();
+}
 
-    try {
-      const res  = await fetch('/api/community/' + endpoint, {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify(body),
-      });
-      const data = await res.json();
+function toggleComments(postId){
+  const el = document.getElementById('comments_'+postId);
+  if(el){ el.classList.toggle('open'); if(el.classList.contains('open')) el.querySelector('.comment-input')?.focus(); }
+}
 
-      if (data.success) {
-        btn.textContent = '✅ Done!';
-        btn.style.background = '#16a34a';
-        showToast(data.message, true);
-        setTimeout(() => {
-          closeModal(modalId);
-          btn.textContent = origText;
-          btn.style.background = '';
-          btn.disabled = false;
-          btn.style.opacity = '1';
-        }, 1800);
-      } else {
-        showToast('❌ ' + (data.message || 'Something went wrong. Try again.'), false);
-        btn.textContent = origText;
-        btn.disabled = false;
-        btn.style.opacity = '1';
-      }
-    } catch (err) {
-      showToast('❌ Network error. Please check your connection.', false);
-      btn.textContent = origText;
-      btn.disabled = false;
-      btn.style.opacity = '1';
-    }
-  });
+function addComment(postId){
+  const input = document.getElementById('ci_'+postId);
+  const list  = document.getElementById('comment-list-'+postId);
+  if(!input?.value.trim()||!list) return;
+  const html = `<div class="comment-item">
+    <div class="comment-av">😊</div>
+    <div class="ci-body">
+      <div class="ci-name">You</div>
+      <div class="ci-text">${input.value}</div>
+      <div class="ci-time">Just now</div>
+    </div>
+  </div>`;
+  list.insertAdjacentHTML('afterbegin', html);
+  input.value = '';
+  showToast('💬 Comment posted!');
+}
+
+function sharePost(postId){
+  navigator.clipboard?.writeText(window.location.href+'#post_'+postId)
+    .then(()=>showToast('🔗 Link copied to clipboard!'))
+    .catch(()=>showToast('🔗 Share: '+window.location.href));
+}
+
+function likeVideo(btn){
+  btn.classList.toggle('liked');
+  const icon = btn.querySelector('.pca-icon');
+  const count = btn.querySelector('.like-count');
+  if(btn.classList.contains('liked')){
+    icon.textContent='❤️';
+    if(count) count.textContent = (parseFloat(count.textContent)+0.001).toFixed(3).replace(/\.?0+$/,'')+'k';
+    showToast('❤️ Liked!');
+  } else {
+    icon.textContent='🤍';
+  }
+}
+
+function togglePlay(){
+  const btn = document.getElementById('vmPlayBtn');
+  if(btn){ btn.textContent = btn.textContent==='▶'?'⏸':'▶'; showToast(btn.textContent==='⏸'?'▶ Video playing':'⏸ Paused'); }
+}
+
+// ══════════════════════════════════════════════════════
+//  MODALS
+// ══════════════════════════════════════════════════════
+function openModal(id){ document.getElementById(id)?.classList.add('open'); }
+function closeModal(id){ document.getElementById(id)?.classList.remove('open'); }
+document.addEventListener('click', e=>{
+  document.querySelectorAll('.modal-overlay').forEach(m=>{if(e.target===m)m.classList.remove('open');});
 });
 
-// Sticky tab active on scroll
-const secs=['directory','forum','resources','jobs','events','blog'];
-const tabs=document.querySelectorAll('.c-tab');
-window.addEventListener('scroll',()=>{
-  let cur='';
-  secs.forEach(id=>{
-    const el=document.getElementById(id);
-    if(el&&window.scrollY>=el.offsetTop-120)cur=id;
-  });
-  tabs.forEach(t=>{
-    t.classList.remove('active');
-    if(t.getAttribute('href')==='#'+cur)t.classList.add('active');
-  });
-},{passive:true});
-
-// Tab smooth scroll
-tabs.forEach(t=>{
-  t.addEventListener('click',e=>{
-    e.preventDefault();
-    const el=document.querySelector(t.getAttribute('href'));
-    if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
-  });
-});
-
-// Teacher search filter
-function filterTeachers(q){
-  q=q.toLowerCase();
-  document.querySelectorAll('#teachersGrid .teacher-card').forEach(c=>{
-    c.style.display=(!q||c.dataset.search.includes(q))?'':'none';
-  });
-}
-function filterTeachersSub(sub){
-  sub=sub.toLowerCase();
-  document.querySelectorAll('#teachersGrid .teacher-card').forEach(c=>{
-    c.style.display=(!sub||c.dataset.search.includes(sub))?'':'none';
-  });
+function openVideoModal(title, teacher, av, role){
+  document.getElementById('vmTitle').textContent = title;
+  document.getElementById('vmTeacherName').textContent = teacher;
+  document.getElementById('vmTeacherAv').textContent = av;
+  document.getElementById('vmTeacherRole').textContent = role;
+  document.getElementById('vmPlayBtn').textContent = '▶';
+  openModal('videoModal');
 }
 
-// Scroll reveal
-const revealObs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}});
-},{threshold:.1});
-document.querySelectorAll('.teacher-card,.post-card,.resource-card,.job-card,.event-card,.blog-card').forEach(el=>{
-  el.style.opacity='0';
-  el.style.transform='translateY(20px)';
-  el.style.transition='opacity .5s ease, transform .5s ease';
-  revealObs.observe(el);
+function setCreateType(type, btn){
+  document.querySelectorAll('.f-type-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('cp-content-group').style.display = type!=='video'?'block':'none';
+  document.getElementById('cp-upload-group').style.display = type==='video'||type==='resource'?'block':'none';
+  document.getElementById('cp-resource-group').style.display = type==='resource'?'block':'none';
+}
+
+async function submitPost(){
+  const title = document.getElementById('cp-title')?.value.trim();
+  const cat   = document.getElementById('cp-cat')?.value;
+  const cont  = document.getElementById('cp-content')?.value.trim();
+  if(!title){ showToast('⚠️ Please add a title'); return; }
+
+  const btn = document.querySelector('#createModal .f-submit');
+  btn.textContent = '⏳ Publishing…'; btn.disabled = true;
+
+  try {
+    const res = await fetch('/api/community/forum',{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({title, category:cat, content:cont||title, author:'Teacher', email:'teacher@iqpathshala.in'})
+    });
+    const data = await res.json();
+    state.posts.unshift({title, cat, time:'Just now'});
+    saveState(); updateProfileStats();
+    btn.textContent = '✅ Published!'; btn.style.background='#16a34a';
+    showToast('🎉 Post published to the community!');
+    setTimeout(()=>{ closeModal('createModal'); btn.textContent='🚀 Publish Post'; btn.style.background=''; btn.disabled=false; setFeed('home'); },1800);
+  } catch {
+    showToast('❌ Network error — check connection');
+    btn.textContent = '🚀 Publish Post'; btn.disabled=false;
+  }
+}
+
+async function submitJoin(){
+  const name  = document.getElementById('jm-name')?.value.trim();
+  const email = document.getElementById('jm-email')?.value.trim();
+  const phone = document.getElementById('jm-phone')?.value.trim();
+  if(!name||!email||!phone){ showToast('⚠️ Please fill name, email and phone'); return; }
+
+  const btn = document.querySelector('#joinModal .f-submit');
+  btn.textContent = '⏳ Joining…'; btn.disabled = true;
+
+  try {
+    const res = await fetch('/api/community/join',{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        name, email, phone,
+        subjects: document.getElementById('jm-subjects')?.value,
+        city:     document.getElementById('jm-city')?.value,
+        bio:      document.getElementById('jm-bio')?.value,
+      })
+    });
+    const data = await res.json();
+    btn.textContent = '✅ Joined!'; btn.style.background='#16a34a';
+    showToast('🎉 Welcome to the community!');
+    setTimeout(()=>{ closeModal('joinModal'); btn.textContent='🎉 Join Free'; btn.style.background=''; btn.disabled=false; },2000);
+  } catch {
+    showToast('❌ Network error — try again');
+    btn.textContent = '🎉 Join Free'; btn.disabled=false;
+  }
+}
+
+// ══════════════════════════════════════════════════════
+//  RIGHT SIDEBAR
+// ══════════════════════════════════════════════════════
+function renderSuggestions(){
+  const suggestions = TEACHERS.filter(t=>!state.following.has(t.id)).slice(0,4);
+  document.getElementById('suggestedTeachers').innerHTML = suggestions.map(t=>`
+    <div class="rs-suggest">
+      <div class="rs-av">${t.av}</div>
+      <div class="rs-info"><div class="rs-name">${t.name}</div><div class="rs-sub">${t.subj}</div></div>
+      <button class="rs-follow" onclick="toggleFollowTeacher('${t.id}',this)">Follow</button>
+    </div>`).join('') || '<div style="font-size:.78rem;color:var(--muted);">You\'re following everyone! 🎉</div>';
+}
+
+function renderTrending(){
+  const tags=['#JEEMaths','#NEETBiology','#Class10Board','#TeachingTips','#CBSEScience','#Integration','#OrganicChem','#PhysicsJEE','#EnglishGrammar','#IndiaEducation'];
+  document.getElementById('trendingTags').innerHTML = tags.map(t=>`<span class="trending-tag" onclick="showToast('🔍 Searching ${t}…')">${t}</span>`).join('');
+}
+
+function renderUpcomingEvents(){
+  const evs=[{banner:'🎯',day:'14 Jun',title:'JEE Class Structure Webinar'},{banner:'🧠',day:'18 Jun',title:'NEET Genetics Workshop'},{banner:'💻',day:'22 Jun',title:'AI Lesson Planning'}];
+  document.getElementById('upcomingEvents').innerHTML = evs.map(e=>`
+    <div style="display:flex;gap:.75rem;align-items:center;margin-bottom:.75rem;cursor:pointer;" onclick="setFeed('events')">
+      <div style="width:38px;height:38px;border-radius:8px;background:var(--gd);border:1px solid var(--br2);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">${e.banner}</div>
+      <div><div style="font-size:.78rem;font-weight:600;color:#fff;">${e.title}</div><div style="font-size:.68rem;color:var(--muted);">📅 ${e.day}</div></div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════════════════
+//  TOAST
+// ══════════════════════════════════════════════════════
+function showToast(msg){
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(()=>t.classList.remove('show'), 3000);
+}
+
+// ══════════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded',()=>{
+  setFeed('home');
+  renderSuggestions();
+  renderTrending();
+  renderUpcomingEvents();
+  updateProfileStats();
 });
 </script>
+<footer>
+<div>
+<div class="footer-logo-text"><span>IQ</span> Pathshala <span style="font-size:.75rem;color:var(--muted);font-weight:400;">GLOBAL</span></div>
+<p style="color:var(--muted);font-size:.88rem;margin-top:.8rem;line-height:1.7;max-width:260px;">Empowering students worldwide through expert, personalised tutoring across 20+ international curricula in 40+ countries.</p>
+<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;">
+  <span style="font-size:1.1rem;">🇮🇳</span><span style="font-size:1.1rem;">🇬🇧</span><span style="font-size:1.1rem;">🇺🇸</span><span style="font-size:1.1rem;">🇦🇺</span><span style="font-size:1.1rem;">🇦🇪</span><span style="font-size:1.1rem;">🇸🇬</span><span style="font-size:1.1rem;">🇨🇦</span>
+</div>
+</div>
+<div>
+<h4>Curricula</h4>
+<ul>
+<li><a href="index.html#international">🌐 IB Diploma</a></li>
+<li><a href="index.html#international">🇬🇧 Cambridge IGCSE</a></li>
+<li><a href="index.html#international">🇬🇧 A-Levels</a></li>
+<li><a href="index.html#international">🇺🇸 AP Courses</a></li>
+<li><a href="index.html#international">🇺🇸 SAT / ACT</a></li>
+<li><a href="index.html#international">🇦🇺 VCE / HSC</a></li>
+<li><a href="index.html#programs">🇮🇳 CBSE / ICSE / JEE</a></li>
+</ul>
+</div>
+<div>
+<h4>Resources</h4>
+<ul>
+<li><a href="study-material.html">📚 Free Study Material</a></li>
+<li><a href="teach.html">🖥️ Teacher Classroom</a></li>
+<li><a href="tutor-apply.html">Teach With Us</a></li>
+<li><a href="teacher-community.html" style="color:var(--gold);">👨‍🏫 Teacher Community</a></li>
+<li><a href="institute.html" style="color:var(--gold);">🏫 Run Your Institute</a></li>
+<li><a href="choose.html" style="color:var(--gold);">✨ Choose Your Path</a></li>
+<li><a href="tutor-dashboard.html">Tutor Dashboard</a></li>
+</ul>
+</div>
+<div>
+<h4>Support</h4>
+<ul>
+<li><a href="index.html#contact">Contact Us</a></li>
+<li><a href="index.html#faq">FAQ</a></li>
+<li><a href="privacy.html">Privacy Policy</a></li>
+<li><a href="terms.html">Terms of Service</a></li>
+<li><a href="mailto:hello@iqpathshala.com">hello@iqpathshala.com</a></li>
+</ul>
+</div>
+</footer>
+<div class="footer-bottom">
+<span class="footer-logo-text"><span>IQ</span> Education</span>
+<span>© 2026 IQ Education. All rights reserved.</span>
+</div>
+
 </body>
 </html>

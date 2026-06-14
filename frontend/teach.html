@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IQ Pathshala — Teacher's Classroom | Live Teach, Whiteboard & Tools</title>
+<meta name="description" content="Your complete online classroom. Live whiteboard, lesson planner, student roster, assignments, AI lesson builder — everything a teacher needs to teach online."/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --navy: #0a1628;
+  --deep: #0d1f3c;
+  --gold: #c9a84c;
+  --gold-light: #e8c96a;
+  --cream: #f5f0e8;
+  --white: #ffffff;
+  --muted: #8a9bb5;
+  --accent: #2a5298;
+  --green: #4ecb71;
+  --red: #e05c5c;
+  --blue: #5ba4e8;
+  --sf: rgba(255,255,255,0.03);
+  --sf2: rgba(255,255,255,0.05);
+  --border: rgba(255,255,255,0.07);
+  --border-gold: rgba(201,168,76,0.3);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--cream);overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1rem 5%;background:rgba(10,22,40,0.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border-gold);}
+.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.95rem;color:var(--navy);}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--white);}
+.logo-text span{color:var(--gold);}
+.nav-links{list-style:none;display:flex;gap:1.8rem;align-items:center;}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.88rem;font-weight:500;transition:color .25s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-links a.active{color:var(--gold);}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy)!important;padding:.5rem 1.2rem;border-radius:6px;font-weight:700!important;}
+.nav-cta:hover{opacity:.85;}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.ham span{width:22px;height:2px;background:var(--cream);border-radius:2px;transition:.3s;}
+
+/* ── HERO ── */
+.hero{min-height:80vh;display:flex;align-items:center;padding:8rem 5% 5rem;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 80% 70% at 60% 40%,rgba(42,82,152,0.22) 0%,transparent 60%),radial-gradient(ellipse 50% 50% at 10% 90%,rgba(201,168,76,0.09) 0%,transparent 50%),var(--navy);}
+.hero-grid{position:absolute;inset:0;z-index:0;opacity:.035;background-image:linear-gradient(var(--gold) 1px,transparent 1px),linear-gradient(90deg,var(--gold) 1px,transparent 1px);background-size:60px 60px;}
+.hero-content{position:relative;z-index:1;max-width:700px;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(201,168,76,0.1);border:1px solid var(--border-gold);padding:.4rem 1rem;border-radius:50px;font-size:.78rem;font-weight:600;color:var(--gold);letter-spacing:.07em;text-transform:uppercase;margin-bottom:1.6rem;}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,5.5vw,4.5rem);font-weight:900;line-height:1.07;color:var(--white);margin-bottom:1.4rem;}
+h1 em{font-style:italic;color:var(--gold);}
+.hero-sub{font-size:1.05rem;color:var(--muted);line-height:1.75;max-width:540px;margin-bottom:2.5rem;}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;}
+.btn-primary{padding:.85rem 2rem;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);font-weight:700;font-size:1rem;border:none;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 20px rgba(201,168,76,0.3);display:inline-flex;align-items:center;gap:.5rem;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(201,168,76,0.45);}
+.btn-outline{padding:.85rem 2rem;border-radius:8px;border:1.5px solid var(--border-gold);color:var(--cream);font-size:1rem;font-weight:500;background:transparent;cursor:pointer;text-decoration:none;transition:border-color .2s,color .2s;display:inline-flex;align-items:center;gap:.5rem;}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.hero-stats{display:flex;gap:3rem;margin-top:3rem;flex-wrap:wrap;}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--gold);}
+.stat-label{font-size:.75rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;}
+
+/* ── SECTION BASE ── */
+.section{padding:6rem 5%;}
+.section-label{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.8rem;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;color:var(--white);margin-bottom:.9rem;}
+.section-sub{color:var(--muted);font-size:.98rem;line-height:1.75;max-width:540px;margin-bottom:3rem;}
+
+/* ── CLASSROOM DASHBOARD ── */
+#classroom{background:rgba(255,255,255,0.015);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.classroom-wrap{display:grid;grid-template-columns:280px 1fr;gap:0;min-height:640px;background:rgba(0,0,0,0.25);border:1px solid rgba(255,255,255,0.08);border-radius:20px;overflow:hidden;}
+
+/* Sidebar */
+.cl-sidebar{background:rgba(10,22,40,0.9);border-right:1px solid rgba(255,255,255,0.07);display:flex;flex-direction:column;}
+.cl-sidebar-header{padding:1.4rem 1.2rem;border-bottom:1px solid var(--border);}
+.cl-sidebar-header h3{font-family:'Playfair Display',serif;font-size:1rem;color:var(--white);}
+.cl-sidebar-header p{font-size:.78rem;color:var(--muted);margin-top:.2rem;}
+.cl-nav{display:flex;flex-direction:column;padding:.5rem;gap:.2rem;}
+.cl-nav-item{display:flex;align-items:center;gap:.8rem;padding:.7rem 1rem;border-radius:10px;cursor:pointer;transition:background .2s,color .2s;color:var(--muted);font-size:.88rem;font-weight:500;border:none;background:transparent;width:100%;text-align:left;}
+.cl-nav-item:hover{background:rgba(255,255,255,0.05);color:var(--cream);}
+.cl-nav-item.active{background:rgba(201,168,76,0.12);color:var(--gold);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;margin-left:-0.5rem;padding-left:1.3rem;}
+.cl-nav-item .icon{font-size:1.1rem;width:22px;text-align:center;}
+.cl-sidebar-footer{margin-top:auto;padding:1rem;border-top:1px solid var(--border);}
+.live-badge{display:flex;align-items:center;gap:.5rem;background:rgba(78,203,113,0.1);border:1px solid rgba(78,203,113,0.3);border-radius:8px;padding:.6rem .9rem;font-size:.8rem;color:var(--green);}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.5s infinite;}
+
+/* Main Panel */
+.cl-main{display:flex;flex-direction:column;background:rgba(13,31,60,0.5);}
+.cl-panel{display:none;flex-direction:column;height:100%;animation:fadeUp .3s ease both;}
+.cl-panel.active{display:flex;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── WHITEBOARD PANEL ── */
+#panel-whiteboard{position:relative;}
+.wb-toolbar{display:flex;align-items:center;gap:.5rem;padding:.7rem 1rem;background:rgba(10,22,40,0.8);border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.wb-tool{width:36px;height:36px;border-radius:8px;border:1px solid transparent;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:background .15s,border-color .15s;color:var(--muted);}
+.wb-tool:hover{background:rgba(255,255,255,0.07);color:var(--cream);}
+.wb-tool.active{background:rgba(201,168,76,0.15);border-color:var(--gold);color:var(--gold);}
+.wb-sep{width:1px;height:24px;background:var(--border);margin:0 .2rem;}
+.wb-color{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:transform .1s,border-color .1s;}
+.wb-color:hover{transform:scale(1.15);}
+.wb-color.active{border-color:white;transform:scale(1.2);}
+.wb-canvas-wrap{flex:1;position:relative;overflow:hidden;background:#1a3428;background-image:repeating-linear-gradient(0deg,transparent,transparent 35px,rgba(255,255,255,0.05) 35px,rgba(255,255,255,0.05) 36px);}
+.wb-canvas-wrap canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none;}
+.wb-actions{display:flex;align-items:center;gap:.7rem;padding:.6rem 1rem;background:rgba(10,22,40,0.6);border-top:1px solid var(--border);}
+.wb-size{display:flex;align-items:center;gap:.5rem;font-size:.78rem;color:var(--muted);}
+.wb-size input{width:80px;accent-color:var(--gold);}
+
+/* ── LESSON PLANNER ── */
+#panel-lessons{padding:1.5rem;gap:1rem;overflow-y:auto;}
+.lp-header{display:flex;align-items:center;justify-content:space-between;}
+.lp-header h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--white);}
+.btn-sm{padding:.45rem 1rem;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);font-weight:700;font-size:.82rem;border:none;cursor:pointer;transition:opacity .2s;}
+.btn-sm:hover{opacity:.85;}
+.lesson-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.lesson-card{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:1.1rem;cursor:pointer;transition:border-color .2s,box-shadow .2s;position:relative;overflow:hidden;}
+.lesson-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light));transform:scaleX(0);transform-origin:left;transition:.3s;}
+.lesson-card:hover{border-color:rgba(201,168,76,0.25);box-shadow:0 8px 24px rgba(0,0,0,0.3);}
+.lesson-card:hover::before{transform:scaleX(1);}
+.lc-subject{font-size:.72rem;color:var(--gold);font-weight:600;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.4rem;}
+.lc-title{font-family:'Playfair Display',serif;font-size:1rem;color:var(--white);margin-bottom:.5rem;}
+.lc-meta{display:flex;gap:.6rem;flex-wrap:wrap;}
+.lc-tag{font-size:.7rem;padding:.2rem .6rem;border-radius:20px;background:rgba(255,255,255,0.07);color:var(--muted);}
+.lc-tag.green{background:rgba(78,203,113,0.12);color:var(--green);}
+.lc-tag.gold{background:rgba(201,168,76,0.12);color:var(--gold);}
+.new-lesson-form{background:rgba(255,255,255,0.03);border:1px dashed rgba(255,255,255,0.12);border-radius:12px;padding:1.2rem;display:none;flex-direction:column;gap:.8rem;}
+.new-lesson-form.open{display:flex;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;}
+.fl-input{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:var(--cream);font-family:'DM Sans',sans-serif;font-size:.88rem;padding:.55rem .9rem;outline:none;transition:border-color .2s;width:100%;}
+.fl-input:focus{border-color:var(--gold);}
+.fl-input::placeholder{color:rgba(138,155,181,0.5);}
+
+/* ── STUDENTS ── */
+#panel-students{padding:1.5rem;gap:1rem;overflow-y:auto;}
+.students-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem;}
+.students-header h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--white);}
+.student-list{display:flex;flex-direction:column;gap:.7rem;}
+.student-row{display:flex;align-items:center;gap:.9rem;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;padding:.8rem 1rem;transition:border-color .2s;}
+.student-row:hover{border-color:var(--border-gold);}
+.student-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;font-family:'Playfair Display',serif;flex-shrink:0;}
+.student-info{flex:1;}
+.student-name{font-size:.9rem;font-weight:600;color:var(--white);}
+.student-grade{font-size:.76rem;color:var(--muted);}
+.student-badge{font-size:.72rem;padding:.2rem .7rem;border-radius:20px;font-weight:600;}
+.badge-active{background:rgba(78,203,113,0.12);color:var(--green);}
+.badge-away{background:rgba(138,155,181,0.1);color:var(--muted);}
+.badge-new{background:rgba(201,168,76,0.12);color:var(--gold);}
+
+/* ── ASSIGNMENTS ── */
+#panel-assignments{padding:1.5rem;gap:1rem;overflow-y:auto;}
+.assign-header{display:flex;align-items:center;justify-content:space-between;}
+.assign-header h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--white);}
+.assign-list{display:flex;flex-direction:column;gap:.8rem;}
+.assign-card{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem;display:flex;align-items:center;gap:1rem;transition:border-color .2s;}
+.assign-card:hover{border-color:var(--border-gold);}
+.assign-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.assign-info{flex:1;}
+.assign-title{font-size:.9rem;font-weight:600;color:var(--white);margin-bottom:.25rem;}
+.assign-meta{font-size:.76rem;color:var(--muted);}
+.assign-status{display:flex;flex-direction:column;align-items:flex-end;gap:.3rem;}
+.progress-bar{width:80px;height:5px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light));}
+.progress-txt{font-size:.7rem;color:var(--muted);}
+
+/* ── AI LESSON BUILDER ── */
+#panel-ai{padding:1.5rem;display:flex;flex-direction:column;gap:1rem;overflow-y:auto;}
+.ai-header{display:flex;align-items:center;gap:.8rem;}
+.ai-icon-wrap{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+.ai-header h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--white);}
+.ai-header p{font-size:.78rem;color:var(--muted);}
+.ai-form{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:14px;padding:1.2rem;display:flex;flex-direction:column;gap:.8rem;}
+.ai-label{font-size:.8rem;color:var(--muted);font-weight:500;margin-bottom:.2rem;}
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;}
+.ai-output{background:rgba(255,255,255,0.03);border:1px solid var(--border-gold);border-radius:14px;padding:1.2rem;display:none;flex-direction:column;gap:.8rem;}
+.ai-output.show{display:flex;}
+.ai-output-title{font-size:.75rem;color:var(--gold);font-weight:600;letter-spacing:.07em;text-transform:uppercase;}
+.ai-output-body{font-size:.88rem;color:var(--cream);line-height:1.8;}
+.ai-loading{display:none;align-items:center;gap:.7rem;font-size:.88rem;color:var(--muted);}
+.ai-loading.show{display:flex;}
+.ai-spinner{width:18px;height:18px;border:2px solid rgba(201,168,76,0.2);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ── TOOLS SECTION ── */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:1rem;}
+.tool-card{background:var(--sf2);border:1px solid var(--border);border-radius:16px;padding:1.8rem;text-decoration:none;color:inherit;transition:transform .3s,border-color .3s,box-shadow .3s;display:flex;flex-direction:column;gap:.8rem;cursor:pointer;}
+.tool-card:hover{transform:translateY(-5px);border-color:var(--border-gold);box-shadow:0 16px 40px rgba(0,0,0,0.3);}
+.tool-card-icon{font-size:2rem;}
+.tool-card-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--white);}
+.tool-card-desc{font-size:.84rem;color:var(--muted);line-height:1.6;}
+.tool-card-action{font-size:.82rem;color:var(--gold);font-weight:600;margin-top:auto;}
+
+/* ── HOW IT WORKS ── */
+.how-section{background:rgba(255,255,255,0.02);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin-top:1rem;}
+.step{text-align:center;padding:1.5rem 1rem;}
+.step-num{width:56px;height:56px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:var(--gold);margin:0 auto 1.1rem;}
+.step h3{font-family:'Playfair Display',serif;font-size:1rem;color:var(--white);margin-bottom:.5rem;}
+.step p{font-size:.84rem;color:var(--muted);line-height:1.6;}
+
+/* ── EARNINGS SECTION ── */
+.earnings-wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+.earnings-card{background:rgba(201,168,76,0.06);border:1px solid var(--border-gold);border-radius:20px;padding:2rem;}
+.earn-row{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0;border-bottom:1px solid rgba(255,255,255,0.06);}
+.earn-row:last-child{border:none;}
+.earn-label{font-size:.88rem;color:var(--muted);}
+.earn-value{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--gold);}
+.earn-highlight{font-size:2.5rem;font-weight:900;font-family:'Playfair Display',serif;color:var(--gold);line-height:1;}
+.earn-sub{font-size:.85rem;color:var(--muted);margin-top:.4rem;}
+
+/* ── TESTIMONIALS ── */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:1rem;}
+.testi-card{background:var(--sf2);border:1px solid var(--border);border-radius:16px;padding:1.8rem;position:relative;}
+.testi-card::before{content:'"';position:absolute;top:-10px;left:1.5rem;font-family:'Playfair Display',serif;font-size:4rem;color:var(--gold);opacity:.3;line-height:1;}
+.testi-text{font-size:.9rem;color:var(--cream);line-height:1.75;margin-bottom:1.2rem;}
+.testi-author{display:flex;align-items:center;gap:.8rem;}
+.testi-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;}
+.testi-name{font-size:.88rem;font-weight:600;color:var(--white);}
+.testi-detail{font-size:.75rem;color:var(--muted);}
+.stars{color:var(--gold);font-size:.85rem;margin-bottom:.6rem;}
+
+/* ── CTA ── */
+.cta-section{background:linear-gradient(135deg,rgba(42,82,152,0.25) 0%,rgba(201,168,76,0.1) 100%);border-top:1px solid var(--border-gold);border-bottom:1px solid var(--border-gold);text-align:center;}
+.cta-section h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;color:var(--white);margin-bottom:1rem;}
+.cta-section p{color:var(--muted);max-width:480px;margin:0 auto 2.5rem;line-height:1.7;}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+
+/* ── FOOTER MINI ── */
+footer{background:rgba(10,22,40,0.9);border-top:1px solid var(--border);padding:2rem 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--white);}
+.footer-logo span{color:var(--gold);}
+.footer-links{display:flex;gap:1.5rem;flex-wrap:wrap;}
+.footer-links a{text-decoration:none;color:var(--muted);font-size:.82rem;transition:color .2s;}
+.footer-links a:hover{color:var(--gold);}
+.footer-copy{font-size:.78rem;color:var(--muted);}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* ── MOBILE ── */
+@media(max-width:900px){
+  .classroom-wrap{grid-template-columns:1fr;}
+  .cl-sidebar{flex-direction:row;overflow-x:auto;}
+  .cl-nav{flex-direction:row;padding:.4rem;}
+  .cl-nav-item.active{border-left:none;border-bottom:3px solid var(--gold);border-radius:10px 10px 0 0;margin-left:0;padding-left:1rem;}
+  .cl-sidebar-header,.cl-sidebar-footer,.live-badge{display:none;}
+  .lesson-grid{grid-template-columns:1fr;}
+  .earnings-wrap{grid-template-columns:1fr;}
+  .form-row,.ai-grid{grid-template-columns:1fr;}
+  .ham{display:flex;}
+  .nav-links{display:none;position:fixed;top:64px;left:0;right:0;background:rgba(10,22,40,0.98);flex-direction:column;padding:1.5rem;gap:1rem;border-bottom:1px solid var(--border);}
+  .nav-links.open{display:flex;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="index.html">
+    <div class="logo-icon">IQ</div>
+    <span class="logo-text"><span>IQ</span> Pathshala <span style="font-size:.62rem;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:400;letter-spacing:.05em;vertical-align:middle;">GLOBAL</span></span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="learn.html">🎓 Learn</a></li>
+    <li><a href="tutors.html">👨‍🏫 Find Tutors</a></li>
+    <li><a href="teacher-community.html">🏫 Teacher Hub</a></li>
+    <li><a href="teach.html" class="active">🖥️ Classroom</a></li>
+    <li><a href="tutor-apply.html">Teach With Us</a></li>
+    <li><a href="/login" style="color:var(--cream);">Login</a></li>
+    <li><a href="tutor-apply.html" class="nav-cta">Start Teaching →</a></li>
+  </ul>
+  <div class="ham" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🎓 Teacher's Classroom — IQ Pathshala</div>
+    <h1>Your Complete<br/><em>Online Classroom.</em></h1>
+    <p class="hero-sub">Whiteboard, lesson planner, student roster, assignments, and an AI lesson builder — everything you need to teach brilliantly, all in one place.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#classroom">🖥️ Open Classroom</a>
+      <a class="btn-outline" href="tutor-apply.html">Apply as Tutor →</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">150+</div><div class="stat-label">Active Teachers</div></div>
+      <div><div class="stat-num">₹800–₹3,500</div><div class="stat-label">Per Hour Earned</div></div>
+      <div><div class="stat-num">50+</div><div class="stat-label">Countries Served</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLASSROOM DASHBOARD -->
+<section class="section" id="classroom">
+  <div class="section-label">Live Tools</div>
+  <h2 class="section-title">Your Teaching Dashboard</h2>
+  <p class="section-sub">Switch between your whiteboard, lessons, students, assignments and AI assistant — all without leaving the page.</p>
+
+  <div class="classroom-wrap reveal">
+    <!-- SIDEBAR -->
+    <aside class="cl-sidebar">
+      <div class="cl-sidebar-header">
+        <h3>My Classroom</h3>
+        <p>Grade 10 · Physics</p>
+      </div>
+      <nav class="cl-nav">
+        <button class="cl-nav-item active" onclick="switchPanel('whiteboard',this)"><span class="icon">🖊️</span> Whiteboard</button>
+        <button class="cl-nav-item" onclick="switchPanel('lessons',this)"><span class="icon">📚</span> Lessons</button>
+        <button class="cl-nav-item" onclick="switchPanel('students',this)"><span class="icon">👥</span> Students</button>
+        <button class="cl-nav-item" onclick="switchPanel('assignments',this)"><span class="icon">📝</span> Assignments</button>
+        <button class="cl-nav-item" onclick="switchPanel('ai',this)"><span class="icon">🤖</span> AI Builder</button>
+      </nav>
+      <div class="cl-sidebar-footer">
+        <div class="live-badge"><div class="live-dot"></div> Class in session · 8 students online</div>
+      </div>
+    </aside>
+
+    <!-- PANELS -->
+    <main style="display:flex;flex-direction:column;flex:1;overflow:hidden;">
+
+      <!-- WHITEBOARD -->
+      <div class="cl-panel active" id="panel-whiteboard">
+        <div class="wb-toolbar">
+          <button class="wb-tool active" id="wbt-pen" onclick="wbTool('pen')" title="Pen">✏️</button>
+          <button class="wb-tool" id="wbt-marker" onclick="wbTool('marker')" title="Marker">🖊️</button>
+          <button class="wb-tool" id="wbt-eraser" onclick="wbTool('eraser')" title="Eraser">🧹</button>
+          <div class="wb-sep"></div>
+          <button class="wb-tool" id="wbt-line" onclick="wbTool('line')" title="Line">╱</button>
+          <button class="wb-tool" id="wbt-rect" onclick="wbTool('rect')" title="Rectangle">⬜</button>
+          <button class="wb-tool" id="wbt-circle" onclick="wbTool('circle')" title="Circle">⭕</button>
+          <button class="wb-tool" id="wbt-arrow" onclick="wbTool('arrow')" title="Arrow">→</button>
+          <div class="wb-sep"></div>
+          <div class="wb-color active" style="background:#f0ebe0" data-c="#f0ebe0" onclick="wbColor(this)"></div>
+          <div class="wb-color" style="background:#c9a84c" data-c="#c9a84c" onclick="wbColor(this)"></div>
+          <div class="wb-color" style="background:#e05c5c" data-c="#e05c5c" onclick="wbColor(this)"></div>
+          <div class="wb-color" style="background:#5ba4e8" data-c="#5ba4e8" onclick="wbColor(this)"></div>
+          <div class="wb-color" style="background:#4ecb71" data-c="#4ecb71" onclick="wbColor(this)"></div>
+          <div class="wb-color" style="background:#b06fe0" data-c="#b06fe0" onclick="wbColor(this)"></div>
+          <div class="wb-sep"></div>
+          <button class="wb-tool" onclick="wbClear()" title="Clear Board" style="font-size:.75rem;width:auto;padding:0 .6rem;color:var(--red)">Clear</button>
+          <button class="wb-tool" onclick="wbSave()" title="Save PNG" style="font-size:.75rem;width:auto;padding:0 .6rem;color:var(--green)">Save</button>
+        </div>
+        <div class="wb-canvas-wrap" id="wbWrap">
+          <canvas id="wbCanvas"></canvas>
+        </div>
+        <div class="wb-actions">
+          <div class="wb-size">
+            <span>Size</span>
+            <input type="range" min="1" max="30" value="3" id="wbSize" oninput="wbBrush=parseInt(this.value)" style="width:80px;accent-color:var(--gold);">
+            <span id="wbSizeLbl">3</span>
+          </div>
+          <div style="flex:1"></div>
+          <span style="font-size:.75rem;color:var(--muted);">Tip: Share your screen to show this board to students</span>
+        </div>
+      </div>
+
+      <!-- LESSON PLANNER -->
+      <div class="cl-panel" id="panel-lessons">
+        <div class="lp-header">
+          <h3>Lesson Plans</h3>
+          <button class="btn-sm" onclick="toggleNewLesson()">+ New Lesson</button>
+        </div>
+        <div class="new-lesson-form" id="newLessonForm">
+          <div class="form-row">
+            <div>
+              <div class="ai-label">Lesson Title</div>
+              <input class="fl-input" placeholder="e.g. Newton's 3rd Law" id="nlTitle"/>
+            </div>
+            <div>
+              <div class="ai-label">Subject</div>
+              <input class="fl-input" placeholder="e.g. Physics" id="nlSubject"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <div class="ai-label">Grade / Class</div>
+              <input class="fl-input" placeholder="e.g. Class 10" id="nlGrade"/>
+            </div>
+            <div>
+              <div class="ai-label">Duration</div>
+              <input class="fl-input" placeholder="e.g. 45 min" id="nlDuration"/>
+            </div>
+          </div>
+          <div>
+            <div class="ai-label">Learning Objectives</div>
+            <input class="fl-input" placeholder="What will students learn?" id="nlObj"/>
+          </div>
+          <div style="display:flex;gap:.7rem;">
+            <button class="btn-sm" onclick="addLesson()">Save Lesson</button>
+            <button class="btn-sm" style="background:rgba(255,255,255,0.07);color:var(--cream);" onclick="toggleNewLesson()">Cancel</button>
+          </div>
+        </div>
+        <div class="lesson-grid" id="lessonGrid">
+          <div class="lesson-card">
+            <div class="lc-subject">Physics · Class 10</div>
+            <div class="lc-title">Newton's Laws of Motion</div>
+            <div class="lc-meta">
+              <span class="lc-tag green">✅ Completed</span>
+              <span class="lc-tag">45 min</span>
+              <span class="lc-tag">Chapter 3</span>
+            </div>
+          </div>
+          <div class="lesson-card">
+            <div class="lc-subject">Physics · Class 10</div>
+            <div class="lc-title">Work, Energy & Power</div>
+            <div class="lc-meta">
+              <span class="lc-tag gold">📅 Today</span>
+              <span class="lc-tag">50 min</span>
+              <span class="lc-tag">Chapter 4</span>
+            </div>
+          </div>
+          <div class="lesson-card">
+            <div class="lc-subject">Physics · Class 10</div>
+            <div class="lc-title">Gravitation</div>
+            <div class="lc-meta">
+              <span class="lc-tag">🗓 Tomorrow</span>
+              <span class="lc-tag">45 min</span>
+              <span class="lc-tag">Chapter 5</span>
+            </div>
+          </div>
+          <div class="lesson-card">
+            <div class="lc-subject">Physics · Class 10</div>
+            <div class="lc-title">Light — Reflection & Refraction</div>
+            <div class="lc-meta">
+              <span class="lc-tag">📌 Upcoming</span>
+              <span class="lc-tag">60 min</span>
+              <span class="lc-tag">Chapter 6</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDENTS -->
+      <div class="cl-panel" id="panel-students">
+        <div class="students-header">
+          <h3>My Students (8)</h3>
+          <button class="btn-sm">+ Invite Student</button>
+        </div>
+        <div class="student-list">
+          <div class="student-row">
+            <div class="student-avatar" style="background:rgba(201,168,76,0.2);color:var(--gold);">A</div>
+            <div class="student-info"><div class="student-name">Aarav Sharma</div><div class="student-grade">Class 10 · CBSE · Delhi</div></div>
+            <span class="student-badge badge-active">🟢 Online</span>
+          </div>
+          <div class="student-row">
+            <div class="student-avatar" style="background:rgba(91,164,232,0.2);color:var(--blue);">P</div>
+            <div class="student-info"><div class="student-name">Priya Nair</div><div class="student-grade">Class 10 · CBSE · Chennai</div></div>
+            <span class="student-badge badge-active">🟢 Online</span>
+          </div>
+          <div class="student-row">
+            <div class="student-avatar" style="background:rgba(78,203,113,0.2);color:var(--green);">R</div>
+            <div class="student-info"><div class="student-name">Rohit Verma</div><div class="student-grade">Class 10 · ICSE · Mumbai</div></div>
+            <span class="student-badge badge-active">🟢 Online</span>
+          </div>
+          <div class="student-row">
+            <div class="student-avatar" style="background:rgba(176,111,224,0.2);color:#b06fe0;">S</div>
+            <div class="student-info"><div class="student-name">Sneha Patel</div><div class="student-grade">Class 10 · CBSE · Ahmedabad</div></div>
+            <span class="student-badge badge-away">⚪ Away</span>
+          </div>
+          <div class="student-row">
+            <div class="student-avatar" style="background:rgba(224,92,92,0.2);color:var(--red);">K</div>
+            <div class="student-info"><div class="student-name">Karan Mehta</div><div class="student-grade">Class 10 · CBSE · Pune</div></div>
+            <span class="student-badge badge-new">✨ New</span>
+          </div>
+          <div class="student-row">
+            <div class="student-avatar" style="background:rgba(201,168,76,0.15);color:var(--gold);">D</div>
+            <div class="student-info"><div class="student-name">Divya Krishnan</div><div class="student-grade">Class 10 · CBSE · Bangalore</div></div>
+            <span class="student-badge badge-active">🟢 Online</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ASSIGNMENTS -->
+      <div class="cl-panel" id="panel-assignments">
+        <div class="assign-header">
+          <h3>Assignments</h3>
+          <button class="btn-sm">+ New Task</button>
+        </div>
+        <div class="assign-list">
+          <div class="assign-card">
+            <div class="assign-icon" style="background:rgba(201,168,76,0.15)">📄</div>
+            <div class="assign-info">
+              <div class="assign-title">Newton's Laws — 10 MCQs</div>
+              <div class="assign-meta">Due: Yesterday · Physics · Class 10</div>
+            </div>
+            <div class="assign-status">
+              <div class="progress-bar"><div class="progress-fill" style="width:90%"></div></div>
+              <div class="progress-txt">5/6 submitted</div>
+            </div>
+          </div>
+          <div class="assign-card">
+            <div class="assign-icon" style="background:rgba(91,164,232,0.15)">🧪</div>
+            <div class="assign-info">
+              <div class="assign-title">Lab Report: Inclined Plane Experiment</div>
+              <div class="assign-meta">Due: Tomorrow · Physics · Class 10</div>
+            </div>
+            <div class="assign-status">
+              <div class="progress-bar"><div class="progress-fill" style="width:33%"></div></div>
+              <div class="progress-txt">2/6 submitted</div>
+            </div>
+          </div>
+          <div class="assign-card">
+            <div class="assign-icon" style="background:rgba(78,203,113,0.15)">📊</div>
+            <div class="assign-info">
+              <div class="assign-title">Energy Conservation — Practice Sheet</div>
+              <div class="assign-meta">Due: Sunday · Physics · Class 10</div>
+            </div>
+            <div class="assign-status">
+              <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+              <div class="progress-txt">0/6 submitted</div>
+            </div>
+          </div>
+          <div class="assign-card">
+            <div class="assign-icon" style="background:rgba(176,111,224,0.15)">📖</div>
+            <div class="assign-info">
+              <div class="assign-title">Read: Chapter 5 Gravitation Summary</div>
+              <div class="assign-meta">Due: Next week · Physics · Class 10</div>
+            </div>
+            <div class="assign-status">
+              <div class="progress-bar"><div class="progress-fill" style="width:50%"></div></div>
+              <div class="progress-txt">3/6 done</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI LESSON BUILDER -->
+      <div class="cl-panel" id="panel-ai">
+        <div class="ai-header">
+          <div class="ai-icon-wrap">🤖</div>
+          <div>
+            <h3>AI Lesson Builder</h3>
+            <p>Generate lesson plans, explanations & quizzes instantly</p>
+          </div>
+        </div>
+        <div class="ai-form">
+          <div class="ai-grid">
+            <div>
+              <div class="ai-label">Topic / Concept</div>
+              <input class="fl-input" placeholder="e.g. Photosynthesis" id="aiTopic"/>
+            </div>
+            <div>
+              <div class="ai-label">Grade / Class</div>
+              <input class="fl-input" placeholder="e.g. Class 8" id="aiGrade"/>
+            </div>
+          </div>
+          <div class="ai-grid">
+            <div>
+              <div class="ai-label">Subject</div>
+              <input class="fl-input" placeholder="e.g. Biology" id="aiSubject"/>
+            </div>
+            <div>
+              <div class="ai-label">Generate</div>
+              <select class="fl-input" id="aiType">
+                <option value="lesson">Full Lesson Plan</option>
+                <option value="explanation">Simple Explanation</option>
+                <option value="quiz">5-Question Quiz</option>
+                <option value="activity">Classroom Activity</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-sm" onclick="generateLesson()" style="align-self:flex-start">✨ Generate with AI</button>
+        </div>
+        <div class="ai-loading" id="aiLoading">
+          <div class="ai-spinner"></div>
+          <span>AI is crafting your lesson plan…</span>
+        </div>
+        <div class="ai-output" id="aiOutput">
+          <div class="ai-output-title">✨ Generated by Claude AI</div>
+          <div class="ai-output-body" id="aiOutputBody"></div>
+          <div style="display:flex;gap:.7rem;flex-wrap:wrap;">
+            <button class="btn-sm" onclick="copyLesson()">📋 Copy</button>
+            <button class="btn-sm" style="background:rgba(255,255,255,0.07);color:var(--cream);" onclick="saveToPlanner()">💾 Save to Planner</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</section>
+
+<!-- TEACHER TOOLS -->
+<section class="section reveal">
+  <div class="section-label">Everything You Need</div>
+  <h2 class="section-title">Built for <em style="color:var(--gold)">Indian Teachers.</em></h2>
+  <p class="section-sub">Every tool designed to make your online classes as effective as an in-person classroom.</p>
+  <div class="tools-grid">
+    <div class="tool-card" onclick="switchPanel('whiteboard', document.querySelector('.cl-nav-item'));scrollTo('classroom')">
+      <div class="tool-card-icon">🖊️</div>
+      <div class="tool-card-title">Interactive Whiteboard</div>
+      <div class="tool-card-desc">Draw, annotate, use shapes, colors and text. Share your screen for live classes.</div>
+      <div class="tool-card-action">Open Whiteboard →</div>
+    </div>
+    <div class="tool-card" onclick="document.querySelector('[onclick*=lessons]').click();document.getElementById('classroom').scrollIntoView({behavior:'smooth'})">
+      <div class="tool-card-icon">📚</div>
+      <div class="tool-card-title">Lesson Planner</div>
+      <div class="tool-card-desc">Plan chapters, set durations, track progress across your entire curriculum.</div>
+      <div class="tool-card-action">Plan Lessons →</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-icon">🎥</div>
+      <div class="tool-card-title">Video Classes</div>
+      <div class="tool-card-desc">Host live sessions via Google Meet or Zoom with one-click room creation for students.</div>
+      <div class="tool-card-action">Schedule Class →</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card-icon">📊</div>
+      <div class="tool-card-title">Progress Tracking</div>
+      <div class="tool-card-desc">See how each student is performing per chapter, per topic, over time.</div>
+      <div class="tool-card-action">View Reports →</div>
+    </div>
+    <div class="tool-card" onclick="document.querySelector('[onclick*=assignments]').click();document.getElementById('classroom').scrollIntoView({behavior:'smooth'})">
+      <div class="tool-card-icon">📝</div>
+      <div class="tool-card-title">Assignments & Homework</div>
+      <div class="tool-card-desc">Set tasks, track submissions, and give feedback — all from your dashboard.</div>
+      <div class="tool-card-action">Manage Tasks →</div>
+    </div>
+    <div class="tool-card" onclick="document.querySelector('[onclick*=ai]').click();document.getElementById('classroom').scrollIntoView({behavior:'smooth'})">
+      <div class="tool-card-icon">🤖</div>
+      <div class="tool-card-title">AI Lesson Builder</div>
+      <div class="tool-card-desc">Generate complete lesson plans, quizzes and activities with Claude AI in seconds.</div>
+      <div class="tool-card-action">Try AI Builder →</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-section reveal">
+  <div class="section-label">Getting Started</div>
+  <h2 class="section-title">Start Teaching in <em style="color:var(--gold)">4 Steps.</em></h2>
+  <div class="steps-grid">
+    <div class="step"><div class="step-num">1</div><h3>Apply as Tutor</h3><p>Fill the tutor application form. Verification takes 24–48 hours. No fees.</p></div>
+    <div class="step"><div class="step-num">2</div><h3>Set Up Your Profile</h3><p>Add your subjects, availability and hourly rate. Students find you directly.</p></div>
+    <div class="step"><div class="step-num">3</div><h3>Get Matched</h3><p>We connect you with students who match your subjects, grade and availability.</p></div>
+    <div class="step"><div class="step-num">4</div><h3>Open Your Classroom</h3><p>Use your whiteboard, planner, and AI tools to deliver outstanding lessons.</p></div>
+  </div>
+</section>
+
+<!-- EARNINGS -->
+<section class="section reveal">
+  <div class="section-label">Your Income</div>
+  <h2 class="section-title">Earn on <em style="color:var(--gold)">Your Terms.</em></h2>
+  <div class="earnings-wrap">
+    <div>
+      <p class="section-sub">Set your own rate. Teach when you want. Whether it's 5 hours a week or 40 — you're in control.</p>
+      <div style="display:flex;flex-direction:column;gap:.8rem;margin-top:.5rem;">
+        <div style="display:flex;align-items:center;gap:.8rem;"><span style="color:var(--gold);font-size:1.2rem;">✓</span><span style="color:var(--muted);font-size:.9rem;">No platform commission on direct student referrals</span></div>
+        <div style="display:flex;align-items:center;gap:.8rem;"><span style="color:var(--gold);font-size:1.2rem;">✓</span><span style="color:var(--muted);font-size:.9rem;">Weekly payouts directly to your bank account</span></div>
+        <div style="display:flex;align-items:center;gap:.8rem;"><span style="color:var(--gold);font-size:1.2rem;">✓</span><span style="color:var(--muted);font-size:.9rem;">Teach students from India, UAE, UK, US and beyond</span></div>
+        <div style="display:flex;align-items:center;gap:.8rem;"><span style="color:var(--gold);font-size:1.2rem;">✓</span><span style="color:var(--muted);font-size:.9rem;">Build long-term recurring student relationships</span></div>
+      </div>
+      <div style="margin-top:2rem;">
+        <a class="btn-primary" href="tutor-apply.html">Apply Now — It's Free</a>
+      </div>
+    </div>
+    <div class="earnings-card">
+      <div style="margin-bottom:1.2rem;">
+        <div class="earn-highlight">₹60,000+</div>
+        <div class="earn-sub">Average monthly earnings (20 hrs/week)</div>
+      </div>
+      <div class="earn-row"><span class="earn-label">JEE / NEET Tutor</span><span class="earn-value">₹2,500–₹3,500/hr</span></div>
+      <div class="earn-row"><span class="earn-label">Class 9–12 (Maths/Science)</span><span class="earn-value">₹1,200–₹2,000/hr</span></div>
+      <div class="earn-row"><span class="earn-label">Class 6–8 All Subjects</span><span class="earn-value">₹800–₹1,200/hr</span></div>
+      <div class="earn-row"><span class="earn-label">International Curriculum</span><span class="earn-value">₹1,500–₹3,500/hr</span></div>
+      <div class="earn-row"><span class="earn-label">Home Tuition (in-person)</span><span class="earn-value">₹600–₹1,500/hr</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section reveal" style="background:rgba(255,255,255,0.02);border-top:1px solid var(--border);">
+  <div class="section-label">Teacher Stories</div>
+  <h2 class="section-title">Loved by <em style="color:var(--gold)">Our Teachers.</em></h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">The classroom tools are brilliant — the whiteboard works perfectly for explaining Maths concepts and the AI lesson builder saves me hours every week.</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(201,168,76,0.2);color:var(--gold);">S</div>
+        <div><div class="testi-name">Sunita Agarwal</div><div class="testi-detail">Maths Tutor · Delhi · 4 years on IQP</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">I earn more per hour teaching JEE students here than any platform I have tried. The international students especially are wonderful to work with.</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(91,164,232,0.2);color:var(--blue);">R</div>
+        <div><div class="testi-name">Rahul Dubey</div><div class="testi-detail">Physics Tutor · Kota · JEE Specialist</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">Being able to plan my entire month's lessons in the planner, then teach live on the whiteboard, all in one platform — it is exactly what I needed.</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(78,203,113,0.2);color:var(--green);">M</div>
+        <div><div class="testi-name">Meena Krishnamurthy</div><div class="testi-detail">Biology Tutor · Chennai · NEET Prep</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta-section reveal">
+  <div class="section-label">Join Us</div>
+  <h2>Ready to Teach the <em style="color:var(--gold)">World?</em></h2>
+  <p>Join 150+ teachers already building their teaching careers on IQ Pathshala. Apply takes 5 minutes.</p>
+  <div class="cta-btns">
+    <a class="btn-primary" href="tutor-apply.html">🎓 Apply as a Tutor</a>
+    <a class="btn-outline" href="teacher-community.html">👨‍🏫 Join Teacher Hub</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><span>IQ</span> Pathshala</div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="learn.html">Learn</a>
+    <a href="tutors.html">Find Tutors</a>
+    <a href="teacher-community.html">Teacher Hub</a>
+    <a href="tutor-apply.html">Teach With Us</a>
+    <a href="tutor-request.html">Home Tuition</a>
+  </div>
+  <div class="footer-copy">© 2026 IQ Pathshala. All rights reserved.</div>
+</footer>
+
+<script>
+// ── PANEL SWITCHER ──────────────────────────────────────────
+function switchPanel(name, btn) {
+  document.querySelectorAll('.cl-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.cl-nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (name === 'whiteboard') setTimeout(resizeWb, 50);
+}
+
+// ── WHITEBOARD ──────────────────────────────────────────────
+const wbCanvas = document.getElementById('wbCanvas');
+const wbCtx = wbCanvas.getContext('2d');
+let wbTl = 'pen', wbCol = '#f0ebe0', wbBrush = 3;
+let wbDrawing = false, wbLx = 0, wbLy = 0, wbSx = 0, wbSy = 0;
+let wbSnap = [];
+
+function resizeWb() {
+  const wrap = document.getElementById('wbWrap');
+  const snap = wbCanvas.width > 0 ? wbCtx.getImageData(0,0,wbCanvas.width,wbCanvas.height) : null;
+  wbCanvas.width = wrap.clientWidth;
+  wbCanvas.height = wrap.clientHeight;
+  if (snap) wbCtx.putImageData(snap,0,0);
+}
+
+function wbTool(t) {
+  wbTl = t;
+  document.querySelectorAll('.wb-tool[id^=wbt-]').forEach(b => b.classList.remove('active'));
+  const btn = document.getElementById('wbt-'+t);
+  if (btn) btn.classList.add('active');
+}
+
+function wbColor(el) {
+  wbCol = el.dataset.c;
+  document.querySelectorAll('.wb-color').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function wbGetPos(e) {
+  const r = wbCanvas.getBoundingClientRect();
+  const src = e.touches ? e.touches[0] : e;
+  return [src.clientX - r.left, src.clientY - r.top];
+}
+
+function wbStart(e) {
+  e.preventDefault();
+  wbDrawing = true;
+  [wbLx, wbLy] = wbGetPos(e);
+  [wbSx, wbSy] = [wbLx, wbLy];
+  if (['line','rect','circle','arrow'].includes(wbTl)) wbSnap = [wbCtx.getImageData(0,0,wbCanvas.width,wbCanvas.height)];
+  if (wbTl === 'pen' || wbTl === 'marker') { wbCtx.beginPath(); wbCtx.moveTo(wbLx, wbLy); }
+}
+
+function wbMove(e) {
+  e.preventDefault();
+  if (!wbDrawing) return;
+  const [x,y] = wbGetPos(e);
+  document.getElementById('wbSizeLbl').textContent = document.getElementById('wbSize').value;
+  if (wbTl === 'pen') {
+    wbCtx.globalAlpha = .9; wbCtx.globalCompositeOperation = 'source-over';
+    wbCtx.strokeStyle = wbCol; wbCtx.lineWidth = wbBrush; wbCtx.lineCap = 'round'; wbCtx.lineJoin = 'round';
+    wbCtx.lineTo(x,y); wbCtx.stroke(); wbCtx.beginPath(); wbCtx.moveTo(x,y);
+  } else if (wbTl === 'marker') {
+    wbCtx.globalAlpha = .5; wbCtx.globalCompositeOperation = 'source-over';
+    wbCtx.strokeStyle = wbCol; wbCtx.lineWidth = wbBrush*3.5; wbCtx.lineCap = 'square'; wbCtx.lineJoin = 'round';
+    wbCtx.lineTo(x,y); wbCtx.stroke(); wbCtx.beginPath(); wbCtx.moveTo(x,y);
+  } else if (wbTl === 'eraser') {
+    wbCtx.globalCompositeOperation = 'destination-out';
+    wbCtx.beginPath(); wbCtx.arc(x,y,wbBrush*3,0,Math.PI*2); wbCtx.fill();
+    wbCtx.globalCompositeOperation = 'source-over';
+  } else if (['line','rect','circle','arrow'].includes(wbTl)) {
+    if (wbSnap.length) wbCtx.putImageData(wbSnap[0],0,0);
+    wbDrawShape(wbTl, wbSx, wbSy, x, y);
+  }
+  wbLx=x; wbLy=y;
+}
+
+function wbEnd() { wbDrawing=false; wbCtx.globalAlpha=1; wbCtx.globalCompositeOperation='source-over'; wbSnap=[]; }
+
+function wbDrawShape(t,x1,y1,x2,y2) {
+  wbCtx.globalAlpha=.95; wbCtx.strokeStyle=wbCol; wbCtx.lineWidth=wbBrush; wbCtx.lineCap='round'; wbCtx.beginPath();
+  if (t==='line'){wbCtx.moveTo(x1,y1);wbCtx.lineTo(x2,y2);wbCtx.stroke();}
+  else if (t==='rect'){wbCtx.strokeRect(x1,y1,x2-x1,y2-y1);}
+  else if (t==='circle'){const rx=Math.abs(x2-x1)/2,ry=Math.abs(y2-y1)/2;wbCtx.ellipse((x1+x2)/2,(y1+y2)/2,rx,ry,0,0,Math.PI*2);wbCtx.stroke();}
+  else if (t==='arrow'){const a=Math.atan2(y2-y1,x2-x1),l=14;wbCtx.moveTo(x1,y1);wbCtx.lineTo(x2,y2);wbCtx.stroke();wbCtx.beginPath();wbCtx.moveTo(x2,y2);wbCtx.lineTo(x2-l*Math.cos(a-.4),y2-l*Math.sin(a-.4));wbCtx.moveTo(x2,y2);wbCtx.lineTo(x2-l*Math.cos(a+.4),y2-l*Math.sin(a+.4));wbCtx.stroke();}
+}
+
+function wbClear(){ if(confirm('Clear the whiteboard?')) wbCtx.clearRect(0,0,wbCanvas.width,wbCanvas.height); }
+function wbSave(){ const a=document.createElement('a');a.download='iqp-board.png';a.href=wbCanvas.toDataURL();a.click(); }
+
+wbCanvas.addEventListener('mousedown', wbStart);
+wbCanvas.addEventListener('mousemove', wbMove);
+wbCanvas.addEventListener('mouseup', wbEnd);
+wbCanvas.addEventListener('mouseleave', wbEnd);
+wbCanvas.addEventListener('touchstart', wbStart, {passive:false});
+wbCanvas.addEventListener('touchmove', wbMove, {passive:false});
+wbCanvas.addEventListener('touchend', wbEnd);
+window.addEventListener('resize', resizeWb);
+setTimeout(resizeWb, 100);
+
+// ── LESSON FORM ─────────────────────────────────────────────
+function toggleNewLesson() {
+  const f = document.getElementById('newLessonForm');
+  f.classList.toggle('open');
+}
+
+function addLesson() {
+  const title = document.getElementById('nlTitle').value.trim();
+  const subject = document.getElementById('nlSubject').value.trim();
+  const grade = document.getElementById('nlGrade').value.trim();
+  const dur = document.getElementById('nlDuration').value.trim();
+  if (!title) return;
+  const card = document.createElement('div');
+  card.className = 'lesson-card';
+  card.innerHTML = `<div class="lc-subject">${subject||'Subject'} · ${grade||'Grade'}</div>
+    <div class="lc-title">${title}</div>
+    <div class="lc-meta"><span class="lc-tag gold">📅 New</span>${dur?`<span class="lc-tag">${dur}</span>`:''}`;
+  document.getElementById('lessonGrid').prepend(card);
+  document.getElementById('newLessonForm').classList.remove('open');
+  ['nlTitle','nlSubject','nlGrade','nlDuration','nlObj'].forEach(id => document.getElementById(id).value='');
+}
+
+// ── AI BUILDER ─────────────────────────────────────────────
+async function generateLesson() {
+  const topic = document.getElementById('aiTopic').value.trim();
+  const grade = document.getElementById('aiGrade').value.trim();
+  const subject = document.getElementById('aiSubject').value.trim();
+  const type = document.getElementById('aiType').value;
+  if (!topic) { document.getElementById('aiTopic').focus(); return; }
+
+  const typeLabels = {lesson:'full lesson plan',explanation:'simple explanation',quiz:'5-question quiz',activity:'classroom activity'};
+  const prompt = `You are an expert Indian school teacher. Generate a ${typeLabels[type]} for the following:
+Topic: ${topic}
+Subject: ${subject||'General'}
+Grade: ${grade||'Class 8'}
+
+Format it clearly with sections, bullet points where appropriate. Be concise but complete. Use ₹, Indian curriculum context (CBSE/ICSE), and relatable Indian examples where helpful.`;
+
+  document.getElementById('aiLoading').classList.add('show');
+  document.getElementById('aiOutput').classList.remove('show');
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: 'claude-sonnet-4-6', max_tokens: 1000, messages: [{ role: 'user', content: prompt }] })
+    });
+    const data = await res.json();
+    const text = data.content?.map(c => c.text||'').join('') || 'Unable to generate. Please try again.';
+    document.getElementById('aiOutputBody').innerHTML = text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>');
+    document.getElementById('aiOutput').classList.add('show');
+  } catch(e) {
+    document.getElementById('aiOutputBody').innerHTML = '<em style="color:var(--muted)">Could not connect to AI. Check your connection and try again.</em>';
+    document.getElementById('aiOutput').classList.add('show');
+  }
+  document.getElementById('aiLoading').classList.remove('show');
+}
+
+function copyLesson() {
+  const text = document.getElementById('aiOutputBody').innerText;
+  navigator.clipboard.writeText(text).then(() => { const btn = event.target; btn.textContent='✅ Copied!'; setTimeout(()=>btn.textContent='📋 Copy',2000); });
+}
+
+function saveToPlanner() {
+  const topic = document.getElementById('aiTopic').value || 'AI Lesson';
+  const grade = document.getElementById('aiGrade').value || 'Grade';
+  const subject = document.getElementById('aiSubject').value || 'Subject';
+  const card = document.createElement('div');
+  card.className = 'lesson-card';
+  card.innerHTML = `<div class="lc-subject">${subject} · ${grade}</div><div class="lc-title">AI: ${topic}</div><div class="lc-meta"><span class="lc-tag gold">🤖 AI Generated</span><span class="lc-tag">New</span></div>`;
+  document.getElementById('lessonGrid').prepend(card);
+  alert('Saved to Lesson Planner! Switch to the Lessons tab to view it.');
+}
+
+// ── REVEAL ON SCROLL ────────────────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

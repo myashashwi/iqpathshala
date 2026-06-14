@@ -279,6 +279,7 @@ fbq('init','FB_PIXEL_ID');fbq('track','PageView');
   <div class="nav-r">
     <div class="stars-pill">⭐ <span class="stars-n" id="starN">0</span></div>
     <a class="nbtn" href="parent-dashboard.html">👨‍👩‍👧 Parent</a>
+    <a class="nbtn" href="teach.html" style="color:#5ba4e8;border:1px solid rgba(91,164,232,0.35);border-radius:50px;padding:.3rem .7rem;">🖥️ Class</a>
     <a class="nbtn" href="learn.html">← Back</a>
   </div>
 </nav>
@@ -742,6 +743,77 @@ document.addEventListener('mouseleave',function(e){if(e.clientY<=0&&!sessionStor
     });
   });
 })();
+</script>
+// ── localStorage progress saving ────────────────────────
+function saveProgress() {
+  try {
+    localStorage.setItem('iqp_kids_stars',   totalStars);
+    localStorage.setItem('iqp_kids_streak',  streak);
+    localStorage.setItem('iqp_kids_level',   currentLevel);
+    localStorage.setItem('iqp_kids_date',    new Date().toDateString());
+  } catch(e) {}
+}
+
+function loadProgress() {
+  try {
+    const saved = localStorage.getItem('iqp_kids_stars');
+    if (saved) {
+      totalStars = parseInt(saved) || 0;
+      streak     = parseInt(localStorage.getItem('iqp_kids_streak')) || 0;
+      const savedLevel = parseInt(localStorage.getItem('iqp_kids_level')) || 1;
+      const savedDate  = localStorage.getItem('iqp_kids_date');
+      // Extend streak if played today or yesterday
+      const today = new Date().toDateString();
+      if (savedDate !== today) streak = 0;
+      document.getElementById('starsN').textContent  = totalStars;
+      document.getElementById('streakN').textContent = streak + ' 🔥';
+      setLevel(savedLevel);
+    }
+  } catch(e) {}
+}
+
+// ── Confetti celebration ─────────────────────────────
+function launchConfetti() {
+  const colors = ['#fbbf24','#60a5fa','#4ade80','#f472b6','#a78bfa','#fb923c'];
+  const container = document.body;
+  for (let i = 0; i < 60; i++) {
+    const el = document.createElement('div');
+    el.style.cssText = `
+      position:fixed; width:${6+Math.random()*8}px; height:${6+Math.random()*8}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      border-radius:${Math.random()>.5?'50%':'2px'};
+      left:${Math.random()*100}vw; top:-20px; z-index:9999;
+      animation: confettiFall ${1.5+Math.random()}s ease-in forwards;
+      animation-delay:${Math.random()*0.5}s;
+    `;
+    container.appendChild(el);
+    setTimeout(() => el.remove(), 2500);
+  }
+}
+
+// Inject confetti keyframes
+const confettiStyle = document.createElement('style');
+confettiStyle.textContent = `
+  @keyframes confettiFall {
+    0%   { transform: translateY(0) rotate(0deg);   opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }`;
+document.head.appendChild(confettiStyle);
+
+// ── Hook into star award to save ─────────────────────
+const _origAwardStar = window.awardStar;
+function awardStar(pts) {
+  if (typeof _origAwardStar === 'function') _origAwardStar(pts);
+  else {
+    totalStars += (pts || 1);
+    document.getElementById('starsN').textContent = totalStars;
+  }
+  saveProgress();
+  // Every 5 stars → confetti
+  if (totalStars % 5 === 0) launchConfetti();
+}
+
+
 </script>
 </body>
 </html>

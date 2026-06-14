@@ -18,8 +18,10 @@ app.use(helmet({ contentSecurityPolicy: false }));
 // For extra security you can list explicit origins.
 const allowedOrigins = [
   process.env.CLIENT_URL || "http://localhost:3000",
+  "https://iqpathshala.vercel.app",
   "https://iqpathshala.in",
   "https://www.iqpathshala.in",
+  "http://localhost:3000",
   "http://localhost:5000",
 ];
 app.use(cors({

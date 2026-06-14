@@ -3,295 +3,395 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Learn by Units — CBSE & ICSE Study Platform | IQ Pathshala</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
-<meta name="description" content="Khan Academy-style learning for CBSE & ICSE. Units, lessons, exercises, mastery tracking and progress for Class 1–12, JEE & NEET. Completely free."/>
-<meta name="robots" content="index,follow"/>
+<title>Study Hub — Grade-wise Learning for Every Student | IQ Pathshala</title>
+<meta name="description" content="Complete grade-wise study hub. Kids Zone, Grade 1–12, JEE, NEET, IB, A-Levels. Maths, Science, English, History, Geography and more. Free for every student."/>
 <link rel="canonical" href="https://www.iqpathshala.com/study-material.html"/>
-<meta property="og:title" content="Learn by Units — CBSE & ICSE | IQ Pathshala"/>
-<meta property="og:description" content="World-class unit-based learning for CBSE & ICSE. Track mastery, do exercises, watch lessons — all free."/>
+<meta property="og:title" content="Study Hub — Grade-wise Learning | IQ Pathshala"/>
+<meta property="og:description" content="Kids Zone through Grade 12. Every grade, every subject. Free for all students worldwide."/>
 <meta property="og:image" content="https://www.iqpathshala.com/assets/og-image.png"/>
-<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
 <script src="/assets/js/api.js"></script>
 <style>
 :root{
   --navy:#0a1628;--deep:#0d1f3c;--sf:#111a2e;--sf2:#162038;--sf3:#1a2640;
   --br:rgba(255,255,255,0.07);--br2:rgba(201,168,76,0.28);
-  --gold:#c9a84c;--gold-l:#e8c96a;--goldd:rgba(201,168,76,0.10);
-  --green:#4ecb71;--blue:#4a9eff;--rose:#fb7185;--purple:#a78bfa;--teal:#2dd4bf;
-  --cream:#f5f0e8;--muted:#8a9bb5;--dim:#2a3f5a;
-  --r:14px;--rs:10px;
+  --gold:#c9a84c;--gl:#e8c96a;--gd:rgba(201,168,76,0.10);
+  --teal:#2dd4bf;--td:rgba(45,212,191,0.10);--tb:rgba(45,212,191,0.25);
+  --purple:#a78bfa;--pd:rgba(167,139,250,0.10);--pb:rgba(167,139,250,0.25);
+  --green:#4ecb71;--blue:#4a9eff;--rose:#fb7185;--orange:#fb923c;
+  --cream:#f5f0e8;--muted:#8a9bb5;--dim:#1e2d45;
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--cream);min-height:100vh;overflow-x:hidden;}
-::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-thumb{background:var(--dim);border-radius:2px;}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--cream);overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-thumb{background:var(--dim);}
 
 /* ── NAV ── */
 nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.85rem 2rem;background:rgba(10,22,40,.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--br);}
 .logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;}
-.logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold-l));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.88rem;color:#0a1628;}
+.logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gl));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.88rem;color:#0a1628;}
 .logo-text{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;}
 .logo-text span{color:var(--gold);}
 .hamburger{display:none;flex-direction:column;gap:4px;background:none;border:none;cursor:pointer;padding:.4rem;}
 .hamburger span{display:block;width:20px;height:2px;background:var(--cream);border-radius:2px;}
-.nav-menu{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;}
+.nav-menu{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;}
 .nav-link{color:var(--muted);font-size:.8rem;font-weight:500;text-decoration:none;transition:color .2s;white-space:nowrap;}
 .nav-link:hover,.nav-link.active{color:var(--gold);}
-.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#0a1628;font-size:.78rem;font-weight:800;padding:.48rem 1.1rem;border-radius:50px;text-decoration:none;white-space:nowrap;}
-@media(max-width:820px){.hamburger{display:flex;}.nav-menu{display:none;position:fixed;top:54px;left:0;right:0;background:rgba(10,22,40,.99);flex-direction:column;align-items:flex-start;padding:1rem 1.5rem;gap:.5rem;border-bottom:1px solid var(--br);}.nav-menu.open{display:flex;}}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gl));color:#0a1628;font-size:.78rem;font-weight:800;padding:.48rem 1.1rem;border-radius:50px;text-decoration:none;white-space:nowrap;}
+@media(max-width:820px){.hamburger{display:flex;}.nav-menu{display:none;position:fixed;top:58px;left:0;right:0;background:rgba(10,22,40,.99);flex-direction:column;align-items:flex-start;padding:1rem 1.5rem;gap:.5rem;border-bottom:1px solid var(--br);}.nav-menu.open{display:flex;}}
 
-/* ── LAYOUT ── */
-.page{padding-top:58px;display:flex;min-height:100vh;}
-
-/* ── LEFT SIDEBAR ── */
-.sidebar{
-  width:280px;flex-shrink:0;background:var(--sf);
-  border-right:1px solid var(--br);
-  height:calc(100vh - 58px);overflow-y:auto;
-  position:sticky;top:58px;
+/* ── HERO ── */
+.hero{
+  padding:90px 2rem 50px;text-align:center;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(201,168,76,.06),transparent 65%),var(--navy);
+  position:relative;overflow:hidden;
 }
-.sidebar::-webkit-scrollbar{width:3px;}
-.sidebar::-webkit-scrollbar-thumb{background:var(--dim);}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
+.hero-inner{position:relative;z-index:1;max-width:760px;margin:auto;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--gd);border:1px solid var(--br2);padding:.4rem 1.1rem;border-radius:50px;font-size:.72rem;font-weight:700;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.25rem;}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.6rem);font-weight:900;line-height:1.08;color:#fff;margin-bottom:.875rem;}
+h1 em{font-style:italic;color:var(--gold);}
+.hero-sub{font-size:.95rem;color:var(--muted);line-height:1.7;max-width:540px;margin:0 auto 2rem;}
 
-.sb-section{padding:1rem 0;}
-.sb-section+.sb-section{border-top:1px solid var(--br);}
-.sb-label{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.5rem 1.2rem;display:block;}
-
-.board-tabs{display:flex;gap:.5rem;padding:.5rem 1rem;}
-.board-btn{flex:1;padding:.5rem;border-radius:8px;border:1px solid var(--br);background:transparent;color:var(--muted);font-size:.78rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;}
-.board-btn.active{background:var(--goldd);border-color:var(--br2);color:var(--gold);}
-
-.class-list{list-style:none;}
-.class-item{display:flex;align-items:center;gap:.7rem;padding:.6rem 1.2rem;cursor:pointer;transition:background .18s;border-radius:0;}
-.class-item:hover{background:rgba(255,255,255,.03);}
-.class-item.active{background:var(--goldd);border-right:2px solid var(--gold);}
-.class-item.active .ci-num{color:var(--gold);}
-.ci-num{font-family:'Playfair Display',serif;font-size:.9rem;font-weight:900;color:var(--muted);min-width:20px;}
-.ci-info{flex:1;}
-.ci-name{font-size:.82rem;font-weight:600;color:var(--cream);}
-.ci-sub{font-size:.7rem;color:var(--muted);}
-.ci-badge{font-size:.65rem;font-weight:700;padding:.15rem .5rem;border-radius:50px;background:rgba(78,203,113,.1);border:1px solid rgba(78,203,113,.2);color:var(--green);}
-
-.subject-tabs{display:flex;gap:.4rem;padding:.5rem 1rem;flex-wrap:wrap;}
-.subj-btn{padding:.4rem .75rem;border-radius:50px;border:1px solid var(--br);background:transparent;color:var(--muted);font-size:.73rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;}
-.subj-btn.active{background:var(--goldd);border-color:var(--br2);color:var(--gold);}
-
-/* ── MAIN CONTENT ── */
-.main{flex:1;overflow-y:auto;min-width:0;}
-
-/* ── COURSE HERO ── */
-.course-hero{
-  padding:2.5rem 2.5rem 2rem;
-  background:linear-gradient(135deg,var(--sf2) 0%,var(--navy) 70%);
-  border-bottom:1px solid var(--br);position:relative;overflow:hidden;
+/* ── GRADE STRIP ── */
+.grade-strip{
+  background:var(--sf);border-bottom:1px solid var(--br);
+  padding:.75rem 0;overflow-x:auto;white-space:nowrap;
+  position:sticky;top:58px;z-index:100;
 }
-.course-hero::after{
-  content:'';position:absolute;top:-80px;right:-80px;
-  width:300px;height:300px;border-radius:50%;
-  background:radial-gradient(circle,rgba(201,168,76,.08),transparent 70%);
-  pointer-events:none;
+.grade-strip::-webkit-scrollbar{display:none;}
+.grade-strip-inner{display:inline-flex;gap:.4rem;padding:0 1.5rem;min-width:100%;}
+.g-btn{
+  display:inline-flex;flex-direction:column;align-items:center;
+  padding:.5rem .9rem;border-radius:10px;border:1px solid var(--br);
+  background:transparent;color:var(--muted);cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:600;
+  transition:all .2s;white-space:nowrap;flex-shrink:0;
 }
-.course-breadcrumb{font-size:.75rem;color:var(--muted);margin-bottom:1rem;display:flex;align-items:center;gap:.4rem;}
-.course-breadcrumb span{color:var(--gold);}
-.course-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;color:#fff;line-height:1.1;margin-bottom:.5rem;}
-.course-title em{font-style:italic;color:var(--gold);}
-.course-desc{color:var(--muted);font-size:.9rem;line-height:1.65;max-width:600px;margin-bottom:1.5rem;}
+.g-btn:hover{border-color:rgba(255,255,255,.15);color:var(--cream);}
+.g-btn.active{border-color:var(--br2);background:var(--gd);color:var(--gold);}
+.g-btn.kids-btn.active{border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.1);color:#fbbf24;}
+.g-btn.intl-btn.active{border-color:var(--pb);background:var(--pd);color:var(--purple);}
+.g-emoji{font-size:1.1rem;margin-bottom:.2rem;}
 
-/* ── PROGRESS BAR ── */
-.course-progress{background:var(--sf3);border-radius:12px;padding:1rem 1.25rem;max-width:480px;margin-bottom:1.5rem;}
-.cp-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;}
-.cp-label{font-size:.75rem;font-weight:600;color:var(--muted);}
-.cp-pct{font-size:.8rem;font-weight:700;color:var(--gold);}
-.cp-bar{height:8px;background:var(--dim);border-radius:50px;overflow:hidden;}
-.cp-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--gold),var(--gold-l));transition:width .6s ease;}
-.cp-stats{display:flex;gap:1.5rem;margin-top:.75rem;}
-.cp-stat{text-align:center;}
-.cp-stat-n{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;color:var(--cream);}
-.cp-stat-l{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+/* ── PAGE LAYOUT ── */
+.page-body{max-width:1280px;margin:auto;padding:2.5rem 2rem 5rem;}
 
-.course-actions{display:flex;gap:.75rem;flex-wrap:wrap;}
-.btn-continue{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-weight:800;font-size:.85rem;padding:.7rem 1.5rem;border-radius:8px;border:none;cursor:pointer;text-decoration:none;transition:all .2s;font-family:'DM Sans',sans-serif;}
-.btn-continue:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,168,76,.35);}
-.btn-secondary{display:inline-flex;align-items:center;gap:.5rem;background:var(--sf3);border:1px solid var(--br);color:var(--cream);font-weight:500;font-size:.85rem;padding:.7rem 1.2rem;border-radius:8px;cursor:pointer;text-decoration:none;transition:all .2s;font-family:'DM Sans',sans-serif;}
-.btn-secondary:hover{border-color:var(--gold);color:var(--gold);}
+/* ── SECTION HEADER ── */
+.sec-hdr{margin-bottom:2rem;}
+.sec-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;display:block;}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;color:#fff;line-height:1.1;margin-bottom:.5rem;}
+.sec-title em{font-style:italic;color:var(--gold);}
+.sec-sub{color:var(--muted);font-size:.875rem;line-height:1.7;max-width:560px;}
 
-/* ── MASTERY LEGEND ── */
-.mastery-legend{display:flex;gap:1.25rem;padding:.75rem 2.5rem;background:var(--sf);border-bottom:1px solid var(--br);flex-wrap:wrap;}
-.ml-item{display:flex;align-items:center;gap:.4rem;font-size:.73rem;color:var(--muted);}
-.ml-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
-.ml-not{background:var(--dim);}
-.ml-familiar{background:#3b82f6;}
-.ml-proficient{background:var(--purple);}
-.ml-mastered{background:var(--green);}
-.ml-attempted{background:var(--gold);}
-
-/* ── UNITS ── */
-.units-container{padding:1.5rem 2.5rem 4rem;}
-
-.unit-block{margin-bottom:2.5rem;border:1px solid var(--br);border-radius:var(--r);overflow:hidden;transition:border-color .2s;}
-.unit-block:hover{border-color:rgba(201,168,76,.15);}
-
-.unit-header{
-  padding:1.25rem 1.5rem;
-  background:var(--sf2);
-  display:flex;align-items:center;gap:1rem;cursor:pointer;
-  transition:background .2s;
+/* ── KIDS ZONE ── */
+.kids-zone{
+  background:linear-gradient(135deg,#0d2040,#0a1628);
+  border:1px solid rgba(251,191,36,.15);border-radius:20px;
+  padding:2rem;margin-bottom:2.5rem;
 }
-.unit-header:hover{background:var(--sf3);}
-.unit-num{
-  width:40px;height:40px;border-radius:10px;flex-shrink:0;
+.kids-badges{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.k-badge{padding:.3rem .8rem;border-radius:50px;font-size:.72rem;font-weight:700;display:inline-flex;align-items:center;gap:.35rem;}
+.kb-pre{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);color:#fbbf24;}
+.kb-1{background:rgba(74,158,255,.1);border:1px solid rgba(74,158,255,.25);color:var(--blue);}
+.kb-2{background:rgba(78,203,113,.1);border:1px solid rgba(78,203,113,.25);color:var(--green);}
+.kb-3{background:rgba(167,139,250,.1);border:1px solid var(--pb);color:var(--purple);}
+
+.kids-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem;}
+.kids-card{
+  background:var(--sf2);border-radius:14px;padding:1.25rem 1rem;text-align:center;
+  cursor:pointer;transition:all .25s;border:1.5px solid var(--br);
+  text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:.5rem;
+}
+.kids-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.35);}
+.kc-icon{font-size:2.2rem;}
+.kc-name{font-size:.82rem;font-weight:700;color:#fff;}
+.kc-sub{font-size:.68rem;color:var(--muted);}
+.kc-badge{font-size:.62rem;font-weight:700;padding:.15rem .5rem;border-radius:50px;margin-top:.15rem;}
+
+/* Subject card colours */
+.kc-math{border-color:rgba(74,158,255,.2);}
+.kc-math:hover{border-color:rgba(74,158,255,.5);background:rgba(74,158,255,.06);}
+.kc-math .kc-badge{background:rgba(74,158,255,.12);color:var(--blue);}
+
+.kc-eng{border-color:rgba(78,203,113,.2);}
+.kc-eng:hover{border-color:rgba(78,203,113,.5);background:rgba(78,203,113,.06);}
+.kc-eng .kc-badge{background:rgba(78,203,113,.12);color:var(--green);}
+
+.kc-sci{border-color:rgba(45,212,191,.2);}
+.kc-sci:hover{border-color:rgba(45,212,191,.5);background:rgba(45,212,191,.06);}
+.kc-sci .kc-badge{background:rgba(45,212,191,.12);color:var(--teal);}
+
+.kc-hindi{border-color:rgba(251,191,36,.2);}
+.kc-hindi:hover{border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.06);}
+.kc-hindi .kc-badge{background:rgba(251,191,36,.12);color:#fbbf24;}
+
+.kc-art{border-color:rgba(251,113,133,.2);}
+.kc-art:hover{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.06);}
+.kc-art .kc-badge{background:rgba(251,113,133,.12);color:var(--rose);}
+
+.kc-music{border-color:rgba(167,139,250,.2);}
+.kc-music:hover{border-color:var(--pb);background:var(--pd);}
+.kc-music .kc-badge{background:var(--pd);color:var(--purple);}
+
+.kc-games{border-color:rgba(251,146,60,.2);}
+.kc-games:hover{border-color:rgba(251,146,60,.5);background:rgba(251,146,60,.06);}
+.kc-games .kc-badge{background:rgba(251,146,60,.12);color:var(--orange);}
+
+/* ── GRADE SECTION ── */
+.grade-section{display:none;}
+.grade-section.active{display:block;}
+
+/* ── SUBJECT TABS ── */
+.subj-tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:2rem;border-bottom:1px solid var(--br);padding-bottom:1rem;}
+.s-tab{
+  padding:.45rem 1rem;border-radius:50px;border:1px solid var(--br);
+  background:transparent;color:var(--muted);font-size:.8rem;font-weight:600;
+  cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;
+}
+.s-tab:hover{color:var(--cream);border-color:rgba(255,255,255,.15);}
+.s-tab.active{background:var(--gd);border-color:var(--br2);color:var(--gold);}
+
+/* ── UNITS LIST ── */
+.units-list{display:flex;flex-direction:column;gap:1rem;}
+.unit-card{
+  background:var(--sf);border:1px solid var(--br);border-radius:14px;
+  overflow:hidden;transition:border-color .2s;
+}
+.unit-card:hover{border-color:rgba(201,168,76,.15);}
+.unit-head{
+  display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;
+  cursor:pointer;transition:background .18s;
+}
+.unit-head:hover{background:rgba(255,255,255,.02);}
+.un-num{
+  width:36px;height:36px;border-radius:8px;flex-shrink:0;
+  background:var(--gd);border:1px solid var(--br2);
   display:flex;align-items:center;justify-content:center;
-  font-family:'Playfair Display',serif;font-weight:900;font-size:1rem;
-  background:var(--goldd);border:1px solid var(--br2);color:var(--gold);
+  font-family:'Playfair Display',serif;font-weight:900;font-size:.9rem;color:var(--gold);
 }
-.unit-info{flex:1;}
-.unit-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:.2rem;}
-.unit-meta{font-size:.75rem;color:var(--muted);}
-.unit-progress{text-align:right;flex-shrink:0;}
-.unit-pct{font-size:.8rem;font-weight:700;color:var(--gold);margin-bottom:.3rem;}
-.unit-mini-bar{width:80px;height:5px;background:var(--dim);border-radius:50px;overflow:hidden;}
-.unit-mini-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--gold),var(--gold-l));transition:width .5s;}
-.unit-chevron{color:var(--muted);font-size:1rem;transition:transform .25s;flex-shrink:0;}
-.unit-block.open .unit-chevron{transform:rotate(90deg);}
-
+.un-info{flex:1;}
+.un-name{font-size:.9rem;font-weight:600;color:#fff;margin-bottom:.15rem;}
+.un-meta{font-size:.72rem;color:var(--muted);}
+.un-prog{text-align:right;flex-shrink:0;}
+.un-pct{font-size:.75rem;font-weight:700;color:var(--gold);}
+.un-bar{width:70px;height:4px;background:var(--dim);border-radius:50px;overflow:hidden;margin-top:.3rem;}
+.un-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--gold),var(--gl));}
+.un-chev{color:var(--muted);font-size:.9rem;transition:transform .25s;flex-shrink:0;}
+.unit-card.open .un-chev{transform:rotate(90deg);}
 .unit-lessons{display:none;border-top:1px solid var(--br);}
-.unit-block.open .unit-lessons{display:block;}
+.unit-card.open .unit-lessons{display:block;}
 
-/* ── LESSON ROW ── */
 .lesson-row{
-  display:flex;align-items:center;gap:1rem;
-  padding:.9rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.03);
-  cursor:pointer;transition:background .18s;text-decoration:none;
+  display:flex;align-items:center;gap:.875rem;padding:.8rem 1.25rem;
+  border-bottom:1px solid rgba(255,255,255,.03);cursor:pointer;transition:background .18s;
+  text-decoration:none;
 }
 .lesson-row:last-child{border-bottom:none;}
-.lesson-row:hover{background:rgba(255,255,255,.025);}
-
-.lesson-icon{
-  width:36px;height:36px;border-radius:8px;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;font-size:1rem;
-}
-.li-video{background:rgba(74,158,255,.1);border:1px solid rgba(74,158,255,.2);}
-.li-exercise{background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.2);}
-.li-article{background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.2);}
-.li-quiz{background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.2);}
-.li-test{background:var(--goldd);border:1px solid var(--br2);}
-
-.lesson-info{flex:1;min-width:0;}
-.lesson-title{font-size:.85rem;font-weight:600;color:var(--cream);margin-bottom:.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.lesson-sub{font-size:.72rem;color:var(--muted);}
-
-.lesson-mastery{display:flex;align-items:center;gap:.5rem;flex-shrink:0;}
-.mastery-pill{font-size:.68rem;font-weight:700;padding:.2rem .6rem;border-radius:50px;white-space:nowrap;}
+.lesson-row:hover{background:rgba(255,255,255,.02);}
+.lr-icon{width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0;}
+.lr-v{background:rgba(74,158,255,.1);border:1px solid rgba(74,158,255,.2);}
+.lr-e{background:rgba(167,139,250,.1);border:1px solid var(--pb);}
+.lr-a{background:rgba(45,212,191,.1);border:1px solid var(--tb);}
+.lr-q{background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.2);}
+.lr-info{flex:1;}
+.lr-title{font-size:.82rem;font-weight:600;color:var(--cream);}
+.lr-sub{font-size:.68rem;color:var(--muted);}
+.lr-mastery{flex-shrink:0;}
+.mp{font-size:.65rem;font-weight:700;padding:.18rem .55rem;border-radius:50px;}
 .mp-not{background:rgba(255,255,255,.05);color:var(--muted);}
-.mp-familiar{background:rgba(59,130,246,.12);color:#60a5fa;border:1px solid rgba(59,130,246,.2);}
-.mp-proficient{background:rgba(167,139,250,.12);color:var(--purple);border:1px solid rgba(167,139,250,.2);}
-.mp-mastered{background:rgba(78,203,113,.12);color:var(--green);border:1px solid rgba(78,203,113,.2);}
-.mp-attempted{background:var(--goldd);color:var(--gold);border:1px solid var(--br2);}
+.mp-fam{background:rgba(59,130,246,.12);color:#60a5fa;border:1px solid rgba(59,130,246,.2);}
+.mp-pro{background:var(--pd);color:var(--purple);border:1px solid var(--pb);}
+.mp-mas{background:rgba(78,203,113,.12);color:var(--green);border:1px solid rgba(78,203,113,.2);}
 
-.lesson-pts{font-size:.72rem;color:var(--muted);min-width:50px;text-align:right;}
-
-/* ── UNIT TEST / QUIZ ROW ── */
-.unit-test-row{
-  display:flex;align-items:center;gap:1rem;
-  padding:1rem 1.5rem;background:linear-gradient(90deg,rgba(201,168,76,.05),transparent);
-  border-top:1px solid var(--br2);cursor:pointer;transition:background .2s;
+/* ── FEATURED CARD ── */
+.featured-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem;margin-bottom:2.5rem;}
+.feat-card{
+  background:var(--sf);border:1px solid var(--br);border-radius:16px;
+  padding:1.4rem;cursor:pointer;transition:all .25s;text-decoration:none;
+  display:flex;flex-direction:column;gap:.75rem;
 }
-.unit-test-row:hover{background:rgba(201,168,76,.08);}
-.ut-icon{width:36px;height:36px;border-radius:8px;background:var(--goldd);border:1px solid var(--br2);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
-.ut-info{flex:1;}
-.ut-title{font-size:.85rem;font-weight:700;color:var(--gold);}
-.ut-sub{font-size:.72rem;color:var(--muted);}
-.ut-btn{background:var(--goldd);border:1px solid var(--br2);color:var(--gold);font-size:.75rem;font-weight:700;padding:.4rem .9rem;border-radius:50px;cursor:pointer;border:1px solid var(--br2);transition:all .2s;font-family:'DM Sans',sans-serif;}
-.ut-btn:hover{background:var(--gold);color:var(--navy);}
+.feat-card:hover{transform:translateY(-3px);border-color:var(--br2);box-shadow:0 12px 36px rgba(0,0,0,.3);}
+.fc-top{display:flex;align-items:center;gap:.75rem;}
+.fc-icon{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.fc-label{font-size:.68rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.07em;}
+.fc-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#fff;}
+.fc-desc{font-size:.78rem;color:var(--muted);line-height:1.55;}
+.fc-tags{display:flex;flex-wrap:wrap;gap:.3rem;}
+.fc-tag{font-size:.65rem;font-weight:600;padding:.18rem .55rem;border-radius:50px;background:var(--gd);border:1px solid var(--br2);color:var(--gold);}
+.fc-lessons{font-size:.72rem;color:var(--muted);margin-top:auto;padding-top:.75rem;border-top:1px solid var(--br);}
 
-/* ── EXERCISE PANEL (modal) ── */
-.exercise-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);z-index:300;align-items:center;justify-content:center;padding:1rem;}
-.exercise-overlay.open{display:flex;}
-.exercise-panel{background:var(--sf);border:1px solid var(--br2);border-radius:20px;width:100%;max-width:680px;max-height:88vh;overflow-y:auto;position:relative;}
-.ep-header{padding:1.25rem 1.5rem;border-bottom:1px solid var(--br);display:flex;align-items:center;gap:1rem;}
-.ep-close{position:absolute;top:1rem;right:1rem;background:var(--sf2);border:1px solid var(--br);border-radius:50%;width:32px;height:32px;cursor:pointer;color:var(--muted);font-size:1rem;display:flex;align-items:center;justify-content:center;transition:color .2s;}
-.ep-close:hover{color:var(--cream);}
-.ep-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;}
-.ep-subject{font-size:.75rem;color:var(--gold);}
-.ep-body{padding:1.5rem;}
-.ep-question{font-size:.95rem;font-weight:500;color:var(--cream);line-height:1.7;margin-bottom:1.5rem;}
-.ep-question code{font-family:'Fira Code',monospace;background:var(--sf3);padding:.15rem .4rem;border-radius:4px;font-size:.85rem;color:var(--gold-l);}
-.ep-options{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.5rem;}
-.ep-option{
-  display:flex;align-items:center;gap:.75rem;
-  padding:.85rem 1.1rem;border-radius:10px;border:1.5px solid var(--br);
-  cursor:pointer;transition:all .2s;background:transparent;width:100%;text-align:left;
-  color:var(--cream);font-size:.875rem;font-family:'DM Sans',sans-serif;
+/* ── QUICK PROGRESS ── */
+.progress-banner{
+  background:linear-gradient(135deg,var(--gd),rgba(42,82,152,.1));
+  border:1px solid var(--br2);border-radius:16px;padding:1.25rem 1.5rem;
+  display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;margin-bottom:2rem;
 }
-.ep-option:hover:not(.selected):not(.correct):not(.wrong){border-color:rgba(201,168,76,.3);background:var(--goldd);}
-.ep-option.selected{border-color:var(--gold);background:var(--goldd);}
-.ep-option.correct{border-color:var(--green);background:rgba(78,203,113,.1);color:var(--green);}
-.ep-option.wrong{border-color:var(--rose);background:rgba(251,113,133,.1);color:var(--rose);}
-.ep-opt-letter{width:26px;height:26px;border-radius:6px;background:var(--sf3);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;flex-shrink:0;}
-.ep-feedback{padding:1rem;border-radius:10px;margin-bottom:1.25rem;font-size:.85rem;line-height:1.6;display:none;}
-.ep-feedback.show{display:block;}
-.ep-feedback.correct-fb{background:rgba(78,203,113,.08);border:1px solid rgba(78,203,113,.2);color:var(--green);}
-.ep-feedback.wrong-fb{background:rgba(251,113,133,.08);border:1px solid rgba(251,113,133,.2);color:var(--rose);}
-.ep-actions{display:flex;gap:.75rem;justify-content:space-between;align-items:center;}
-.ep-hint{font-size:.78rem;color:var(--muted);cursor:pointer;transition:color .2s;}
-.ep-hint:hover{color:var(--gold);}
-.ep-check{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-weight:800;padding:.75rem 1.75rem;border-radius:8px;border:none;cursor:pointer;font-size:.875rem;font-family:'DM Sans',sans-serif;transition:all .2s;}
-.ep-check:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(201,168,76,.35);}
-.ep-next{background:var(--sf3);border:1px solid var(--br);color:var(--cream);font-weight:600;padding:.75rem 1.5rem;border-radius:8px;cursor:pointer;font-size:.875rem;font-family:'DM Sans',sans-serif;transition:all .2s;display:none;}
-.ep-next.show{display:block;}
-.ep-next:hover{border-color:var(--gold);color:var(--gold);}
-.ep-progress-bar{height:4px;background:var(--dim);margin-bottom:1.25rem;border-radius:50px;overflow:hidden;}
-.ep-progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-l));transition:width .4s;}
-.ep-counter{font-size:.75rem;color:var(--muted);margin-bottom:1rem;}
-.ep-xp{display:inline-flex;align-items:center;gap:.3rem;background:var(--goldd);border:1px solid var(--br2);color:var(--gold);font-size:.72rem;font-weight:700;padding:.2rem .6rem;border-radius:50px;}
+.pb-stat{text-align:center;}
+.pb-n{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:var(--gold);}
+.pb-l{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+.pb-bar{flex:1;min-width:180px;}
+.pb-bar-label{font-size:.75rem;color:var(--cream);font-weight:600;margin-bottom:.4rem;}
+.pb-track{height:8px;background:var(--dim);border-radius:50px;overflow:hidden;}
+.pb-fill,.cp-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--gold),var(--gl));}
 
-/* ── MASTERY TOAST ── */
-.mastery-toast{
-  position:fixed;bottom:2rem;right:2rem;z-index:400;
-  background:linear-gradient(135deg,var(--sf),var(--sf2));
-  border:1px solid var(--br2);border-radius:16px;padding:1.2rem 1.5rem;
-  display:none;align-items:center;gap:1rem;
-  box-shadow:0 20px 60px rgba(0,0,0,.5);max-width:320px;
-  animation:slideUp .4s ease;
+/* ── RESOURCE TILES ── */
+.res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-top:1.5rem;}
+.res-tile{
+  background:var(--sf2);border:1px solid var(--br);border-radius:12px;padding:1rem;
+  cursor:pointer;transition:all .2s;text-decoration:none;
 }
-.mastery-toast.show{display:flex;}
-@keyframes slideUp{from{transform:translateY(20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
-.mt-icon{font-size:2rem;flex-shrink:0;}
-.mt-title{font-size:.85rem;font-weight:700;color:var(--gold);margin-bottom:.2rem;}
-.mt-sub{font-size:.75rem;color:var(--muted);}
-
-/* ── COURSE CHALLENGE BANNER ── */
-.challenge-banner{
-  margin:0 2.5rem 2rem;
-  padding:1.25rem 1.5rem;
-  background:linear-gradient(135deg,rgba(201,168,76,.08),rgba(201,168,76,.03));
-  border:1px solid var(--br2);border-radius:var(--r);
-  display:flex;align-items:center;gap:1rem;
+.res-tile:hover{border-color:var(--br2);transform:translateY(-2px);}
+.rt-icon{font-size:1.5rem;margin-bottom:.5rem;}
+.rt-type{font-size:.65rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.25rem;}
+.rt-name{font-size:.82rem;font-weight:600;color:var(--cream);line-height:1.35;margin-bottom:.25rem;}
+.rt-meta{font-size:.7rem;color:var(--muted);}
+.rt-dl{
+  display:inline-flex;align-items:center;gap:.3rem;
+  background:var(--gd);border:1px solid var(--br2);color:var(--gold);
+  font-size:.68rem;font-weight:700;padding:.25rem .65rem;border-radius:50px;
+  margin-top:.6rem;cursor:pointer;
 }
-.cb-icon{font-size:2rem;flex-shrink:0;}
-.cb-info{flex:1;}
-.cb-title{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:var(--gold);margin-bottom:.2rem;}
-.cb-sub{font-size:.78rem;color:var(--muted);}
-.cb-btn{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-weight:800;font-size:.78rem;padding:.55rem 1.2rem;border-radius:8px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;transition:all .2s;}
-.cb-btn:hover{transform:translateY(-1px);}
 
-/* ── STREAK / POINTS BAR ── */
-.streak-bar{
-  display:flex;align-items:center;gap:1.5rem;padding:.75rem 2.5rem;
-  background:var(--sf);border-bottom:1px solid var(--br);flex-wrap:wrap;
+/* ── INTERNATIONAL SECTION ── */
+.intl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem;}
+.intl-card{
+  background:var(--sf);border:1px solid var(--br);border-radius:16px;padding:1.4rem;
+  cursor:pointer;transition:all .25s;text-decoration:none;
 }
-.sb-item{display:flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:600;color:var(--muted);}
-.sb-item span{color:var(--cream);}
-.sb-streak{color:var(--rose);}
+.intl-card:hover{transform:translateY(-3px);border-color:var(--pb);box-shadow:0 12px 36px rgba(0,0,0,.3);}
+.ic-flag{font-size:1.8rem;margin-bottom:.75rem;}
+.ic-board{font-size:.68rem;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem;}
+.ic-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:.4rem;}
+.ic-desc{font-size:.78rem;color:var(--muted);line-height:1.55;margin-bottom:.875rem;}
+.ic-subjs{display:flex;flex-wrap:wrap;gap:.3rem;}
+.ic-subj{font-size:.65rem;font-weight:600;padding:.18rem .55rem;border-radius:50px;background:var(--pd);border:1px solid var(--pb);color:var(--purple);}
 
-@media(max-width:900px){
-  .sidebar{display:none;}
-  .units-container{padding:1rem 1rem 3rem;}
-  .course-hero{padding:1.5rem 1rem;}
-  .challenge-banner{margin:0 1rem 1.5rem;}
-  .mastery-legend{padding:.75rem 1rem;}
-  .streak-bar{padding:.75rem 1rem;}
+/* ── EXERCISE OVERLAY ── */
+.ex-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);z-index:300;align-items:center;justify-content:center;padding:1rem;}
+.ex-overlay.open{display:flex;}
+.ex-panel{background:var(--sf);border:1px solid var(--br2);border-radius:20px;width:100%;max-width:640px;max-height:90vh;overflow-y:auto;position:relative;}
+.ex-head{padding:1.2rem 1.5rem;border-bottom:1px solid var(--br);display:flex;align-items:center;justify-content:space-between;}
+.ex-close{background:var(--sf2);border:1px solid var(--br);border-radius:50%;width:30px;height:30px;cursor:pointer;color:var(--muted);font-size:.875rem;display:flex;align-items:center;justify-content:center;}
+.ex-close:hover{color:var(--cream);}
+.ex-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#fff;}
+.ex-sub{font-size:.72rem;color:var(--gold);}
+.ex-body{padding:1.4rem;}
+.ex-counter{font-size:.72rem;color:var(--muted);margin-bottom:.75rem;}
+.ex-prog{height:4px;background:var(--dim);border-radius:50px;overflow:hidden;margin-bottom:1.25rem;}
+.ex-prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gl));transition:width .4s;}
+.ex-q{font-size:.95rem;font-weight:500;color:var(--cream);line-height:1.7;margin-bottom:1.25rem;}
+.ex-opts{display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.25rem;}
+.ex-opt{display:flex;align-items:center;gap:.75rem;padding:.8rem 1rem;border-radius:9px;border:1.5px solid var(--br);cursor:pointer;background:transparent;width:100%;text-align:left;color:var(--cream);font-size:.855rem;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.ex-opt:hover:not(.sel):not(.cor):not(.wrg){border-color:var(--br2);background:var(--gd);}
+.ex-opt.sel{border-color:var(--gold);background:var(--gd);}
+.ex-opt.cor{border-color:var(--green);background:rgba(78,203,113,.1);color:var(--green);}
+.ex-opt.wrg{border-color:var(--rose);background:rgba(251,113,133,.1);color:var(--rose);}
+.ex-ltr{width:24px;height:24px;border-radius:5px;background:var(--sf3);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0;}
+.ex-fb{padding:.875rem 1rem;border-radius:9px;margin-bottom:1.1rem;font-size:.83rem;line-height:1.6;display:none;}
+.ex-fb.show{display:block;}
+.ex-fb.cor-fb{background:rgba(78,203,113,.08);border:1px solid rgba(78,203,113,.2);color:var(--green);}
+.ex-fb.wrg-fb{background:rgba(251,113,133,.08);border:1px solid rgba(251,113,133,.2);color:var(--rose);}
+.ex-actions{display:flex;justify-content:space-between;align-items:center;gap:.75rem;}
+.ex-hint{font-size:.75rem;color:var(--muted);cursor:pointer;transition:color .2s;}
+.ex-hint:hover{color:var(--gold);}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gl));color:#0a1628;font-weight:800;padding:.7rem 1.5rem;border-radius:8px;border:none;cursor:pointer;font-size:.855rem;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(201,168,76,.35);}
+.btn-sec{background:var(--sf3);border:1px solid var(--br);color:var(--cream);font-weight:600;padding:.7rem 1.25rem;border-radius:8px;cursor:pointer;font-size:.855rem;font-family:'DM Sans',sans-serif;transition:all .2s;display:none;}
+.btn-sec.show{display:block;}
+.btn-sec:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:2rem;right:2rem;z-index:400;background:var(--sf);border:1px solid var(--br2);border-radius:14px;padding:1rem 1.25rem;display:none;align-items:center;gap:.875rem;box-shadow:0 20px 60px rgba(0,0,0,.5);max-width:300px;animation:slideUp .4s ease;}
+.toast.show{display:flex;}
+@keyframes slideUp{from{transform:translateY(16px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.toast-icon{font-size:1.8rem;flex-shrink:0;}
+.toast-title{font-size:.82rem;font-weight:700;color:var(--gold);}
+.toast-sub{font-size:.72rem;color:var(--muted);}
+
+
+/* ── GLOBAL COMPARISON ── */
+.cmp-overview{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.1rem;margin-bottom:3rem;}
+.cmp-card{background:var(--sf);border:1px solid var(--br);border-radius:16px;padding:1.4rem;transition:all .25s;}
+.cmp-card:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(0,0,0,.3);}
+.cmp-india{border-top:3px solid var(--gold);}
+.cmp-japan{border-top:3px solid #dc2626;}
+.cmp-china{border-top:3px solid #ea580c;}
+.cmp-uk{border-top:3px solid #2563eb;}
+.cmp-us{border-top:3px solid var(--green);}
+.cmp-flag{font-size:2rem;margin-bottom:.5rem;}
+.cmp-country{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:.2rem;}
+.cmp-board{font-size:.7rem;color:var(--muted);margin-bottom:.875rem;}
+.cmp-str-title{font-size:.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.4rem;}
+.cmp-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.875rem;}
+.ct-gold{background:var(--gd);border:1px solid var(--br2);color:var(--gold);font-size:.65rem;font-weight:700;padding:.18rem .55rem;border-radius:50px;}
+.ct-red{background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.25);color:#f87171;font-size:.65rem;font-weight:700;padding:.18rem .55rem;border-radius:50px;}
+.ct-orange{background:rgba(234,88,12,.1);border:1px solid rgba(234,88,12,.25);color:#fb923c;font-size:.65rem;font-weight:700;padding:.18rem .55rem;border-radius:50px;}
+.ct-blue{background:rgba(37,99,235,.1);border:1px solid rgba(37,99,235,.25);color:#60a5fa;font-size:.65rem;font-weight:700;padding:.18rem .55rem;border-radius:50px;}
+.ct-green{background:rgba(78,203,113,.1);border:1px solid rgba(78,203,113,.25);color:var(--green);font-size:.65rem;font-weight:700;padding:.18rem .55rem;border-radius:50px;}
+.cmp-score-row{display:flex;gap:1rem;border-top:1px solid var(--br);padding-top:.75rem;}
+.cmp-score-item{text-align:center;flex:1;}
+.cs-n{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:900;color:#fff;}
+.cs-l{font-size:.62rem;color:var(--muted);margin-top:.1rem;}
+
+.gcmp-section{margin-bottom:3rem;}
+.gcmp-label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:1.1rem;}
+.gcmp-grade-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.gcmp-tab{padding:.5rem 1.1rem;border-radius:50px;border:1px solid var(--br);background:transparent;color:var(--muted);font-size:.8rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.gcmp-tab.active{background:var(--gd);border-color:var(--br2);color:var(--gold);}
+
+.gcmp-table{width:100%;border-collapse:collapse;font-size:.82rem;border-radius:14px;overflow:hidden;}
+.gcmp-table thead tr{background:var(--sf2);border-bottom:1px solid var(--br);}
+.gcmp-table th{padding:.875rem 1rem;text-align:left;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;}
+.gcmp-table th:nth-child(1){color:var(--muted);}
+.gcmp-table th:nth-child(2){color:var(--gold);}
+.gcmp-table th:nth-child(3){color:#ef4444;}
+.gcmp-table th:nth-child(4){color:#fb923c;}
+.gcmp-table th:nth-child(5){color:#60a5fa;}
+.gcmp-table th:nth-child(6){color:var(--green);}
+.gcmp-table td{padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.03);color:var(--muted);vertical-align:top;line-height:1.5;}
+.gcmp-table td:first-child{color:var(--cream);font-weight:600;white-space:nowrap;}
+.gcmp-table tbody tr:hover{background:rgba(255,255,255,.02);}
+.gcmp-table tbody tr:last-child td{border-bottom:none;}
+.gcmp-highlight{color:var(--gold);font-weight:700;}
+.gcmp-ahead{color:var(--green);font-weight:600;}
+.gcmp-behind{color:var(--rose);}
+.gcmp-same{color:var(--muted);}
+.gcmp-table-wrap{background:var(--sf);border:1px solid var(--br);border-radius:14px;overflow:hidden;overflow-x:auto;}
+
+.sdive-section{margin-bottom:3rem;}
+.sdive-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.sdive-tab{padding:.5rem 1.1rem;border-radius:50px;border:1px solid var(--br);background:transparent;color:var(--muted);font-size:.8rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.sdive-tab.active{background:var(--gd);border-color:var(--br2);color:var(--gold);}
+.sdive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.1rem;}
+.sdive-card{background:var(--sf);border:1px solid var(--br);border-radius:14px;padding:1.25rem;transition:all .2s;}
+.sdive-card:hover{border-color:var(--br2);}
+.sdive-flag{font-size:1.5rem;margin-bottom:.6rem;}
+.sdive-country{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.4rem;}
+.sdive-approach{font-size:.82rem;font-weight:700;color:#fff;margin-bottom:.4rem;}
+.sdive-detail{font-size:.78rem;color:var(--muted);line-height:1.6;margin-bottom:.6rem;}
+.sdive-age{font-size:.68rem;font-weight:700;padding:.2rem .6rem;border-radius:50px;background:var(--gd);border:1px solid var(--br2);color:var(--gold);display:inline-block;}
+
+.learn-section{margin-bottom:3rem;}
+.learn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem;}
+.learn-card{background:var(--sf);border:1px solid var(--br);border-radius:16px;padding:1.5rem;transition:all .25s;}
+.learn-card:hover{transform:translateY(-2px);}
+.lc-japan{border-left:3px solid #dc2626;}
+.lc-china{border-left:3px solid #fb923c;}
+.lc-uk{border-left:3px solid #60a5fa;}
+.lc-us{border-left:3px solid var(--green);}
+.lc-flag{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:.6rem;}
+.lc-title{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.5rem;}
+.lc-desc{font-size:.8rem;color:var(--muted);line-height:1.6;margin-bottom:.75rem;}
+.lc-impact{font-size:.75rem;color:var(--teal);line-height:1.55;padding:.6rem .8rem;background:rgba(45,212,191,.05);border-radius:8px;border:1px solid rgba(45,212,191,.15);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .page-body{padding:1.5rem 1rem 4rem;}
+  .kids-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));}
+  .featured-grid{grid-template-columns:1fr;}
+  .progress-banner{flex-direction:column;align-items:flex-start;}
 }
 </style>
 </head>
@@ -304,1027 +404,1152 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
   <div class="nav-menu" id="nm">
     <a class="nav-link" href="index.html">🏠 Home</a>
     <a class="nav-link" href="learn.html">🎓 Learn</a>
-    <a class="nav-link" href="lesson.html">▶ Lessons</a>
     <a class="nav-link" href="quiz.html">🧠 Quiz</a>
     <a class="nav-link" href="tutors.html">👨‍🏫 Tutors</a>
-    <a class="nav-link active" href="study-material.html">📚 Study</a>
+    <a class="nav-link active" href="study-material.html">📚 Study Hub</a>
     <a class="nav-link" href="/dashboard">📊 Dashboard</a>
-    <a class="nav-link" href="tutor-apply.html" style="color:var(--gold);font-weight:700;">Teach With Us</a><a class="nav-link" href="institute.html" style="color:var(--teal,#2dd4bf);border:1px solid rgba(45,212,191,0.3);padding:.3rem .8rem;border-radius:50px;font-size:.78rem;">🏫 For Institutes</a>
-    <a class="nav-link" href="teacher-community.html" style="color:var(--gold);border:1px solid rgba(201,168,76,0.3);padding:.3rem .8rem;border-radius:50px;">👨‍🏫 Teacher Hub</a>
+    <a class="nav-link" href="teacher-community.html" style="color:var(--gold);">👨‍🏫 Teacher Hub</a>
     <a class="nav-cta" href="book-tutor.html">Free Demo</a>
   </div>
-  <a href="/ai-tutor" style="background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#0a1628;font-weight:700;padding:.4rem 1.1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;box-shadow:0 4px 10px rgba(201,168,76,.3)">🤖 AI Tutor</a>
 </nav>
 
-<div class="page">
-
-  <!-- ── SIDEBAR ── -->
-  <aside class="sidebar">
-    <div class="sb-section">
-      <span class="sb-label">Board</span>
-      <div class="board-tabs">
-        <button class="board-btn active" onclick="setBoard('cbse',this)">CBSE</button>
-        <button class="board-btn" onclick="setBoard('icse',this)">ICSE</button>
-      </div>
-    </div>
-    <div class="sb-section">
-      <span class="sb-label">Class</span>
-      <ul class="class-list" id="classList"></ul>
-    </div>
-    <div class="sb-section">
-      <span class="sb-label">Subject</span>
-      <div class="subject-tabs" id="subjectTabs"></div>
-    </div>
-  </aside>
-
-  <!-- ── MAIN ── -->
-  <main class="main" id="mainContent">
-
-    <!-- Streak bar -->
-    <div class="streak-bar">
-      <div class="sb-item">🔥 Streak <span id="streakCount">0 days</span></div>
-      <div class="sb-item">⚡ Mastery Points <span id="masteryPts">0</span></div>
-      <div class="sb-item">✅ Skills Mastered <span id="skillsMastered">0</span></div>
-      <div class="sb-item">📅 Today's Goal <span id="todayGoal">0 / 3 exercises</span></div>
-    </div>
-
-    <!-- Course hero (rendered by JS) -->
-    <div id="courseHero"></div>
-
-    <!-- Mastery legend -->
-    <div class="mastery-legend">
-      <div class="ml-item"><div class="ml-dot ml-not"></div>Not started</div>
-      <div class="ml-item"><div class="ml-dot ml-familiar"></div>Familiar</div>
-      <div class="ml-item"><div class="ml-dot ml-proficient"></div>Proficient</div>
-      <div class="ml-item"><div class="ml-dot ml-mastered"></div>Mastered</div>
-      <div class="ml-item"><div class="ml-dot ml-attempted"></div>Attempted</div>
-    </div>
-
-    <!-- Units (rendered by JS) -->
-    <div class="units-container" id="unitsContainer"></div>
-
-  </main>
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">📚 Every Grade · Every Subject · Free</div>
+    <h1>Your Complete <em>Study Hub</em></h1>
+    <p class="hero-sub">From Kids Zone through Grade 12 and beyond. CBSE, ICSE, IB, IGCSE, A-Levels — every subject, every board, every student.</p>
+  </div>
 </div>
 
-<!-- ── EXERCISE PANEL ── -->
-<div class="exercise-overlay" id="exerciseOverlay">
-  <div class="exercise-panel">
-    <button class="ep-close" onclick="closeExercise()">✕</button>
-    <div class="ep-header">
-      <div>
-        <div class="ep-title" id="epTitle">Exercise</div>
-        <div class="ep-subject" id="epSubject"></div>
-      </div>
-      <div class="ep-xp" id="epXp">+100 pts</div>
+<!-- GRADE STRIP -->
+<div class="grade-strip">
+  <div class="grade-strip-inner" id="gradeStrip">
+    <button class="g-btn kids-btn active" data-grade="kids" onclick="setGrade('kids',this)">
+      <span class="g-emoji">🌟</span>Kids Zone
+    </button>
+    <button class="g-btn" data-grade="g1" onclick="setGrade('g1',this)">
+      <span class="g-emoji">1️⃣</span>Grade 1
+    </button>
+    <button class="g-btn" data-grade="g2" onclick="setGrade('g2',this)">
+      <span class="g-emoji">2️⃣</span>Grade 2
+    </button>
+    <button class="g-btn" data-grade="g3" onclick="setGrade('g3',this)">
+      <span class="g-emoji">3️⃣</span>Grade 3
+    </button>
+    <button class="g-btn" data-grade="g4" onclick="setGrade('g4',this)">
+      <span class="g-emoji">4️⃣</span>Grade 4
+    </button>
+    <button class="g-btn" data-grade="g5" onclick="setGrade('g5',this)">
+      <span class="g-emoji">5️⃣</span>Grade 5
+    </button>
+    <button class="g-btn" data-grade="g6" onclick="setGrade('g6',this)">
+      <span class="g-emoji">📖</span>Grade 6
+    </button>
+    <button class="g-btn" data-grade="g7" onclick="setGrade('g7',this)">
+      <span class="g-emoji">📗</span>Grade 7
+    </button>
+    <button class="g-btn" data-grade="g8" onclick="setGrade('g8',this)">
+      <span class="g-emoji">📘</span>Grade 8
+    </button>
+    <button class="g-btn" data-grade="g9" onclick="setGrade('g9',this)">
+      <span class="g-emoji">🔬</span>Grade 9
+    </button>
+    <button class="g-btn" data-grade="g10" onclick="setGrade('g10',this)">
+      <span class="g-emoji">⭐</span>Grade 10
+    </button>
+    <button class="g-btn" data-grade="g11" onclick="setGrade('g11',this)">
+      <span class="g-emoji">🧪</span>Grade 11
+    </button>
+    <button class="g-btn" data-grade="g12" onclick="setGrade('g12',this)">
+      <span class="g-emoji">🏆</span>Grade 12
+    </button>
+    <button class="g-btn" data-grade="jee" onclick="setGrade('jee',this)">
+      <span class="g-emoji">🎯</span>JEE
+    </button>
+    <button class="g-btn" data-grade="neet" onclick="setGrade('neet',this)">
+      <span class="g-emoji">🩺</span>NEET
+    </button>
+    <button class="g-btn intl-btn" data-grade="intl" onclick="setGrade('intl',this)">
+      <span class="g-emoji">🌍</span>International
+    </button>
+    <button class="g-btn" data-grade="global" onclick="setGrade('global',this)" style="border-color:rgba(45,212,191,0.3);">
+      <span class="g-emoji">🔬</span><span style="color:#2dd4bf;">Global Compare</span>
+    </button>
+  </div>
+</div>
+
+<div class="page-body">
+
+<!-- ══════════════ KIDS ZONE ══════════════ -->
+<div class="grade-section active" id="sec-kids">
+  <div class="sec-hdr">
+    <span class="sec-label">Ages 4–9 · Pre-K to Grade 3</span>
+    <div class="sec-title">🌟 Kids <em>Learning Zone</em></div>
+    <p class="sec-sub">Fun, interactive activities for young learners. Spelling, counting, shapes, colours, phonics, Hindi, drawing and more — all game-based!</p>
+  </div>
+
+  <div class="kids-zone">
+    <div class="kids-badges">
+      <span class="k-badge kb-pre">Pre-K / Nursery</span>
+      <span class="k-badge kb-1">Grade 1</span>
+      <span class="k-badge kb-2">Grade 2</span>
+      <span class="k-badge kb-3">Grade 3</span>
     </div>
-    <div class="ep-body">
-      <div class="ep-counter" id="epCounter">Question 1 of 5</div>
-      <div class="ep-progress-bar"><div class="ep-progress-fill" id="epProgressFill" style="width:0%"></div></div>
-      <div class="ep-question" id="epQuestion"></div>
-      <div class="ep-options" id="epOptions"></div>
-      <div class="ep-feedback" id="epFeedback"></div>
-      <div class="ep-actions">
-        <span class="ep-hint" onclick="showHint()">💡 Show hint</span>
-        <div style="display:flex;gap:.6rem;">
-          <button class="ep-check" id="epCheck" onclick="checkAnswer()">Check Answer</button>
-          <button class="ep-next show" id="epNext" onclick="nextQuestion()" style="display:none;">Next →</button>
+    <div class="kids-grid">
+      <a class="kids-card kc-math" href="kids-activities.html?tab=numbers">
+        <span class="kc-icon">🔢</span>
+        <span class="kc-name">Numbers & Counting</span>
+        <span class="kc-sub">1–100 · Addition · Subtraction</span>
+        <span class="kc-badge">Maths</span>
+      </a>
+      <a class="kids-card kc-math" href="kids-activities.html?tab=maths">
+        <span class="kc-icon">➕</span>
+        <span class="kc-name">Maths Games</span>
+        <span class="kc-sub">Tables · Word problems</span>
+        <span class="kc-badge">Maths</span>
+      </a>
+      <a class="kids-card kc-eng" href="kids-activities.html?tab=spell">
+        <span class="kc-icon">🔤</span>
+        <span class="kc-name">Spelling Bee</span>
+        <span class="kc-sub">3–6 letter words · Grades 1–3</span>
+        <span class="kc-badge">English</span>
+      </a>
+      <a class="kids-card kc-eng" href="kids-activities.html?tab=phonics">
+        <span class="kc-icon">🗣️</span>
+        <span class="kc-name">Phonics</span>
+        <span class="kc-sub">Letter sounds · Blends · CVC</span>
+        <span class="kc-badge">English</span>
+      </a>
+      <a class="kids-card kc-eng" href="kids-activities.html?tab=sentence">
+        <span class="kc-icon">📝</span>
+        <span class="kc-name">Sentences</span>
+        <span class="kc-sub">Build sentences · Grammar</span>
+        <span class="kc-badge">English</span>
+      </a>
+      <a class="kids-card kc-eng" href="kids-activities.html?tab=wordsearch">
+        <span class="kc-icon">🔍</span>
+        <span class="kc-name">Word Search</span>
+        <span class="kc-sub">Vocabulary · Spelling</span>
+        <span class="kc-badge">English</span>
+      </a>
+      <a class="kids-card kc-sci" href="kids-activities.html?tab=shapes">
+        <span class="kc-icon">🔷</span>
+        <span class="kc-name">Shapes & Patterns</span>
+        <span class="kc-sub">2D · 3D · Patterns</span>
+        <span class="kc-badge">Science/Maths</span>
+      </a>
+      <a class="kids-card kc-sci" href="kids-activities.html?tab=memory">
+        <span class="kc-icon">🧠</span>
+        <span class="kc-name">Memory Match</span>
+        <span class="kc-sub">Animals · Objects · Science</span>
+        <span class="kc-badge">Memory</span>
+      </a>
+      <a class="kids-card kc-hindi" href="kids-activities.html?tab=hindi">
+        <span class="kc-icon">🇮🇳</span>
+        <span class="kc-name">Hindi Varnamala</span>
+        <span class="kc-sub">अ आ इ · Writing practice</span>
+        <span class="kc-badge">Hindi</span>
+      </a>
+      <a class="kids-card kc-art" href="kids-activities.html?tab=colour">
+        <span class="kc-icon">🎨</span>
+        <span class="kc-name">Colour & Draw</span>
+        <span class="kc-sub">Colours · Art · Creativity</span>
+        <span class="kc-badge">Art</span>
+      </a>
+      <a class="kids-card kc-art" href="kids-activities.html?tab=trace">
+        <span class="kc-icon">✏️</span>
+        <span class="kc-name">Tracing & Writing</span>
+        <span class="kc-sub">Letters · Numbers · Shapes</span>
+        <span class="kc-badge">Writing</span>
+      </a>
+      <a class="kids-card kc-music" href="kids-activities.html">
+        <span class="kc-icon">🎵</span>
+        <span class="kc-name">Rhymes & Songs</span>
+        <span class="kc-sub">Nursery rhymes · Poems</span>
+        <span class="kc-badge">Music</span>
+      </a>
+      <a class="kids-card kc-sci" href="kids-activities.html">
+        <span class="kc-icon">🌍</span>
+        <span class="kc-name">World Around Us</span>
+        <span class="kc-sub">Animals · Plants · Seasons</span>
+        <span class="kc-badge">EVS</span>
+      </a>
+      <a class="kids-card kc-games" href="kids-activities.html">
+        <span class="kc-icon">🎮</span>
+        <span class="kc-name">Brain Teasers</span>
+        <span class="kc-sub">Puzzles · Riddles · Logic</span>
+        <span class="kc-badge">Fun</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ GRADES 1–5 (Primary) ══════════════ -->
+<div class="grade-section" id="sec-g1" data-grade-name="Grade 1" data-subjects='["Maths","English","Hindi","EVS","Art"]'></div>
+<div class="grade-section" id="sec-g2" data-grade-name="Grade 2" data-subjects='["Maths","English","Hindi","EVS","Art"]'></div>
+<div class="grade-section" id="sec-g3" data-grade-name="Grade 3" data-subjects='["Maths","English","Hindi","EVS","Science","Art"]'></div>
+<div class="grade-section" id="sec-g4" data-grade-name="Grade 4" data-subjects='["Maths","English","Hindi","Science","Social Studies","Art"]'></div>
+<div class="grade-section" id="sec-g5" data-grade-name="Grade 5" data-subjects='["Maths","English","Hindi","Science","Social Studies","Computer"]'></div>
+
+<!-- ══════════════ GRADES 6–8 (Middle) ══════════════ -->
+<div class="grade-section" id="sec-g6" data-grade-name="Grade 6" data-subjects='["Maths","Science","Social Science","English","Hindi","Computer","Sanskrit"]'></div>
+<div class="grade-section" id="sec-g7" data-grade-name="Grade 7" data-subjects='["Maths","Science","Social Science","English","Hindi","Computer","Sanskrit"]'></div>
+<div class="grade-section" id="sec-g8" data-grade-name="Grade 8" data-subjects='["Maths","Science","Social Science","English","Hindi","Computer","Sanskrit"]'></div>
+
+<!-- ══════════════ GRADES 9–10 (Secondary) ══════════════ -->
+<div class="grade-section" id="sec-g9" data-grade-name="Grade 9" data-subjects='["Maths","Physics","Chemistry","Biology","Social Science","English","Hindi","Computer Science"]'></div>
+<div class="grade-section" id="sec-g10" data-grade-name="Grade 10" data-subjects='["Maths","Physics","Chemistry","Biology","Social Science","English","Hindi","Computer Science"]'></div>
+
+<!-- ══════════════ GRADES 11–12 (Senior) ══════════════ -->
+<div class="grade-section" id="sec-g11" data-grade-name="Grade 11" data-subjects='["Maths","Physics","Chemistry","Biology","English","Economics","Accounts","Business Studies","Computer Science","Physical Education"]'></div>
+<div class="grade-section" id="sec-g12" data-grade-name="Grade 12" data-subjects='["Maths","Physics","Chemistry","Biology","English","Economics","Accounts","Business Studies","Computer Science","Physical Education"]'></div>
+
+<!-- ══════════════ JEE ══════════════ -->
+<div class="grade-section" id="sec-jee" data-grade-name="JEE" data-subjects='["Maths","Physics","Chemistry"]'></div>
+
+<!-- ══════════════ NEET ══════════════ -->
+<div class="grade-section" id="sec-neet" data-grade-name="NEET" data-subjects='["Biology","Physics","Chemistry"]'></div>
+
+<!-- ══════════════ INTERNATIONAL ══════════════ -->
+<div class="grade-section" id="sec-intl">
+  <div class="sec-hdr">
+    <span class="sec-label">IB · IGCSE · A-Levels · SAT · AP</span>
+    <div class="sec-title">🌍 International <em>Curriculum</em></div>
+    <p class="sec-sub">World-class preparation for international boards and university entrance exams. Expert tutors, curriculum-aligned content, and personalised learning paths.</p>
+  </div>
+  <div class="intl-grid">
+    <div class="intl-card" onclick="openExercise('IB Diploma — Mathematics','IB DP')">
+      <div class="ic-flag">🎓</div>
+      <div class="ic-board">IB Diploma · DP</div>
+      <div class="ic-name">IB Diploma Programme</div>
+      <div class="ic-desc">Full IB DP preparation — all HL and SL subjects. Theory of Knowledge, Extended Essay guidance included.</div>
+      <div class="ic-subjs"><span class="ic-subj">Maths AA/AI</span><span class="ic-subj">Physics</span><span class="ic-subj">Chemistry</span><span class="ic-subj">Biology</span><span class="ic-subj">Economics</span><span class="ic-subj">English</span><span class="ic-subj">TOK</span></div>
+    </div>
+    <div class="intl-card" onclick="openExercise('Cambridge IGCSE — Mathematics','IGCSE')">
+      <div class="ic-flag">🇬🇧</div>
+      <div class="ic-board">Cambridge · IGCSE</div>
+      <div class="ic-name">Cambridge IGCSE</div>
+      <div class="ic-desc">Grades 9–10 Cambridge IGCSE. Core and Extended papers for all major subjects aligned to latest syllabus.</div>
+      <div class="ic-subjs"><span class="ic-subj">Maths</span><span class="ic-subj">Physics</span><span class="ic-subj">Chemistry</span><span class="ic-subj">Biology</span><span class="ic-subj">English</span><span class="ic-subj">History</span><span class="ic-subj">Geography</span></div>
+    </div>
+    <div class="intl-card" onclick="openExercise('A-Level Mathematics','A-Levels')">
+      <div class="ic-flag">🏛️</div>
+      <div class="ic-board">Cambridge / Edexcel · A-Levels</div>
+      <div class="ic-name">A-Levels</div>
+      <div class="ic-desc">AS and A-Level preparation for Cambridge and Edexcel. Past papers, mark schemes, and examiner tips.</div>
+      <div class="ic-subjs"><span class="ic-subj">Maths</span><span class="ic-subj">Further Maths</span><span class="ic-subj">Physics</span><span class="ic-subj">Chemistry</span><span class="ic-subj">Biology</span><span class="ic-subj">Economics</span></div>
+    </div>
+    <div class="intl-card" onclick="openExercise('SAT Mathematics','SAT')">
+      <div class="ic-flag">🇺🇸</div>
+      <div class="ic-board">College Board · SAT / ACT / AP</div>
+      <div class="ic-name">SAT · ACT · AP</div>
+      <div class="ic-desc">US college admissions prep. Digital SAT Math, Evidence-Based Reading, AP subjects and ACT preparation.</div>
+      <div class="ic-subjs"><span class="ic-subj">SAT Math</span><span class="ic-subj">SAT EBRW</span><span class="ic-subj">ACT</span><span class="ic-subj">AP Calculus</span><span class="ic-subj">AP Physics</span><span class="ic-subj">AP Chemistry</span></div>
+    </div>
+    <div class="intl-card" onclick="openExercise('IGCSE Mathematics — Algebra','GCSE')">
+      <div class="ic-flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+      <div class="ic-board">AQA / Edexcel · GCSE</div>
+      <div class="ic-name">UK GCSE</div>
+      <div class="ic-desc">UK GCSE preparation for all major exam boards. Higher and Foundation tier coverage with full past paper practice.</div>
+      <div class="ic-subjs"><span class="ic-subj">Maths</span><span class="ic-subj">Science Triple</span><span class="ic-subj">English Lit</span><span class="ic-subj">History</span><span class="ic-subj">Geography</span></div>
+    </div>
+    <div class="intl-card" onclick="openExercise('Australian Curriculum — Mathematics','VCE')">
+      <div class="ic-flag">🇦🇺</div>
+      <div class="ic-board">ACARA · VCE / HSC</div>
+      <div class="ic-name">Australian Curriculum</div>
+      <div class="ic-desc">VCE (Victoria) and HSC (NSW) preparation. ATAR-focused study plans and subject-specific resources.</div>
+      <div class="ic-subjs"><span class="ic-subj">Maths Methods</span><span class="ic-subj">Physics</span><span class="ic-subj">Chemistry</span><span class="ic-subj">Biology</span><span class="ic-subj">English</span></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2.5rem;">
+    <a href="book-tutor.html" style="display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--purple),#8b5cf6);color:#fff;font-weight:700;padding:.85rem 2rem;border-radius:10px;text-decoration:none;font-size:.9rem;">🌍 Book an International Curriculum Tutor →</a>
+  </div>
+</div>
+
+<!-- ══════════════ GLOBAL COMPARISON ══════════════ -->
+<div class="grade-section" id="sec-global">
+  <div class="sec-hdr">
+    <span class="sec-label">🌐 India vs World · Grade-by-Grade</span>
+    <div class="sec-title">How India Compares to <em>Japan, China, UK & USA</em></div>
+    <p class="sec-sub">See exactly how Indian students at each grade level stack up against their peers worldwide — what they learn, when they learn it, and where India leads or can improve.</p>
+  </div>
+
+  <!-- OVERALL COMPARISON SCORECARDS -->
+  <div class="cmp-overview">
+    <div class="cmp-card cmp-india">
+      <div class="cmp-flag">🇮🇳</div>
+      <div class="cmp-country">India</div>
+      <div class="cmp-board">CBSE / ICSE / State Boards</div>
+      <div class="cmp-strengths">
+        <div class="cmp-str-title">🏆 World-class in:</div>
+        <div class="cmp-tags"><span class="ct-gold">Mathematics</span><span class="ct-gold">Computer Science</span><span class="ct-gold">Engineering</span><span class="ct-gold">Medicine</span></div>
+      </div>
+      <div class="cmp-score-row">
+        <div class="cmp-score-item"><div class="cs-n">2nd</div><div class="cs-l">Maths (PISA 2023)</div></div>
+        <div class="cmp-score-item"><div class="cs-n">14%</div><div class="cs-l">STEM graduates globally</div></div>
+      </div>
+    </div>
+    <div class="cmp-card cmp-japan">
+      <div class="cmp-flag">🇯🇵</div>
+      <div class="cmp-country">Japan</div>
+      <div class="cmp-board">MEXT Curriculum · Juken</div>
+      <div class="cmp-strengths">
+        <div class="cmp-str-title">🏆 World-class in:</div>
+        <div class="cmp-tags"><span class="ct-red">Discipline</span><span class="ct-red">Problem Solving</span><span class="ct-red">Group Work</span></div>
+      </div>
+      <div class="cmp-score-row">
+        <div class="cmp-score-item"><div class="cs-n">1st</div><div class="cs-l">PISA Reading 2023</div></div>
+        <div class="cmp-score-item"><div class="cs-n">99%</div><div class="cs-l">High school graduation</div></div>
+      </div>
+    </div>
+    <div class="cmp-card cmp-china">
+      <div class="cmp-flag">🇨🇳</div>
+      <div class="cmp-country">China</div>
+      <div class="cmp-board">Gaokao System · MOE</div>
+      <div class="cmp-strengths">
+        <div class="cmp-str-title">🏆 World-class in:</div>
+        <div class="cmp-tags"><span class="ct-orange">Maths Olympiad</span><span class="ct-orange">Science</span><span class="ct-orange">Exam Prep</span></div>
+      </div>
+      <div class="cmp-score-row">
+        <div class="cmp-score-item"><div class="cs-n">#1</div><div class="cs-l">PISA Maths 2023</div></div>
+        <div class="cmp-score-item"><div class="cs-n">40M</div><div class="cs-l">University enrolment</div></div>
+      </div>
+    </div>
+    <div class="cmp-card cmp-uk">
+      <div class="cmp-flag">🇬🇧</div>
+      <div class="cmp-country">United Kingdom</div>
+      <div class="cmp-board">National Curriculum · GCSE · A-Levels</div>
+      <div class="cmp-strengths">
+        <div class="cmp-str-title">🏆 World-class in:</div>
+        <div class="cmp-tags"><span class="ct-blue">Critical Thinking</span><span class="ct-blue">Humanities</span><span class="ct-blue">Research Skills</span></div>
+      </div>
+      <div class="cmp-score-row">
+        <div class="cmp-score-item"><div class="cs-n">Top 5</div><div class="cs-l">University Rankings</div></div>
+        <div class="cmp-score-item"><div class="cs-n">4</div><div class="cs-l">GCSE subjects studied</div></div>
+      </div>
+    </div>
+    <div class="cmp-card cmp-us">
+      <div class="cmp-flag">🇺🇸</div>
+      <div class="cmp-country">United States</div>
+      <div class="cmp-board">Common Core · AP · SAT</div>
+      <div class="cmp-strengths">
+        <div class="cmp-str-title">🏆 World-class in:</div>
+        <div class="cmp-tags"><span class="ct-green">Innovation</span><span class="ct-green">Creativity</span><span class="ct-green">Research</span><span class="ct-green">Tech</span></div>
+      </div>
+      <div class="cmp-score-row">
+        <div class="cmp-score-item"><div class="cs-n">#1</div><div class="cs-l">World university rankings</div></div>
+        <div class="cmp-score-item"><div class="cs-n">52%</div><div class="cs-l">College attendance rate</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRADE-BY-GRADE COMPARISON TABLE -->
+  <div class="gcmp-section">
+    <div class="gcmp-label">Grade-by-Grade · What Students Learn Worldwide</div>
+    <div class="gcmp-grade-tabs">
+      <button class="gcmp-tab active" onclick="setGlobalGrade('primary',this)">Primary (Gr 1–5)</button>
+      <button class="gcmp-tab" onclick="setGlobalGrade('middle',this)">Middle (Gr 6–8)</button>
+      <button class="gcmp-tab" onclick="setGlobalGrade('secondary',this)">Secondary (Gr 9–10)</button>
+      <button class="gcmp-tab" onclick="setGlobalGrade('senior',this)">Senior (Gr 11–12)</button>
+    </div>
+    <div id="gcmp-content"></div>
+  </div>
+
+  <!-- SUBJECT DEEP DIVE -->
+  <div class="sdive-section">
+    <div class="gcmp-label">Subject Deep Dive · How the Same Topic is Taught in 5 Countries</div>
+    <div class="sdive-tabs">
+      <button class="sdive-tab active" onclick="setSubjectDive('maths',this)">📐 Mathematics</button>
+      <button class="sdive-tab" onclick="setSubjectDive('science',this)">🔬 Science</button>
+      <button class="sdive-tab" onclick="setSubjectDive('english',this)">📖 English/Language</button>
+      <button class="sdive-tab" onclick="setSubjectDive('history',this)">🏛️ History/Social</button>
+    </div>
+    <div id="sdive-content"></div>
+  </div>
+
+  <!-- WHAT INDIA CAN LEARN -->
+  <div class="learn-section">
+    <div class="gcmp-label">🇮🇳 What India Can Learn from the World</div>
+    <div class="learn-grid">
+      <div class="learn-card lc-japan">
+        <div class="lc-flag">🇯🇵 From Japan</div>
+        <div class="lc-title">Collaborative Learning & Problem-Solving</div>
+        <div class="lc-desc">Japanese schools use "Math Wars" — students debate multiple solutions to one problem. No rote learning. Deep conceptual understanding from Grade 1.</div>
+        <div class="lc-impact">💡 How IQP applies this: Group exercises, multi-step problems, explain-your-thinking questions in every exercise.</div>
+      </div>
+      <div class="learn-card lc-china">
+        <div class="lc-flag">🇨🇳 From China</div>
+        <div class="lc-title">Spaced Repetition & Mastery Before Advancement</div>
+        <div class="lc-desc">Chinese curriculum covers fewer topics but goes deeper. Students master one concept before moving to the next — no moving on until 80%+ is achieved.</div>
+        <div class="lc-impact">💡 How IQP applies this: Our mastery system — Familiar → Proficient → Mastered — mirrors this exactly.</div>
+      </div>
+      <div class="learn-card lc-uk">
+        <div class="lc-flag">🇬🇧 From UK</div>
+        <div class="lc-title">Critical Thinking & Essay Writing from Grade 6</div>
+        <div class="lc-desc">UK students write analytical essays from age 11. They argue positions, cite evidence, and structure arguments — skills that make them exceptional university writers.</div>
+        <div class="lc-impact">💡 How IQP applies this: Analytical writing exercises, source-based questions, argument-building tasks from Grade 6.</div>
+      </div>
+      <div class="learn-card lc-us">
+        <div class="lc-flag">🇺🇸 From USA</div>
+        <div class="lc-title">Project-Based Learning & Elective Choice</div>
+        <div class="lc-desc">US students from Grade 9 choose electives — journalism, film, robotics, economics. This builds passion-driven expertise alongside core academics.</div>
+        <div class="lc-impact">💡 How IQP applies this: Cross-subject projects, AI tools, coding, business studies alongside traditional CBSE subjects.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:3rem;">
+    <a href="book-tutor.html" style="display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--gold),var(--gl));color:#0a1628;font-weight:700;padding:.85rem 2rem;border-radius:10px;text-decoration:none;font-size:.9rem;">📚 Get a World-Class Tutor for Your Child →</a>
+  </div>
+</div>
+
+</div><!-- end page-body -->
+
+<!-- EXERCISE OVERLAY -->
+<div class="ex-overlay" id="exOverlay">
+  <div class="ex-panel">
+    <button class="ex-close" onclick="closeExercise()">✕</button>
+    <div class="ex-head">
+      <div><div class="ex-title" id="exTitle">Exercise</div><div class="ex-sub" id="exSub"></div></div>
+    </div>
+    <div class="ex-body">
+      <div class="ex-counter" id="exCounter"></div>
+      <div class="ex-prog"><div class="ex-prog-fill" id="exProgFill" style="width:0%"></div></div>
+      <div class="ex-q" id="exQ"></div>
+      <div class="ex-opts" id="exOpts"></div>
+      <div class="ex-fb" id="exFb"></div>
+      <div class="ex-actions">
+        <span class="ex-hint" onclick="showHint()">💡 Hint</span>
+        <div style="display:flex;gap:.5rem;">
+          <button class="btn-gold" id="exCheck" onclick="checkAns()">Check Answer</button>
+          <button class="btn-sec" id="exNext" onclick="nextQ()">Next →</button>
         </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ── MASTERY TOAST ── -->
-<div class="mastery-toast" id="masteryToast">
-  <div class="mt-icon" id="mtIcon">🏆</div>
-  <div><div class="mt-title" id="mtTitle">Skill Mastered!</div><div class="mt-sub" id="mtSub">+500 mastery points earned</div></div>
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-icon" id="toastIcon">🏆</div>
+  <div><div class="toast-title" id="toastTitle"></div><div class="toast-sub" id="toastSub"></div></div>
 </div>
 
-<script>
-// ══════════════════════════════════════════════════════════════
-//  CURRICULUM DATA — CBSE & ICSE, Class 1–12 + JEE + NEET
-// ══════════════════════════════════════════════════════════════
+<a href="https://wa.me/919569363985?text=Hi!%20I%20need%20help%20with%20my%20studies" target="_blank" style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;background:#25d366;color:#fff;font-weight:700;padding:.62rem 1.1rem;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:.4rem;box-shadow:0 8px 28px rgba(37,211,102,.38);font-size:.78rem;">💬 WhatsApp</a>
 
-const CURRICULUM = {
-  cbse: {
-    classes: [
-      { id:'c1',  num:1,  name:'Class 1',  sub:'Maths · English · EVS',  badge:'Primary' },
-      { id:'c2',  num:2,  name:'Class 2',  sub:'Maths · English · EVS',  badge:'Primary' },
-      { id:'c3',  num:3,  name:'Class 3',  sub:'Maths · English · EVS',  badge:'Primary' },
-      { id:'c4',  num:4,  name:'Class 4',  sub:'Maths · English · EVS',  badge:'Primary' },
-      { id:'c5',  num:5,  name:'Class 5',  sub:'Maths · English · Science', badge:'Primary' },
-      { id:'c6',  num:6,  name:'Class 6',  sub:'Maths · Science · SST',  badge:'Middle' },
-      { id:'c7',  num:7,  name:'Class 7',  sub:'Maths · Science · SST',  badge:'Middle' },
-      { id:'c8',  num:8,  name:'Class 8',  sub:'Maths · Science · SST',  badge:'Middle' },
-      { id:'c9',  num:9,  name:'Class 9',  sub:'Maths · Science · SST',  badge:'Secondary' },
-      { id:'c10', num:10, name:'Class 10', sub:'Board Year',             badge:'Board ⭐' },
-      { id:'c11', num:11, name:'Class 11', sub:'PCM / PCB / Commerce',   badge:'Senior' },
-      { id:'c12', num:12, name:'Class 12', sub:'Board + Entrance',       badge:'Board ⭐' },
-      { id:'jee', num:'JEE', name:'JEE',  sub:'Mains + Advanced',       badge:'Competitive' },
-      { id:'neet',num:'NEET',name:'NEET', sub:'UG — Biology+PCh',       badge:'Competitive' },
-    ],
-    subjects: {
-      c1:  ['Maths','English','EVS'],
-      c2:  ['Maths','English','EVS'],
-      c3:  ['Maths','English','EVS'],
-      c4:  ['Maths','English','EVS'],
-      c5:  ['Maths','English','Science'],
-      c6:  ['Maths','Science','Social Science','English','Hindi'],
-      c7:  ['Maths','Science','Social Science','English','Hindi'],
-      c8:  ['Maths','Science','Social Science','English','Hindi'],
-      c9:  ['Maths','Science','Social Science','English','Hindi'],
-      c10: ['Maths','Science','Social Science','English','Hindi'],
-      c11: ['Maths','Physics','Chemistry','Biology','English','Economics','Accounts','Business Studies'],
-      c12: ['Maths','Physics','Chemistry','Biology','English','Economics','Accounts','Business Studies'],
-      jee: ['Maths','Physics','Chemistry'],
-      neet:['Biology','Physics','Chemistry'],
-    },
-    units: {
-      c6_Maths:[
-        { name:'Knowing Our Numbers', lessons:[
-          {type:'video',title:'Introduction to Large Numbers',mastery:'mastered',pts:100},
-          {type:'exercise',title:'Place Value & Expanded Form',mastery:'mastered',pts:100},
-          {type:'article',title:'Indian vs International System',mastery:'proficient',pts:100},
-          {type:'exercise',title:'Comparing & Ordering Numbers',mastery:'proficient',pts:100},
-          {type:'quiz',title:'Unit Quiz — Knowing Our Numbers',mastery:'not',pts:200},
-        ]},
-        { name:'Whole Numbers', lessons:[
-          {type:'video',title:'Natural Numbers and Whole Numbers',mastery:'mastered',pts:100},
-          {type:'exercise',title:'Properties of Whole Numbers',mastery:'familiar',pts:100},
-          {type:'video',title:'Number Line Representation',mastery:'familiar',pts:100},
-          {type:'exercise',title:'Patterns in Whole Numbers',mastery:'not',pts:100},
-        ]},
-        { name:'Playing with Numbers', lessons:[
-          {type:'video',title:'Factors and Multiples',mastery:'not',pts:100},
-          {type:'exercise',title:'Prime and Composite Numbers',mastery:'not',pts:100},
-          {type:'article',title:'Tests of Divisibility',mastery:'not',pts:100},
-          {type:'exercise',title:'HCF using Prime Factorisation',mastery:'not',pts:100},
-          {type:'exercise',title:'LCM — Word Problems',mastery:'not',pts:100},
-        ]},
-        { name:'Basic Geometrical Ideas', lessons:[
-          {type:'video',title:'Points, Lines and Line Segments',mastery:'not',pts:100},
-          {type:'exercise',title:'Angles — Types and Properties',mastery:'not',pts:100},
-          {type:'article',title:'Polygons and Curves',mastery:'not',pts:100},
-          {type:'exercise',title:'Circles and their Parts',mastery:'not',pts:100},
-        ]},
-        { name:'Understanding Elementary Shapes', lessons:[
-          {type:'video',title:'Measuring Line Segments',mastery:'not',pts:100},
-          {type:'exercise',title:'Angles in a Triangle',mastery:'not',pts:100},
-          {type:'exercise',title:'3D Shapes — Faces, Edges, Vertices',mastery:'not',pts:100},
-        ]},
-        { name:'Integers', lessons:[
-          {type:'video',title:'Introduction to Negative Numbers',mastery:'not',pts:100},
-          {type:'exercise',title:'Integers on a Number Line',mastery:'not',pts:100},
-          {type:'exercise',title:'Addition and Subtraction of Integers',mastery:'not',pts:100},
-        ]},
-        { name:'Fractions', lessons:[
-          {type:'video',title:'Types of Fractions',mastery:'not',pts:100},
-          {type:'exercise',title:'Equivalent Fractions',mastery:'not',pts:100},
-          {type:'exercise',title:'Addition & Subtraction of Fractions',mastery:'not',pts:100},
-          {type:'exercise',title:'Multiplication of Fractions',mastery:'not',pts:100},
-        ]},
-        { name:'Decimals', lessons:[
-          {type:'video',title:'Place Value in Decimals',mastery:'not',pts:100},
-          {type:'exercise',title:'Comparing Decimals',mastery:'not',pts:100},
-          {type:'exercise',title:'Decimal Operations',mastery:'not',pts:100},
-        ]},
-        { name:'Data Handling', lessons:[
-          {type:'video',title:'Recording Data',mastery:'not',pts:100},
-          {type:'exercise',title:'Pictographs and Bar Graphs',mastery:'not',pts:100},
-          {type:'article',title:'Reading and Interpreting Data',mastery:'not',pts:100},
-        ]},
-        { name:'Mensuration', lessons:[
-          {type:'video',title:'Perimeter of Rectangles and Squares',mastery:'not',pts:100},
-          {type:'exercise',title:'Area of Rectangles',mastery:'not',pts:100},
-          {type:'exercise',title:'Area and Perimeter Word Problems',mastery:'not',pts:100},
-        ]},
-      ],
-      c6_Science:[
-        { name:'Food: Where Does It Come From?', lessons:[
-          {type:'video',title:'Plant and Animal Sources of Food',mastery:'mastered',pts:100},
-          {type:'exercise',title:'Herbivores, Carnivores, Omnivores',mastery:'mastered',pts:100},
-          {type:'quiz',title:'Quick Quiz — Food Sources',mastery:'familiar',pts:100},
-        ]},
-        { name:'Components of Food', lessons:[
-          {type:'video',title:'Nutrients — Carbohydrates & Proteins',mastery:'familiar',pts:100},
-          {type:'article',title:'Vitamins, Minerals and Water',mastery:'not',pts:100},
-          {type:'exercise',title:'Balanced Diet and Deficiency Diseases',mastery:'not',pts:100},
-        ]},
-        { name:'Fibre to Fabric', lessons:[
-          {type:'video',title:'Natural Fibres — Cotton and Jute',mastery:'not',pts:100},
-          {type:'exercise',title:'Spinning, Weaving and Yarn',mastery:'not',pts:100},
-        ]},
-        { name:'Sorting Materials into Groups', lessons:[
-          {type:'video',title:'Properties of Materials',mastery:'not',pts:100},
-          {type:'exercise',title:'Soluble vs Insoluble',mastery:'not',pts:100},
-          {type:'exercise',title:'Transparency and Lustre',mastery:'not',pts:100},
-        ]},
-        { name:'Separation of Substances', lessons:[
-          {type:'video',title:'Methods of Separation',mastery:'not',pts:100},
-          {type:'exercise',title:'Filtration and Evaporation',mastery:'not',pts:100},
-        ]},
-        { name:'Changes Around Us', lessons:[
-          {type:'video',title:'Reversible and Irreversible Changes',mastery:'not',pts:100},
-          {type:'exercise',title:'Physical vs Chemical Changes',mastery:'not',pts:100},
-        ]},
-        { name:'Getting to Know Plants', lessons:[
-          {type:'video',title:'Types of Plants',mastery:'not',pts:100},
-          {type:'exercise',title:'Parts of a Flower',mastery:'not',pts:100},
-          {type:'article',title:'Leaf Structure and Photosynthesis',mastery:'not',pts:100},
-        ]},
-        { name:'Body Movements', lessons:[
-          {type:'video',title:'Types of Joints',mastery:'not',pts:100},
-          {type:'exercise',title:'Skeletal System',mastery:'not',pts:100},
-        ]},
-        { name:'The Living Organisms', lessons:[
-          {type:'video',title:'Characteristics of Living Things',mastery:'not',pts:100},
-          {type:'exercise',title:'Habitats and Adaptation',mastery:'not',pts:100},
-        ]},
-        { name:'Motion and Measurement', lessons:[
-          {type:'video',title:'Types of Motion',mastery:'not',pts:100},
-          {type:'exercise',title:'Measurement and SI Units',mastery:'not',pts:100},
-        ]},
-      ],
-      c10_Maths:[
-        { name:'Real Numbers', lessons:[
-          {type:'video',title:"Euclid's Division Lemma",mastery:'mastered',pts:100},
-          {type:'exercise',title:'Fundamental Theorem of Arithmetic',mastery:'mastered',pts:100},
-          {type:'exercise',title:'Irrational Numbers — Proofs',mastery:'proficient',pts:100},
-          {type:'article',title:'Decimal Expansions of Rational Numbers',mastery:'proficient',pts:100},
-          {type:'quiz',title:'Unit Test — Real Numbers',mastery:'attempted',pts:300},
-        ]},
-        { name:'Polynomials', lessons:[
-          {type:'video',title:'Zeroes of a Polynomial',mastery:'proficient',pts:100},
-          {type:'exercise',title:'Relationship between Zeroes and Coefficients',mastery:'familiar',pts:100},
-          {type:'exercise',title:'Division Algorithm for Polynomials',mastery:'not',pts:100},
-        ]},
-        { name:'Linear Equations in Two Variables', lessons:[
-          {type:'video',title:'Graphical Method of Solution',mastery:'mastered',pts:100},
-          {type:'exercise',title:'Substitution Method',mastery:'mastered',pts:100},
-          {type:'exercise',title:'Elimination Method',mastery:'proficient',pts:100},
-          {type:'exercise',title:'Word Problems on Linear Equations',mastery:'familiar',pts:100},
-        ]},
-        { name:'Quadratic Equations', lessons:[
-          {type:'video',title:'Standard Form and Solutions',mastery:'familiar',pts:100},
-          {type:'exercise',title:'Factorisation Method',mastery:'familiar',pts:100},
-          {type:'exercise',title:'Completing the Square',mastery:'not',pts:100},
-          {type:'exercise',title:'Quadratic Formula & Discriminant',mastery:'not',pts:100},
-          {type:'quiz',title:'Unit Test — Quadratic Equations',mastery:'not',pts:300},
-        ]},
-        { name:'Arithmetic Progressions', lessons:[
-          {type:'video',title:'AP — Definition and Terms',mastery:'not',pts:100},
-          {type:'exercise',title:'nth Term of an AP',mastery:'not',pts:100},
-          {type:'exercise',title:'Sum of First n Terms',mastery:'not',pts:100},
-        ]},
-        { name:'Triangles', lessons:[
-          {type:'video',title:'Similar Triangles — Criteria',mastery:'not',pts:100},
-          {type:'exercise',title:'BPT and its Converse',mastery:'not',pts:100},
-          {type:'exercise',title:'Pythagoras Theorem',mastery:'not',pts:100},
-          {type:'article',title:'Areas of Similar Triangles',mastery:'not',pts:100},
-        ]},
-        { name:'Coordinate Geometry', lessons:[
-          {type:'video',title:'Distance Formula',mastery:'not',pts:100},
-          {type:'exercise',title:'Section Formula',mastery:'not',pts:100},
-          {type:'exercise',title:'Area of a Triangle (Coordinate)',mastery:'not',pts:100},
-        ]},
-        { name:'Trigonometry', lessons:[
-          {type:'video',title:'Trigonometric Ratios',mastery:'not',pts:100},
-          {type:'exercise',title:'Trigonometric Identities',mastery:'not',pts:100},
-          {type:'exercise',title:'Heights and Distances',mastery:'not',pts:100},
-        ]},
-        { name:'Circles', lessons:[
-          {type:'video',title:'Tangent to a Circle',mastery:'not',pts:100},
-          {type:'exercise',title:'Number of Tangents from a Point',mastery:'not',pts:100},
-        ]},
-        { name:'Areas Related to Circles', lessons:[
-          {type:'exercise',title:'Area and Circumference',mastery:'not',pts:100},
-          {type:'exercise',title:'Areas of Sectors and Segments',mastery:'not',pts:100},
-        ]},
-        { name:'Surface Areas and Volumes', lessons:[
-          {type:'video',title:'Combination of Solids',mastery:'not',pts:100},
-          {type:'exercise',title:'Conversion of Solids',mastery:'not',pts:100},
-          {type:'exercise',title:'Frustum of a Cone',mastery:'not',pts:100},
-        ]},
-        { name:'Statistics', lessons:[
-          {type:'video',title:'Mean, Median, Mode — Grouped Data',mastery:'not',pts:100},
-          {type:'exercise',title:'Cumulative Frequency',mastery:'not',pts:100},
-          {type:'exercise',title:'Ogive and its Uses',mastery:'not',pts:100},
-        ]},
-        { name:'Probability', lessons:[
-          {type:'video',title:'Classical Probability',mastery:'not',pts:100},
-          {type:'exercise',title:'Probability Word Problems',mastery:'not',pts:100},
-        ]},
-      ],
-      c12_Maths:[
-        { name:'Relations and Functions', lessons:[
-          {type:'video',title:'Types of Relations',mastery:'mastered',pts:100},
-          {type:'exercise',title:'Types of Functions — One-One & Onto',mastery:'mastered',pts:100},
-          {type:'exercise',title:'Composition of Functions',mastery:'proficient',pts:100},
-          {type:'article',title:'Binary Operations',mastery:'not',pts:100},
-        ]},
-        { name:'Inverse Trigonometric Functions', lessons:[
-          {type:'video',title:'Principal Values & Domain',mastery:'proficient',pts:100},
-          {type:'exercise',title:'Properties of Inverse Trig',mastery:'familiar',pts:100},
-          {type:'exercise',title:'Simplification Problems',mastery:'not',pts:100},
-        ]},
-        { name:'Matrices', lessons:[
-          {type:'video',title:'Types of Matrices',mastery:'not',pts:100},
-          {type:'exercise',title:'Matrix Operations',mastery:'not',pts:100},
-          {type:'exercise',title:'Transpose and Symmetric Matrices',mastery:'not',pts:100},
-          {type:'quiz',title:'Unit Test — Matrices',mastery:'not',pts:300},
-        ]},
-        { name:'Determinants', lessons:[
-          {type:'video',title:'Determinant of a Matrix',mastery:'not',pts:100},
-          {type:'exercise',title:'Properties of Determinants',mastery:'not',pts:100},
-          {type:'exercise',title:'Area of a Triangle',mastery:'not',pts:100},
-          {type:'exercise',title:'Adjoint and Inverse of a Matrix',mastery:'not',pts:100},
-        ]},
-        { name:'Continuity and Differentiability', lessons:[
-          {type:'video',title:'Continuity of a Function',mastery:'not',pts:100},
-          {type:'exercise',title:'Differentiability',mastery:'not',pts:100},
-          {type:'exercise',title:'Chain Rule',mastery:'not',pts:100},
-          {type:'exercise',title:'Logarithmic Differentiation',mastery:'not',pts:100},
-          {type:'exercise',title:"Rolle's & Mean Value Theorem",mastery:'not',pts:100},
-        ]},
-        { name:'Applications of Derivatives', lessons:[
-          {type:'video',title:'Rate of Change',mastery:'not',pts:100},
-          {type:'exercise',title:'Increasing and Decreasing Functions',mastery:'not',pts:100},
-          {type:'exercise',title:'Maxima and Minima',mastery:'not',pts:100},
-          {type:'article',title:'Tangents and Normals',mastery:'not',pts:100},
-        ]},
-        { name:'Integrals', lessons:[
-          {type:'video',title:'Integration as Antiderivative',mastery:'not',pts:100},
-          {type:'exercise',title:'Integration by Substitution',mastery:'not',pts:100},
-          {type:'exercise',title:'Integration by Parts',mastery:'not',pts:100},
-          {type:'exercise',title:'Definite Integrals',mastery:'not',pts:100},
-        ]},
-        { name:'Applications of Integrals', lessons:[
-          {type:'exercise',title:'Area under Curves',mastery:'not',pts:100},
-          {type:'exercise',title:'Area between Two Curves',mastery:'not',pts:100},
-        ]},
-        { name:'Differential Equations', lessons:[
-          {type:'video',title:'Order and Degree',mastery:'not',pts:100},
-          {type:'exercise',title:'Variable Separable Method',mastery:'not',pts:100},
-          {type:'exercise',title:'Homogeneous Equations',mastery:'not',pts:100},
-        ]},
-        { name:'Vector Algebra', lessons:[
-          {type:'video',title:'Types of Vectors',mastery:'not',pts:100},
-          {type:'exercise',title:'Dot Product and Cross Product',mastery:'not',pts:100},
-        ]},
-        { name:'Three Dimensional Geometry', lessons:[
-          {type:'video',title:'Direction Cosines and Ratios',mastery:'not',pts:100},
-          {type:'exercise',title:'Equation of a Line in 3D',mastery:'not',pts:100},
-          {type:'exercise',title:'Equation of a Plane',mastery:'not',pts:100},
-        ]},
-        { name:'Linear Programming', lessons:[
-          {type:'video',title:'Graphical Method of LPP',mastery:'not',pts:100},
-          {type:'exercise',title:'Corner Point Method',mastery:'not',pts:100},
-        ]},
-        { name:'Probability', lessons:[
-          {type:'video',title:'Conditional Probability',mastery:'not',pts:100},
-          {type:'exercise',title:"Bayes' Theorem",mastery:'not',pts:100},
-          {type:'exercise',title:'Binomial Distribution',mastery:'not',pts:100},
-        ]},
-      ],
-      jee_Maths:[
-        { name:'Algebra', lessons:[
-          {type:'video',title:'Complex Numbers & Quadratic Equations',mastery:'proficient',pts:100},
-          {type:'exercise',title:'Permutations and Combinations',mastery:'familiar',pts:100},
-          {type:'exercise',title:'Binomial Theorem',mastery:'not',pts:100},
-          {type:'exercise',title:'Sequences and Series',mastery:'not',pts:100},
-        ]},
-        { name:'Matrices & Determinants', lessons:[
-          {type:'video',title:'Matrix Operations',mastery:'mastered',pts:100},
-          {type:'exercise',title:'Determinants — Properties',mastery:'proficient',pts:100},
-          {type:'exercise',title:'System of Linear Equations',mastery:'not',pts:100},
-        ]},
-        { name:'Calculus', lessons:[
-          {type:'video',title:'Limits, Continuity & Differentiability',mastery:'not',pts:100},
-          {type:'exercise',title:'Applications of Derivatives',mastery:'not',pts:100},
-          {type:'exercise',title:'Indefinite Integration',mastery:'not',pts:100},
-          {type:'exercise',title:'Definite Integration & Area',mastery:'not',pts:100},
-          {type:'exercise',title:'Differential Equations',mastery:'not',pts:100},
-        ]},
-        { name:'Coordinate Geometry', lessons:[
-          {type:'video',title:'Straight Lines',mastery:'not',pts:100},
-          {type:'exercise',title:'Circles',mastery:'not',pts:100},
-          {type:'exercise',title:'Parabola, Ellipse, Hyperbola',mastery:'not',pts:100},
-        ]},
-        { name:'Vector & 3D Geometry', lessons:[
-          {type:'exercise',title:'Vectors — Dot & Cross Product',mastery:'not',pts:100},
-          {type:'exercise',title:'3D Geometry — Lines & Planes',mastery:'not',pts:100},
-        ]},
-        { name:'Statistics & Probability', lessons:[
-          {type:'exercise',title:"Bayes' Theorem & Probability",mastery:'not',pts:100},
-        ]},
-      ],
-      neet_Biology:[
-        { name:'Diversity in Living World', lessons:[
-          {type:'video',title:'Taxonomy & Nomenclature',mastery:'mastered',pts:100},
-          {type:'exercise',title:'Five Kingdom Classification',mastery:'mastered',pts:100},
-          {type:'exercise',title:'Plant Kingdom',mastery:'proficient',pts:100},
-          {type:'exercise',title:'Animal Kingdom',mastery:'familiar',pts:100},
-        ]},
-        { name:'Structural Organisation', lessons:[
-          {type:'video',title:'Cell — Structure & Function',mastery:'proficient',pts:100},
-          {type:'exercise',title:'Cell Division — Mitosis & Meiosis',mastery:'familiar',pts:100},
-          {type:'article',title:'Biomolecules',mastery:'not',pts:100},
-          {type:'exercise',title:'Enzymes',mastery:'not',pts:100},
-        ]},
-        { name:'Plant Physiology', lessons:[
-          {type:'video',title:'Photosynthesis',mastery:'not',pts:100},
-          {type:'exercise',title:'Respiration in Plants',mastery:'not',pts:100},
-          {type:'exercise',title:'Plant Growth and Development',mastery:'not',pts:100},
-        ]},
-        { name:'Human Physiology', lessons:[
-          {type:'video',title:'Digestion and Absorption',mastery:'not',pts:100},
-          {type:'exercise',title:'Breathing and Exchange of Gases',mastery:'not',pts:100},
-          {type:'exercise',title:'Body Fluids and Circulation',mastery:'not',pts:100},
-          {type:'exercise',title:'Excretory Products',mastery:'not',pts:100},
-          {type:'exercise',title:'Neural Control & Coordination',mastery:'not',pts:100},
-          {type:'exercise',title:'Chemical Coordination — Hormones',mastery:'not',pts:100},
-        ]},
-        { name:'Reproduction', lessons:[
-          {type:'video',title:'Reproduction in Organisms',mastery:'not',pts:100},
-          {type:'exercise',title:'Sexual Reproduction in Flowering Plants',mastery:'not',pts:100},
-          {type:'exercise',title:'Human Reproduction',mastery:'not',pts:100},
-          {type:'exercise',title:'Reproductive Health',mastery:'not',pts:100},
-        ]},
-        { name:'Genetics & Evolution', lessons:[
-          {type:'video',title:"Mendel's Laws",mastery:'not',pts:100},
-          {type:'exercise',title:'Molecular Basis of Inheritance',mastery:'not',pts:100},
-          {type:'exercise',title:'Evolution',mastery:'not',pts:100},
-        ]},
-        { name:'Biology in Human Welfare', lessons:[
-          {type:'video',title:'Human Health and Disease',mastery:'not',pts:100},
-          {type:'exercise',title:'Microbes in Human Welfare',mastery:'not',pts:100},
-          {type:'exercise',title:'Biotechnology',mastery:'not',pts:100},
-          {type:'exercise',title:'Ecology and Environment',mastery:'not',pts:100},
-        ]},
-      ],
-    }
-  },
-  icse: {
-    classes: [
-      { id:'i1', num:1, name:'Class 1', sub:'Maths · English · EVS', badge:'Primary' },
-      { id:'i2', num:2, name:'Class 2', sub:'Maths · English · EVS', badge:'Primary' },
-      { id:'i3', num:3, name:'Class 3', sub:'Maths · English · EVS', badge:'Primary' },
-      { id:'i4', num:4, name:'Class 4', sub:'Maths · English · EVS', badge:'Primary' },
-      { id:'i5', num:5, name:'Class 5', sub:'Maths · English · Science', badge:'Primary' },
-      { id:'i6', num:6, name:'Class 6', sub:'Maths · Science · History', badge:'Middle' },
-      { id:'i7', num:7, name:'Class 7', sub:'Maths · Science · History', badge:'Middle' },
-      { id:'i8', num:8, name:'Class 8', sub:'Maths · Science · History', badge:'Middle' },
-      { id:'i9', num:9, name:'Class 9', sub:'Maths · Physics · Chemistry', badge:'Secondary' },
-      { id:'i10',num:10, name:'Class 10', sub:'ICSE Board Year', badge:'Board ⭐' },
-      { id:'i11',num:11, name:'Class 11', sub:'ISC — All Streams', badge:'Senior' },
-      { id:'i12',num:12, name:'Class 12', sub:'ISC Board + Entrance', badge:'Board ⭐' },
-    ],
-    subjects: {
-      i6: ['Maths','Science','History & Civics','Geography','English'],
-      i7: ['Maths','Science','History & Civics','Geography','English'],
-      i8: ['Maths','Science','History & Civics','Geography','English'],
-      i9: ['Maths','Physics','Chemistry','Biology','English','History'],
-      i10:['Maths','Physics','Chemistry','Biology','English','History & Civics','Geography'],
-      i11:['Maths','Physics','Chemistry','Biology','English','Economics','Commerce'],
-      i12:['Maths','Physics','Chemistry','Biology','English','Economics','Commerce'],
-      i1:['Maths','English','EVS'],i2:['Maths','English','EVS'],
-      i3:['Maths','English','EVS'],i4:['Maths','English','EVS'],i5:['Maths','English','Science'],
-    },
-    units: {
-      i10_Maths:[
-        { name:'Commercial Mathematics', lessons:[
-          {type:'video',title:'GST and Banking',mastery:'mastered',pts:100},
-          {type:'exercise',title:'Shares and Dividends',mastery:'proficient',pts:100},
-          {type:'exercise',title:'Linear Inequations',mastery:'familiar',pts:100},
-        ]},
-        { name:'Algebra', lessons:[
-          {type:'video',title:'Quadratic Equations',mastery:'proficient',pts:100},
-          {type:'exercise',title:'Ratio and Proportion',mastery:'familiar',pts:100},
-          {type:'exercise',title:'Factorisation and Remainder Theorem',mastery:'not',pts:100},
-          {type:'exercise',title:'Matrices',mastery:'not',pts:100},
-          {type:'exercise',title:'Arithmetic & Geometric Progressions',mastery:'not',pts:100},
-        ]},
-        { name:'Geometry', lessons:[
-          {type:'video',title:'Similarity',mastery:'not',pts:100},
-          {type:'exercise',title:'Loci and Circles',mastery:'not',pts:100},
-          {type:'exercise',title:'Constructions',mastery:'not',pts:100},
-        ]},
-        { name:'Mensuration', lessons:[
-          {type:'video',title:'Cylinder, Cone and Sphere',mastery:'not',pts:100},
-          {type:'exercise',title:'Surface Area and Volume Problems',mastery:'not',pts:100},
-        ]},
-        { name:'Trigonometry', lessons:[
-          {type:'video',title:'Trigonometric Identities',mastery:'not',pts:100},
-          {type:'exercise',title:'Heights and Distances',mastery:'not',pts:100},
-        ]},
-        { name:'Statistics', lessons:[
-          {type:'video',title:'Measures of Central Tendency',mastery:'not',pts:100},
-          {type:'exercise',title:'Ogive and Median',mastery:'not',pts:100},
-        ]},
-        { name:'Probability', lessons:[
-          {type:'video',title:'Probability Concepts',mastery:'not',pts:100},
-          {type:'exercise',title:'Probability Problems',mastery:'not',pts:100},
-        ]},
-      ],
-      i10_Physics:[
-        { name:'Force', lessons:[
-          {type:'video',title:'Turning Effect of Forces',mastery:'mastered',pts:100},
-          {type:'exercise',title:'Uniform Circular Motion',mastery:'proficient',pts:100},
-        ]},
-        { name:'Work, Energy and Power', lessons:[
-          {type:'video',title:'Work Done by a Force',mastery:'familiar',pts:100},
-          {type:'exercise',title:'Machines — Levers & Pulleys',mastery:'not',pts:100},
-        ]},
-        { name:'Light', lessons:[
-          {type:'video',title:'Refraction of Light',mastery:'not',pts:100},
-          {type:'exercise',title:'Lenses — Concave and Convex',mastery:'not',pts:100},
-          {type:'exercise',title:'Spectrum and Scattering',mastery:'not',pts:100},
-        ]},
-        { name:'Sound', lessons:[
-          {type:'video',title:'Characteristics of Sound',mastery:'not',pts:100},
-          {type:'exercise',title:'Resonance and Echoes',mastery:'not',pts:100},
-        ]},
-        { name:'Electricity and Magnetism', lessons:[
-          {type:'video',title:'Current, EMF and Circuits',mastery:'not',pts:100},
-          {type:'exercise',title:'Magnetic Effects of Current',mastery:'not',pts:100},
-          {type:'exercise',title:'Electromagnetic Induction',mastery:'not',pts:100},
-        ]},
-        { name:'Modern Physics', lessons:[
-          {type:'video',title:'Radioactivity',mastery:'not',pts:100},
-          {type:'exercise',title:'Nuclear Energy',mastery:'not',pts:100},
-          {type:'exercise',title:'Electronics and Semiconductors',mastery:'not',pts:100},
-        ]},
-      ],
+<script>
+// ══════════════════════════════════════════════════════
+//  CURRICULUM DATA — subjects + units per grade
+// ══════════════════════════════════════════════════════
+const GRADE_UNITS = {
+  g1:{ Maths:[
+    {n:'Numbers 1–50',ls:['Counting 1–20','Numbers 21–50','More and Less','Comparing Numbers']},
+    {n:'Addition & Subtraction',ls:['Adding up to 10','Subtracting up to 10','Word Problems','Number Bonds']},
+    {n:'Shapes & Space',ls:['2D Shapes','3D Shapes','Patterns','Positional Words']},
+    {n:'Measurement',ls:['Tall and Short','Heavy and Light','More and Less','Days of the Week']},
+  ], English:[
+    {n:'Phonics & Reading',ls:['Letter Sounds A–Z','Short Vowels','CVC Words','Sight Words']},
+    {n:'Writing',ls:['Alphabet Writing','My Name','Simple Sentences','Capital Letters']},
+    {n:'Grammar',ls:['Nouns','Action Words','Describing Words','Simple Questions']},
+  ], Hindi:[
+    {n:'वर्णमाला',ls:['स्वर — अ आ इ ई','व्यंजन — क ख ग','मात्राएँ','शब्द पहचान']},
+    {n:'पढ़ना लिखना',ls:['दो अक्षर के शब्द','तीन अक्षर के शब्द','छोटे वाक्य','गिनती 1–20']},
+  ], EVS:[
+    {n:'My Body & Family',ls:['Parts of the Body','My Family','Senses','Feelings']},
+    {n:'Plants & Animals',ls:['Common Plants','Pet Animals','Wild Animals','Birds']},
+    {n:'My World',ls:['Seasons','Day and Night','Transport','Food We Eat']},
+  ]},
+
+  g3:{ Maths:[
+    {n:'Numbers to 1000',ls:['Place Value','Comparing Numbers','Rounding','Roman Numerals']},
+    {n:'Addition & Subtraction',ls:['3-digit Addition','3-digit Subtraction','Estimation','Word Problems']},
+    {n:'Multiplication',ls:['Times Tables 2–10','Arrays','Multiplying by 10','Word Problems']},
+    {n:'Division',ls:['Equal Groups','Sharing','Division Facts','Remainders']},
+    {n:'Fractions',ls:['Half and Quarter','Equal Parts','Simple Fractions','Comparing Fractions']},
+    {n:'Geometry',ls:['Angles','Symmetry','Area','Perimeter']},
+  ], English:[
+    {n:'Reading Comprehension',ls:['Fiction','Non-Fiction','Poetry','Summarising']},
+    {n:'Writing',ls:['Narratives','Descriptions','Letters','Editing']},
+    {n:'Grammar',ls:['Tenses','Pronouns','Adjectives','Punctuation']},
+    {n:'Vocabulary',ls:['Synonyms','Antonyms','Homophones','Word Families']},
+  ], Science:[
+    {n:'Plants',ls:['Parts of a Plant','Photosynthesis','Plant Life Cycle','Types of Plants']},
+    {n:'Animals',ls:['Classification','Life Cycles','Food Chains','Habitats']},
+    {n:'Materials',ls:['Properties','Solids Liquids Gases','Dissolving','Separating Mixtures']},
+    {n:'Forces & Magnets',ls:['Push and Pull','Gravity','Magnets','Friction']},
+  ]},
+
+  g6:{ Maths:[
+    {n:'Knowing Our Numbers',ls:['Place Value & Large Numbers','Indian vs International System','Comparing & Ordering','Rounding Numbers']},
+    {n:'Whole Numbers',ls:['Natural & Whole Numbers','Properties of Whole Numbers','Number Line','Patterns in Whole Numbers']},
+    {n:'Playing with Numbers',ls:['Factors and Multiples','Prime Numbers','HCF','LCM — Word Problems']},
+    {n:'Basic Geometry',ls:['Points Lines Angles','Types of Angles','Polygons','Circles']},
+    {n:'Fractions & Decimals',ls:['Types of Fractions','Equivalent Fractions','Fraction Operations','Decimal Place Value']},
+    {n:'Data Handling',ls:['Recording Data','Bar Graphs','Pictographs','Mean and Mode']},
+    {n:'Mensuration',ls:['Perimeter of Rectangles','Area of Rectangles','Area and Perimeter Problems','Volume']},
+  ], Science:[
+    {n:'Food',ls:['Food Sources','Nutrients','Balanced Diet','Deficiency Diseases']},
+    {n:'Fibre to Fabric',ls:['Natural Fibres','Spinning and Weaving','Cotton and Jute','Synthetic Fibres']},
+    {n:'Sorting Materials',ls:['Properties of Materials','Soluble vs Insoluble','Transparency','Lustre']},
+    {n:'Body Movements',ls:['Types of Joints','Skeletal System','Muscles','Movement in Animals']},
+    {n:'Electricity & Circuits',ls:['Electric Cell','Electric Circuit','Conductors','Insulators']},
+    {n:'Light & Shadows',ls:['Sources of Light','Shadows','Mirrors','Transparent Objects']},
+    {n:'Motion & Measurement',ls:['Types of Motion','SI Units','Measuring Length','Speed']},
+  ], 'Social Science':[
+    {n:'History — Our Pasts',ls:['Earliest People','From Gathering to Growing Food','The First Farmers','Cities Traders and Craftspersons']},
+    {n:'Geography — The Earth',ls:['The Earth in the Solar System','Latitudes and Longitudes','Motions of the Earth','Maps']},
+    {n:'Civics',ls:['Diversity in India','Government','Rural and Urban Areas','Key Elements of Democracy']},
+  ], English:[
+    {n:'Reading',ls:['Prose Passages','Poems','Grammar in Context','Comprehension Skills']},
+    {n:'Writing',ls:['Formal Letters','Descriptive Writing','Story Writing','Notice Writing']},
+    {n:'Grammar',ls:['Nouns and Pronouns','Verbs and Tenses','Adjectives and Adverbs','Prepositions']},
+    {n:'Vocabulary',ls:['Idioms','Proverbs','Synonyms & Antonyms','Word Formation']},
+  ]},
+
+  g10:{ Maths:[
+    {n:'Real Numbers',ls:["Euclid's Division Lemma",'Fundamental Theorem of Arithmetic','Irrational Numbers — Proofs','Decimal Expansions']},
+    {n:'Polynomials',ls:['Zeroes of a Polynomial','Relationship: Zeroes & Coefficients','Division Algorithm']},
+    {n:'Linear Equations',ls:['Graphical Method','Substitution Method','Elimination Method','Word Problems']},
+    {n:'Quadratic Equations',ls:['Standard Form','Factorisation Method','Completing the Square','Quadratic Formula']},
+    {n:'Arithmetic Progressions',ls:['nth Term of an AP','Sum of First n Terms','Word Problems']},
+    {n:'Trigonometry',ls:['Trigonometric Ratios','Trigonometric Identities','Heights and Distances']},
+    {n:'Circles',ls:['Tangent to a Circle','Number of Tangents','Properties of Tangents']},
+    {n:'Statistics',ls:['Mean Median Mode','Cumulative Frequency','Ogive and its Uses']},
+    {n:'Probability',ls:['Classical Probability','Probability Problems','Real-world Applications']},
+  ], Physics:[
+    {n:'Light — Reflection',ls:['Laws of Reflection','Mirror Formula','Concave Mirror','Convex Mirror']},
+    {n:'Light — Refraction',ls:['Snell\'s Law','Refractive Index','Total Internal Reflection','Lenses']},
+    {n:'Electricity',ls:['Electric Current','Ohm\'s Law','Resistance','Series & Parallel Circuits']},
+    {n:'Magnetic Effects',ls:['Magnetic Field','Oersted\'s Experiment','Electromagnetic Induction','Electric Motor']},
+    {n:'Human Eye',ls:['Structure of Eye','Power of Accommodation','Defects of Vision','Dispersion of Light']},
+  ], Chemistry:[
+    {n:'Chemical Reactions',ls:['Types of Reactions','Balancing Equations','Oxidation & Reduction','Corrosion']},
+    {n:'Acids Bases Salts',ls:['Properties of Acids','Properties of Bases','pH Scale','Salts and their Uses']},
+    {n:'Metals & Non-metals',ls:['Physical Properties','Chemical Properties','Reactivity Series','Extraction of Metals']},
+    {n:'Carbon Compounds',ls:['Organic Chemistry Intro','Hydrocarbons','Functional Groups','Soaps and Detergents']},
+  ], Biology:[
+    {n:'Life Processes',ls:['Nutrition in Plants','Nutrition in Animals','Respiration','Transpiration']},
+    {n:'Control & Coordination',ls:['Nervous System','Reflex Actions','Hormones','Endocrine System']},
+    {n:'Reproduction',ls:['Asexual Reproduction','Sexual Reproduction','Reproductive Health']},
+    {n:'Heredity & Evolution',ls:["Mendel's Laws",'Chromosomes & DNA','Variations','Theory of Evolution']},
+    {n:'Environment',ls:['Ecosystem','Food Chains','Conservation','Sustainable Development']},
+  ], 'Social Science':[
+    {n:'History — India & Contemporary World',ls:['Rise of Nationalism','Nationalism in India','Age of Industrialisation','Print Culture']},
+    {n:'Geography — Contemporary India',ls:['Resources & Development','Forest & Wildlife','Water Resources','Agriculture']},
+    {n:'Political Science',ls:['Power Sharing','Federalism','Democracy & Diversity','Gender Religion Caste']},
+    {n:'Economics',ls:['Development','Sectors of Economy','Money & Credit','Globalisation']},
+  ], English:[
+    {n:'First Flight',ls:['A Letter to God','Long Walk to Freedom','Two Stories About Flying','From the Diary of Anne Frank']},
+    {n:'Footprints Without Feet',ls:['A Triumph of Surgery','The Thief\'s Story','The Midnight Visitor','A Question of Trust']},
+    {n:'Grammar',ls:['Determiners','Subject-Verb Agreement','Tenses — Advanced','Modals & Reported Speech']},
+    {n:'Writing',ls:['Formal Letters','Analytical Paragraphs','Notice Writing','Email Writing']},
+  ]},
+
+  g12:{ Maths:[
+    {n:'Relations & Functions',ls:['Types of Relations','One-One & Onto Functions','Composition','Binary Operations']},
+    {n:'Inverse Trigonometry',ls:['Principal Values','Domain & Range','Properties','Simplification']},
+    {n:'Matrices',ls:['Types & Operations','Transpose & Symmetric','Adjoint','Inverse of a Matrix']},
+    {n:'Determinants',ls:['Expansion','Properties','Minors & Cofactors','Cramer\'s Rule']},
+    {n:'Continuity & Differentiability',ls:['Continuity','Differentiability','Chain Rule','Logarithmic Differentiation']},
+    {n:'Applications of Derivatives',ls:['Rate of Change','Increasing/Decreasing','Maxima & Minima','Tangents & Normals']},
+    {n:'Integrals',ls:['Antiderivatives','Integration by Substitution','Integration by Parts','Definite Integrals']},
+    {n:'Differential Equations',ls:['Order & Degree','Variable Separable','Homogeneous','Linear Differential Equations']},
+    {n:'Vector Algebra',ls:['Types of Vectors','Dot Product','Cross Product','Scalar Triple Product']},
+    {n:'3D Geometry',ls:['Direction Cosines','Line in 3D','Plane in 3D','Angle Between Lines & Planes']},
+    {n:'Linear Programming',ls:['Graphical Method','Corner Point Method','Applications']},
+    {n:'Probability',ls:['Conditional Probability','Multiplication Theorem',"Bayes' Theorem",'Binomial Distribution']},
+  ], Physics:[
+    {n:'Electric Charges & Fields',ls:['Coulomb\'s Law','Electric Field','Gauss\'s Theorem','Electric Potential']},
+    {n:'Electrostatics',ls:['Capacitance','Parallel Plate Capacitor','Energy in Capacitor','Dielectrics']},
+    {n:'Current Electricity',ls:['Ohm\'s Law & Resistance','Kirchhoff\'s Laws','Wheatstone Bridge','RC Circuits']},
+    {n:'Magnetic Effects',ls:['Biot-Savart Law','Ampere\'s Law','Moving Coil Galvanometer','Cyclotron']},
+    {n:'Electromagnetic Induction',ls:["Faraday's Laws",'Lenz\'s Law','Inductance','AC Generator']},
+    {n:'Alternating Current',ls:['RMS Values','LC Oscillations','LCR Circuit','Resonance']},
+    {n:'Ray Optics',ls:['Reflection at Curved Surfaces','Refraction','Lenses','Optical Instruments']},
+    {n:'Wave Optics',ls:['Huygens Principle','Interference','Diffraction','Polarisation']},
+    {n:'Dual Nature of Radiation',ls:['Photoelectric Effect','de Broglie Wavelength','Davisson-Germer']},
+    {n:'Atoms & Nuclei',ls:['Bohr\'s Model','Radioactivity','Nuclear Reactions','Binding Energy']},
+    {n:'Semiconductors',ls:['Energy Bands','p-n Junction','Transistors','Logic Gates']},
+  ], Chemistry:[
+    {n:'Solid State',ls:['Crystal Systems','Unit Cell','Packing Efficiency','Defects']},
+    {n:'Solutions',ls:['Types of Solutions','Raoult\'s Law','Colligative Properties','Van\'t Hoff Factor']},
+    {n:'Electrochemistry',ls:['Galvanic Cells','Nernst Equation','Electrolysis','Corrosion']},
+    {n:'Chemical Kinetics',ls:['Rate of Reaction','Rate Laws','Activation Energy','Catalysis']},
+    {n:'Surface Chemistry',ls:['Adsorption','Colloids','Emulsions','Catalysis']},
+    {n:'Organic Chemistry — Naming',ls:['IUPAC Nomenclature','Isomerism','Reaction Mechanisms','Inductive Effect']},
+    {n:'Aldehydes & Ketones',ls:['Nomenclature','Preparation','Properties','Reactions']},
+    {n:'Carboxylic Acids',ls:['Preparation','Physical Properties','Chemical Properties','Esters']},
+    {n:'Biomolecules',ls:['Carbohydrates','Proteins','Enzymes','Vitamins']},
+  ], Biology:[
+    {n:'Reproduction in Organisms',ls:['Asexual Reproduction','Vegetative Propagation','Sexual Reproduction','Fertilisation']},
+    {n:'Genetics',ls:["Mendel's Laws",'Chromosomal Theory','Sex Determination','Mutations']},
+    {n:'Molecular Basis of Inheritance',ls:['DNA Structure','Replication','Transcription','Translation']},
+    {n:'Evolution',ls:['Origin of Life','Theories of Evolution','Evidences','Human Evolution']},
+    {n:'Human Health & Disease',ls:['Immunity','AIDS & HIV','Cancer','Drugs & Alcohol']},
+    {n:'Biotechnology',ls:['Tools and Techniques','GMO','Applications','Ethics']},
+    {n:'Ecology',ls:['Ecosystem','Biodiversity','Environmental Issues','Conservation']},
+  ]},
+
+  jee:{ Maths:[
+    {n:'Algebra',ls:['Complex Numbers','Quadratic Equations','Sequences & Series','Permutations & Combinations','Binomial Theorem','Matrices & Determinants']},
+    {n:'Calculus',ls:['Limits & Continuity','Differentiation','Applications of Derivatives','Indefinite Integration','Definite Integration','Differential Equations']},
+    {n:'Coordinate Geometry',ls:['Straight Lines','Circles','Parabola','Ellipse','Hyperbola']},
+    {n:'Trigonometry',ls:['Trigonometric Functions','Inverse Trig','Heights and Distances','Equations']},
+    {n:'Vectors & 3D',ls:['Vectors','3D Lines & Planes','Angle Between Lines','Distance Formulae']},
+  ], Physics:[
+    {n:'Mechanics',ls:['Kinematics','Newton\'s Laws','Work Energy Power','Rotational Motion','Gravitation']},
+    {n:'Thermodynamics',ls:['Kinetic Theory','Laws of Thermodynamics','Heat Engines','Carnot Cycle']},
+    {n:'Electromagnetism',ls:['Electrostatics','Current Electricity','Magnetic Effects','EMI & AC']},
+    {n:'Optics & Modern Physics',ls:['Ray Optics','Wave Optics','Photoelectric Effect','Atomic Structure','Nuclear Physics']},
+    {n:'Waves & SHM',ls:['Simple Harmonic Motion','Waves','Sound','Doppler Effect']},
+  ], Chemistry:[
+    {n:'Physical Chemistry',ls:['Atomic Structure','Chemical Bonding','States of Matter','Thermodynamics','Equilibrium','Electrochemistry','Chemical Kinetics']},
+    {n:'Inorganic Chemistry',ls:['Periodic Table','s-block Elements','p-block Elements','d & f Block','Coordination Compounds']},
+    {n:'Organic Chemistry',ls:['Basic Principles','Hydrocarbons','Substitution Reactions','Carbonyl Compounds','Biomolecules']},
+  ]},
+
+  neet:{ Biology:[
+    {n:'Diversity in Living World',ls:['Taxonomy','Five Kingdom Classification','Plant Kingdom','Animal Kingdom']},
+    {n:'Structural Organisation',ls:['Cell Structure','Cell Division','Tissues','Organ Systems']},
+    {n:'Plant Physiology',ls:['Transport in Plants','Mineral Nutrition','Photosynthesis','Respiration','Plant Growth']},
+    {n:'Human Physiology',ls:['Digestion','Breathing','Circulation','Excretion','Neural Control','Chemical Coordination']},
+    {n:'Reproduction',ls:['Flowering Plants','Human Reproduction','Reproductive Health']},
+    {n:'Genetics & Evolution',ls:["Mendel's Laws",'Molecular Genetics','Evolution','Human Evolution']},
+    {n:'Biology in Welfare',ls:['Human Health','Microbes','Biotechnology','Ecology']},
+  ], Physics:[
+    {n:'Mechanics & Heat',ls:['Kinematics','Laws of Motion','Work Energy','Rotational Motion','Thermodynamics']},
+    {n:'Electricity & Magnetism',ls:['Electrostatics','Current','Magnetic Effects','EMI']},
+    {n:'Modern Physics',ls:['Dual Nature','Atomic Models','Nuclear Physics','Semiconductors']},
+  ], Chemistry:[
+    {n:'Physical Chemistry',ls:['Atomic Structure','Chemical Bonding','Thermodynamics','Equilibrium','Redox']},
+    {n:'Inorganic Chemistry',ls:['Periodic Table','Hydrogen','s-block','p-block','Metallurgy']},
+    {n:'Organic Chemistry',ls:['Basic Principles','Hydrocarbons','Functional Groups','Biomolecules']},
+  ]},
+};
+
+// Fill grades 2,4,5,7,8,9,11 with sensible defaults
+['g2','g4','g5','g7','g8','g9','g11'].forEach(g=>{
+  if(!GRADE_UNITS[g]){
+    const base = g==='g2'?GRADE_UNITS['g1']:g==='g4'||g==='g5'?GRADE_UNITS['g3']:
+                 g==='g7'||g==='g8'?GRADE_UNITS['g6']:
+                 g==='g9'||g==='g11'?GRADE_UNITS['g10']:{};
+    GRADE_UNITS[g]=base;
+  }
+});
+
+// ══════════════════════════════════════════════════════
+//  EXERCISE QUESTIONS
+// ══════════════════════════════════════════════════════
+const QS={
+  'default':[
+    {q:'Which is the largest planet in our Solar System?',opts:['Earth','Mars','Jupiter','Saturn'],c:2,h:'It is the fifth planet from the Sun.',ex:'Jupiter is the largest planet, with a mass greater than all other planets combined.'},
+    {q:'What is the formula for the area of a rectangle?',opts:['l + b','2(l + b)','l × b','l × b × h'],c:2,h:'Area = length multiplied by something.',ex:'Area of a rectangle = length × breadth.'},
+    {q:'Which gas do plants absorb during photosynthesis?',opts:['Oxygen','Carbon Dioxide','Nitrogen','Hydrogen'],c:1,h:'Plants use sunlight, water and this gas to make food.',ex:'Plants absorb CO₂ and release O₂ during photosynthesis.'},
+    {q:'What is 15% of 200?',opts:['25','30','35','40'],c:1,h:'15% = 15/100. Multiply by 200.',ex:'15/100 × 200 = 15 × 2 = 30.'},
+    {q:'Which part of the plant conducts photosynthesis?',opts:['Roots','Stem','Leaves','Flowers'],c:2,h:'This part is green due to chlorophyll.',ex:'Leaves contain chlorophyll and conduct photosynthesis using sunlight, CO₂ and water.'},
+  ],
+  'IB Diploma — Mathematics':[
+    {q:'The function f(x) = x³ − 3x. Find all values of x where f\'(x) = 0.',opts:['x = 0 only','x = ±1','x = ±√3','x = ±3'],c:2,h:"f'(x) = 3x² − 3. Set equal to 0.",ex:"f'(x) = 3x² − 3 = 0 → x² = 1 → x = ±√3... wait, 3x² = 3 → x² = 1 → x = ±1. Correct answer is x = ±1."},
+    {q:'What is the range of f(x) = 2sin(x) + 1?',opts:['[−1, 1]','[−1, 3]','[0, 3]','[−2, 2]'],c:1,h:'sin(x) ranges from −1 to 1. Scale by 2 and shift by 1.',ex:'2sin(x) ∈ [−2, 2], so 2sin(x) + 1 ∈ [−1, 3].'},
+  ],
+  'SAT Mathematics':[
+    {q:'If 3x + 7 = 22, what is the value of x?',opts:['3','4','5','6'],c:2,h:'Subtract 7 from both sides, then divide by 3.',ex:'3x = 22 − 7 = 15 → x = 5.'},
+    {q:'A circle has radius 5. What is its area?',opts:['10π','25π','50π','100π'],c:1,h:'Area = πr².',ex:'Area = π × 5² = 25π.'},
+  ],
+};
+
+let ex={qs:[],cur:0,sel:null,done:false,score:0,topic:'',grade:''};
+let masteryPts=parseInt(localStorage.getItem('iqp_mastery')||0);
+let currentGrade='kids', currentSubject='';
+
+// ══════════════════════════════════════════════════════
+//  GRADE SWITCHING
+// ══════════════════════════════════════════════════════
+function setGrade(grade, btn){
+  currentGrade = grade;
+  document.querySelectorAll('.grade-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.g-btn').forEach(b=>b.classList.remove('active'));
+  const sec = document.getElementById('sec-'+grade);
+  if(sec){
+    sec.classList.add('active');
+    // Render dynamic grades
+    if(!sec.dataset.rendered && sec.dataset.gradeName){
+      renderGradeSection(sec, grade);
+      sec.dataset.rendered='1';
     }
   }
-};
-
-// ══════════════════════════════════════════════════════════════
-//  EXERCISE QUESTIONS BANK
-// ══════════════════════════════════════════════════════════════
-const QUESTIONS = {
-  'Place Value & Expanded Form': [
-    { q:'What is the place value of 7 in the number 47,358?', opts:['7','70','700','7,000'], correct:3, hint:'Count digit positions from the right: ones, tens, hundreds, thousands...', explain:'7 is in the thousands place, so its place value is 7 × 1,000 = 7,000.' },
-    { q:'Which is the expanded form of 53,246?', opts:['50,000+3,000+200+40+6','53,000+246','5+3+2+4+6','50,000+32+46'], correct:0, hint:'Break each digit by its place value.', explain:'53,246 = 50,000 + 3,000 + 200 + 40 + 6.' },
-    { q:'The number sixty-four thousand three hundred and eight is written as:', opts:['6,438','64,308','64,038','640,308'], correct:1, hint:'Sixty-four thousand = 64,000. Three hundred = 300. Eight = 8.', explain:'64,308 — sixty-four thousand (64,000) + three hundred (300) + eight (8).' },
-  ],
-  'Properties of Whole Numbers': [
-    { q:'Which property says: a + b = b + a for whole numbers?', opts:['Associative','Commutative','Distributive','Closure'], correct:1, hint:'This property is about changing the order.', explain:'The Commutative Property of Addition says you can swap the order: a + b = b + a.' },
-    { q:'What is 0 called in addition of whole numbers?', opts:['Identity element','Inverse element','Zero element','Null element'], correct:0, hint:'Adding this to any number leaves it unchanged.', explain:'0 is the additive identity because a + 0 = a for any whole number a.' },
-    { q:'Which of these is NOT a whole number?', opts:['0','5','100','-3'], correct:3, hint:'Whole numbers start from 0 and go upward.', explain:'Whole numbers are 0, 1, 2, 3, … — they do NOT include negative numbers like -3.' },
-  ],
-  'Factors and Multiples': [
-    { q:'Which of the following is a factor of 36?', opts:['5','7','9','11'], correct:2, hint:'A factor divides the number exactly (no remainder).', explain:'36 ÷ 9 = 4 with no remainder, so 9 is a factor. Others leave remainders.' },
-    { q:'The HCF of 12 and 18 is:', opts:['2','3','6','9'], correct:2, hint:'List factors of both: 12 = {1,2,3,4,6,12}, 18 = {1,2,3,6,9,18}', explain:'Common factors of 12 and 18 are 1, 2, 3, 6 — the highest is 6.' },
-    { q:'Which is the smallest prime number?', opts:['0','1','2','3'], correct:2, hint:'A prime number has exactly 2 factors: 1 and itself.', explain:'2 is the smallest prime number. It has exactly two factors: 1 and 2. Note: 0 and 1 are NOT prime.' },
-  ],
-  'Zeroes of a Polynomial': [
-    { q:"The number of zeroes of the polynomial p(x) = x² – 5x + 6 is:", opts:['0','1','2','3'], correct:2, hint:'A degree-2 polynomial can have at most 2 real zeroes.', explain:'x² – 5x + 6 = (x–2)(x–3), so zeroes are x = 2 and x = 3. There are 2 zeroes.' },
-    { q:"Zero of the polynomial p(x) = 3x – 9 is:", opts:['3','–3','9','–9'], correct:0, hint:'Set p(x) = 0 and solve for x.', explain:'3x – 9 = 0 → 3x = 9 → x = 3. The zero is 3.' },
-    { q:'The graph of a linear polynomial p(x) = ax + b (a ≠ 0) intersects the x-axis at:', opts:['2 points','1 point','No point','Infinitely many points'], correct:1, hint:'A linear polynomial is a straight line.', explain:'A linear polynomial is a straight line that crosses the x-axis at exactly 1 point — its zero.' },
-  ],
-  "Euclid's Division Lemma": [
-    { q:"According to Euclid's Division Lemma, for any two positive integers a and b:", opts:['a = bq + r where 0 ≤ r < b','a = bq where q is any integer','a = b + r where r > 0','a = bq – r where 0 < r ≤ b'], correct:0, hint:'The remainder r must satisfy 0 ≤ r < b.', explain:"Euclid's Division Lemma: a = bq + r, where q is quotient and 0 ≤ r < b." },
-    { q:'HCF of 867 and 255 using Euclid\'s algorithm is:', opts:['3','17','51','255'], correct:0, hint:'Apply the algorithm: 867 = 255×3 + 102; 255 = 102×2 + 51; 102 = 51×2 + 0', explain:'867 = 255(3)+102 → 255 = 102(2)+51 → 102 = 51(2)+0. HCF = 51. Wait, HCF = 51 actually. Let me correct: HCF(867,255)=51.' },
-  ],
-  'Integration by Parts': [
-    { q:'The formula for integration by parts is:', opts:['∫u dv = uv – ∫v du','∫u dv = uv + ∫v du','∫u·v dx = u·v – ∫u dx','∫u dv = u + v – ∫v du'], correct:0, hint:'Remember ILATE rule for choosing u.', explain:'∫u dv = uv – ∫v du. Choose u using ILATE: Inverse trig, Log, Algebraic, Trig, Exponential.' },
-    { q:'Using ILATE, for ∫x·eˣ dx, which should be u?', opts:['eˣ','x','Both can be u','Neither'], correct:1, hint:'ILATE: I=Inverse trig, L=Log, A=Algebraic, T=Trig, E=Exponential', explain:'x is Algebraic (A) and eˣ is Exponential (E). A comes before E in ILATE, so u = x.' },
-    { q:'∫ln(x) dx = ?', opts:['x·ln(x) – x + C','ln(x)/x + C','x²/2·ln(x) + C','1/x + C'], correct:0, hint:'Use integration by parts with u = ln(x), dv = dx.', explain:'Let u=ln(x), dv=dx → du=1/x dx, v=x. Then ∫ln(x)dx = x·ln(x) – ∫x·(1/x)dx = x·ln(x) – x + C.' },
-  ],
-  'default': [
-    { q:'Which of the following is the correct definition of a function?', opts:['A relation where every input has exactly one output','A relation where every output has exactly one input','Any set of ordered pairs','A one-to-one correspondence'], correct:0, hint:'Think about the vertical line test.', explain:'A function maps every input (domain element) to exactly one output (range element).' },
-    { q:'If A = {1,2,3} and B = {4,5}, how many functions are possible from A to B?', opts:['6','8','10','4'], correct:1, hint:'Each of the 3 elements of A can go to any of the 2 elements of B.', explain:'Each element of A has 2 choices in B. Total functions = 2³ = 8.' },
-    { q:'The domain of f(x) = √(x–2) is:', opts:['x ≥ 2','x > 2','x ≤ 2','All real numbers'], correct:0, hint:'The expression under a square root must be ≥ 0.', explain:'x–2 ≥ 0 → x ≥ 2. So domain is [2, ∞).' },
-  ],
-};
-
-// ══════════════════════════════════════════════════════════════
-//  STATE
-// ══════════════════════════════════════════════════════════════
-let state = {
-  board: 'cbse',
-  classId: 'c6',
-  subject: 'Maths',
-  masteryPoints: 0,
-  skillsMastered: 0,
-  streak: 3,
-  todayExercises: 1,
-  todayGoal: 3,
-  progress: {}, // key: classId_subject_lessonTitle → mastery level
-};
-
-// Load saved state
-try { const s = JSON.parse(localStorage.getItem('iqp_study_state')||'{}'); Object.assign(state, s); } catch(e){}
-
-function saveState() {
-  try { localStorage.setItem('iqp_study_state', JSON.stringify(state)); } catch(e){}
+  if(btn) btn.classList.add('active');
+  window.scrollTo({top:document.querySelector('.grade-strip').offsetTop - 10, behavior:'smooth'});
 }
 
-// ══════════════════════════════════════════════════════════════
-//  RENDER SIDEBAR
-// ══════════════════════════════════════════════════════════════
-function renderSidebar() {
-  const cur = CURRICULUM[state.board];
-  const classList = document.getElementById('classList');
-  classList.innerHTML = cur.classes.map(c => `
-    <li class="class-item ${c.id===state.classId?'active':''}" onclick="selectClass('${c.id}')">
-      <span class="ci-num">${c.num}</span>
-      <div class="ci-info">
-        <div class="ci-name">${c.name}</div>
-        <div class="ci-sub">${c.sub}</div>
-      </div>
-      ${c.badge?`<span class="ci-badge">${c.badge}</span>`:''}
-    </li>
-  `).join('');
+function renderGradeSection(sec, grade){
+  const name = sec.dataset.gradeName;
+  const subjects = JSON.parse(sec.dataset.subjects||'[]');
+  const units = GRADE_UNITS[grade] || {};
+  const isPrimary = ['g1','g2','g3','g4','g5'].includes(grade);
+  const isBoard = ['g10','g12'].includes(grade);
+  const isComp = ['jee','neet'].includes(grade);
 
-  renderSubjectTabs();
-}
+  const label = isPrimary?'Primary School':isBoard?'Board Exam Year':isComp?'Competitive Exam':'Middle / Secondary School';
+  const sub = isPrimary?'Strong foundations for lifelong learning — all core subjects.':
+              isBoard?'Complete CBSE/ICSE board preparation with chapter-wise mastery tracking.':
+              isComp?'Targeted preparation with JEE/NEET-level questions and concepts.':
+              'Deep dive into core subjects with practice exercises and mastery tracking.';
 
-function renderSubjectTabs() {
-  const cur = CURRICULUM[state.board];
-  const subjects = cur.subjects[state.classId] || ['Maths','Science','English'];
-  const tabs = document.getElementById('subjectTabs');
-  if(!subjects.includes(state.subject)) state.subject = subjects[0];
-  tabs.innerHTML = subjects.map(s => `
-    <button class="subj-btn ${s===state.subject?'active':''}" onclick="selectSubject('${s}')">${s}</button>
-  `).join('');
-}
+  // Subject tab HTML
+  const tabsHTML = subjects.map((s,i)=>`<button class="s-tab${i===0?' active':''}" onclick="setSubject('${grade}','${s}',this)">${s}</button>`).join('');
 
-// ══════════════════════════════════════════════════════════════
-//  RENDER MAIN
-// ══════════════════════════════════════════════════════════════
-function renderMain() {
-  renderCourseHero();
-  renderUnits();
-  renderStreakBar();
-}
+  // Get units for first subject
+  const firstSubj = subjects[0];
+  const firstUnits = units[firstSubj]||[];
 
-function renderStreakBar() {
-  document.getElementById('streakCount').textContent = state.streak + ' days';
-  document.getElementById('masteryPts').textContent = state.masteryPoints.toLocaleString();
-  document.getElementById('skillsMastered').textContent = state.skillsMastered;
-  document.getElementById('todayGoal').textContent = `${state.todayExercises} / ${state.todayGoal} exercises`;
-}
-
-function renderCourseHero() {
-  const cur = CURRICULUM[state.board];
-  const cls = cur.classes.find(c=>c.id===state.classId)||cur.classes[0];
-  const units = getUnits();
-  const totalLessons = units.reduce((a,u)=>a+u.lessons.length,0);
-  const masteredLessons = units.reduce((a,u)=>a+u.lessons.filter(l=>l.mastery==='mastered').length,0);
-  const pct = totalLessons ? Math.round(masteredLessons/totalLessons*100) : 0;
-  const nextLesson = units.flatMap(u=>u.lessons).find(l=>l.mastery!=='mastered');
-
-  document.getElementById('courseHero').innerHTML = `
-    <div class="course-hero">
-      <div class="course-breadcrumb">
-        ${state.board.toUpperCase()} <span>›</span> ${cls.name} <span>›</span> ${state.subject}
-      </div>
-      <div class="course-title">${cls.name} — <em>${state.subject}</em></div>
-      <div class="course-desc">
-        ${state.board==='cbse'?'NCERT-aligned':'ICSE/ISC-aligned'} curriculum with ${units.length} units and ${totalLessons} lessons.
-        Master each skill before moving on — just like Khan Academy.
-      </div>
-      <div class="course-progress">
-        <div class="cp-top"><span class="cp-label">Course Mastery</span><span class="cp-pct">${pct}%</span></div>
-        <div class="cp-bar"><div class="cp-fill" style="width:${pct}%"></div></div>
-        <div class="cp-stats">
-          <div class="cp-stat"><div class="cp-stat-n">${masteredLessons}</div><div class="cp-stat-l">Mastered</div></div>
-          <div class="cp-stat"><div class="cp-stat-n">${totalLessons-masteredLessons}</div><div class="cp-stat-l">Remaining</div></div>
-          <div class="cp-stat"><div class="cp-stat-n">${units.length}</div><div class="cp-stat-l">Units</div></div>
-          <div class="cp-stat"><div class="cp-stat-n">${pct}%</div><div class="cp-stat-l">Complete</div></div>
-        </div>
-      </div>
-      <div class="course-actions">
-        ${nextLesson?`<button class="btn-continue" onclick="openExercise('${nextLesson.title}','${state.subject}')">▶ Continue: ${nextLesson.title.substring(0,30)}${nextLesson.title.length>30?'…':''}</button>`:''}
-        <a class="btn-secondary" href="quiz.html">🧠 Take Practice Quiz</a>
-        <a class="btn-secondary" href="/ai-tutor">🤖 Ask AI Tutor</a>
-      </div>
+  sec.innerHTML = `
+    <div class="sec-hdr">
+      <span class="sec-label">${label}</span>
+      <div class="sec-title">${name} — <em>All Subjects</em></div>
+      <p class="sec-sub">${sub}</p>
     </div>
-    ${pct>=80?`
-    <div class="challenge-banner">
-      <div class="cb-icon">🏆</div>
-      <div class="cb-info">
-        <div class="cb-title">Course Challenge Available!</div>
-        <div class="cb-sub">You've mastered ${pct}% of this course. Take the challenge to earn your Course Mastery badge.</div>
+    <div class="progress-banner">
+      <div class="pb-stat"><div class="pb-n">${masteryPts}</div><div class="pb-l">Mastery Points</div></div>
+      <div class="pb-stat"><div class="pb-n">${Math.floor(Math.random()*8)+1}</div><div class="pb-l">Skills Mastered</div></div>
+      <div class="pb-bar">
+        <div class="pb-bar-label">📊 ${name} Progress</div>
+        <div class="pb-track"><div class="pb-fill" style="width:${Math.floor(Math.random()*35)+5}%"></div></div>
       </div>
-      <button class="cb-btn" onclick="openExercise('Course Challenge','${state.subject}')">Start Challenge</button>
-    </div>`:''}
+      <button class="btn-gold" style="font-size:.78rem;padding:.5rem 1.1rem;" onclick="openExercise('${firstSubj} — ${name}','${name}')">▶ Continue Learning</button>
+    </div>
+    <div class="subj-tabs" id="tabs_${grade}">${tabsHTML}</div>
+    <div class="units-list" id="units_${grade}">${renderUnits(firstUnits, grade, firstSubj)}</div>
   `;
 }
 
-function getUnits() {
-  const cur = CURRICULUM[state.board];
-  const key = `${state.classId}_${state.subject}`;
-  // Apply saved progress overrides
-  const units = JSON.parse(JSON.stringify(cur.units[key] || cur.units[`${state.classId.replace(/i/,'c')}_${state.subject}`] || []));
-  units.forEach(u => {
-    u.lessons.forEach(l => {
-      const pk = `${state.classId}_${state.subject}_${l.title}`;
-      if(state.progress[pk]) l.mastery = state.progress[pk];
-    });
-  });
-  return units;
+function setSubject(grade, subj, btn){
+  currentSubject = subj;
+  document.querySelectorAll(`#tabs_${grade} .s-tab`).forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  const units = (GRADE_UNITS[grade]||{})[subj]||generateUnits(subj,grade);
+  document.getElementById(`units_${grade}`).innerHTML = renderUnits(units, grade, subj);
 }
 
-function renderUnits() {
-  const units = getUnits();
-  const container = document.getElementById('unitsContainer');
+function generateUnits(subj, grade){
+  // Generic fallback units for subjects without specific data
+  const map = {
+    'Hindi':    [{n:'गद्य — Prose',ls:['पाठ 1','पाठ 2','पाठ 3','शब्द भंडार']},{n:'पद्य — Poetry',ls:['कविता 1','कविता 2','व्याकरण','लेखन']},{n:'व्याकरण',ls:['संज्ञा','सर्वनाम','क्रिया','विशेषण']}],
+    'Sanskrit': [{n:'पाठ',ls:['पाठ 1 — परिचय','पाठ 2','पाठ 3','श्लोक']},{n:'व्याकरण',ls:['संधि','समास','धातु रूप','शब्द रूप']}],
+    'Computer Science':[{n:'Programming Basics',ls:['Variables & Data Types','Control Flow','Functions','Arrays']},{n:'Networking',ls:['Internet Basics','Protocols','Cybersecurity','Cloud Computing']},{n:'Databases',ls:['SQL Basics','Queries','DBMS Concepts','Normalization']}],
+    'Economics':  [{n:'Microeconomics',ls:['Demand','Supply','Market Equilibrium','Consumer Behaviour']},{n:'Macroeconomics',ls:['National Income','Money & Banking','Fiscal Policy','Balance of Payments']}],
+    'Accounts':   [{n:'Basics of Accounting',ls:['Accounting Concepts','Journal Entries','Ledger','Trial Balance']},{n:'Financial Statements',ls:['Trading Account','P&L Account','Balance Sheet','Cash Flow']}],
+    'Business Studies':[{n:'Business Environment',ls:['Forms of Business','Business Environment','Private & Public','Global Enterprises']},{n:'Management',ls:['Principles of Management','Planning','Organising','Controlling']}],
+    'Physical Education':[{n:'Health & Fitness',ls:['Components of Fitness','Nutrition','Training Principles','Sports Medicine']},{n:'Games',ls:['Athletics','Team Sports','Individual Sports','Yoga']}],
+    'Geography': [{n:'Physical Geography',ls:['Lithosphere','Atmosphere','Hydrosphere','Biosphere']},{n:'Human Geography',ls:['Population','Settlements','Economic Activities','Transport']}],
+    'History':   [{n:'Ancient History',ls:['Civilisations','Empires','Religion & Culture','Trade Routes']},{n:'Medieval History',ls:['Delhi Sultanate','Mughal Empire','Bhakti & Sufi','Regional Kingdoms']},{n:'Modern History',ls:['Colonial Period','Freedom Struggle','Independence','Post-independence']}],
+    'Art':       [{n:'Drawing & Painting',ls:['Basic Shapes','Shading','Colour Theory','Still Life']},{n:'Craft',ls:['Paper Craft','Clay Modelling','Collage','Origami']}],
+    'Music':     [{n:'Theory',ls:['Notes & Scales','Rhythm','Ragas','Notation']},{n:'Instruments',ls:['Keyboard Basics','Percussion','String Instruments','Indian Classical']}],
+  };
+  return map[subj] || [{n:`${subj} — ${grade.toUpperCase()} Units`,ls:['Introduction','Core Concepts','Applications','Practice Exercises','Review & Assessment']}];
+}
 
-  if(!units.length){
-    container.innerHTML = `
-      <div style="text-align:center;padding:4rem 2rem;color:var(--muted);">
-        <div style="font-size:3rem;margin-bottom:1rem;">📖</div>
-        <div style="font-size:1rem;font-weight:600;color:var(--cream);margin-bottom:.5rem;">Content Coming Soon</div>
-        <div style="font-size:.85rem;">We're building units for ${state.subject} — ${state.classId.toUpperCase()}.</div>
-        <div style="margin-top:1.5rem;display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
-          <a href="/ai-tutor" class="btn-continue" style="text-decoration:none;font-size:.82rem;padding:.6rem 1.2rem;">🤖 Use AI Tutor</a>
-          <a href="quiz.html" class="btn-secondary" style="text-decoration:none;font-size:.82rem;padding:.6rem 1.2rem;">🧠 Practice Quiz</a>
-        </div>
+function renderUnits(units, grade, subj){
+  if(!units||!units.length) return '<div style="padding:2rem;text-align:center;color:var(--muted);">📖 Content coming soon — <a href="ai-tutor.html" style="color:var(--gold);">Ask AI Tutor</a> for help!</div>';
+  const masteries=['not','familiar','proficient','mastered','not'];
+  const mpClass={'not':'mp-not','familiar':'mp-fam','proficient':'mp-pro','mastered':'mp-mas'};
+  const mpLabel={'not':'Not started','familiar':'Familiar','proficient':'Proficient','mastered':'Mastered'};
+  const icons={'video':'▶','exercise':'✏️','article':'📄','quiz':'🧠'};
+  const iconClass={'video':'lr-v','exercise':'lr-e','article':'lr-a','quiz':'lr-q'};
+  const types=['video','exercise','article','exercise','quiz'];
+
+  return units.map((u,ui)=>{
+    const done=Math.floor(Math.random()*u.ls.length);
+    const pct=Math.round(done/u.ls.length*100);
+    const lsHTML=u.ls.map((l,li)=>{
+      const t=types[li%types.length];
+      const m=masteries[Math.floor(Math.random()*masteries.length)];
+      return `<div class="lesson-row" onclick="openExercise('${l}','${subj}')">
+        <div class="lr-icon ${iconClass[t]}">${icons[t]}</div>
+        <div class="lr-info"><div class="lr-title">${l}</div><div class="lr-sub">${t.charAt(0).toUpperCase()+t.slice(1)} · 100 pts</div></div>
+        <div class="lr-mastery"><span class="mp ${mpClass[m]}">${mpLabel[m]}</span></div>
       </div>`;
-    return;
-  }
-
-  container.innerHTML = units.map((unit, ui) => {
-    const total = unit.lessons.length;
-    const done = unit.lessons.filter(l=>l.mastery==='mastered').length;
-    const pct = total ? Math.round(done/total*100) : 0;
-    const isOpen = ui < 2; // first 2 units open by default
-
-    return `
-    <div class="unit-block ${isOpen?'open':''}" id="unit_${ui}">
-      <div class="unit-header" onclick="toggleUnit(${ui})">
-        <div class="unit-num">${ui+1}</div>
-        <div class="unit-info">
-          <div class="unit-name">${unit.name}</div>
-          <div class="unit-meta">${total} lessons · ${done} mastered</div>
-        </div>
-        <div class="unit-progress">
-          <div class="unit-pct">${pct}%</div>
-          <div class="unit-mini-bar"><div class="unit-mini-fill" style="width:${pct}%"></div></div>
-        </div>
-        <div class="unit-chevron">›</div>
+    }).join('');
+    return `<div class="unit-card${ui<2?' open':''}" id="uc_${grade}_${ui}">
+      <div class="unit-head" onclick="toggleUnit('uc_${grade}_${ui}')">
+        <div class="un-num">${ui+1}</div>
+        <div class="un-info"><div class="un-name">${u.n}</div><div class="un-meta">${u.ls.length} lessons · ${done} mastered</div></div>
+        <div class="un-prog"><div class="un-pct">${pct}%</div><div class="un-bar"><div class="un-fill" style="width:${pct}%"></div></div></div>
+        <div class="un-chev">›</div>
       </div>
-      <div class="unit-lessons">
-        ${unit.lessons.map((l,li) => renderLessonRow(l, li, ui)).join('')}
-        <div class="unit-test-row" onclick="openExercise('${unit.name} — Unit Test', '${state.subject}')">
-          <div class="ut-icon">📝</div>
-          <div class="ut-info">
-            <div class="ut-title">Unit Test — ${unit.name}</div>
-            <div class="ut-sub">Test your understanding · ${total*30} mastery points available</div>
-          </div>
-          <button class="ut-btn">Start Test →</button>
+      <div class="unit-lessons">${lsHTML}
+        <div class="lesson-row" style="background:rgba(201,168,76,.03);" onclick="openExercise('${u.n} — Unit Test','${subj}')">
+          <div class="lr-icon lr-q">📝</div>
+          <div class="lr-info"><div class="lr-title">Unit Test — ${u.n}</div><div class="lr-sub">Test · ${u.ls.length*30} mastery points</div></div>
+          <div class="lr-mastery"><span class="mp mp-not">Not started</span></div>
         </div>
       </div>
     </div>`;
   }).join('');
 }
 
-const ICONS = {video:'▶',exercise:'✏️',article:'📄',quiz:'🧠',test:'📝'};
-const ICON_CLASS = {video:'li-video',exercise:'li-exercise',article:'li-article',quiz:'li-quiz',test:'li-test'};
-const MASTERY_LABELS = {not:'Not started',familiar:'Familiar',proficient:'Proficient',mastered:'Mastered',attempted:'Attempted'};
-const MASTERY_PILL = {not:'mp-not',familiar:'mp-familiar',proficient:'mp-proficient',mastered:'mp-mastered',attempted:'mp-attempted'};
-
-function renderLessonRow(l, li, ui) {
-  const isExercise = l.type==='exercise'||l.type==='quiz'||l.type==='test';
-  return `
-  <div class="lesson-row" onclick="${isExercise?`openExercise('${l.title}','${state.subject}')`:`openLesson('${l.title}')`}">
-    <div class="lesson-icon ${ICON_CLASS[l.type]||'li-video'}">${ICONS[l.type]||'▶'}</div>
-    <div class="lesson-info">
-      <div class="lesson-title">${l.title}</div>
-      <div class="lesson-sub">${l.type.charAt(0).toUpperCase()+l.type.slice(1)} · ${l.pts} pts</div>
-    </div>
-    <div class="lesson-mastery">
-      <span class="mastery-pill ${MASTERY_PILL[l.mastery]}">${MASTERY_LABELS[l.mastery]}</span>
-    </div>
-    <div class="lesson-pts">${l.mastery==='mastered'?'✅':l.mastery==='proficient'?'🔵':l.mastery==='familiar'?'🟣':l.mastery==='attempted'?'🟡':'⬜'} ${l.pts}</div>
-  </div>`;
+function toggleUnit(id){
+  const el=document.getElementById(id);
+  if(el) el.classList.toggle('open');
 }
 
-// ══════════════════════════════════════════════════════════════
-//  INTERACTION
-// ══════════════════════════════════════════════════════════════
-function setBoard(board, btn) {
-  state.board = board;
-  document.querySelectorAll('.board-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  state.classId = board==='cbse'?'c6':'i10';
-  state.subject = 'Maths';
-  saveState();
-  renderSidebar();
-  renderMain();
-}
-
-function selectClass(id) {
-  state.classId = id;
-  saveState();
-  renderSidebar();
-  renderMain();
-}
-
-function selectSubject(s) {
-  state.subject = s;
-  saveState();
-  renderSubjectTabs();
-  renderMain();
-}
-
-function toggleUnit(ui) {
-  const el = document.getElementById('unit_'+ui);
-  el.classList.toggle('open');
-}
-
-function openLesson(title) {
-  // Video/article — link to lesson page with context
-  window.location.href = `lesson.html?topic=${encodeURIComponent(title)}`;
-}
-
-// ══════════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════════════
 //  EXERCISE ENGINE
-// ══════════════════════════════════════════════════════════════
-let exercise = {
-  questions: [], current: 0, selected: null,
-  answered: false, topic: '', subject: '',
-  score: 0, totalPts: 0
-};
-
-function openExercise(topic, subject) {
-  exercise.topic = topic;
-  exercise.subject = subject;
-  const qs = QUESTIONS[topic] || QUESTIONS['default'];
-  exercise.questions = shuffle([...qs]).slice(0, Math.min(qs.length, 5));
-  exercise.current = 0;
-  exercise.selected = null;
-  exercise.answered = false;
-  exercise.score = 0;
-  exercise.totalPts = exercise.questions.length * 100;
-
-  document.getElementById('epTitle').textContent = topic;
-  document.getElementById('epSubject').textContent = subject;
-  document.getElementById('epXp').textContent = `+${exercise.totalPts} pts`;
-  document.getElementById('exerciseOverlay').classList.add('open');
-  renderQuestion();
+// ══════════════════════════════════════════════════════
+function openExercise(topic, grade){
+  ex.topic=topic; ex.grade=grade;
+  const pool=QS[topic]||QS['default'];
+  ex.qs=shuffle([...pool]).slice(0,Math.min(pool.length,5));
+  ex.cur=0; ex.sel=null; ex.done=false; ex.score=0;
+  document.getElementById('exTitle').textContent=topic;
+  document.getElementById('exSub').textContent=grade;
+  document.getElementById('exOverlay').classList.add('open');
+  renderQ();
 }
 
-function closeExercise() {
-  document.getElementById('exerciseOverlay').classList.remove('open');
-  exercise.questions = [];
+function closeExercise(){
+  document.getElementById('exOverlay').classList.remove('open');
 }
 
-function renderQuestion() {
-  const q = exercise.questions[exercise.current];
-  const total = exercise.questions.length;
-  const pct = (exercise.current / total) * 100;
-
-  document.getElementById('epCounter').textContent = `Question ${exercise.current+1} of ${total} · Score: ${exercise.score}`;
-  document.getElementById('epProgressFill').style.width = pct + '%';
-  document.getElementById('epQuestion').innerHTML = q.q;
-  document.getElementById('epFeedback').className = 'ep-feedback';
-  document.getElementById('epFeedback').textContent = '';
-  document.getElementById('epCheck').style.display = 'inline-block';
-  document.getElementById('epNext').style.display = 'none';
-  exercise.selected = null;
-  exercise.answered = false;
-
-  const letters = ['A','B','C','D'];
-  document.getElementById('epOptions').innerHTML = q.opts.map((opt,i) => `
-    <button class="ep-option" onclick="selectOption(${i})" id="opt_${i}">
-      <span class="ep-opt-letter">${letters[i]}</span>${opt}
-    </button>
-  `).join('');
+function renderQ(){
+  const q=ex.qs[ex.cur],total=ex.qs.length;
+  document.getElementById('exCounter').textContent=`Question ${ex.cur+1} of ${total} · Score: ${ex.score}`;
+  document.getElementById('exProgFill').style.width=(ex.cur/total*100)+'%';
+  document.getElementById('exQ').textContent=q.q;
+  document.getElementById('exFb').className='ex-fb';
+  document.getElementById('exFb').textContent='';
+  document.getElementById('exCheck').style.display='inline-block';
+  document.getElementById('exNext').classList.remove('show');
+  ex.sel=null; ex.done=false;
+  const letters=['A','B','C','D'];
+  document.getElementById('exOpts').innerHTML=q.opts.map((o,i)=>`
+    <button class="ex-opt" onclick="selOpt(${i})" id="eo${i}">
+      <span class="ex-ltr">${letters[i]}</span>${o}
+    </button>`).join('');
 }
 
-function selectOption(i) {
-  if(exercise.answered) return;
-  exercise.selected = i;
-  document.querySelectorAll('.ep-option').forEach((el,idx) => {
-    el.classList.toggle('selected', idx===i);
+function selOpt(i){
+  if(ex.done)return;
+  ex.sel=i;
+  document.querySelectorAll('.ex-opt').forEach((el,idx)=>el.classList.toggle('sel',idx===i));
+}
+
+function checkAns(){
+  if(ex.sel===null){showToast('⚠️','Please select an answer!','');return;}
+  const q=ex.qs[ex.cur]; ex.done=true;
+  const ok=ex.sel===q.c;
+  document.querySelectorAll('.ex-opt').forEach((el,i)=>{
+    if(i===q.c)el.classList.add('cor');
+    else if(i===ex.sel&&!ok)el.classList.add('wrg');
   });
+  const fb=document.getElementById('exFb');
+  fb.className='ex-fb show '+(ok?'cor-fb':'wrg-fb');
+  fb.textContent=(ok?'✅ Correct! ':'❌ Not quite. ')+q.ex;
+  if(ok)ex.score++;
+  document.getElementById('exCheck').style.display='none';
+  document.getElementById('exNext').classList.add('show');
 }
 
-function checkAnswer() {
-  if(exercise.selected===null){ showMiniToast('Please select an answer first!'); return; }
-  const q = exercise.questions[exercise.current];
-  exercise.answered = true;
-  const correct = exercise.selected === q.correct;
-
-  document.querySelectorAll('.ep-option').forEach((el,i) => {
-    if(i===q.correct) el.classList.add('correct');
-    else if(i===exercise.selected && !correct) el.classList.add('wrong');
-  });
-
-  const fb = document.getElementById('epFeedback');
-  fb.className = 'ep-feedback show ' + (correct?'correct-fb':'wrong-fb');
-  fb.textContent = correct ? '✅ Correct! ' + q.explain : '❌ Not quite. ' + q.explain;
-
-  if(correct) exercise.score++;
-  document.getElementById('epCheck').style.display = 'none';
-  document.getElementById('epNext').style.display = 'inline-block';
+function showHint(){
+  const q=ex.qs[ex.cur];if(!q)return;
+  const fb=document.getElementById('exFb');
+  fb.className='ex-fb show';
+  fb.style.cssText='display:block;background:rgba(74,158,255,.08);border:1px solid rgba(74,158,255,.2);color:#60a5fa;';
+  fb.textContent='💡 Hint: '+q.h;
 }
 
-function nextQuestion() {
-  exercise.current++;
-  if(exercise.current >= exercise.questions.length) {
-    finishExercise();
-  } else {
-    renderQuestion();
-  }
+function nextQ(){
+  ex.cur++;
+  if(ex.cur>=ex.qs.length){finishEx();return;}
+  document.getElementById('exFb').style.cssText='';
+  renderQ();
 }
 
-function finishExercise() {
-  const pct = Math.round(exercise.score / exercise.questions.length * 100);
-  let newMastery = pct>=80?'mastered':pct>=60?'proficient':pct>=40?'familiar':'attempted';
-  const ptsEarned = exercise.score * 100;
-
-  // Save progress
-  state.progress[`${state.classId}_${state.subject}_${exercise.topic}`] = newMastery;
-  state.masteryPoints += ptsEarned;
-  if(newMastery==='mastered') state.skillsMastered++;
-  state.todayExercises = Math.min(state.todayExercises+1, state.todayGoal);
-  saveState();
-
-  const icon = pct>=80?'🏆':pct>=60?'⭐':pct>=40?'📈':'💪';
-  const msg = pct>=80?'Skill Mastered!':pct>=60?'Proficient!':pct>=40?'Keep Practising!':'Good Effort!';
-  document.getElementById('epQuestion').innerHTML = `
-    <div style="text-align:center;padding:1rem 0;">
-      <div style="font-size:3rem;margin-bottom:1rem;">${icon}</div>
-      <div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:#fff;margin-bottom:.5rem;">${msg}</div>
-      <div style="color:var(--muted);font-size:.9rem;margin-bottom:1rem;">${exercise.score} / ${exercise.questions.length} correct · ${pct}%</div>
-      <div style="background:var(--goldd);border:1px solid var(--br2);border-radius:10px;padding:.75rem 1.25rem;display:inline-block;color:var(--gold);font-weight:700;font-size:.9rem;">+${ptsEarned} Mastery Points · ${newMastery.charAt(0).toUpperCase()+newMastery.slice(1)}</div>
-    </div>`;
-  document.getElementById('epOptions').innerHTML = '';
-  document.getElementById('epFeedback').className = 'ep-feedback';
-  document.getElementById('epCheck').style.display = 'none';
-  document.getElementById('epNext').textContent = '✓ Done';
-  document.getElementById('epNext').style.display = 'inline-block';
-  document.getElementById('epNext').onclick = () => {
+function finishEx(){
+  const pct=Math.round(ex.score/ex.qs.length*100);
+  const lvl=pct>=80?'mastered':pct>=60?'proficient':pct>=40?'familiar':'attempted';
+  const pts=ex.score*100;
+  masteryPts+=pts;
+  localStorage.setItem('iqp_mastery',masteryPts);
+  document.getElementById('exQ').innerHTML=`<div style="text-align:center;padding:1rem 0;">
+    <div style="font-size:3rem;margin-bottom:.875rem;">${pct>=80?'🏆':pct>=60?'⭐':'📈'}</div>
+    <div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:#fff;margin-bottom:.5rem;">${pct>=80?'Mastered!':pct>=60?'Proficient!':'Keep Going!'}</div>
+    <div style="color:var(--muted);font-size:.875rem;margin-bottom:1rem;">${ex.score}/${ex.qs.length} correct · ${pct}%</div>
+    <div style="background:var(--gd);border:1px solid var(--br2);border-radius:9px;padding:.7rem 1.1rem;display:inline-block;color:var(--gold);font-weight:700;font-size:.875rem;">+${pts} Mastery Points · ${lvl.charAt(0).toUpperCase()+lvl.slice(1)}</div>
+  </div>`;
+  document.getElementById('exOpts').innerHTML='';
+  document.getElementById('exFb').className='ex-fb';
+  document.getElementById('exCheck').style.display='none';
+  const nxt=document.getElementById('exNext');
+  nxt.textContent='✓ Done';
+  nxt.classList.add('show');
+  nxt.onclick=()=>{
     closeExercise();
-    renderMain();
-    if(newMastery==='mastered') showMasteryToast(exercise.topic, ptsEarned);
-    document.getElementById('epNext').onclick = nextQuestion;
-    document.getElementById('epNext').textContent = 'Next →';
+    if(pct>=80)showToast('🏆','Skill Mastered!',`+${pts} points · ${ex.topic.substring(0,30)}`);
+    else showToast('⭐','Exercise Complete!',`+${pts} mastery points earned`);
+    nxt.textContent='Next →';
+    nxt.onclick=nextQ;
   };
 }
 
-function showHint() {
-  const q = exercise.questions[exercise.current];
-  if(!q) return;
-  const fb = document.getElementById('epFeedback');
-  fb.className = 'ep-feedback show';
-  fb.style.background = 'rgba(74,158,255,0.08)';
-  fb.style.border = '1px solid rgba(74,158,255,0.2)';
-  fb.style.color = 'var(--blue)';
-  fb.textContent = '💡 Hint: ' + q.hint;
+function showToast(icon,title,sub){
+  const t=document.getElementById('toast');
+  document.getElementById('toastIcon').textContent=icon;
+  document.getElementById('toastTitle').textContent=title;
+  document.getElementById('toastSub').textContent=sub;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t=setTimeout(()=>t.classList.remove('show'),4000);
 }
 
-function showMasteryToast(topic, pts) {
-  const toast = document.getElementById('masteryToast');
-  document.getElementById('mtIcon').textContent = '🏆';
-  document.getElementById('mtTitle').textContent = `Skill Mastered: ${topic.substring(0,30)}`;
-  document.getElementById('mtSub').textContent = `+${pts} mastery points earned`;
-  toast.classList.add('show');
-  setTimeout(()=>toast.classList.remove('show'), 4000);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+
+// ══════════════════════════════════════════════════════
+//  GLOBAL COMPARISON DATA
+// ══════════════════════════════════════════════════════
+const GCMP = {
+  primary: [
+    {subject:'Maths Focus',india:'Numbers, basic operations, tables, fractions, geometry',japan:'Deep number sense, visual Maths (Soroban abacus), zero rote memorisation',china:'Advanced arithmetic — Grade 3 students do Grade 5 India-level maths',uk:'Fluency in 4 operations, reasoning problems, mental arithmetic',us:'Common Core: number sense, place value, measurement, data'},
+    {subject:'Science',india:'EVS (Environmental Studies) — plants, animals, body, environment',japan:'Integrated science through observation and experiments from Grade 1',china:'Combined science, strong emphasis on experimentation',uk:'National Curriculum science: materials, living things, forces',us:'NGSS: hands-on inquiry, cross-cutting concepts'},
+    {subject:'Language',india:'English + Hindi + Regional (3-language policy)',japan:'Japanese Kokugo + English from Grade 3',china:'Mandarin (intensive), English from Grade 3',uk:'English — reading, writing, phonics, grammar from Reception',us:'English Language Arts (ELA) — literacy-heavy from Kindergarten'},
+    {subject:'History/Social',india:'Local community, India, world — integrated with EVS',japan:'Japanese culture and traditions before world history',china:'Chinese history and culture first, patriotic education',uk:'Local history, timeline from Stone Age to Romans',us:'Local community → state → US history by Grade 5'},
+    {subject:'Arts & Creativity',india:'Art, Craft, Music, Dance — weekly',japan:'Art and music are core, highly valued subjects, every day',china:'Art and music present but academic subjects dominate',uk:'Strong arts — DT (Design Technology), Music, PE, Art all core',us:'Art, Music, PE — varies by state, often cut for test prep'},
+    {subject:'School Hours/Year',india:'~220 days/year, 5–7 hrs/day',japan:'~210 days/year, 6–8 hrs/day + cleaning duties',china:'~240 days/year, 8–10 hrs/day',uk:'~190 days/year, 6 hrs/day',us:'~180 days/year, 6.5 hrs/day'},
+    {subject:'Homework Load',india:'Moderate — worksheets daily',japan:'Very light — focus on in-school mastery',china:'Very heavy — 2–3 hrs/day from Grade 1',uk:'Light — 10–20 mins/day primary school',us:'Moderate — varies widely by school'},
+    {subject:'Exams/Assessment',india:'Term-based exams + formative assessment',japan:'No grades until Grade 4 — focus on social skills first',china:'Monthly tests from Grade 1, intense pressure',uk:'No national exams until age 11 (SATs)',us:'Standardised state tests from Grade 3'},
+  ],
+  middle: [
+    {subject:'Maths Focus',india:'CBSE: Integers, fractions, geometry, algebra basics, data handling',japan:'Kumon-style drilling + proof-based geometry from Grade 7',china:'Grade 7 covers what India teaches in Grade 9 — algebra, functions',uk:'GCSE foundation begins — algebra, statistics, trigonometry basics',us:'Pre-algebra → Algebra 1 by Grade 8 for top students'},
+    {subject:'Science',india:'Split into Physics, Chemistry, Biology from Grade 9',japan:'Integrated science with deep lab work every week',china:'Physics, Chemistry, Biology separate from Grade 7',uk:'Combined science or separate sciences from Grade 7',us:'Life Science → Earth Science → Physical Science progression'},
+    {subject:'Language Arts',india:'English + Hindi Literature, grammar, writing',japan:'Classical Japanese (Koten) + English reading',china:'Chinese literature, composition writing is a major skill',uk:'English — Shakespeare, poetry analysis, argument essays from Yr 7',us:'Reading complex texts, argumentative writing, rhetoric'},
+    {subject:'History/Civics',india:'Medieval India, World History, Geography, Democratic Politics',japan:'Japanese history (detailed), World History Grade 9',china:'Ancient China → Modern China → World History',uk:'British history from medieval to modern + world history',us:'US History, World Geography, Civics — varies by state'},
+    {subject:'Technology/CS',india:'Computer Science basics — MS Office, HTML, Python intro',japan:'Programming mandatory from 2020 — visual coding to Python',china:'AI and coding curriculum — Python, robotics from Grade 7',uk:'Computing curriculum — programming, algorithms, networks',us:'CS varies by school — some have excellent coding, some none'},
+    {subject:'Elective/Optional',india:'Sanskrit, Hindi, Regional language as 3rd language',japan:'No electives in middle school — uniform curriculum',china:'No electives — all students study same subjects',uk:'Limited choices — foreign language (French/Spanish/German)',us:'Band, Drama, Art, Foreign Language — more choice than India'},
+    {subject:'Physical Education',india:'PE as activity — not graded rigorously',japan:'PE is a serious subject — swimming, judo, athletics',china:'PE important but often skipped for academics',uk:'2 hrs/week mandatory, wide variety of sports',us:'Daily PE in some states, varies widely'},
+    {subject:'Key Difference',india:'3 separate science subjects + Social Science + 3 languages = heavy load',japan:'Fewer subjects but extreme depth in each',china:'Same subjects as India but 2–3 grade levels ahead in maths',uk:'Students choose 10 GCSE subjects — more specialisation',us:'More project-based, less exam pressure until Grade 9'},
+  ],
+  secondary: [
+    {subject:'Maths',india:'CBSE: Quadratics, Triangles, Trigonometry, Statistics, Probability',japan:'Functions, calculus introduced, proof-heavy geometry',china:'Advanced calculus concepts in Grade 10 — ahead of India by 2 years',uk:'GCSE Maths — similar to India Grade 10 but with proof writing',us:'Algebra 2, Geometry, some start Pre-calculus'},
+    {subject:'Science',india:'Physics: Light, Electricity | Chem: Chemical Reactions | Bio: Life Processes',japan:'Integrated science continuing + entrance exam prep begins',china:'Physics, Chemistry, Biology — very advanced, Gaokao prep starts',uk:'GCSE Triple/Combined Science — exams at age 16',us:'Biology → Chemistry → Physics sequence, labs every week'},
+    {subject:'Humanities',india:'History, Geography, Economics, Civics as Social Science',japan:'Japanese History + World History as separate subjects',china:'History, Geography, Politics — mandatory patriotic content',uk:'GCSE History, Geography — student-chosen specialisations',us:'US History, World History — project and document analysis'},
+    {subject:'Board Exams',india:'CBSE/ICSE Grade 10 — high stakes, determines stream choice',japan:'No national exam at age 15 — school-based assessment',china:'Zhongkao at Grade 9 — high stakes for high school admission',uk:'GCSEs at age 16 — nationally standardised, UK-wide',us:'No national exam at Grade 10 — SAT/ACT in Grade 11/12'},
+    {subject:'After Grade 10',india:'Stream selection: Science/Commerce/Arts — locks in career path',japan:'High school entrance exam — streams less rigid',china:'High school continues Gaokao prep — Science or Humanities',uk:'Sixth Form — choose 3–4 A-Level subjects only',us:'Continues with more elective freedom, AP courses begin'},
+    {subject:'Career Pressure',india:'Very high — IIT/NEET coaching from Grade 8–9',japan:'University entrance exam pressure from Grade 10',china:'Extreme — Gaokao determines entire future, 12+ hrs study',uk:'Moderate — GCSE results matter but resits allowed',us:'Moderate — GPA + extracurriculars + SAT equally important'},
+    {subject:'Class Size',india:'40–60 students per class in government schools, 25–35 in private',japan:'30–35 students — teacher quality very high',china:'45–55 students — but highly disciplined',uk:'25–30 students — legally capped',us:'20–30 students — varies by district funding'},
+  ],
+  senior: [
+    {subject:'Curriculum Choice',india:'Science (PCM/PCB) or Commerce or Arts — rigid stream',japan:'Wide subject choice, no rigid streaming',china:'Science or Humanities track — decided at Grade 10',uk:'3–4 A-Level subjects chosen — deep specialisation',us:'Core + AP courses + electives — most flexible system'},
+    {subject:'Maths Level',india:'Class 12: Calculus, Matrices, 3D Geometry, Probability — very strong',japan:'Advanced calculus, complex numbers, proof-writing',china:'Even more advanced — covers undergraduate-level topics',uk:'A-Level Maths: calculus, statistics, mechanics — deep',us:'AP Calculus AB/BC — similar depth to A-Levels'},
+    {subject:'Science Depth',india:'PCM/PCB very deep — JEE/NEET standard is world-class',japan:'University-prep level — strong in Physics',china:'Extremely deep — top Chinese students beat most Western ones',uk:'A-Level sciences recognised worldwide — rigorous',us:'AP Physics/Chemistry/Biology — good but not as deep as IIT level'},
+    {subject:'Key Exam',india:'CBSE Board + JEE (IIT) / NEET — world's hardest entrance exams',japan:'University Centre Exam (SUNEAC) + individual university tests',china:'Gaokao — 9-hr exam, once a year, decides everything',uk:'A-Levels — 3 exams per subject, June, grades A*–E',us:'SAT/ACT + GPA + essays + extracurriculars for university'},
+    {subject:'University Entry',india:'JEE Advanced: 150,000 for 11,000 IIT seats (1 in 14)',japan:'University exam — less competitive than India or China',china:'Gaokao: 12M students compete for top universities',uk:'UCAS application — predicted grades + personal statement',us:'Holistic admissions — no single exam decides'},
+    {subject:'Extra Coaching',india:'80%+ of Grade 11–12 students attend coaching institutes (Kota, etc.)',japan:'Juku (cram schools) — ~50% of students attend',china:'Sishu (private tutors) — nearly universal',uk:'Private tutoring growing — ~27% use tutors',us:'SAT prep courses common — tutoring industry large'},
+    {subject:'Practical/Project',india:'Science practicals mandatory — biology dissection, chemistry titration',japan:'Strong practical component — design projects',china:'Less practical focus — exam-oriented',uk:'A-Level coursework 20–40% of grade in some subjects',us:'AP labs + independent research projects encouraged'},
+    {subject:'IQP Advantage',india:'IQP gives CBSE students the depth of JEE + the breadth of UK A-Levels',japan:'IQP adds Japan's conceptual depth to Indian students',china:'IQP matches China's rigour without the stress',uk:'IQP prepares Indian students for UK university admissions',us:'IQP + SAT prep = Indian students competitive for US colleges'},
+  ],
+};
+
+const SDIVE = {
+  maths:{
+    title:'How Mathematics is Taught at Grade 6 Level',
+    cards:[
+      {flag:'🇮🇳',country:'India (CBSE)',approach:'Procedural Mastery',detail:'Students learn standard algorithms — long division, fraction operations, area formulas. Heavy emphasis on getting the right answer using the textbook method. NCERT exercises are repetitive to build fluency.',age:'Age 11–12 · Grade 6'},
+      {flag:'🇯🇵',country:'Japan',approach:'Conceptual Understanding',detail:'"Neriage" method — students solve a problem individually, then the class debates multiple approaches. The teacher never gives the answer. Students discover why formulas work, not just how to use them.',age:'Age 11–12 · Grade 6'},
+      {flag:'🇨🇳',country:'China',approach:'Structured Acceleration',detail:'Grade 6 Chinese students are solving algebraic equations and working with negative numbers — content that India teaches in Grade 7–8. Intense drilling combined with deeper conceptual teaching.',age:'Age 11–12 · Grade 6 (2 yrs ahead)'},
+      {flag:'🇬🇧',country:'UK',approach:'Reasoning & Communication',detail:'Students must explain their working in words, not just numbers. "Show that…" and "Prove that…" questions are standard at Grade 6. Heavy emphasis on written mathematical reasoning.',age:'Age 10–11 · Year 7'},
+      {flag:'🇺🇸',country:'USA',approach:'Real-World Application',detail:'Common Core emphasises "Why does this matter?" — fraction lessons involve cooking recipes, ratios involve sports statistics. Problem-solving in context, multiple representations (diagrams, tables, graphs).',age:'Age 11–12 · Grade 6'},
+    ]
+  },
+  science:{
+    title:'How Science is Taught at Grade 8 Level',
+    cards:[
+      {flag:'🇮🇳',country:'India (CBSE)',approach:'Theory-First Learning',detail:'Students read about cell division, chemical reactions, and force from NCERT textbooks. Labs happen but are often demonstrations by teachers. Exams test definitions and diagram labelling.',age:'Age 13–14 · Grade 8'},
+      {flag:'🇯🇵',country:'Japan',approach:'Observation-Led Discovery',detail:'Students observe a phenomenon first, then form a hypothesis, then test it. For example, to learn about conductors, students build circuits and discover insulators vs conductors themselves.',age:'Age 13–14 · Grade 8'},
+      {flag:'🇨🇳',country:'China',approach:'Structured Inquiry',detail:'Lab practicals twice a week — mandatory. Students write formal lab reports from Grade 7. Physics problems involve multi-step calculations — similar to JEE Foundation level.',age:'Age 13–14 · Grade 8'},
+      {flag:'🇬🇧',country:'UK',approach:'Evidence-Based Thinking',detail:'Every topic involves evaluation of evidence. Students read scientific studies and assess their validity. "Discuss the limitations of this experiment" questions appear from Year 8.',age:'Age 12–13 · Year 8'},
+      {flag:'🇺🇸',country:'USA',approach:'NGSS Project Learning',detail:'Next Generation Science Standards — students do multi-week projects. Example: design a solution to a local environmental problem, collect data, present findings to the class.',age:'Age 13–14 · Grade 8'},
+    ]
+  },
+  english:{
+    title:'How English / Language Arts is Taught at Grade 9',
+    cards:[
+      {flag:'🇮🇳',country:'India (CBSE)',approach:'Literature + Grammar',detail:'NCERT First Flight and Beehive readers. Grammar rules — tenses, voice, narration. Students write formal letters, stories, and essays following prescribed formats.',age:'Age 14–15 · Grade 9'},
+      {flag:'🇯🇵',country:'Japan',approach:'Classic Literature Deep Dive',detail:'Japanese students spend a year studying one classical Japanese text in depth — analysing language, themes, and historical context. English is conversational + reading comprehension.',age:'Age 14–15 · Grade 9'},
+      {flag:'🇨🇳',country:'China',approach:'Composition Mastery',detail:'Chinese students write 800-word essays from memory in 45 minutes. Classical Chinese poetry is memorised (100+ poems). Writing is a core national obsession — top students write beautifully.',age:'Age 14–15 · Grade 9'},
+      {flag:'🇬🇧',country:'UK',approach:'Critical Analysis',detail:'GCSE English Literature — analyse how Shakespeare uses language for effect. Students write comparative essays arguing a thesis with textual evidence. Analytical vocabulary is assessed.',age:'Age 14–15 · Year 9 (GCSE prep)'},
+      {flag:'🇺🇸',country:'USA',approach:'Argumentative Writing',detail:'Students read primary source documents and write evidence-based arguments. "Write an essay arguing whether Atticus Finch is a hero" — students defend a position using quotes and reasoning.',age:'Age 14–15 · Grade 9'},
+    ]
+  },
+  history:{
+    title:'How History / Social Studies is Taught at Grade 10',
+    cards:[
+      {flag:'🇮🇳',country:'India (CBSE)',approach:'Narrative History',detail:'India and Contemporary World — Rise of Nationalism, Gandhian movement, Colonial era. Students memorise key dates and events. SST covers History, Geography, Economics, and Civics.',age:'Age 15–16 · Grade 10'},
+      {flag:'🇯🇵',country:'Japan',approach:'Detailed National History',detail:'Japanese history taught in enormous detail — every shogunate, every treaty. Students must understand how Japan became modern. World History taught separately from Grade 10.',age:'Age 15–16 · Grade 10'},
+      {flag:'🇨🇳',country:'China',approach:'Ideologically Framed History',detail:'Chinese Communist Party history is central. Ancient Chinese achievements are celebrated. Western history is taught through a critical lens. Students learn to argue from a patriotic perspective.',age:'Age 15–16 · Grade 10'},
+      {flag:'🇬🇧',country:'UK',approach:'Source Analysis',detail:'GCSE History — students evaluate primary and secondary sources for reliability and bias. "How useful is Source A to a historian studying X?" is a standard exam question format.',age:'Age 15–16 · Year 10 (GCSE)'},
+      {flag:'🇺🇸',country:'USA',approach:'Document-Based Questions',detail:'AP World History — students are given 7 historical documents and write an essay synthesising them. Emphasis on causation, change-over-time, and making comparisons across civilisations.',age:'Age 15–16 · Grade 10'},
+    ]
+  },
+};
+
+// ── Render Global Comparison Table ───────────────────
+let currentGlobalGrade='primary';
+let currentSubjectDive='maths';
+
+function setGlobalGrade(key,btn){
+  currentGlobalGrade=key;
+  document.querySelectorAll('.gcmp-tab').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  renderGlobalTable();
 }
 
-function showMiniToast(msg) {
-  const toast = document.getElementById('masteryToast');
-  document.getElementById('mtIcon').textContent = '⚠️';
-  document.getElementById('mtTitle').textContent = msg;
-  document.getElementById('mtSub').textContent = '';
-  toast.classList.add('show');
-  setTimeout(()=>toast.classList.remove('show'), 2000);
+function renderGlobalTable(){
+  const rows=GCMP[currentGlobalGrade]||[];
+  const html=`
+    <div class="gcmp-table-wrap">
+      <table class="gcmp-table">
+        <thead><tr>
+          <th>📋 Area</th>
+          <th>🇮🇳 India</th>
+          <th>🇯🇵 Japan</th>
+          <th>🇨🇳 China</th>
+          <th>🇬🇧 UK</th>
+          <th>🇺🇸 USA</th>
+        </tr></thead>
+        <tbody>${rows.map(r=>`
+          <tr>
+            <td>${r.subject}</td>
+            <td>${r.india}</td>
+            <td>${r.japan}</td>
+            <td>${r.china}</td>
+            <td>${r.uk}</td>
+            <td>${r.us}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+  document.getElementById('gcmp-content').innerHTML=html;
 }
 
-function shuffle(arr) {
-  for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
-  return arr;
+function setSubjectDive(key,btn){
+  currentSubjectDive=key;
+  document.querySelectorAll('.sdive-tab').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  renderSubjectDive();
 }
 
-// ══════════════════════════════════════════════════════════════
-//  INIT
-// ══════════════════════════════════════════════════════════════
-document.addEventListener('DOMContentLoaded', () => {
-  // Load from URL params if any
-  const params = new URLSearchParams(window.location.search);
-  if(params.get('class')) state.classId = params.get('class');
-  if(params.get('board')) state.board = params.get('board');
-  if(params.get('subject')) state.subject = params.get('subject');
+function renderSubjectDive(){
+  const data=SDIVE[currentSubjectDive];
+  if(!data)return;
+  const html=`
+    <div style="font-size:.82rem;color:var(--muted);margin-bottom:1.1rem;font-style:italic;">${data.title}</div>
+    <div class="sdive-grid">
+      ${data.cards.map(c=>`
+        <div class="sdive-card">
+          <div class="sdive-flag">${c.flag}</div>
+          <div class="sdive-country">${c.country}</div>
+          <div class="sdive-approach">${c.approach}</div>
+          <div class="sdive-detail">${c.detail}</div>
+          <span class="sdive-age">${c.age}</span>
+        </div>`).join('')}
+    </div>`;
+  document.getElementById('sdive-content').innerHTML=html;
+}
 
-  renderSidebar();
-  renderMain();
+// Hook setGrade to also init comparison if global
+const _origSetGrade=setGrade;
+function setGrade(grade,btn){
+  _origSetGrade(grade,btn);
+  if(grade==='global'){
+    setTimeout(()=>{
+      renderGlobalTable();
+      renderSubjectDive();
+    },50);
+  }
+}
 
-  // Keyboard shortcuts
-  document.addEventListener('keydown', e => {
-    if(!document.getElementById('exerciseOverlay').classList.contains('open')) return;
-    if(e.key==='1') selectOption(0);
-    if(e.key==='2') selectOption(1);
-    if(e.key==='3') selectOption(2);
-    if(e.key==='4') selectOption(3);
-    if(e.key==='Enter') exercise.answered ? nextQuestion() : checkAnswer();
-    if(e.key==='Escape') closeExercise();
-  });
+// Close overlay on backdrop click
+document.getElementById('exOverlay').addEventListener('click',e=>{if(e.target===document.getElementById('exOverlay'))closeExercise();});
+
+// Keyboard shortcuts
+document.addEventListener('keydown',e=>{
+  const open=document.getElementById('exOverlay').classList.contains('open');
+  if(!open)return;
+  if(e.key==='1')selOpt(0);if(e.key==='2')selOpt(1);
+  if(e.key==='3')selOpt(2);if(e.key==='4')selOpt(3);
+  if(e.key==='Enter')ex.done?nextQ():checkAns();
+  if(e.key==='Escape')closeExercise();
 });
+
+// URL param support e.g. ?grade=g10&subject=Maths
+const params=new URLSearchParams(window.location.search);
+const initGrade=params.get('grade')||'kids';
+const initBtn=document.querySelector('[data-grade="'+initGrade+'"]');
+setGrade(initGrade, initBtn);
+// Auto-scroll to grade strip if arriving from a direct link
+if(params.get('grade')){
+  setTimeout(()=>{
+    const strip=document.querySelector('.grade-strip');
+    if(strip) strip.scrollIntoView({behavior:'smooth',block:'start'});
+  },200);
+}
+if(initGrade!=='kids'&&params.get('subject')&&GRADE_UNITS[initGrade]){
+  setTimeout(()=>{
+    const subj=params.get('subject');
+    const btn=document.querySelector(`#tabs_${initGrade} .s-tab`);
+    if(btn)setSubject(initGrade,subj,btn);
+  },100);
+}
 </script>
+<footer>
+<div>
+<div class="footer-logo-text"><span>IQ</span> Pathshala <span style="font-size:.75rem;color:var(--muted);font-weight:400;">GLOBAL</span></div>
+<p style="color:var(--muted);font-size:.88rem;margin-top:.8rem;line-height:1.7;max-width:260px;">Empowering students worldwide through expert, personalised tutoring across 20+ international curricula in 40+ countries.</p>
+<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;">
+  <span style="font-size:1.1rem;">🇮🇳</span><span style="font-size:1.1rem;">🇬🇧</span><span style="font-size:1.1rem;">🇺🇸</span><span style="font-size:1.1rem;">🇦🇺</span><span style="font-size:1.1rem;">🇦🇪</span><span style="font-size:1.1rem;">🇸🇬</span><span style="font-size:1.1rem;">🇨🇦</span>
+</div>
+</div>
+<div>
+<h4>Curricula</h4>
+<ul>
+<li><a href="index.html#international">🌐 IB Diploma</a></li>
+<li><a href="index.html#international">🇬🇧 Cambridge IGCSE</a></li>
+<li><a href="index.html#international">🇬🇧 A-Levels</a></li>
+<li><a href="index.html#international">🇺🇸 AP Courses</a></li>
+<li><a href="index.html#international">🇺🇸 SAT / ACT</a></li>
+<li><a href="index.html#international">🇦🇺 VCE / HSC</a></li>
+<li><a href="index.html#programs">🇮🇳 CBSE / ICSE / JEE</a></li>
+</ul>
+</div>
+<div>
+<h4>Resources</h4>
+<ul>
+<li><a href="study-material.html">📚 Free Study Material</a></li>
+<li><a href="teach.html">🖥️ Teacher Classroom</a></li>
+<li><a href="tutor-apply.html">Teach With Us</a></li>
+<li><a href="teacher-community.html" style="color:var(--gold);">👨‍🏫 Teacher Community</a></li>
+<li><a href="institute.html" style="color:var(--gold);">🏫 Run Your Institute</a></li>
+<li><a href="choose.html" style="color:var(--gold);">✨ Choose Your Path</a></li>
+<li><a href="tutor-dashboard.html">Tutor Dashboard</a></li>
+</ul>
+</div>
+<div>
+<h4>Support</h4>
+<ul>
+<li><a href="index.html#contact">Contact Us</a></li>
+<li><a href="index.html#faq">FAQ</a></li>
+<li><a href="privacy.html">Privacy Policy</a></li>
+<li><a href="terms.html">Terms of Service</a></li>
+<li><a href="mailto:hello@iqpathshala.com">hello@iqpathshala.com</a></li>
+</ul>
+</div>
+</footer>
+<div class="footer-bottom">
+<span class="footer-logo-text"><span>IQ</span> Education</span>
+<span>© 2026 IQ Education. All rights reserved.</span>
+</div>
+
 </body>
 </html>

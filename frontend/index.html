@@ -1110,6 +1110,12 @@
   .mode-btn.study-mode:hover { border-color: rgba(74,158,255,0.6); box-shadow: 0 8px 24px rgba(74,158,255,0.2); background: rgba(74,158,255,0.06); }
   .mode-btn.intl-mode { border-color: rgba(78,203,113,0.25); }
   .mode-btn.intl-mode:hover { border-color: rgba(78,203,113,0.6); box-shadow: 0 8px 24px rgba(78,203,113,0.2); background: rgba(78,203,113,0.06); }
+  /* Global Study — teal-purple distinct colour */
+  .mode-btn.global-mode { border-color: rgba(167,139,250,0.25); }
+  .mode-btn.global-mode:hover { border-color: rgba(167,139,250,0.6); box-shadow: 0 8px 24px rgba(167,139,250,0.2); background: rgba(167,139,250,0.06); }
+  .mode-btn.global-mode .mb-icon { font-size: 1.4rem; }
+  .mode-btn.global-mode .mb-title { color: #a78bfa; }
+  .mode-btn.global-mode .mb-sub { color: rgba(167,139,250,0.6); }
   /* Tutorial Services — teal/online colour, distinct from Pathshala Tutorial gold */
   .mode-btn.online-mode { border-color: rgba(45,212,191,0.25); }
   .mode-btn.online-mode:hover { border-color: rgba(45,212,191,0.6); box-shadow: 0 8px 24px rgba(45,212,191,0.2); background: rgba(45,212,191,0.06); }
@@ -1228,13 +1234,13 @@
 <meta name="twitter:image"       content="https://www.iqpathshala.com/assets/og-image.png"/>
 
 <!-- ══ Google Analytics 4 + Google Ads ════════════════════════ -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<!-- analytics placeholder - add real ID before going live -->
 <script>
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());
-gtag('config','G-XXXXXXXXXX',{page_path:window.location.pathname,send_page_view:true});
-gtag('config','AW-XXXXXXXXXX');
+// gtag config - add real ID
+// gtag config - add real ID
 </script>
 
 <!-- ══ Microsoft Clarity (Heatmaps) ════════════════════════════ -->
@@ -1399,6 +1405,7 @@ document.addEventListener('mouseleave',e=>{
 <li><a href="tutor-request.html" style="color:#fb923c;font-weight:700;">🚕 Find Home Tutor</a></li>
 <li><a href="tutor-apply.html" style="color:var(--gold);font-weight:600;">Teach With Us</a></li>
 <li><a href="teacher-community.html" style="background:linear-gradient(135deg,rgba(201,168,76,0.15),rgba(201,168,76,0.08));border:1px solid rgba(201,168,76,0.35);color:var(--gold);font-weight:700;padding:.35rem 1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;">👨‍🏫 Teacher Hub</a></li>
+<li><a href="teach.html" style="background:linear-gradient(135deg,rgba(42,82,152,0.2),rgba(42,82,152,0.08));border:1px solid rgba(91,164,232,0.35);color:#5ba4e8;font-weight:700;padding:.35rem 1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;">🖥️ Classroom</a></li>
 <li><a href="kids-activities.html" style="color:#4ecb71;font-weight:600;">🎮 Kids Zone</a></li>
 <li>        <a href="/ai-tutor" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-weight:700;padding:.4rem 1.1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;box-shadow:0 4px 10px rgba(201,168,76,.3)">🤖 AI Tutor</a>
 <a href="/login" style="color:var(--cream);">Login</a></li>
@@ -1433,6 +1440,12 @@ document.addEventListener('mouseleave',e=>{
     <span class="mb-icon">📚</span>
     <span class="mb-title">Study Material</span>
     <span class="mb-sub">Free NCERT · Class 6–12</span>
+  </a>
+
+  <a class="mode-btn global-mode" href="study-material.html?grade=global">
+    <span class="mb-icon">🌍</span>
+    <span class="mb-title">Global Study</span>
+    <span class="mb-sub">India vs Japan · China · UK · USA</span>
   </a>
 
 </div>
@@ -1473,144 +1486,518 @@ document.addEventListener('mouseleave',e=>{
 <div class="subject-icon" style="background:rgba(42,82,152,0.2)">🔢</div>
 <h3>Mathematics</h3>
 <p>Algebra, calculus, statistics, and everything in between — made clear and approachable by patient expert tutors.</p>
-<a class="subject-link" href="#">Explore →</a>
+<a class="subject-link" href="learn.html">Explore →</a>
 </div>
 <div class="subject-card">
 <div class="subject-icon" style="background:rgba(201,168,76,0.15)">🔬</div>
 <h3>Sciences</h3>
 <p>Physics, chemistry, and biology — bridging theory with real-world understanding through engaging sessions.</p>
-<a class="subject-link" href="#">Explore →</a>
+<a class="subject-link" href="learn.html">Explore →</a>
 </div>
 <div class="subject-card">
 <div class="subject-icon" style="background:rgba(60,130,80,0.2)">📚</div>
 <h3>English &amp; Literature</h3>
 <p>Reading comprehension, essay writing, and literary analysis — building confident and articulate communicators.</p>
-<a class="subject-link" href="#">Explore →</a>
+<a class="subject-link" href="learn.html">Explore →</a>
 </div>
 <div class="subject-card">
 <div class="subject-icon" style="background:rgba(120,50,150,0.2)">🌍</div>
 <h3>Languages</h3>
 <p>French, Spanish, Mandarin, and more — conversational fluency through structured, immersive learning.</p>
-<a class="subject-link" href="#">Explore →</a>
+<a class="subject-link" href="learn.html">Explore →</a>
 </div>
 <div class="subject-card">
 <div class="subject-icon" style="background:rgba(180,70,50,0.2)">🏛️</div>
 <h3>Humanities</h3>
 <p>History, geography, and social studies — developing critical thinking and analytical skills for every exam.</p>
-<a class="subject-link" href="#">Explore →</a>
+<a class="subject-link" href="learn.html">Explore →</a>
 </div>
 <div class="subject-card">
 <div class="subject-icon" style="background:rgba(30,120,140,0.2)">💻</div>
 <h3>Computer Science</h3>
 <p>Coding fundamentals, algorithms, and data structures — hands-on sessions that make programming click.</p>
-<a class="subject-link" href="#">Explore →</a>
+<a class="subject-link" href="learn.html">Explore →</a>
 </div>
 </div>
 </section>
 
 <!-- PROGRAMS -->
 <section class="programs-section section reveal" id="programs">
-<div class="section-label">Our Programs</div>
-<h2 class="section-title">Find Your Program</h2>
-<p class="section-sub">From Class 1 to competitive exams — structured, expert-led programs for every stage of your academic journey.</p>
+<div class="section-label">🌍 World-Class Programs</div>
+<h2 class="section-title">Every Curriculum. <em style="color:var(--gold)">Every Country.</em></h2>
+<p class="section-sub">From Indian board exams to IB Diploma, Cambridge IGCSE, Gaokao prep, UK A-Levels and US AP — the world's most comprehensive tutoring platform.</p>
 
-<div class="programs-grid">
-
-  <!-- COL 1: CBSE -->
-  <div class="prog-col">
-    <div class="prog-col-header">
-      <span class="prog-col-icon">📘</span>
-      <div class="prog-col-title">CBSE</div>
-      <div class="prog-col-sub">Central Board</div>
-    </div>
-    <div class="prog-col-body">
-      <div class="prog-item"><span class="prog-item-text">Class 1 – 5 &nbsp;<small>(Primary)</small></span></div>
-      <div class="prog-item"><span class="prog-item-text">Class 6 – 8 &nbsp;<small>(Middle)</small></span></div>
-      <div class="prog-item"><span class="prog-item-text">Class 9 – 10</span><span class="prog-item-badge badge-pop">Board</span></div>
-      <div class="prog-item"><span class="prog-item-text">Class 11 – PCM</span></div>
-      <div class="prog-item"><span class="prog-item-text">Class 11 – PCB</span></div>
-      <div class="prog-item"><span class="prog-item-text">Class 11 – Commerce</span></div>
-      <div class="prog-item"><span class="prog-item-text">Class 12 – PCM</span><span class="prog-item-badge badge-pop">Board</span></div>
-      <div class="prog-item"><span class="prog-item-text">Class 12 – PCB</span><span class="prog-item-badge badge-pop">Board</span></div>
-      <div class="prog-item"><span class="prog-item-text">Class 12 – Commerce</span><span class="prog-item-badge badge-pop">Board</span></div>
-    </div>
-    <div class="prog-col-footer">
-      <a class="prog-explore-link" href="book-tutor.html">Explore CBSE →</a>
-    </div>
-  </div>
-
-  <!-- COL 2: ICSE -->
-  <div class="prog-col">
-    <div class="prog-col-header">
-      <span class="prog-col-icon">📗</span>
-      <div class="prog-col-title">ICSE / ISC</div>
-      <div class="prog-col-sub">Council Board</div>
-    </div>
-    <div class="prog-col-body">
-      <div class="prog-item"><span class="prog-item-text">Class 1 – 5 &nbsp;<small>(Primary)</small></span></div>
-      <div class="prog-item"><span class="prog-item-text">Class 6 – 8 &nbsp;<small>(Middle)</small></span></div>
-      <div class="prog-item"><span class="prog-item-text">Class 9 – 10 (ICSE)</span><span class="prog-item-badge badge-pop">Board</span></div>
-      <div class="prog-item"><span class="prog-item-text">Class 11 – Science (ISC)</span></div>
-      <div class="prog-item"><span class="prog-item-text">Class 11 – Commerce (ISC)</span></div>
-      <div class="prog-item"><span class="prog-item-text">Class 11 – Humanities (ISC)</span></div>
-      <div class="prog-item"><span class="prog-item-text">Class 12 – Science (ISC)</span><span class="prog-item-badge badge-pop">Board</span></div>
-      <div class="prog-item"><span class="prog-item-text">Class 12 – Commerce (ISC)</span><span class="prog-item-badge badge-pop">Board</span></div>
-      <div class="prog-item"><span class="prog-item-text">Class 12 – Humanities (ISC)</span><span class="prog-item-badge badge-pop">Board</span></div>
-    </div>
-    <div class="prog-col-footer">
-      <a class="prog-explore-link" href="book-tutor.html">Explore ICSE →</a>
-    </div>
-  </div>
-
-  <!-- COL 3: Competitive Exams -->
-  <div class="prog-col">
-    <div class="prog-col-header">
-      <span class="prog-col-icon">🏆</span>
-      <div class="prog-col-title">Competitive Exams</div>
-      <div class="prog-col-sub">Entrance Prep</div>
-    </div>
-    <div class="prog-col-body">
-      <div class="prog-item"><span class="prog-item-text">JEE Main &amp; Advanced</span><span class="prog-item-badge badge-pop">Popular</span></div>
-      <div class="prog-item"><span class="prog-item-text">NEET UG</span><span class="prog-item-badge badge-pop">Popular</span></div>
-      <div class="prog-item"><span class="prog-item-text">NDA / CDS</span></div>
-      <div class="prog-item"><span class="prog-item-text">CAT / MBA Entrance</span></div>
-      <div class="prog-item"><span class="prog-item-text">CLAT / Law Entrance</span></div>
-      <div class="prog-item"><span class="prog-item-text">SAT / IELTS / TOEFL</span><span class="prog-item-badge badge-new">New</span></div>
-      <div class="prog-item"><span class="prog-item-text">Olympiad Preparation</span><span class="prog-item-badge badge-new">New</span></div>
-      <div class="prog-item"><span class="prog-item-text">CUET (UG &amp; PG)</span></div>
-      <div class="prog-item"><span class="prog-item-text">GATE / Technical PG</span></div>
-    </div>
-    <div class="prog-col-footer">
-      <a class="prog-explore-link" href="book-tutor.html">Explore Exams →</a>
-    </div>
-  </div>
-
-  <!-- COL 4: Government Jobs -->
-  <div class="prog-col">
-    <div class="prog-col-header">
-      <span class="prog-col-icon">🏛️</span>
-      <div class="prog-col-title">Govt. Job Prep</div>
-      <div class="prog-col-sub">SSC · Banking · PSC</div>
-    </div>
-    <div class="prog-col-body">
-      <div class="prog-item"><span class="prog-item-text">SSC CGL / CHSL / MTS</span><span class="prog-item-badge badge-pop">Popular</span></div>
-      <div class="prog-item"><span class="prog-item-text">IBPS PO / Clerk</span><span class="prog-item-badge badge-pop">Popular</span></div>
-      <div class="prog-item"><span class="prog-item-text">SBI PO / Clerk</span></div>
-      <div class="prog-item"><span class="prog-item-text">RRB NTPC / Group D</span></div>
-      <div class="prog-item"><span class="prog-item-text">UPSC CSE (IAS/IPS)</span><span class="prog-item-badge badge-new">New</span></div>
-      <div class="prog-item"><span class="prog-item-text">State PSC Exams</span></div>
-      <div class="prog-item"><span class="prog-item-text">Defence (AFCAT / NDA)</span></div>
-      <div class="prog-item"><span class="prog-item-text">Police / Constable</span></div>
-      <div class="prog-item"><span class="prog-item-text">Teaching (CTET / TET)</span><span class="prog-item-badge badge-new">New</span></div>
-    </div>
-    <div class="prog-col-footer">
-      <a class="prog-explore-link" href="book-tutor.html">Explore Govt. Jobs →</a>
-    </div>
-  </div>
-
+<div class="prog-mega-tabs">
+  <button class="pmt active" onclick="setProgTab('india',this)">🇮🇳 India</button>
+  <button class="pmt" onclick="setProgTab('intl',this)">🌍 International</button>
+  <button class="pmt" onclick="setProgTab('skills',this)">💡 Skills & Coding</button>
+  <button class="pmt" onclick="setProgTab('govt',this)">🏛️ Govt. Exams</button>
+  <button class="pmt" onclick="setProgTab('early',this)">🌟 Early Learning</button>
+  <button class="pmt" onclick="setProgTab('medical',this)">🩺 Medicine & Health</button>
+  <button class="pmt" onclick="setProgTab('eastasia',this)">🌏 East Asia & World</button>
 </div>
+
+<!-- INDIA TAB -->
+<div class="prog-tab-content active" id="ptab-india">
+<div class="programs-grid">
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">📘</span><div class="prog-col-title">CBSE</div><div class="prog-col-sub">Central Board · Class 1–12</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">Class 1–5 · Primary</span></div>
+      <div class="prog-item"><span class="prog-item-text">Class 6–8 · Middle</span></div>
+      <div class="prog-item"><span class="prog-item-text">Class 9–10</span><span class="prog-item-badge badge-pop">Board</span></div>
+      <div class="prog-item"><span class="prog-item-text">Class 11 · PCM</span></div>
+      <div class="prog-item"><span class="prog-item-text">Class 11 · PCB</span></div>
+      <div class="prog-item"><span class="prog-item-text">Class 11 · Commerce</span></div>
+      <div class="prog-item"><span class="prog-item-text">Class 12 · PCM</span><span class="prog-item-badge badge-pop">Board ⭐</span></div>
+      <div class="prog-item"><span class="prog-item-text">Class 12 · PCB</span><span class="prog-item-badge badge-pop">Board ⭐</span></div>
+      <div class="prog-item"><span class="prog-item-text">Class 12 · Commerce</span><span class="prog-item-badge badge-pop">Board ⭐</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Explore CBSE →</a></div>
+  </div>
+
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">📗</span><div class="prog-col-title">ICSE / ISC</div><div class="prog-col-sub">Council Board</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">Class 1–5 · Primary</span></div>
+      <div class="prog-item"><span class="prog-item-text">Class 6–8 · Middle</span></div>
+      <div class="prog-item"><span class="prog-item-text">Class 9–10 (ICSE)</span><span class="prog-item-badge badge-pop">Board</span></div>
+      <div class="prog-item"><span class="prog-item-text">ISC Class 11 · Science</span></div>
+      <div class="prog-item"><span class="prog-item-text">ISC Class 11 · Commerce</span></div>
+      <div class="prog-item"><span class="prog-item-text">ISC Class 11 · Humanities</span></div>
+      <div class="prog-item"><span class="prog-item-text">ISC Class 12 · Science</span><span class="prog-item-badge badge-pop">Board ⭐</span></div>
+      <div class="prog-item"><span class="prog-item-text">ISC Class 12 · Commerce</span><span class="prog-item-badge badge-pop">Board ⭐</span></div>
+      <div class="prog-item"><span class="prog-item-text">ISC Class 12 · Humanities</span><span class="prog-item-badge badge-pop">Board ⭐</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Explore ICSE →</a></div>
+  </div>
+
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">🏆</span><div class="prog-col-title">Competitive Exams</div><div class="prog-col-sub">Entrance Prep</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">JEE Main &amp; Advanced</span><span class="prog-item-badge badge-pop">🔥 Top</span></div>
+      <div class="prog-item"><span class="prog-item-text">NEET UG</span><span class="prog-item-badge badge-pop">🔥 Top</span></div>
+      <div class="prog-item"><span class="prog-item-text">NEET PG / AIIMS</span></div>
+      <div class="prog-item"><span class="prog-item-text">CUET UG &amp; PG</span><span class="prog-item-badge badge-new">New</span></div>
+      <div class="prog-item"><span class="prog-item-text">CAT / XAT / GMAT</span></div>
+      <div class="prog-item"><span class="prog-item-text">CLAT / AILET (Law)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Maths / Science Olympiad</span><span class="prog-item-badge badge-new">New</span></div>
+      <div class="prog-item"><span class="prog-item-text">GATE / JEST</span></div>
+      <div class="prog-item"><span class="prog-item-text">NDA / AFCAT</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Explore Exams →</a></div>
+  </div>
+
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">🗺️</span><div class="prog-col-title">State Boards</div><div class="prog-col-sub">All States</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">Maharashtra (SSC/HSC)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Tamil Nadu (State Board)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Karnataka (KSEEB)</span></div>
+      <div class="prog-item"><span class="prog-item-text">UP Board (UPMSP)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Gujarat (GSEB)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Rajasthan (RBSE)</span></div>
+      <div class="prog-item"><span class="prog-item-text">West Bengal (WBBSE)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Andhra / Telangana</span></div>
+      <div class="prog-item"><span class="prog-item-text">All Other State Boards</span><span class="prog-item-badge badge-new">✓</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Find State Tutor →</a></div>
+  </div>
+</div>
+</div>
+
+<!-- INTERNATIONAL TAB -->
+<div class="prog-tab-content" id="ptab-intl">
+<div class="programs-grid">
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">🎓</span><div class="prog-col-title">IB Programme</div><div class="prog-col-sub">International Baccalaureate</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">IB PYP (Primary, Age 3–12)</span></div>
+      <div class="prog-item"><span class="prog-item-text">IB MYP (Middle, Age 11–16)</span></div>
+      <div class="prog-item"><span class="prog-item-text">IB DP — Maths AA/AI</span><span class="prog-item-badge badge-pop">HL/SL</span></div>
+      <div class="prog-item"><span class="prog-item-text">IB DP — Physics / Chem / Bio</span><span class="prog-item-badge badge-pop">HL/SL</span></div>
+      <div class="prog-item"><span class="prog-item-text">IB DP — Economics / BM</span></div>
+      <div class="prog-item"><span class="prog-item-text">IB DP — English / Lang Lit</span></div>
+      <div class="prog-item"><span class="prog-item-text">IB DP — History / Geography</span></div>
+      <div class="prog-item"><span class="prog-item-text">IB DP — Theory of Knowledge</span><span class="prog-item-badge badge-new">TOK</span></div>
+      <div class="prog-item"><span class="prog-item-text">IB Extended Essay</span><span class="prog-item-badge badge-new">EE</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Find IB Tutor →</a></div>
+  </div>
+
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">🇬🇧</span><div class="prog-col-title">Cambridge</div><div class="prog-col-sub">IGCSE · O-Levels · A-Levels</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">Cambridge Primary (Yr 1–6)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Cambridge Lower Secondary</span></div>
+      <div class="prog-item"><span class="prog-item-text">IGCSE — Maths (0580/0607)</span><span class="prog-item-badge badge-pop">Core/Ext</span></div>
+      <div class="prog-item"><span class="prog-item-text">IGCSE — Sciences Triple</span></div>
+      <div class="prog-item"><span class="prog-item-text">IGCSE — English / History</span></div>
+      <div class="prog-item"><span class="prog-item-text">O-Levels — All Subjects</span></div>
+      <div class="prog-item"><span class="prog-item-text">AS &amp; A-Level Maths</span><span class="prog-item-badge badge-pop">Pure/Stats/Mech</span></div>
+      <div class="prog-item"><span class="prog-item-text">A-Level Sciences</span></div>
+      <div class="prog-item"><span class="prog-item-text">A-Level Economics / Business</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Find Cambridge Tutor →</a></div>
+  </div>
+
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">🇺🇸</span><div class="prog-col-title">US Curriculum</div><div class="prog-col-sub">SAT · AP · ACT · Common Core</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">Digital SAT — Maths</span><span class="prog-item-badge badge-pop">2025</span></div>
+      <div class="prog-item"><span class="prog-item-text">Digital SAT — EBRW</span><span class="prog-item-badge badge-pop">2025</span></div>
+      <div class="prog-item"><span class="prog-item-text">ACT — All Sections</span></div>
+      <div class="prog-item"><span class="prog-item-text">AP Calculus AB / BC</span><span class="prog-item-badge badge-new">AP</span></div>
+      <div class="prog-item"><span class="prog-item-text">AP Physics / Chem / Bio</span><span class="prog-item-badge badge-new">AP</span></div>
+      <div class="prog-item"><span class="prog-item-text">AP Economics / History</span></div>
+      <div class="prog-item"><span class="prog-item-text">AP Computer Science A</span></div>
+      <div class="prog-item"><span class="prog-item-text">Common Core K–12 Maths</span></div>
+      <div class="prog-item"><span class="prog-item-text">US College Essays &amp; Admissions</span><span class="prog-item-badge badge-new">New</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Find US Curriculum Tutor →</a></div>
+  </div>
+
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">🌏</span><div class="prog-col-title">Other Countries</div><div class="prog-col-sub">Australia · UAE · Canada · Singapore</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">Australian VCE / HSC / ATAR</span></div>
+      <div class="prog-item"><span class="prog-item-text">Singapore O-Levels / A-Levels</span></div>
+      <div class="prog-item"><span class="prog-item-text">UAE MOE Curriculum</span></div>
+      <div class="prog-item"><span class="prog-item-text">Canadian Curriculum (All Provinces)</span></div>
+      <div class="prog-item"><span class="prog-item-text">South African NSC / Matric</span></div>
+      <div class="prog-item"><span class="prog-item-text">Nigeria WAEC / JAMB</span></div>
+      <div class="prog-item"><span class="prog-item-text">Edexcel GCSE / A-Levels</span></div>
+      <div class="prog-item"><span class="prog-item-text">French Baccalauréat</span><span class="prog-item-badge badge-new">New</span></div>
+      <div class="prog-item"><span class="prog-item-text">German Abitur</span><span class="prog-item-badge badge-new">New</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Find International Tutor →</a></div>
+  </div>
+</div>
+</div>
+
+<!-- SKILLS & CODING TAB -->
+<div class="prog-tab-content" id="ptab-skills">
+<div class="programs-grid">
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">💻</span><div class="prog-col-title">Coding & CS</div><div class="prog-col-sub">Age 6 to Professional</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">Scratch (Age 6–10)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Python Beginner to Advanced</span><span class="prog-item-badge badge-pop">🔥</span></div>
+      <div class="prog-item"><span class="prog-item-text">Web Dev — HTML/CSS/JS</span></div>
+      <div class="prog-item"><span class="prog-item-text">React / Next.js</span></div>
+      <div class="prog-item"><span class="prog-item-text">Data Science &amp; ML</span><span class="prog-item-badge badge-new">New</span></div>
+      <div class="prog-item"><span class="prog-item-text">AI &amp; Prompt Engineering</span><span class="prog-item-badge badge-new">🤖 New</span></div>
+      <div class="prog-item"><span class="prog-item-text">Competitive Programming</span></div>
+      <div class="prog-item"><span class="prog-item-text">App Development (Flutter)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Cybersecurity Basics</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Find Coding Tutor →</a></div>
+  </div>
+
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">🌐</span><div class="prog-col-title">Languages</div><div class="prog-col-sub">Speak the World</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">English Speaking &amp; Grammar</span><span class="prog-item-badge badge-pop">🔥</span></div>
+      <div class="prog-item"><span class="prog-item-text">IELTS Academic / General</span></div>
+      <div class="prog-item"><span class="prog-item-text">TOEFL iBT</span></div>
+      <div class="prog-item"><span class="prog-item-text">PTE Academic</span></div>
+      <div class="prog-item"><span class="prog-item-text">French A1 to C2</span></div>
+      <div class="prog-item"><span class="prog-item-text">German A1 to B2</span></div>
+      <div class="prog-item"><span class="prog-item-text">Spanish A1 to B2</span></div>
+      <div class="prog-item"><span class="prog-item-text">Japanese / Mandarin Basics</span><span class="prog-item-badge badge-new">New</span></div>
+      <div class="prog-item"><span class="prog-item-text">Sanskrit / Hindi Literature</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Find Language Tutor →</a></div>
+  </div>
+
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">📊</span><div class="prog-col-title">Business & Finance</div><div class="prog-col-sub">Real-world Skills</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">Accounts &amp; Bookkeeping</span></div>
+      <div class="prog-item"><span class="prog-item-text">Economics (Micro &amp; Macro)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Financial Literacy</span><span class="prog-item-badge badge-new">New</span></div>
+      <div class="prog-item"><span class="prog-item-text">Stock Market &amp; Investing</span><span class="prog-item-badge badge-new">New</span></div>
+      <div class="prog-item"><span class="prog-item-text">CA Foundation / Inter</span></div>
+      <div class="prog-item"><span class="prog-item-text">MBA Entrance (CAT/XAT)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Statistics &amp; Data Analysis</span></div>
+      <div class="prog-item"><span class="prog-item-text">Business Studies Grade 11–12</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Find Business Tutor →</a></div>
+  </div>
+
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">🎨</span><div class="prog-col-title">Creative Arts</div><div class="prog-col-sub">Music · Art · Design</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">Drawing &amp; Painting</span></div>
+      <div class="prog-item"><span class="prog-item-text">Classical Music (Hindustani)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Western Music / Piano / Guitar</span></div>
+      <div class="prog-item"><span class="prog-item-text">Graphic Design (Adobe Suite)</span><span class="prog-item-badge badge-new">New</span></div>
+      <div class="prog-item"><span class="prog-item-text">Video Editing &amp; Content</span><span class="prog-item-badge badge-new">New</span></div>
+      <div class="prog-item"><span class="prog-item-text">Creative Writing</span></div>
+      <div class="prog-item"><span class="prog-item-text">Debate &amp; Public Speaking</span></div>
+      <div class="prog-item"><span class="prog-item-text">NID / NIFT Entrance Prep</span><span class="prog-item-badge badge-pop">Design</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Find Creative Tutor →</a></div>
+  </div>
+</div>
+</div>
+
+<!-- GOVT EXAMS TAB -->
+<div class="prog-tab-content" id="ptab-govt">
+<div class="programs-grid">
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">🏦</span><div class="prog-col-title">Banking &amp; SSC</div><div class="prog-col-sub">India's Largest Exam Sector</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">SSC CGL</span><span class="prog-item-badge badge-pop">🔥 Popular</span></div>
+      <div class="prog-item"><span class="prog-item-text">SSC CHSL / MTS / CPO</span></div>
+      <div class="prog-item"><span class="prog-item-text">IBPS PO &amp; Clerk</span><span class="prog-item-badge badge-pop">🔥 Popular</span></div>
+      <div class="prog-item"><span class="prog-item-text">SBI PO &amp; Clerk</span></div>
+      <div class="prog-item"><span class="prog-item-text">RBI Grade B / Assistant</span></div>
+      <div class="prog-item"><span class="prog-item-text">RRB PO / NTPC / Group D</span></div>
+      <div class="prog-item"><span class="prog-item-text">LIC AAO / ADO</span></div>
+      <div class="prog-item"><span class="prog-item-text">NABARD &amp; Cooperative Banks</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Find Banking Tutor →</a></div>
+  </div>
+
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">🎖️</span><div class="prog-col-title">Civil Services &amp; Defence</div><div class="prog-col-sub">UPSC · NDA · CDS</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">UPSC CSE (IAS / IPS / IFS)</span><span class="prog-item-badge badge-pop">Prestige</span></div>
+      <div class="prog-item"><span class="prog-item-text">UPSC CDS (Defence)</span></div>
+      <div class="prog-item"><span class="prog-item-text">NDA &amp; Naval Academy</span></div>
+      <div class="prog-item"><span class="prog-item-text">AFCAT (Air Force)</span></div>
+      <div class="prog-item"><span class="prog-item-text">State PSC (All States)</span></div>
+      <div class="prog-item"><span class="prog-item-text">CAPF (Paramilitary)</span></div>
+      <div class="prog-item"><span class="prog-item-text">IES / ESE (Engineering)</span></div>
+      <div class="prog-item"><span class="prog-item-text">IFS (Forest Service)</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Find UPSC Tutor →</a></div>
+  </div>
+
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">👮</span><div class="prog-col-title">Police &amp; Teaching</div><div class="prog-col-sub">State-level Recruitments</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">CTET (Central Teaching)</span><span class="prog-item-badge badge-new">New</span></div>
+      <div class="prog-item"><span class="prog-item-text">State TET (All States)</span><span class="prog-item-badge badge-new">New</span></div>
+      <div class="prog-item"><span class="prog-item-text">Police Constable / SI</span></div>
+      <div class="prog-item"><span class="prog-item-text">UP Police / Bihar Police</span></div>
+      <div class="prog-item"><span class="prog-item-text">Sub-Inspector (SSC CPO)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Fireman / Forest Guard</span></div>
+      <div class="prog-item"><span class="prog-item-text">Patwari / Lekhpal</span></div>
+      <div class="prog-item"><span class="prog-item-text">Anganwadi / ICDS</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Find Tutor →</a></div>
+  </div>
+
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">⚙️</span><div class="prog-col-title">Technical &amp; PG Exams</div><div class="prog-col-sub">GATE · CAT · GMAT</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">GATE — CS / ECE / ME / EE</span><span class="prog-item-badge badge-pop">Popular</span></div>
+      <div class="prog-item"><span class="prog-item-text">GATE — Civil / Chemical</span></div>
+      <div class="prog-item"><span class="prog-item-text">CAT (IIM Entrance)</span><span class="prog-item-badge badge-pop">🔥 Top</span></div>
+      <div class="prog-item"><span class="prog-item-text">XAT / SNAP / NMAT</span></div>
+      <div class="prog-item"><span class="prog-item-text">GMAT / GRE (Abroad)</span></div>
+      <div class="prog-item"><span class="prog-item-text">JEST / IIT JAM</span></div>
+      <div class="prog-item"><span class="prog-item-text">UGC NET / JRF</span><span class="prog-item-badge badge-new">New</span></div>
+      <div class="prog-item"><span class="prog-item-text">ISRO / DRDO Recruitment</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Find Exam Tutor →</a></div>
+  </div>
+</div>
+</div>
+
+<!-- EARLY LEARNING TAB -->
+<div class="prog-tab-content" id="ptab-early">
+<div class="programs-grid">
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">🌟</span><div class="prog-col-title">Nursery &amp; KG</div><div class="prog-col-sub">Age 2–5</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">Nursery Readiness</span></div>
+      <div class="prog-item"><span class="prog-item-text">Phonics &amp; Letter Recognition</span></div>
+      <div class="prog-item"><span class="prog-item-text">Numbers 1–20</span></div>
+      <div class="prog-item"><span class="prog-item-text">Colours, Shapes &amp; Patterns</span></div>
+      <div class="prog-item"><span class="prog-item-text">Hindi Varnamala</span></div>
+      <div class="prog-item"><span class="prog-item-text">LKG / UKG Prep</span><span class="prog-item-badge badge-pop">Popular</span></div>
+      <div class="prog-item"><span class="prog-item-text">School Readiness Programme</span></div>
+      <div class="prog-item"><span class="prog-item-text">Montessori Activities</span><span class="prog-item-badge badge-new">New</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="kids-activities.html">Open Kids Zone →</a></div>
+  </div>
+
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">🎮</span><div class="prog-col-title">Kids Zone (Gr 1–3)</div><div class="prog-col-sub">Fun Learning Activities</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">Spelling Bee</span></div>
+      <div class="prog-item"><span class="prog-item-text">Maths Games &amp; Counting</span></div>
+      <div class="prog-item"><span class="prog-item-text">Phonics &amp; Reading</span></div>
+      <div class="prog-item"><span class="prog-item-text">Memory Match</span></div>
+      <div class="prog-item"><span class="prog-item-text">Shape &amp; Pattern Play</span></div>
+      <div class="prog-item"><span class="prog-item-text">Hindi Varnamala Games</span></div>
+      <div class="prog-item"><span class="prog-item-text">Tracing &amp; Writing</span></div>
+      <div class="prog-item"><span class="prog-item-text">Word Search &amp; Puzzles</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="kids-activities.html">Play Now →</a></div>
+  </div>
+
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">🧠</span><div class="prog-col-title">Special Needs &amp; Gifted</div><div class="prog-col-sub">Every Child Included</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">Dyslexia Support</span><span class="prog-item-badge badge-new">Specialist</span></div>
+      <div class="prog-item"><span class="prog-item-text">Dyscalculia (Maths Difficulty)</span><span class="prog-item-badge badge-new">Specialist</span></div>
+      <div class="prog-item"><span class="prog-item-text">ADHD Learning Support</span></div>
+      <div class="prog-item"><span class="prog-item-text">Autism Spectrum Support</span></div>
+      <div class="prog-item"><span class="prog-item-text">Gifted &amp; Talented (G&T)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Olympiad Acceleration</span></div>
+      <div class="prog-item"><span class="prog-item-text">Advanced Maths (Age 8–12)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Remedial Coaching</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Find Specialist →</a></div>
+  </div>
+
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">🏋️</span><div class="prog-col-title">Co-curricular</div><div class="prog-col-sub">Beyond the Classroom</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">Chess (Beginner to Advanced)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Vedic Maths</span><span class="prog-item-badge badge-pop">Popular</span></div>
+      <div class="prog-item"><span class="prog-item-text">Abacus (Soroban)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Debate &amp; MUN</span></div>
+      <div class="prog-item"><span class="prog-item-text">Robotics &amp; Arduino</span><span class="prog-item-badge badge-new">New</span></div>
+      <div class="prog-item"><span class="prog-item-text">Rubik's Cube / Speed Cubing</span></div>
+      <div class="prog-item"><span class="prog-item-text">Environmental Science Projects</span></div>
+      <div class="prog-item"><span class="prog-item-text">Astronomy Club</span><span class="prog-item-badge badge-new">New</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Find Tutor →</a></div>
+  </div>
+</div>
+</div>
+
+<!-- MEDICINE & HEALTH TAB -->
+<div class="prog-tab-content" id="ptab-medical">
+<div class="programs-grid">
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">🩺</span><div class="prog-col-title">NEET & Medical</div><div class="prog-col-sub">India Medical Entrance</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">NEET UG — Biology</span><span class="prog-item-badge badge-pop">🔥 Top</span></div>
+      <div class="prog-item"><span class="prog-item-text">NEET UG — Physics</span></div>
+      <div class="prog-item"><span class="prog-item-text">NEET UG — Chemistry</span></div>
+      <div class="prog-item"><span class="prog-item-text">AIIMS MBBS Prep</span><span class="prog-item-badge badge-pop">Elite</span></div>
+      <div class="prog-item"><span class="prog-item-text">JIPMER Entrance</span></div>
+      <div class="prog-item"><span class="prog-item-text">NEET PG — All Subjects</span></div>
+      <div class="prog-item"><span class="prog-item-text">USMLE Step 1 / Step 2</span><span class="prog-item-badge badge-new">USA</span></div>
+      <div class="prog-item"><span class="prog-item-text">PLAB (UK Medical)</span><span class="prog-item-badge badge-new">UK</span></div>
+      <div class="prog-item"><span class="prog-item-text">AMC CAT (Australia)</span><span class="prog-item-badge badge-new">AUS</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Find NEET Tutor →</a></div>
+  </div>
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">🧬</span><div class="prog-col-title">Life Sciences</div><div class="prog-col-sub">Biology & Health</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">Human Biology IGCSE/A-Level</span></div>
+      <div class="prog-item"><span class="prog-item-text">AP Biology (US)</span></div>
+      <div class="prog-item"><span class="prog-item-text">IB Biology HL/SL</span></div>
+      <div class="prog-item"><span class="prog-item-text">Microbiology Basics</span><span class="prog-item-badge badge-new">New</span></div>
+      <div class="prog-item"><span class="prog-item-text">Genetics & Biotechnology</span></div>
+      <div class="prog-item"><span class="prog-item-text">Environmental Biology</span></div>
+      <div class="prog-item"><span class="prog-item-text">Nutrition & Health Science</span><span class="prog-item-badge badge-new">New</span></div>
+      <div class="prog-item"><span class="prog-item-text">Psychology (IB / A-Level)</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Find Science Tutor →</a></div>
+  </div>
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">💊</span><div class="prog-col-title">Pharmacy & Allied</div><div class="prog-col-sub">Health Professions</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">B.Pharm Entrance</span></div>
+      <div class="prog-item"><span class="prog-item-text">D.Pharm Foundation</span></div>
+      <div class="prog-item"><span class="prog-item-text">Nursing Entrance (BNSc)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Physiotherapy (BPT)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Dental (BDS / MDS)</span><span class="prog-item-badge badge-pop">Popular</span></div>
+      <div class="prog-item"><span class="prog-item-text">Optometry</span></div>
+      <div class="prog-item"><span class="prog-item-text">Veterinary (BVSc)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Ayurveda (BAMS)</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Find Tutor →</a></div>
+  </div>
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">🏃</span><div class="prog-col-title">Sports & Fitness</div><div class="prog-col-sub">Physical Education</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">Physical Education CBSE/ISC</span></div>
+      <div class="prog-item"><span class="prog-item-text">Sports Science (Degree)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Yoga Teacher Training</span><span class="prog-item-badge badge-new">New</span></div>
+      <div class="prog-item"><span class="prog-item-text">NIS Coaching (Sports)</span></div>
+      <div class="prog-item"><span class="prog-item-text">CSEP / ACE Fitness</span></div>
+      <div class="prog-item"><span class="prog-item-text">Diet & Nutrition Science</span><span class="prog-item-badge badge-new">New</span></div>
+      <div class="prog-item"><span class="prog-item-text">Sports Psychology</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Find Tutor →</a></div>
+  </div>
+</div>
+</div>
+
+<!-- EAST ASIA & EMERGING TAB -->
+<div class="prog-tab-content" id="ptab-eastasia">
+<div class="programs-grid">
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">🇯🇵</span><div class="prog-col-title">Japan Curriculum</div><div class="prog-col-sub">MEXT · Juken · J-Test</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">Japanese Language N5→N1</span><span class="prog-item-badge badge-pop">JLPT</span></div>
+      <div class="prog-item"><span class="prog-item-text">Japan University Entrance</span></div>
+      <div class="prog-item"><span class="prog-item-text">MEXT Scholarship Prep</span><span class="prog-item-badge badge-new">New</span></div>
+      <div class="prog-item"><span class="prog-item-text">Kanji Practice N5–N2</span></div>
+      <div class="prog-item"><span class="prog-item-text">EJU (Japan Exam for Uni)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Business Japanese</span></div>
+      <div class="prog-item"><span class="prog-item-text">J-Test Workplace Japanese</span></div>
+      <div class="prog-item"><span class="prog-item-text">Japanese Math Curriculum</span><span class="prog-item-badge badge-new">Unique</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Find Japanese Tutor →</a></div>
+  </div>
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">🇨🇳</span><div class="prog-col-title">China Curriculum</div><div class="prog-col-sub">Gaokao · HSK · MOE</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">Mandarin Chinese HSK 1→6</span><span class="prog-item-badge badge-pop">HSK</span></div>
+      <div class="prog-item"><span class="prog-item-text">Gaokao Maths Prep</span><span class="prog-item-badge badge-new">World's Hardest</span></div>
+      <div class="prog-item"><span class="prog-item-text">Chinese Business Language</span></div>
+      <div class="prog-item"><span class="prog-item-text">YCT (Youth Chinese Test)</span></div>
+      <div class="prog-item"><span class="prog-item-text">BCT Business Chinese</span></div>
+      <div class="prog-item"><span class="prog-item-text">Chinese High School Maths</span><span class="prog-item-badge badge-new">Advanced</span></div>
+      <div class="prog-item"><span class="prog-item-text">CSC Scholarship Prep</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Find Chinese Tutor →</a></div>
+  </div>
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">🇰🇷</span><div class="prog-col-title">Korea & South-East Asia</div><div class="prog-col-sub">TOPIK · CSAT · O-Levels</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">Korean Language TOPIK I&II</span><span class="prog-item-badge badge-new">New</span></div>
+      <div class="prog-item"><span class="prog-item-text">CSAT (Korean University)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Singapore Primary (PSLE)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Singapore O-Levels</span></div>
+      <div class="prog-item"><span class="prog-item-text">Singapore A-Levels (H1/H2)</span></div>
+      <div class="prog-item"><span class="prog-item-text">Malaysian SPM / STPM</span></div>
+      <div class="prog-item"><span class="prog-item-text">Indonesian National Exam</span></div>
+      <div class="prog-item"><span class="prog-item-text">Philippine K–12 Curriculum</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Find Tutor →</a></div>
+  </div>
+  <div class="prog-col">
+    <div class="prog-col-header"><span class="prog-col-icon">🌍</span><div class="prog-col-title">Africa & Middle East</div><div class="prog-col-sub">Emerging Markets</div></div>
+    <div class="prog-col-body">
+      <div class="prog-item"><span class="prog-item-text">Nigeria WAEC / NECO / JAMB</span><span class="prog-item-badge badge-pop">Nigeria</span></div>
+      <div class="prog-item"><span class="prog-item-text">Kenya KCSE / KCPE</span></div>
+      <div class="prog-item"><span class="prog-item-text">Ghana WASSCE</span></div>
+      <div class="prog-item"><span class="prog-item-text">UAE MOE Curriculum</span></div>
+      <div class="prog-item"><span class="prog-item-text">Saudi Arabia National Curriculum</span></div>
+      <div class="prog-item"><span class="prog-item-text">Egyptian Thanaweya Amma</span></div>
+      <div class="prog-item"><span class="prog-item-text">South African NSC / Matric</span></div>
+      <div class="prog-item"><span class="prog-item-text">Arabic Language (MSA)</span><span class="prog-item-badge badge-new">New</span></div>
+    </div>
+    <div class="prog-col-footer"><a class="prog-explore-link" href="book-tutor.html">Find Tutor →</a></div>
+  </div>
+</div>
+</div>
+
 </section>
 
+<!-- STUDY MATERIAL — moved up for visibility -->
 <!-- STUDY MATERIAL — moved up for visibility -->
 <section class="study-promo reveal" id="study">
 <div class="study-promo-inner">
@@ -1652,6 +2039,119 @@ document.addEventListener('mouseleave',e=>{
   </div>
 </div>
 </section>
+
+<!-- ── GLOBAL STUDIES ── -->
+<section class="global-studies reveal" id="global-studies">
+<div class="gs-inner">
+
+  <!-- Header -->
+  <div class="gs-header">
+    <div class="section-label">🌍 Worldwide Learning</div>
+    <h2 class="section-title">Global Studies — <em style="color:var(--gold)">How the World Learns</em></h2>
+    <p class="section-sub">Compare how India, Japan, China, UK and USA teach the same subjects at every grade level. Discover world-class teaching methods and give your child a global edge.</p>
+  </div>
+
+  <!-- 5 country cards -->
+  <div class="gs-countries">
+    <div class="gs-country gc-india">
+      <div class="gc-flag">🇮🇳</div>
+      <div class="gc-name">India</div>
+      <div class="gc-board">CBSE · ICSE · JEE · NEET</div>
+      <div class="gc-strengths">
+        <span class="gc-tag gt-gold">Maths</span>
+        <span class="gc-tag gt-gold">Engineering</span>
+        <span class="gc-tag gt-gold">Medicine</span>
+      </div>
+      <div class="gc-stat">#2 Maths globally</div>
+    </div>
+    <div class="gs-country gc-japan">
+      <div class="gc-flag">🇯🇵</div>
+      <div class="gc-name">Japan</div>
+      <div class="gc-board">MEXT · Juken system</div>
+      <div class="gc-strengths">
+        <span class="gc-tag gt-red">Problem Solving</span>
+        <span class="gc-tag gt-red">Discipline</span>
+      </div>
+      <div class="gc-stat">#1 PISA Reading</div>
+    </div>
+    <div class="gs-country gc-china">
+      <div class="gc-flag">🇨🇳</div>
+      <div class="gc-name">China</div>
+      <div class="gc-board">MOE · Gaokao system</div>
+      <div class="gc-strengths">
+        <span class="gc-tag gt-orange">Maths Olympiad</span>
+        <span class="gc-tag gt-orange">Science</span>
+      </div>
+      <div class="gc-stat">#1 PISA Maths</div>
+    </div>
+    <div class="gs-country gc-uk">
+      <div class="gc-flag">🇬🇧</div>
+      <div class="gc-name">UK</div>
+      <div class="gc-board">National Curriculum · GCSE · A-Levels</div>
+      <div class="gc-strengths">
+        <span class="gc-tag gt-blue">Critical Thinking</span>
+        <span class="gc-tag gt-blue">Humanities</span>
+      </div>
+      <div class="gc-stat">Top 5 universities</div>
+    </div>
+    <div class="gs-country gc-us">
+      <div class="gc-flag">🇺🇸</div>
+      <div class="gc-name">USA</div>
+      <div class="gc-board">Common Core · AP · SAT</div>
+      <div class="gc-strengths">
+        <span class="gc-tag gt-green">Innovation</span>
+        <span class="gc-tag gt-green">Creativity</span>
+      </div>
+      <div class="gc-stat">#1 world universities</div>
+    </div>
+  </div>
+
+  <!-- Quick comparison rows -->
+  <div class="gs-compare">
+    <div class="gs-compare-title">⚡ Quick Grade Comparison</div>
+    <div class="gs-compare-tabs">
+      <button class="gs-tab active" onclick="setGsTab('primary',this)">Primary (1–5)</button>
+      <button class="gs-tab" onclick="setGsTab('middle',this)">Middle (6–8)</button>
+      <button class="gs-tab" onclick="setGsTab('secondary',this)">Secondary (9–10)</button>
+      <button class="gs-tab" onclick="setGsTab('senior',this)">Senior (11–12)</button>
+    </div>
+    <div class="gs-table-wrap" id="gsTable"><!-- rendered by JS --></div>
+  </div>
+
+  <!-- What India can learn -->
+  <div class="gs-learn-row">
+    <a class="gs-learn-card glc-japan" href="study-material.html?grade=global">
+      <div class="glc-flag">🇯🇵</div>
+      <div class="glc-title">From Japan</div>
+      <div class="glc-desc">Collaborative problem-solving — students debate multiple solutions</div>
+    </a>
+    <a class="gs-learn-card glc-china" href="study-material.html?grade=global">
+      <div class="glc-flag">🇨🇳</div>
+      <div class="glc-title">From China</div>
+      <div class="glc-desc">Master one concept before moving on — 80%+ before advancing</div>
+    </a>
+    <a class="gs-learn-card glc-uk" href="study-material.html?grade=global">
+      <div class="glc-flag">🇬🇧</div>
+      <div class="glc-title">From UK</div>
+      <div class="glc-desc">Critical thinking and essay writing from Grade 6</div>
+    </a>
+    <a class="gs-learn-card glc-us" href="study-material.html?grade=global">
+      <div class="glc-flag">🇺🇸</div>
+      <div class="glc-title">From USA</div>
+      <div class="glc-desc">Project-based learning and elective freedom</div>
+    </a>
+  </div>
+
+  <!-- CTA -->
+  <div style="text-align:center;margin-top:2.5rem;">
+    <a class="btn-primary" href="study-material.html?grade=global" style="display:inline-flex;align-items:center;gap:.5rem;font-size:.95rem;">
+      🌍 Explore Full Global Curriculum Comparison →
+    </a>
+  </div>
+
+</div>
+</section>
+
 
 <!-- HOW IT WORKS -->
 
@@ -2040,7 +2540,10 @@ document.addEventListener('mouseleave',e=>{
 <h2>Are You an Expert? <em style="color:var(--gold)">Teach With Us.</em></h2>
 <p>Join 150+ tutors earning on their own schedule. Flexible hours, great pay, and real impact on students' lives.</p>
 </div>
-<a class="btn-primary" href="tutor-apply.html">Apply as a Tutor →</a>
+<div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;">
+<a class="btn-primary" href="teach.html">🖥️ Open Classroom →</a>
+<a href="tutor-apply.html" style="color:var(--gold);font-size:.9rem;font-weight:600;text-decoration:none;">Apply as Tutor →</a>
+</div>
 </div>
 
 <!-- CONTACT SECTION -->
@@ -2299,7 +2802,7 @@ document.querySelectorAll('.faq-aeo-q').forEach(function(q){
 <ul>
 <li><a href="study-material.html">📚 Free Study Material</a></li>
 <li><a href="#global-courses">Course Catalogue</a></li>
-<li><a href="#">Blog</a></li>
+<li><a href="index.html#contact">Blog</a></li>
 <li><a href="tutor-apply.html">Teach With Us</a></li>
 <li><a href="teacher-community.html" style="color:var(--gold);">👨‍🏫 Teacher Community</a></li>
 <li><a href="institute.html" style="color:var(--gold);">🏫 Run Your Institute</a></li>
@@ -2521,7 +3024,88 @@ document.querySelectorAll('.faq-aeo-q').forEach(function(q){
 </div>
 
 <script>
-// ── Student presence — REST polling (Vercel-compatible) ──────────────
+
+
+  // ── Programs mega tab switcher ─────────────────────
+  function setProgTab(key, btn) {
+    document.querySelectorAll('.pmt').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.prog-tab-content').forEach(t => t.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const tab = document.getElementById('ptab-' + key);
+    if (tab) tab.classList.add('active');
+  }
+
+  // ── GLOBAL STUDIES quick comparison ──────────────────
+  const GS_DATA = {
+    primary:[
+      {a:'Maths Approach',    india:'Procedural — NCERT algorithms, tables, fractions, geometry. Strong arithmetic foundation.',japan:'Conceptual — Neriage method, students debate solutions. Abacus (Soroban) builds mental maths. No rote.',china:'Accelerated — Grade 3 kids do Grade 5 India-level algebra. Heavy drilling + deep concepts.',uk:'Reasoning-first — "Show your working", mental arithmetic, problem-solving in context.',us:'Real-world Core — Common Core links every concept to real life. Multiple representations.'},
+      {a:'Science',           india:'EVS (Environmental Studies) — plants, animals, body, seasons, environment. Integrated approach.',japan:'Observation-led — students watch phenomena first, hypothesize, then experiment. Lab from Grade 1.',china:'Structured inquiry — lab practicals twice a week from Grade 3. Formal reports required.',uk:'STEM focus — materials, living things, forces, habitats through hands-on experiments.',us:'NGSS inquiry — cross-cutting concepts, engineering design. "Why does this matter?" focus.'},
+      {a:'Language / Literacy',india:'3-language policy: English + Hindi + Regional. Strong foundation in all 3 from Grade 1.',japan:'Japanese Kokugo (intensive) + English from Grade 3. Classical Japanese from Grade 5.',china:'Mandarin ultra-intensive. 3,000+ characters by Grade 6. English introduced Grade 3.',uk:'Phonics-first → reading fluency → analytical writing. Grammar embedded in literature.',us:'ELA (English Language Arts) — literacy-heavy. Read-alouds, independent reading daily.'},
+      {a:'History & Social',   india:'Local community → India → World. Integrated with EVS. Storytelling approach.',japan:'Japanese culture, traditions, seasons before world history. Strong national identity focus.',china:'Chinese history first — ancient achievements, patriotic education. Party history included.',uk:'British history from Stone Age to Tudors. Local history projects. Primary sources used.',us:'Local community → state → country progression. Community helpers, maps, citizenship.'},
+      {a:'Arts & Music',       india:'Art, Craft, Music, Dance weekly. Performance arts valued. Regional art forms celebrated.',japan:'Art and music are core subjects every single day. Deeply valued, graded rigorously.',china:'Art present but dominated by academics. Music classes but rarely graded seriously.',uk:'Strong arts — DT (Design Technology), Music, PE, Art all core. 2 hrs art/week minimum.',us:'Art, Music, PE varies wildly by state budget. Often sacrificed for test prep scores.'},
+      {a:'Homework Load',      india:'Moderate — 30–60 mins daily worksheets. Varies school to school.',japan:'Very light — almost zero. In-school mastery is the focus. Holidays are homework-free.',china:'Heavy — 2–3 hrs/day from Grade 1. Parents often help. Sleep is sacrificed.',uk:'Primary: 20 mins/day maximum per official guidance. Focus on reading at home.',us:'Moderate — varies widely. Low-income schools often assign more to compensate for less school time.'},
+      {a:'Exam & Assessment',  india:'Term exams + formative. CCE system. No detention policy until Grade 8.',japan:'No grades until Grade 4. Focus entirely on social development and character first.',china:'Monthly surprise tests from Grade 1. Rankings published. High parental pressure.',uk:'No national exams until age 11 (KS2 SATs). Teacher assessment dominates.',us:'Standardised state tests from Grade 3. High-stakes accountability tied to school funding.'},
+      {a:'School Start Age',   india:'Age 5–6 (LKG/Grade 1). Nursery from age 3.',japan:'Age 6 (Grade 1). Kindergarten from age 3 is optional but widely attended.',china:'Age 6 (Grade 1). Pre-school from age 3 is near-universal in cities.',uk:'Age 4–5 (Reception/Year 1). Earliest compulsory school start in the world.',us:'Age 5–6 (Kindergarten is compulsory in most states). Pre-K varies by state.'},
+      {a:'Class Size',         india:'Govt: 40–60 students. Private: 25–35. Teacher-student ratio varies widely.',japan:'30–35 students. Teacher quality extremely high. Stable class composition all year.',china:'45–55 students in cities. Highly disciplined. One class, one teacher for 6 years.',uk:'Legal maximum 30 in Key Stage 1–2. Teaching assistants common.',us:'20–28 students average. Wide variation — wealthy districts 18, poor districts 30+.'},
+    ],
+    middle:[
+      {a:'Maths Focus',        india:'CBSE: Integers, fractions, rational numbers, geometry, algebra basics, data handling, mensuration.',japan:'Proof-based geometry from Grade 7. Functions. Kumon-style drilling alongside conceptual depth.',china:'Grade 7 algebra is India Grade 9 level. Simultaneous equations, irrational numbers standard.',uk:'GCSE preparation begins — algebra, statistics, trigonometry basics introduced Year 7.',us:'Pre-algebra → Algebra 1 by Grade 8 for top students. Common Core sequencing.'},
+      {a:'Science Split',      india:'Integrated science until Grade 8. Physics/Chemistry/Biology separate from Grade 9.',japan:'Integrated science through Grade 9. Weekly lab work mandatory. Strong emphasis on inquiry.',china:'Physics, Chemistry, Biology taught separately from Grade 7 — 2 years earlier than India.',uk:'Combined science or triple science from Year 7. Controlled assessments 20% of grade.',us:'Life Science → Earth Science → Physical Science progression. NGSS labs every week.'},
+      {a:'Technology & CS',    india:'Office, HTML basics, Python introduction. Varies widely by school quality.',japan:'Programming mandatory since 2020 — visual coding to Python. Robotics in many schools.',china:'AI curriculum and Python from Grade 7. Robotics competitions national priority.',uk:'Computing curriculum — algorithms, programming, networks. Raspberry Pi projects common.',us:'CS varies enormously. Some schools have excellent CS; others nothing. No national standard.'},
+      {a:'History & Civics',   india:'Medieval India + World History + Geography + Democratic Politics as combined SST subject.',japan:'Japanese history in minute detail — every shogunate, every emperor. World history from Grade 9.',china:'Ancient China → Modern China → World History. Patriotic education woven throughout.',uk:'GCSE History — causation, consequence, source analysis from Year 7. Evidence-based thinking.',us:'US & World History — document-based questions, primary sources. DBQ writing from Grade 6.'},
+      {a:'Languages',          india:'English + Hindi + Sanskrit/Regional (3rd language). Heavy load — 3 simultaneous language exams.',japan:'Japanese Classical (Koten) literature + conversational English. Limited elective languages.',china:'Mandarin intensive + English reading/writing. No other language options in most schools.',uk:'1 foreign language compulsory — French, Spanish or German. Speaking exam from Year 7.',us:'1 foreign language optional (Spanish most common). Often dropped due to budget cuts.'},
+      {a:'Physical Education', india:'PE exists but rarely graded rigorously. Sports Day annual. Limited facilities in many schools.',japan:'PE is a serious graded subject — swimming, judo, athletics, gymnastics. Daily PE standard.',china:'PE important in theory. 1 hr/day mandated. But academic pressure often replaces it.',uk:'2 hrs/week mandatory minimum. Wide variety — cricket, athletics, swimming, gymnastics.',us:'Daily PE in some states, completely absent in others. No federal requirement after Grade 5.'},
+      {a:'Pressure Level',     india:'Moderate until Grade 8. Sharply increases at Grade 9–10 with board exam preparation.',japan:'Moderate in school but Juku (cram school) attendance rises — 45% by Grade 7.',china:'High from Day 1. 10-hour school days including Juku in cities. Sleep averages 6 hrs.',uk:'Low-moderate. GCSEs start at 14 but exams only at 16. Childhood protected.',us:'Low-moderate. Project-based assessments. High-stakes testing resented but manageable.'},
+      {a:'Key Differentiator', india:'3 sciences + SST + 3 languages + Maths = heaviest subject load globally at middle level.',japan:'Fewer subjects with extreme depth in each. Mastery not breadth is the philosophy.',china:'Same subjects as India but consistently 2 grade levels ahead in Maths and Science.',uk:'Students choose 10 GCSE subjects — early specialisation. Depth over breadth.',us:'More project-based learning, less exam pressure until Grade 9. Creativity valued.'},
+    ],
+    secondary:[
+      {a:'Maths Level',        india:'CBSE Gr 10: Real Numbers, Polynomials, Quadratics, Trigonometry, Circles, Statistics, Probability.',japan:'Functions, calculus introduction, proof-heavy geometry. University exam prep begins.',china:'Calculus concepts in Grade 10 — India is 2 full years behind China at this stage.',uk:'GCSE Maths: algebra, geometry, trigonometry, statistics. Proof writing assessed.',us:'Algebra 2 + Geometry by Grade 10. Top students start Pre-Calculus / AP Calc.'},
+      {a:'Physics',            india:'Light (reflection/refraction), Electricity, Magnetic Effects, Sources of Energy.',japan:'Advanced integrated physics. Entrance exam prep parallel with school.',china:'Very advanced — covers India's Class 11 content in Class 10. Gaokao prep dominates.',uk:'GCSE Physics — forces, energy, waves, electricity, atoms. 2 exams at age 16.',us:'Physical Science or Physics — varies by state. NGSS labs every week. Some AP Physics.'},
+      {a:'Chemistry',          india:'Chemical Reactions, Acids/Bases, Metals, Carbon Compounds, Periodic Table.',japan:'Integrated chemistry with strong lab component. University prep focus.',china:'Ionic equations, organic chemistry basics — India Class 11 level at Class 10.',uk:'GCSE Chemistry — atomic structure, bonding, quantitative, organic. Practical skills.',us:'Chemistry varies — some Grade 10, some Grade 11. AP Chemistry available.'},
+      {a:'Biology',            india:'Life Processes, Control & Coordination, Reproduction, Heredity, Evolution, Environment.',japan:'Detailed anatomy, genetics, ecology. Lab dissections standard.',china:'Cell biology, genetics — detailed molecular level content. Very exam-focused.',uk:'GCSE Biology — cells, nutrition, respiration, DNA, evolution, ecology.',us:'Biology standard in Grade 9–10. AP Biology available. Evolution taught fully.'},
+      {a:'Board Exam System',  india:'CBSE/ICSE Grade 10 — very high stakes. Determines stream (Science/Commerce/Arts) for life.',japan:'No national exam at 15. School-based continuous assessment. Less high-stakes.',china:'Zhongkao (Grade 9) — high stakes for high school admission. City-level ranking.',uk:'GCSEs at 16 — nationally standardised, university recognises them globally.',us:'No national exam at Grade 10. SAT/ACT in Grade 11–12. GPA matters more.'},
+      {a:'After Grade 10',     india:'Rigid stream selection — Science, Commerce or Arts. Locks in career path at age 15.',japan:'High school entry exam. Streams less rigid — more flexibility.',china:'Science or Humanities track. Gaokao track begins immediately.',uk:'Sixth Form — choose only 3–4 A-Level subjects. Deep specialisation at 16.',us:'More elective freedom continues. AP courses begin. Career exploration encouraged.'},
+      {a:'Career Pressure',    india:'Very high from Grade 8–9. JEE/NEET coaching institutes enroll students 4 years early.',japan:'Juku attendance peaks — 60% by Grade 9. University rank determines career.',china:'Extreme — Gaokao determines everything. 12–14 hr study days common in Grade 9.',uk:'Moderate. GCSE resits freely available. University entrance based on A-Levels not GCSEs.',us:'Moderate. SAT scores + extracurriculars + GPA all matter. No single test decides.'},
+      {a:'IQP Advantage',      india:'IQP gives every CBSE/ICSE student JEE-level depth + world-class exam strategy.',japan:'IQP helps Indian students access Japan's conceptual depth techniques.',china:'IQP matches China's rigour without the 14-hour grind and mental health cost.',uk:'IQP IGCSE/GCSE prep gives Indian students globally-recognised qualifications.',us:'IQP + SAT prep gives Indian students a real shot at top US universities.'},
+    ],
+    senior:[
+      {a:'Curriculum Breadth', india:'Science (10 subjects) or Commerce (6) or Arts (5) — rigid streams decided at 15.',japan:'Wide subject choice. No rigid streaming. Extra subjects through Juku.',china:'Science or Humanities. All students do Chinese, Maths, English + 3 specialised subjects.',uk:'Only 3–4 A-Level subjects. Deepest specialisation in the world at this age.',us:'Core + 2–4 AP courses + free electives. Most flexible senior curriculum globally.'},
+      {a:'Maths Peak Level',   india:'Class 12 Maths: Calculus, Matrices, Determinants, 3D Geometry, Vectors, Probability — world-class.',japan:'Advanced calculus, proof writing, complex numbers, statistics. Very deep.',china:'Undergraduate-level content covered. Top students solve competition-level problems.',uk:'A-Level Maths: Pure (calculus, algebra), Statistics, Mechanics — globally respected.',us:'AP Calculus BC equivalent to first year university calculus. Strong for top students.'},
+      {a:'Science Depth',      india:'JEE/NEET standard Physics, Chemistry, Biology — arguably the most rigorous in the world.',japan:'University-level Physics and Chemistry through specialist Juku preparation.',china:'Extremely advanced — top Chinese students outperform most Western university freshmen.',uk:'A-Level Sciences recognised by universities in 150+ countries. Rigorous 2-year depth.',us:'AP Physics C / AP Chemistry — strong, but less deep than India JEE or UK A-Levels.'},
+      {a:'Key National Exam',  india:'JEE Advanced (IIT) — 1 in 14 selected. NEET (medical) — 1 in 6. World's most competitive.',japan:'SUNEAC + individual university tests. Less brutal than China or India.',china:'Gaokao — 9-hour exam over 2 days. Once a year. Decides your entire future.',uk:'A-Levels — 3 exams per subject in June. Grades A*–E. UCAS personal statement.',us:'SAT/ACT + 3.9+ GPA + extracurriculars + essays + recommendations. Holistic.'},
+      {a:'University Entry',   india:'IIT: 150,000 write JEE Advanced for 11,000 seats. AIIMS: 200,000 for 1,000 seats.',japan:'50+ national and 100+ private universities. Top: Tokyo, Kyoto, Osaka.',china:'985/211 Project universities. Tsinghua/Peking: acceptance rate 0.1–0.3%.',uk:'Oxford/Cambridge: 15–18% acceptance. UCAS system covers all UK universities.',us:'Harvard: 3.6% acceptance. But 4,000+ universities — huge range of options.'},
+      {a:'Private Tutoring',   india:'80%+ of Grade 11–12 in coaching institutes. Kota is world's largest tutoring city.',japan:'Juku (cram school) — 65% of Grade 12 students attend. Institutionalised system.',china:'Sishu (private tutors) — near-universal in cities. Online tutoring industry ₹50,000 Cr+.',uk:'Private tutoring growing fast — 27% use tutors. Booming post-COVID.',us:'SAT prep courses widespread. Personal tutors common in affluent areas.'},
+      {a:'Mental Health Impact',india:'Severe — Kota student suicides. Extreme pressure on 16–17 year olds.',japan:'Significant — youth anxiety rising. Hikikomori (social withdrawal) linked to exam stress.',china:'Crisis — study pressure linked to highest youth suicide rates globally.',uk:'Manageable — A-Level resits allowed, gap years normalised, mental health support.',us:'Moderate-high in competitive zones. "Application anxiety" epidemic in top schools.'},
+      {a:'IQP Unique Edge',    india:'IQP combines JEE rigour + IB breadth + AI tutor + global exam strategies.',japan:'IQP gives Japan-method conceptual depth to Indian students at fraction of Juku cost.',china:'IQP matches Gaokao intensity without the 14-hour day and mental health cost.',uk:'IQP prepares Indian students for UCAS applications and A-Level equivalency.',us:'IQP + SAT prep = Indian student competitive for Ivy League and top US colleges.'},
+    ],
+  };
+
+
+  function setGsTab(key,btn){
+    document.querySelectorAll('.gs-tab').forEach(b=>b.classList.remove('active'));
+    if(btn)btn.classList.add('active');
+    renderGsTable(key);
+  }
+
+  function renderGsTable(key){
+    const rows=GS_DATA[key]||[];
+    if(!document.getElementById('gsTable'))return;
+    document.getElementById('gsTable').innerHTML=`<table class="gs-table">
+      <thead><tr>
+        <th>📋 Area</th><th>🇮🇳 India</th><th>🇯🇵 Japan</th>
+        <th>🇨🇳 China</th><th>🇬🇧 UK</th><th>🇺🇸 USA</th>
+      </tr></thead>
+      <tbody>${rows.map(r=>`<tr>
+        <td>${r.a}</td><td>${r.india}</td><td>${r.japan}</td>
+        <td>${r.china}</td><td>${r.uk}</td><td>${r.us}</td>
+      </tr>`).join('')}</tbody>
+    </table>`;
+  }
+
+  // Init table on load
+  document.addEventListener('DOMContentLoaded',()=>renderGsTable('primary'));
+
+  // ── Student presence — REST polling (Vercel-compatible) ──────────────
 const API_BASE = '/api';
 
 // No socket needed — we use REST polling to check tutor presence
@@ -2914,7 +3498,91 @@ box-shadow:0 4px 15px rgba(0,0,0,0.3);z-index:999;" target="_blank">
 .api-get-key:hover { text-decoration: underline; }
 .api-key-error { font-size: .72rem; color: #e05c5c; margin-top: .4rem; display: none; }
 
-/* ── MATH RENDER HELPER ── */
+
+
+  /* ── PROGRAMS MEGA TABS ── */
+  .prog-mega-tabs { display:flex; gap:.5rem; flex-wrap:wrap; margin:1.5rem 0 1.25rem; }
+  .pmt {
+    padding:.5rem 1.25rem; border-radius:50px;
+    border:1px solid rgba(255,255,255,.1);
+    background:transparent; color:var(--muted);
+    font-size:.82rem; font-weight:600; cursor:pointer;
+    font-family:'DM Sans',sans-serif; transition:all .2s;
+    display:inline-flex; align-items:center; gap:.35rem;
+  }
+  .pmt:hover { border-color:rgba(201,168,76,.3); color:var(--cream); }
+  .pmt.active { background:var(--goldd); border-color:var(--gold-border,rgba(201,168,76,.35)); color:var(--gold); }
+  .prog-tab-content { display:none; }
+  .prog-tab-content.active { display:block; }
+
+  /* ── GLOBAL STUDIES SECTION ── */
+  .global-studies { padding: 6rem 5%; background: linear-gradient(160deg, #0d1f3c 0%, var(--navy) 100%); }
+  .gs-inner { max-width: 1200px; margin: auto; }
+  .gs-header { text-align: center; margin-bottom: 3rem; }
+  .gs-header .section-sub { max-width: 600px; margin: .5rem auto 0; }
+
+  .gs-countries { display: grid; grid-template-columns: repeat(5,1fr); gap: 1rem; margin-bottom: 3rem; }
+  .gs-country { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); border-radius: 16px; padding: 1.25rem 1rem; text-align: center; transition: all .25s; }
+  .gs-country:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,.3); }
+  .gc-india  { border-top: 3px solid #c9a84c; }
+  .gc-japan  { border-top: 3px solid #dc2626; }
+  .gc-china  { border-top: 3px solid #ea580c; }
+  .gc-uk     { border-top: 3px solid #2563eb; }
+  .gc-us     { border-top: 3px solid #16a34a; }
+  .gc-flag   { font-size: 2rem; margin-bottom: .5rem; }
+  .gc-name   { font-family: 'Playfair Display', serif; font-size: .95rem; font-weight: 700; color: #fff; margin-bottom: .2rem; }
+  .gc-board  { font-size: .65rem; color: var(--muted); margin-bottom: .6rem; line-height: 1.4; }
+  .gc-strengths { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: center; margin-bottom: .6rem; }
+  .gc-tag    { font-size: .62rem; font-weight: 700; padding: .15rem .5rem; border-radius: 50px; }
+  .gt-gold   { background: rgba(201,168,76,.12); border: 1px solid rgba(201,168,76,.25); color: #c9a84c; }
+  .gt-red    { background: rgba(220,38,38,.1); border: 1px solid rgba(220,38,38,.25); color: #f87171; }
+  .gt-orange { background: rgba(234,88,12,.1); border: 1px solid rgba(234,88,12,.25); color: #fb923c; }
+  .gt-blue   { background: rgba(37,99,235,.1); border: 1px solid rgba(37,99,235,.25); color: #60a5fa; }
+  .gt-green  { background: rgba(22,163,74,.1); border: 1px solid rgba(22,163,74,.25); color: #4ade80; }
+  .gc-stat   { font-size: .7rem; color: var(--muted); font-weight: 600; }
+
+  .gs-compare { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07); border-radius: 16px; padding: 1.75rem; margin-bottom: 2.5rem; }
+  .gs-compare-title { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #c9a84c; margin-bottom: 1rem; }
+  .gs-compare-tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .gs-tab { padding: .4rem 1rem; border-radius: 50px; border: 1px solid rgba(255,255,255,.08); background: transparent; color: var(--muted); font-size: .78rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all .2s; }
+  .gs-tab.active { background: rgba(201,168,76,.1); border-color: rgba(201,168,76,.28); color: #c9a84c; }
+  .gs-table-wrap { overflow-x: auto; }
+  .gs-table { width: 100%; border-collapse: collapse; font-size: .78rem; min-width: 600px; }
+  .gs-table thead tr { border-bottom: 1px solid rgba(255,255,255,.07); }
+  .gs-table th { padding: .6rem .875rem; text-align: left; font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .gs-table th:nth-child(1) { color: var(--muted); }
+  .gs-table th:nth-child(2) { color: #c9a84c; }
+  .gs-table th:nth-child(3) { color: #f87171; }
+  .gs-table th:nth-child(4) { color: #fb923c; }
+  .gs-table th:nth-child(5) { color: #60a5fa; }
+  .gs-table th:nth-child(6) { color: #4ade80; }
+  .gs-table td { padding: .65rem .875rem; border-bottom: 1px solid rgba(255,255,255,.03); color: var(--muted); line-height: 1.45; vertical-align: top; }
+  .gs-table td:first-child { color: var(--cream); font-weight: 600; white-space: nowrap; }
+  .gs-table tbody tr:hover { background: rgba(255,255,255,.02); }
+  .gs-table tbody tr:last-child td { border-bottom: none; }
+
+  .gs-learn-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-bottom: 2rem; }
+  .gs-learn-card { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07); border-radius: 14px; padding: 1.25rem; text-decoration: none; transition: all .25s; display: block; }
+  .gs-learn-card:hover { transform: translateY(-3px); border-color: rgba(201,168,76,.2); }
+  .glc-japan { border-left: 3px solid #ef4444; }
+  .glc-china { border-left: 3px solid #f97316; }
+  .glc-uk    { border-left: 3px solid #3b82f6; }
+  .glc-us    { border-left: 3px solid #22c55e; }
+  .glc-flag  { font-size: 1.5rem; margin-bottom: .5rem; }
+  .glc-title { font-family: 'Playfair Display', serif; font-size: .9rem; font-weight: 700; color: #fff; margin-bottom: .3rem; }
+  .glc-desc  { font-size: .75rem; color: var(--muted); line-height: 1.5; }
+
+  @media(max-width:900px) {
+    .gs-countries { grid-template-columns: repeat(3,1fr); }
+    .gs-learn-row { grid-template-columns: repeat(2,1fr); }
+  }
+  @media(max-width:580px) {
+    .gs-countries { grid-template-columns: repeat(2,1fr); }
+    .gs-learn-row { grid-template-columns: 1fr; }
+  }
+
+
+  /* ── MATH RENDER HELPER ── */
 .math-block { font-style: italic; color: #f6b800; }
 </style>
 
