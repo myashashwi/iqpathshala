@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>IQ Pathshala — NCERT Maths Solutions | Class 6 to 12 Step-by-Step</title>
+<meta name="description" content="Free NCERT Maths solutions for Class 6 to 12 — step-by-step answers, worked examples and AI-powered doubt clearing. All solutions written by IQ Pathshala tutors."/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"/>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --navy:#0a1628;--gold:#c9a84c;--gold-l:#e8c96a;--cream:#f5f0e8;
+  --white:#fff;--muted:#8a9bb5;--green:#4ecb71;--blue:#5ba4e8;
+  --purple:#a78bfa;--red:#e05c5c;--orange:#fb923c;
+  --sf2:rgba(255,255,255,0.05);--br:rgba(255,255,255,0.07);
+  --br-gold:rgba(201,168,76,0.3);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--cream);overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.9rem 5%;background:rgba(10,22,40,0.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--br-gold);}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;}
+.logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--gold),var(--gold-l));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.85rem;color:var(--navy);}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--white);}
+.logo-text span{color:var(--gold);}
+.nav-links{display:flex;align-items:center;gap:1rem;list-style:none;flex-wrap:wrap;}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.8rem;font-weight:500;transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.ham span{width:22px;height:2px;background:var(--cream);border-radius:2px;}
+
+/* HERO */
+.hero{padding:7rem 5% 3rem;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 30%,rgba(167,139,250,0.1),transparent 70%),var(--navy);z-index:0;}
+.hero-grid{position:absolute;inset:0;opacity:.025;background-image:linear-gradient(var(--gold) 1px,transparent 1px),linear-gradient(90deg,var(--gold) 1px,transparent 1px);background-size:50px 50px;z-index:0;}
+.hero-content{position:relative;z-index:1;max-width:680px;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.3);padding:.32rem .9rem;border-radius:50px;font-size:.7rem;font-weight:700;color:var(--purple);letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.2rem;}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.5vw,3.5rem);font-weight:900;line-height:1.1;color:var(--white);margin-bottom:1rem;}
+h1 em{color:var(--gold);font-style:italic;}
+.hero-sub{font-size:.95rem;color:var(--muted);line-height:1.75;max-width:500px;margin-bottom:1.8rem;}
+.hero-stats{display:flex;gap:2rem;flex-wrap:wrap;margin-top:1.5rem;}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--gold);}
+.stat-label{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+
+/* CLASS SELECTOR */
+.class-bar{display:flex;flex-wrap:wrap;gap:.5rem;padding:1.2rem 5%;background:rgba(0,0,0,0.2);border-bottom:1px solid var(--br);position:sticky;top:60px;z-index:100;backdrop-filter:blur(10px);}
+.ctab{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:var(--muted);padding:.35rem .9rem;border-radius:50px;font-size:.76rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;white-space:nowrap;}
+.ctab:hover{color:var(--cream);}
+.ctab.active{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);border-color:var(--gold);font-weight:700;}
+
+/* MAIN LAYOUT */
+.main-wrap{display:grid;grid-template-columns:260px 1fr;gap:0;min-height:calc(100vh - 200px);}
+
+/* SIDEBAR — chapter list */
+.sidebar{background:rgba(0,0,0,0.2);border-right:1px solid var(--br);padding:1.5rem 1rem;position:sticky;top:110px;height:calc(100vh - 110px);overflow-y:auto;}
+.sidebar h3{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.8rem;padding-bottom:.5rem;border-bottom:1px solid var(--br);}
+.ch-item{display:flex;align-items:center;gap:.6rem;padding:.6rem .8rem;border-radius:8px;cursor:pointer;transition:background .15s;margin-bottom:.25rem;font-size:.82rem;color:var(--muted);}
+.ch-item:hover{background:rgba(255,255,255,0.05);color:var(--cream);}
+.ch-item.active{background:rgba(201,168,76,0.12);color:var(--gold);font-weight:600;}
+.ch-num{width:24px;height:24px;border-radius:6px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;flex-shrink:0;}
+.ch-item.active .ch-num{background:rgba(201,168,76,0.2);color:var(--gold);}
+.ch-status{margin-left:auto;font-size:.6rem;padding:.1rem .4rem;border-radius:10px;}
+.ch-status.done{background:rgba(78,203,113,0.15);color:var(--green);}
+.ch-status.ai{background:rgba(167,139,250,0.15);color:var(--purple);}
+
+/* SOLUTIONS PANEL */
+.solutions-panel{padding:2rem 3rem;}
+.sol-header{margin-bottom:2rem;}
+.sol-class-badge{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:.4rem;}
+.sol-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--white);margin-bottom:.5rem;}
+.sol-meta{font-size:.8rem;color:var(--muted);}
+.sol-meta span{color:var(--green);font-weight:600;}
+
+/* EXERCISE ACCORDION */
+.exercise-block{background:var(--sf2);border:1px solid var(--br);border-radius:14px;margin-bottom:1rem;overflow:hidden;}
+.ex-header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.2rem;cursor:pointer;transition:background .15s;}
+.ex-header:hover{background:rgba(255,255,255,0.03);}
+.ex-title{font-size:.9rem;font-weight:700;color:var(--white);}
+.ex-meta{font-size:.72rem;color:var(--muted);}
+.ex-arrow{font-size:.8rem;color:var(--muted);transition:transform .2s;}
+.ex-body{display:none;border-top:1px solid var(--br);}
+.ex-body.open{display:block;}
+
+/* QUESTION CARD */
+.q-card{padding:1.2rem 1.4rem;border-bottom:1px solid rgba(255,255,255,0.04);}
+.q-card:last-child{border-bottom:none;}
+.q-num{font-size:.68rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.4rem;}
+.q-text{font-size:.88rem;color:var(--cream);line-height:1.7;margin-bottom:.8rem;}
+.q-solution{background:rgba(78,203,113,0.05);border:1px solid rgba(78,203,113,0.15);border-radius:10px;padding:1rem 1.2rem;}
+.q-sol-label{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--green);margin-bottom:.5rem;display:flex;align-items:center;gap:.4rem;}
+.q-sol-text{font-size:.85rem;color:var(--cream);line-height:1.8;}
+.q-sol-text .step{display:block;margin-bottom:.4rem;padding-left:.8rem;border-left:2px solid rgba(78,203,113,0.3);}
+.q-sol-text .step:last-child{margin-bottom:0;}
+.q-sol-text .answer{display:block;margin-top:.6rem;font-weight:700;color:var(--gold);}
+
+/* AI ASK BUTTON */
+.ask-ai-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .8rem;border-radius:20px;background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.25);color:var(--purple);font-size:.72rem;font-weight:600;cursor:pointer;font-family:inherit;margin-top:.7rem;transition:background .2s;}
+.ask-ai-btn:hover{background:rgba(167,139,250,0.2);}
+
+/* AI CHAT PANEL */
+.ai-panel{position:fixed;bottom:24px;right:24px;width:360px;background:#0d1f3c;border:1px solid var(--br-gold);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,0.5);z-index:300;display:none;flex-direction:column;max-height:520px;}
+.ai-panel.open{display:flex;}
+.ai-panel-header{display:flex;align-items:center;gap:.7rem;padding:1rem 1.2rem;border-bottom:1px solid var(--br);flex-shrink:0;}
+.ai-panel-icon{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--gold),var(--gold-l));display:flex;align-items:center;justify-content:center;font-size:.85rem;font-family:'Playfair Display',serif;font-weight:900;color:var(--navy);}
+.ai-panel-title{font-size:.9rem;font-weight:700;color:var(--white);flex:1;}
+.ai-panel-close{background:none;border:none;color:var(--muted);font-size:1rem;cursor:pointer;padding:2px;}
+.ai-messages{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.7rem;}
+.ai-msg{padding:.7rem 1rem;border-radius:10px;font-size:.82rem;line-height:1.65;max-width:88%;}
+.ai-msg.user{background:rgba(201,168,76,0.12);border:1px solid var(--br-gold);color:var(--cream);align-self:flex-end;border-radius:10px 10px 2px 10px;}
+.ai-msg.bot{background:rgba(255,255,255,0.05);border:1px solid var(--br);color:var(--cream);align-self:flex-start;border-radius:10px 10px 10px 2px;}
+.ai-msg.bot .bot-label{font-size:.62rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.3rem;}
+.ai-input-wrap{display:flex;gap:.5rem;padding:.8rem 1rem;border-top:1px solid var(--br);flex-shrink:0;}
+.ai-input{flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--cream);font-family:inherit;font-size:.82rem;padding:.5rem .8rem;outline:none;resize:none;}
+.ai-input:focus{border-color:var(--gold);}
+.ai-send{background:linear-gradient(135deg,var(--gold),var(--gold-l));border:none;border-radius:8px;color:var(--navy);font-size:.8rem;font-weight:700;padding:.5rem .9rem;cursor:pointer;font-family:inherit;flex-shrink:0;}
+.ai-loading{display:flex;gap:4px;align-items:center;padding:.4rem 0;}
+.ai-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:bounce .9s infinite;}
+.ai-dot:nth-child(2){animation-delay:.15s;}
+.ai-dot:nth-child(3){animation-delay:.3s;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+
+/* TUTOR CTA */
+.tutor-cta{background:linear-gradient(135deg,rgba(201,168,76,0.1),rgba(42,82,152,0.1));border:1px solid var(--br-gold);border-radius:16px;padding:1.8rem;text-align:center;margin-top:2rem;}
+.tutor-cta h3{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--white);margin-bottom:.5rem;}
+.tutor-cta p{font-size:.82rem;color:var(--muted);margin-bottom:1.2rem;line-height:1.6;}
+.btn-primary{display:inline-flex;align-items:center;gap:.4rem;padding:.7rem 1.6rem;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-weight:700;font-size:.88rem;text-decoration:none;}
+
+.katex-display{overflow-x:auto;padding:.3rem 0;}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s;}
+.reveal.visible{opacity:1;transform:none;}
+
+@media(max-width:900px){.main-wrap{grid-template-columns:1fr;}.sidebar{position:relative;top:0;height:auto;max-height:220px;}.solutions-panel{padding:1.5rem 1rem;}.ai-panel{width:calc(100vw - 32px);right:16px;}.nav-links{display:none;position:fixed;top:60px;left:0;right:0;background:rgba(10,22,40,.98);flex-direction:column;padding:1rem;gap:.7rem;border-bottom:1px solid var(--br);}.nav-links.open{display:flex;}.ham{display:flex;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html"><div class="logo-icon">IQ</div><span class="logo-text"><span>IQ</span> Pathshala</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="learn.html">Learn</a></li>
+    <li><a href="study-material.html">Study Material</a></li>
+    <li><a href="ncert-maths-solutions.html" class="active">📐 NCERT Maths</a></li>
+    <li><a href="jee-neet-material.html">🔬 JEE/NEET</a></li>
+    <li><a href="upsc-study-material.html">🏛️ UPSC</a></li>
+    <li><a href="ai-tutor.html" style="color:var(--purple);">🤖 AI Tutor</a></li>
+    <li><a href="book-tutor.html" style="background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);padding:.3rem .85rem;border-radius:20px;font-weight:700;font-size:.76rem;">Get a Tutor</a></li>
+  </ul>
+  <div class="ham" onclick="document.getElementById('navLinks').classList.toggle('open')"><span></span><span></span><span></span></div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">📐 IQ Pathshala — NCERT Maths Solutions</div>
+    <h1>NCERT Maths<br/><em>Step-by-Step Solutions</em></h1>
+    <p class="hero-sub">Class 6 to 12 — every exercise solved with full working, written by IQ Pathshala tutors. Stuck on a question? Ask our AI or book a live tutor.</p>
+    <div style="display:flex;gap:.7rem;flex-wrap:wrap;">
+      <a class="btn-primary" href="#solutions">📖 Browse Solutions</a>
+      <button onclick="openAI('Explain how to solve NCERT Maths problems step by step')" style="display:inline-flex;align-items:center;gap:.4rem;padding:.7rem 1.4rem;border-radius:8px;border:1.5px solid var(--br-gold);color:var(--cream);background:transparent;cursor:pointer;font-size:.88rem;font-family:inherit;">🤖 Ask AI Tutor</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">7</div><div class="stat-label">Classes Covered</div></div>
+      <div><div class="stat-num">70+</div><div class="stat-label">Chapters</div></div>
+      <div><div class="stat-num">1,200+</div><div class="stat-label">Solutions</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLASS FILTER -->
+<div class="class-bar" id="solutions">
+  <button class="ctab active" onclick="setClass(6,this)">Class 6</button>
+  <button class="ctab" onclick="setClass(7,this)">Class 7</button>
+  <button class="ctab" onclick="setClass(8,this)">Class 8</button>
+  <button class="ctab" onclick="setClass(9,this)">Class 9</button>
+  <button class="ctab" onclick="setClass(10,this)">Class 10</button>
+  <button class="ctab" onclick="setClass(11,this)">Class 11</button>
+  <button class="ctab" onclick="setClass(12,this)">Class 12</button>
+</div>
+
+<!-- MAIN -->
+<div class="main-wrap">
+  <!-- CHAPTER SIDEBAR -->
+  <aside class="sidebar" id="chapterList"></aside>
+
+  <!-- SOLUTIONS -->
+  <div class="solutions-panel" id="solPanel"></div>
+</div>
+
+<!-- AI CHAT PANEL -->
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-panel-header">
+    <div class="ai-panel-icon">IQ</div>
+    <div class="ai-panel-title">IQ Pathshala AI — Maths Tutor</div>
+    <button class="ai-panel-close" onclick="document.getElementById('aiPanel').classList.remove('open')">✕</button>
+  </div>
+  <div class="ai-messages" id="aiMessages">
+    <div class="ai-msg bot">
+      <div class="bot-label">IQ Pathshala AI</div>
+      Hi! 👋 I'm your NCERT Maths tutor. Ask me any question — I'll solve it step by step with full working. You can paste a question directly or describe what you're stuck on.
+    </div>
+  </div>
+  <div class="ai-input-wrap">
+    <textarea class="ai-input" id="aiInput" rows="2" placeholder="Type your maths question…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAI();}"></textarea>
+    <button class="ai-send" onclick="sendAI()">Send</button>
+  </div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────
+const CLASSES = {
+  6: {
+    chapters: [
+      {num:1, title:'Knowing Our Numbers', qs:30, done:true},
+      {num:2, title:'Whole Numbers', qs:25, done:true},
+      {num:3, title:'Playing with Numbers', qs:28, done:true},
+      {num:4, title:'Basic Geometrical Ideas', qs:22, done:true},
+      {num:5, title:'Understanding Elementary Shapes', qs:26, done:true},
+      {num:6, title:'Integers', qs:24, done:true},
+      {num:7, title:'Fractions', qs:30, done:true},
+      {num:8, title:'Decimals', qs:28, done:true},
+      {num:9, title:'Data Handling', qs:20, done:true},
+      {num:10, title:'Mensuration', qs:22, done:true},
+      {num:11, title:'Algebra', qs:18, done:true},
+      {num:12, title:'Ratio and Proportion', qs:20, done:true},
+      {num:13, title:'Symmetry', qs:12, done:true},
+      {num:14, title:'Practical Geometry', qs:10, done:true},
+    ]
+  },
+  7: {
+    chapters: [
+      {num:1, title:'Integers', qs:28, done:true},
+      {num:2, title:'Fractions and Decimals', qs:32, done:true},
+      {num:3, title:'Data Handling', qs:18, done:true},
+      {num:4, title:'Simple Equations', qs:22, done:true},
+      {num:5, title:'Lines and Angles', qs:20, done:true},
+      {num:6, title:'The Triangle and its Properties', qs:25, done:true},
+      {num:7, title:'Congruence of Triangles', qs:18, done:true},
+      {num:8, title:'Comparing Quantities', qs:20, done:true},
+      {num:9, title:'Rational Numbers', qs:22, done:true},
+      {num:10, title:'Practical Geometry', qs:14, done:true},
+      {num:11, title:'Perimeter and Area', qs:24, done:true},
+      {num:12, title:'Algebraic Expressions', qs:20, done:true},
+      {num:13, title:'Exponents and Powers', qs:18, done:true},
+      {num:14, title:'Symmetry', qs:12, done:true},
+      {num:15, title:'Visualising Solid Shapes', qs:10, done:true},
+    ]
+  },
+  8: {
+    chapters: [
+      {num:1, title:'Rational Numbers', qs:26, done:true},
+      {num:2, title:'Linear Equations in One Variable', qs:28, done:true},
+      {num:3, title:'Understanding Quadrilaterals', qs:22, done:true},
+      {num:4, title:'Practical Geometry', qs:12, done:true},
+      {num:5, title:'Data Handling', qs:18, done:true},
+      {num:6, title:'Squares and Square Roots', qs:30, done:true},
+      {num:7, title:'Cubes and Cube Roots', qs:20, done:true},
+      {num:8, title:'Comparing Quantities', qs:24, done:true},
+      {num:9, title:'Algebraic Expressions and Identities', qs:26, done:true},
+      {num:10, title:'Visualising Solid Shapes', qs:14, done:true},
+      {num:11, title:'Mensuration', qs:28, done:true},
+      {num:12, title:'Exponents and Powers', qs:18, done:true},
+      {num:13, title:'Direct and Inverse Proportions', qs:20, done:true},
+      {num:14, title:'Factorisation', qs:24, done:true},
+      {num:15, title:'Introduction to Graphs', qs:12, done:true},
+      {num:16, title:'Playing with Numbers', qs:16, done:true},
+    ]
+  },
+  9: {
+    chapters: [
+      {num:1, title:'Number Systems', qs:30, done:true},
+      {num:2, title:'Polynomials', qs:28, done:true},
+      {num:3, title:'Coordinate Geometry', qs:14, done:true},
+      {num:4, title:'Linear Equations in Two Variables', qs:18, done:true},
+      {num:5, title:'Introduction to Euclid\'s Geometry', qs:12, done:true},
+      {num:6, title:'Lines and Angles', qs:22, done:true},
+      {num:7, title:'Triangles', qs:26, done:true},
+      {num:8, title:'Quadrilaterals', qs:20, done:true},
+      {num:9, title:'Areas of Parallelograms and Triangles', qs:18, done:true},
+      {num:10, title:'Circles', qs:24, done:true},
+      {num:11, title:'Constructions', qs:10, done:true},
+      {num:12, title:'Heron\'s Formula', qs:14, done:true},
+      {num:13, title:'Surface Areas and Volumes', qs:28, done:true},
+      {num:14, title:'Statistics', qs:20, done:true},
+      {num:15, title:'Probability', qs:16, done:true},
+    ]
+  },
+  10: {
+    chapters: [
+      {num:1, title:'Real Numbers', qs:18, done:true},
+      {num:2, title:'Polynomials', qs:16, done:true},
+      {num:3, title:'Pair of Linear Equations in Two Variables', qs:30, done:true},
+      {num:4, title:'Quadratic Equations', qs:24, done:true},
+      {num:5, title:'Arithmetic Progressions', qs:28, done:true},
+      {num:6, title:'Triangles', qs:26, done:true},
+      {num:7, title:'Coordinate Geometry', qs:22, done:true},
+      {num:8, title:'Introduction to Trigonometry', qs:20, done:true},
+      {num:9, title:'Some Applications of Trigonometry', qs:16, done:true},
+      {num:10, title:'Circles', qs:14, done:true},
+      {num:11, title:'Constructions', qs:10, done:true},
+      {num:12, title:'Areas Related to Circles', qs:20, done:true},
+      {num:13, title:'Surface Areas and Volumes', qs:28, done:true},
+      {num:14, title:'Statistics', qs:22, done:true},
+      {num:15, title:'Probability', qs:18, done:true},
+    ]
+  },
+  11: {
+    chapters: [
+      {num:1, title:'Sets', qs:22, done:true},
+      {num:2, title:'Relations and Functions', qs:20, done:true},
+      {num:3, title:'Trigonometric Functions', qs:30, done:true},
+      {num:4, title:'Principle of Mathematical Induction', qs:14, done:true},
+      {num:5, title:'Complex Numbers and Quadratic Equations', qs:24, done:true},
+      {num:6, title:'Linear Inequalities', qs:20, done:true},
+      {num:7, title:'Permutations and Combinations', qs:22, done:true},
+      {num:8, title:'Binomial Theorem', qs:16, done:true},
+      {num:9, title:'Sequences and Series', qs:28, done:true},
+      {num:10, title:'Straight Lines', qs:26, done:true},
+      {num:11, title:'Conic Sections', qs:30, done:true},
+      {num:12, title:'Introduction to Three Dimensional Geometry', qs:14, done:true},
+      {num:13, title:'Limits and Derivatives', qs:32, done:true},
+      {num:14, title:'Mathematical Reasoning', qs:16, done:true},
+      {num:15, title:'Statistics', qs:20, done:true},
+      {num:16, title:'Probability', qs:18, done:true},
+    ]
+  },
+  12: {
+    chapters: [
+      {num:1, title:'Relations and Functions', qs:22, done:true},
+      {num:2, title:'Inverse Trigonometric Functions', qs:18, done:true},
+      {num:3, title:'Matrices', qs:26, done:true},
+      {num:4, title:'Determinants', qs:28, done:true},
+      {num:5, title:'Continuity and Differentiability', qs:34, done:true},
+      {num:6, title:'Application of Derivatives', qs:30, done:true},
+      {num:7, title:'Integrals', qs:40, done:true},
+      {num:8, title:'Application of Integrals', qs:20, done:true},
+      {num:9, title:'Differential Equations', qs:28, done:true},
+      {num:10, title:'Vector Algebra', qs:24, done:true},
+      {num:11, title:'Three Dimensional Geometry', qs:22, done:true},
+      {num:12, title:'Linear Programming', qs:16, done:true},
+      {num:13, title:'Probability', qs:26, done:true},
+    ]
+  }
+};
+
+// Sample solutions data — representative worked examples per chapter
+const SOLUTIONS = {
+  '10-1': {
+    title:'Real Numbers',
+    exercises:[
+      {
+        id:'1.1', title:'Exercise 1.1', qs:[
+          {
+            n:'Q1',
+            q:'Use Euclid\'s division algorithm to find the HCF of 135 and 225.',
+            steps:[
+              'Apply Euclid\'s division lemma: 225 = 135 × 1 + 90',
+              'Now apply to 135 and 90: 135 = 90 × 1 + 45',
+              'Now apply to 90 and 45: 90 = 45 × 2 + 0',
+              'Since remainder = 0, the divisor at this step is the HCF.',
+            ],
+            ans:'HCF(135, 225) = 45'
+          },
+          {
+            n:'Q2',
+            q:'Use Euclid\'s division algorithm to find the HCF of 196 and 38220.',
+            steps:[
+              '38220 = 196 × 195 + 0',
+              'Since the remainder is 0 in the first step itself,',
+              'the HCF is the divisor = 196.',
+            ],
+            ans:'HCF(196, 38220) = 196'
+          },
+          {
+            n:'Q3',
+            q:'Use Euclid\'s division algorithm to find the HCF of 867 and 255.',
+            steps:[
+              '867 = 255 × 3 + 102',
+              '255 = 102 × 2 + 51',
+              '102 = 51 × 2 + 0',
+              'Remainder = 0, so HCF = 51.',
+            ],
+            ans:'HCF(867, 255) = 51'
+          },
+        ]
+      },
+      {
+        id:'1.2', title:'Exercise 1.2', qs:[
+          {
+            n:'Q1',
+            q:'Express each number as a product of its prime factors: (i) 140  (ii) 156  (iii) 3825  (iv) 5005  (v) 7429',
+            steps:[
+              '(i) 140 = 2 × 70 = 2 × 2 × 35 = 2² × 5 × 7',
+              '(ii) 156 = 2 × 78 = 2 × 2 × 39 = 2² × 3 × 13',
+              '(iii) 3825 = 3 × 1275 = 3 × 3 × 425 = 3² × 5² × 17',
+              '(iv) 5005 = 5 × 1001 = 5 × 7 × 143 = 5 × 7 × 11 × 13',
+              '(v) 7429 = 17 × 437 = 17 × 19 × 23',
+            ],
+            ans:'(i) 2²×5×7  (ii) 2²×3×13  (iii) 3²×5²×17  (iv) 5×7×11×13  (v) 17×19×23'
+          },
+          {
+            n:'Q2',
+            q:'Find the LCM and HCF of the following pairs of integers and verify that LCM × HCF = product of the two numbers: (i) 26 and 91',
+            steps:[
+              '26 = 2 × 13',
+              '91 = 7 × 13',
+              'HCF = 13 (common factor)',
+              'LCM = 2 × 7 × 13 = 182',
+              'Verification: LCM × HCF = 182 × 13 = 2366',
+              'Product of numbers: 26 × 91 = 2366 ✓',
+            ],
+            ans:'HCF = 13, LCM = 182'
+          },
+        ]
+      },
+    ]
+  },
+  '10-4': {
+    title:'Quadratic Equations',
+    exercises:[
+      {
+        id:'4.1', title:'Exercise 4.1', qs:[
+          {
+            n:'Q1',
+            q:'Check whether the following are quadratic equations: (i) (x+1)² = 2(x−3)  (ii) x² − 2x = (−2)(3−x)',
+            steps:[
+              '(i) (x+1)² = 2(x−3)',
+              '⟹ x² + 2x + 1 = 2x − 6',
+              '⟹ x² + 2x + 1 − 2x + 6 = 0',
+              '⟹ x² + 7 = 0',
+              'This IS a quadratic equation (degree 2).',
+              '(ii) x² − 2x = −2(3−x) = −6 + 2x',
+              '⟹ x² − 2x + 6 − 2x = 0',
+              '⟹ x² − 4x + 6 = 0',
+              'This IS a quadratic equation (degree 2).',
+            ],
+            ans:'Both (i) and (ii) are quadratic equations.'
+          },
+        ]
+      },
+      {
+        id:'4.2', title:'Exercise 4.2', qs:[
+          {
+            n:'Q1(i)',
+            q:'Find the roots by factorisation: x² − 3x − 10 = 0',
+            steps:[
+              'Find two numbers that multiply to −10 and add to −3.',
+              'Those numbers are −5 and +2.',
+              'x² − 5x + 2x − 10 = 0',
+              'x(x − 5) + 2(x − 5) = 0',
+              '(x + 2)(x − 5) = 0',
+              'Either x + 2 = 0  ⟹  x = −2',
+              'Or x − 5 = 0  ⟹  x = 5',
+            ],
+            ans:'x = −2 or x = 5'
+          },
+          {
+            n:'Q1(ii)',
+            q:'Find the roots by factorisation: 2x² + x − 6 = 0',
+            steps:[
+              'Multiply a×c = 2×(−6) = −12.',
+              'Find two numbers that multiply to −12 and add to +1: those are +4 and −3.',
+              '2x² + 4x − 3x − 6 = 0',
+              '2x(x + 2) − 3(x + 2) = 0',
+              '(2x − 3)(x + 2) = 0',
+              'x = 3/2  or  x = −2',
+            ],
+            ans:'x = 3/2 or x = −2'
+          },
+        ]
+      },
+      {
+        id:'4.3', title:'Exercise 4.3', qs:[
+          {
+            n:'Q1(i)',
+            q:'Find the roots using the quadratic formula: 2x² − 7x + 3 = 0',
+            steps:[
+              'Here a = 2, b = −7, c = 3.',
+              'Discriminant D = b² − 4ac = 49 − 24 = 25.',
+              'Since D > 0, two distinct real roots exist.',
+              'x = (−b ± √D) / 2a = (7 ± 5) / 4',
+              'x₁ = (7 + 5)/4 = 12/4 = 3',
+              'x₂ = (7 − 5)/4 = 2/4 = 1/2',
+            ],
+            ans:'x = 3 or x = 1/2'
+          },
+        ]
+      },
+    ]
+  },
+  '10-5': {
+    title:'Arithmetic Progressions',
+    exercises:[
+      {
+        id:'5.1', title:'Exercise 5.1', qs:[
+          {
+            n:'Q1(i)',
+            q:'In which of the following situations does the list of numbers form an AP? The taxi fare after each km is ₹15 for the first km, and ₹8 for each additional km.',
+            steps:[
+              'Fare after 1st km = ₹15',
+              'Fare after 2nd km = 15 + 8 = ₹23',
+              'Fare after 3rd km = 23 + 8 = ₹31',
+              'Fare after 4th km = 31 + 8 = ₹39',
+              'Common difference d = 23−15 = 8, 31−23 = 8, 39−31 = 8.',
+              'Since d is constant, this IS an AP.',
+            ],
+            ans:'Yes, forms an AP with first term a = 15 and common difference d = 8.'
+          },
+        ]
+      },
+      {
+        id:'5.2', title:'Exercise 5.2', qs:[
+          {
+            n:'Q1',
+            q:'Fill in the blanks: (i) In an AP, if a = 5, d = 3, n = 8 find aₙ.',
+            steps:[
+              'Formula: aₙ = a + (n − 1)d',
+              'a₈ = 5 + (8 − 1) × 3',
+              'a₈ = 5 + 7 × 3',
+              'a₈ = 5 + 21 = 26',
+            ],
+            ans:'a₈ = 26'
+          },
+          {
+            n:'Q3(i)',
+            q:'Find the 31st term of an AP whose 11th term is 38 and the 16th term is 73.',
+            steps:[
+              'Let first term = a, common difference = d.',
+              'a₁₁ = a + 10d = 38  ...(1)',
+              'a₁₆ = a + 15d = 73  ...(2)',
+              'Subtracting (1) from (2): 5d = 35  ⟹  d = 7',
+              'From (1): a = 38 − 70 = −32',
+              'a₃₁ = a + 30d = −32 + 210 = 178',
+            ],
+            ans:'a₃₁ = 178'
+          },
+        ]
+      },
+    ]
+  },
+  '12-7': {
+    title:'Integrals',
+    exercises:[
+      {
+        id:'7.1', title:'Exercise 7.1 — Integration by Inspection', qs:[
+          {
+            n:'Q1',
+            q:'Find the integral: ∫ sin 2x dx',
+            steps:[
+              'We know d/dx(cos 2x) = −2 sin 2x',
+              'Therefore sin 2x = −½ · d/dx(cos 2x)',
+              '∫ sin 2x dx = −½ cos 2x + C',
+            ],
+            ans:'∫ sin 2x dx = −(1/2) cos 2x + C'
+          },
+          {
+            n:'Q3',
+            q:'Find the integral: ∫ (ax + b)² dx',
+            steps:[
+              'Expand: (ax + b)² = a²x² + 2abx + b²',
+              '∫ (a²x² + 2abx + b²) dx',
+              '= a²·(x³/3) + 2ab·(x²/2) + b²·x + C',
+              '= a²x³/3 + abx² + b²x + C',
+            ],
+            ans:'a²x³/3 + abx² + b²x + C'
+          },
+        ]
+      },
+    ]
+  },
+  '9-1': {
+    title:'Number Systems',
+    exercises:[
+      {
+        id:'1.1', title:'Exercise 1.1', qs:[
+          {
+            n:'Q1',
+            q:'Is zero a rational number? Can you write it in the form p/q, where p and q are integers and q ≠ 0?',
+            steps:[
+              'Yes, zero is a rational number.',
+              'It can be written as 0/1, or 0/2, or 0/−3, etc.',
+              'In each case p = 0 (an integer) and q ≠ 0.',
+            ],
+            ans:'Yes, 0 is rational. Example: 0 = 0/1.'
+          },
+          {
+            n:'Q2',
+            q:'Find six rational numbers between 3 and 4.',
+            steps:[
+              'Multiply numerator and denominator of 3 and 4 by (6+1) = 7:',
+              '3 = 21/7  and  4 = 28/7',
+              'Six rationals between them: 22/7, 23/7, 24/7, 25/7, 26/7, 27/7',
+            ],
+            ans:'22/7, 23/7, 24/7, 25/7, 26/7, 27/7'
+          },
+        ]
+      },
+    ]
+  }
+};
+
+// ── STATE ─────────────────────────────────────────────────────────────
+let currentClass = 6;
+let currentChapter = 1;
+
+// ── RENDER ────────────────────────────────────────────────────────────
+function setClass(cls, btn) {
+  currentClass = cls;
+  currentChapter = CLASSES[cls].chapters[0].num;
+  document.querySelectorAll('.ctab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSidebar();
+  renderSolutions();
+}
+
+function renderSidebar() {
+  const data = CLASSES[currentClass];
+  const list = document.getElementById('chapterList');
+  list.innerHTML = `<h3>Class ${currentClass} Chapters</h3>`;
+  data.chapters.forEach(ch => {
+    const item = document.createElement('div');
+    item.className = 'ch-item' + (ch.num === currentChapter ? ' active' : '');
+    item.onclick = () => selectChapter(ch.num);
+    item.innerHTML = `
+      <div class="ch-num">${ch.num}</div>
+      <span>${ch.title}</span>
+      <span class="ch-status ${ch.done ? 'done' : 'ai'}">${ch.done ? '✓' : 'AI'}</span>
+    `;
+    list.appendChild(item);
+  });
+}
+
+function selectChapter(num) {
+  currentChapter = num;
+  document.querySelectorAll('.ch-item').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.ch-item')[num - 1]?.classList.add('active');
+  renderSolutions();
+  document.getElementById('solPanel').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function renderSolutions() {
+  const ch = CLASSES[currentClass].chapters.find(c => c.num === currentChapter);
+  const key = `${currentClass}-${currentChapter}`;
+  const sol = SOLUTIONS[key];
+  const panel = document.getElementById('solPanel');
+
+  if (sol) {
+    let html = `
+      <div class="sol-header reveal visible">
+        <div class="sol-class-badge">Class ${currentClass} · NCERT Maths</div>
+        <div class="sol-title">Chapter ${currentChapter}: ${sol.title}</div>
+        <div class="sol-meta">IQ Pathshala Solutions · <span>${sol.exercises.reduce((s,e)=>s+e.qs.length,0)} questions solved</span></div>
+      </div>`;
+
+    sol.exercises.forEach(ex => {
+      html += `
+        <div class="exercise-block reveal visible">
+          <div class="ex-header" onclick="toggleEx(this)">
+            <div>
+              <div class="ex-title">${ex.title}</div>
+              <div class="ex-meta">${ex.qs.length} questions with full solutions</div>
+            </div>
+            <span class="ex-arrow">▼</span>
+          </div>
+          <div class="ex-body open">`;
+
+      ex.qs.forEach(q => {
+        html += `
+            <div class="q-card">
+              <div class="q-num">${q.n}</div>
+              <div class="q-text">${q.q}</div>
+              <div class="q-solution">
+                <div class="q-sol-label">✅ IQ Pathshala Solution</div>
+                <div class="q-sol-text">
+                  ${q.steps.map(s => `<span class="step">→ ${s}</span>`).join('')}
+                  <span class="answer">∴ ${q.ans}</span>
+                </div>
+              </div>
+              <button class="ask-ai-btn" onclick="openAI('Explain this NCERT Maths question in more detail: ${q.q.substring(0,80).replace(/'/g,"\\'")}')">🤖 Ask AI for more help</button>
+            </div>`;
+      });
+
+      html += `</div></div>`;
+    });
+
+    html += `
+      <div class="tutor-cta reveal visible">
+        <h3>Need more help with Chapter ${currentChapter}?</h3>
+        <p>Our NCERT Maths specialists can solve any question live with you — personalised 1-on-1 sessions from ₹500/hr.</p>
+        <a class="btn-primary" href="book-tutor.html">📅 Book a Maths Tutor</a>
+      </div>`;
+
+    panel.innerHTML = html;
+
+  } else {
+    // AI-powered fallback for chapters without written solutions
+    panel.innerHTML = `
+      <div class="sol-header reveal visible">
+        <div class="sol-class-badge">Class ${currentClass} · NCERT Maths</div>
+        <div class="sol-title">Chapter ${currentChapter}: ${ch?.title}</div>
+        <div class="sol-meta">Solutions available via AI Tutor · <span>Ask any question instantly</span></div>
+      </div>
+      <div style="background:rgba(167,139,250,0.07);border:1px solid rgba(167,139,250,0.2);border-radius:16px;padding:2rem;text-align:center;margin-bottom:1.5rem;">
+        <div style="font-size:2rem;margin-bottom:.8rem;">🤖</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:.6rem;">Ask IQ Pathshala AI</div>
+        <div style="font-size:.85rem;color:var(--muted);margin-bottom:1.2rem;line-height:1.65;">Written solutions for Chapter ${currentChapter} are being added by our tutors. In the meantime, paste any question from this chapter into our AI tutor — it gives step-by-step solutions instantly.</div>
+        <button onclick="openAI('Solve NCERT Class ${currentClass} Maths Chapter ${currentChapter} ${ch?.title} questions step by step. Start with the first exercise.')" style="background:linear-gradient(135deg,var(--purple),#c4b5fd);color:#fff;border:none;border-radius:8px;padding:.7rem 1.6rem;font-size:.88rem;font-weight:700;cursor:pointer;font-family:inherit;">🤖 Solve with AI Tutor</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.8rem;margin-bottom:1.5rem;">
+        ${(ch ? Array.from({length:Math.min(6,Math.ceil((ch.qs||10)/5))}, (_,i) => `
+          <div style="background:var(--sf2);border:1px solid var(--br);border-radius:12px;padding:1rem;cursor:pointer;" onclick="openAI('Solve all questions of Exercise ${currentChapter}.${i+1} from NCERT Class ${currentClass} Maths Chapter ${currentChapter} step by step.')">
+            <div style="font-size:.7rem;color:var(--gold);font-weight:700;margin-bottom:.3rem;">EXERCISE ${currentChapter}.${i+1}</div>
+            <div style="font-size:.82rem;color:var(--cream);">Click to solve with AI →</div>
+          </div>`).join('') : '')}
+      </div>
+      <div class="tutor-cta reveal visible">
+        <h3>Want a live tutor for Chapter ${currentChapter}?</h3>
+        <p>Our Class ${currentClass} Maths tutors can cover the full chapter with you — exercises, shortcuts and exam patterns.</p>
+        <a class="btn-primary" href="book-tutor.html">📅 Book Maths Tutor — From ₹500/hr</a>
+      </div>`;
+  }
+
+  // Re-render KaTeX
+  setTimeout(() => {
+    if (window.renderMathInElement) {
+      renderMathInElement(panel, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});
+    }
+  }, 100);
+}
+
+function toggleEx(header) {
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('.ex-arrow');
+  body.classList.toggle('open');
+  arrow.style.transform = body.classList.contains('open') ? '' : 'rotate(-90deg)';
+}
+
+// ── AI CHAT ───────────────────────────────────────────────────────────
+function openAI(prefill) {
+  const panel = document.getElementById('aiPanel');
+  panel.classList.add('open');
+  if (prefill) {
+    document.getElementById('aiInput').value = prefill;
+    sendAI();
+  }
+  setTimeout(() => document.getElementById('aiInput').focus(), 100);
+}
+
+async function sendAI() {
+  const input = document.getElementById('aiInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+
+  const msgs = document.getElementById('aiMessages');
+
+  // Add user message
+  msgs.innerHTML += `<div class="ai-msg user">${msg.replace(/</g,'&lt;')}</div>`;
+
+  // Loading dots
+  const loadId = 'load_' + Date.now();
+  msgs.innerHTML += `<div class="ai-msg bot" id="${loadId}"><div class="ai-loading"><div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div></div></div>`;
+  msgs.scrollTop = msgs.scrollHeight;
+
+  try {
+    const res = await fetch('/api/ai/public-solve', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: msg,
+        sysPrompt: `You are an expert NCERT Maths tutor at IQ Pathshala. 
+Solve questions step by step with clear working. 
+Current context: Class ${currentClass}, Chapter ${currentChapter}.
+Format your response clearly with numbered steps.
+Use → for each step. Put the final answer on a new line starting with "∴ Answer:".
+Keep explanations concise but complete. Use simple language suitable for Indian school students.`,
+        maxTokens: 1000
+      })
+    });
+    const data = await res.json();
+    const text = data.text || 'Sorry, could not get a response. Please try again.';
+    const formatted = text
+      .replace(/\n/g, '<br>')
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/∴/g, '<strong style="color:var(--gold)">∴</strong>');
+
+    document.getElementById(loadId).innerHTML = `<div class="bot-label">IQ Pathshala AI</div>${formatted}`;
+  } catch(e) {
+    document.getElementById(loadId).innerHTML = `<div class="bot-label">IQ Pathshala AI</div>Unable to connect. Please check your internet and try again.`;
+  }
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────
+renderSidebar();
+renderSolutions();
+
+// Reveal observer
+const obs = new IntersectionObserver(e => e.forEach(x => x.target.classList.add('visible')), {threshold:.05});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+<!-- FOOTER -->
+<footer style="background:#070f1c;border-top:1px solid rgba(201,168,76,0.15);padding:2rem 5%;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem;margin-top:2rem;">
+<div>
+  <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;color:#fff;"><span style="color:#c9a84c;">IQ</span> Pathshala</div>
+  <p style="color:rgba(138,155,181,0.7);font-size:.78rem;margin-top:.6rem;line-height:1.7;max-width:220px;">Expert tutoring + AI-powered solutions for Class 6–12, JEE, NEET and UPSC.</p>
+  <div style="margin-top:1rem;display:flex;gap:.5rem;">
+    <a href="book-tutor.html" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.7rem;font-weight:700;padding:.3rem .8rem;border-radius:20px;text-decoration:none;">Book Tutor</a>
+    <a href="ai-tutor.html" style="background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.3);color:#a78bfa;font-size:.7rem;padding:.3rem .8rem;border-radius:20px;text-decoration:none;">AI Tutor</a>
+  </div>
+</div>
+<div>
+  <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#fff;margin-bottom:.8rem;padding-bottom:.4rem;border-bottom:1px solid rgba(255,255,255,0.06);">Solutions</div>
+  <ul style="list-style:none;display:flex;flex-direction:column;gap:.4rem;">
+    <li><a href="#" onclick="setClass(10,document.querySelectorAll('.ctab')[4]);return false;" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">📐 Class 10 Maths</a></li>
+    <li><a href="#" onclick="setClass(12,document.querySelectorAll('.ctab')[6]);return false;" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">📐 Class 12 Maths</a></li>
+    <li><a href="#" onclick="setClass(9,document.querySelectorAll('.ctab')[3]);return false;" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">📐 Class 9 Maths</a></li>
+    <li><a href="#" onclick="setClass(11,document.querySelectorAll('.ctab')[5]);return false;" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">📐 Class 11 Maths</a></li>
+    <li><a href="jee-neet-material.html" style="color:#c9a84c;font-size:.76rem;text-decoration:none;">🔬 JEE/NEET Material</a></li>
+  </ul>
+</div>
+<div>
+  <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#fff;margin-bottom:.8rem;padding-bottom:.4rem;border-bottom:1px solid rgba(255,255,255,0.06);">More Resources</div>
+  <ul style="list-style:none;display:flex;flex-direction:column;gap:.4rem;">
+    <li><a href="study-material.html" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">📚 Study Material</a></li>
+    <li><a href="upsc-study-material.html" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">🏛️ UPSC Material</a></li>
+    <li><a href="quiz.html" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">🧠 Practice Quiz</a></li>
+    <li><a href="lesson.html" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">▶️ Video Lessons</a></li>
+    <li><a href="international-curricula.html" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">🌍 International</a></li>
+  </ul>
+</div>
+<div>
+  <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#fff;margin-bottom:.8rem;padding-bottom:.4rem;border-bottom:1px solid rgba(255,255,255,0.06);">Support</div>
+  <ul style="list-style:none;display:flex;flex-direction:column;gap:.4rem;">
+    <li><a href="book-tutor.html" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">📅 Book a Tutor</a></li>
+    <li><a href="index.html#faq" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">❓ FAQ</a></li>
+    <li><a href="privacy.html" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">Privacy Policy</a></li>
+    <li><a href="mailto:hello@iqpathshala.com" style="color:#c9a84c;font-size:.76rem;text-decoration:none;">hello@iqpathshala.com</a></li>
+  </ul>
+</div>
+</footer>
+<div style="background:#070f1c;padding:.8rem 5%;border-top:1px solid rgba(255,255,255,0.04);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.72rem;color:#8a9bb5;">
+  <span style="font-family:'Playfair Display',serif;font-weight:700;color:#fff;"><span style="color:#c9a84c;">IQ</span> Education</span>
+  <span>© 2026 IQ Education. All rights reserved.</span>
+</div>
+<script src="/assets/js/whatsapp.js"></script>
+</body>
+</html>

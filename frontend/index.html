@@ -569,41 +569,81 @@
 
   /* ── FOOTER ── */
   footer {
-    background: rgba(255,255,255,0.02);
-    border-top: 1px solid rgba(255,255,255,0.06);
-    padding: 3rem 5% 2rem;
-    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 3rem;
+    background: #070f1c;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 3rem 5% 2.5rem;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 2.5rem;
   }
-
   footer h4 {
     font-family: 'Playfair Display', serif;
-    color: var(--white); font-size: 1rem; margin-bottom: 1.2rem;
+    color: var(--white); font-size: .82rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    font-weight: 700;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
   }
-
   footer ul { list-style: none; }
-
-  footer li { margin-bottom: .6rem; }
-
+  footer li { margin-bottom: .5rem; }
   footer a {
-    text-decoration: none; color: var(--muted);
-    font-size: .88rem; transition: color .2s;
+    text-decoration: none;
+    color: rgba(138,155,181,0.8);
+    font-size: .8rem;
+    transition: color .2s;
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    line-height: 1.4;
   }
-
   footer a:hover { color: var(--gold); }
 
+  .footer-curricula-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-top: .2rem;
+  }
+  .footer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    padding: .28rem .65rem;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: rgba(240,235,224,0.7);
+    font-size: .7rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background .2s, border-color .2s, color .2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .footer-pill:hover {
+    background: rgba(201,168,76,0.12);
+    border-color: rgba(201,168,76,0.3);
+    color: var(--gold);
+  }
   .footer-bottom {
-    padding: 1.5rem 5% 1.5rem;
+    background: #070f1c;
+    padding: 1rem 5%;
     border-top: 1px solid rgba(255,255,255,0.05);
-    display: flex; justify-content: space-between; align-items: center;
-    color: var(--muted); font-size: .82rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: .76rem;
+    flex-wrap: wrap;
+    gap: .5rem;
   }
-
   .footer-logo-text {
-    font-family: 'Playfair Display', serif; font-weight: 700;
-    font-size: 1.1rem; color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--white);
   }
-
   .footer-logo-text span { color: var(--gold); }
 
   /* ── ANIMATIONS ── */
@@ -629,7 +669,7 @@
   /* ── RESPONSIVE ── */
   @media (max-width: 768px) {
     nav ul { display: none; }
-    footer { grid-template-columns: 1fr 1fr; }
+    footer { grid-template-columns: 1fr 1fr; gap: 1.5rem; padding: 2rem 5%; }
     .footer-bottom { flex-direction: column; gap: .5rem; text-align: center; }
     .hero-stats { gap: 2rem; }
     .cta-banner { padding: 2.5rem 1.5rem; }
@@ -637,6 +677,11 @@
 
 @media (max-width: 600px) {
   .logo-text { font-size: 1rem !important; }
+  footer { grid-template-columns: 1fr 1fr; gap: 1.2rem; padding: 1.8rem 4%; }
+  footer h4 { font-size: .75rem; }
+  footer a { font-size: .76rem; }
+  .footer-pill { font-size: .65rem; padding: .22rem .5rem; }
+  .footer-bottom { font-size: .7rem; }
 }
 
   /* ── CONTACT FORM ── */
@@ -1234,13 +1279,13 @@
 <meta name="twitter:image"       content="https://www.iqpathshala.com/assets/og-image.png"/>
 
 <!-- ══ Google Analytics 4 + Google Ads ════════════════════════ -->
-<!-- analytics placeholder - add real ID before going live -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
 <script>
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());
-// gtag config - add real ID
-// gtag config - add real ID
+gtag('config','G-XXXXXXXXXX',{page_path:window.location.pathname,send_page_view:true});
+gtag('config','AW-XXXXXXXXXX');
 </script>
 
 <!-- ══ Microsoft Clarity (Heatmaps) ════════════════════════════ -->
@@ -1405,7 +1450,9 @@ document.addEventListener('mouseleave',e=>{
 <li><a href="tutor-request.html" style="color:#fb923c;font-weight:700;">🚕 Find Home Tutor</a></li>
 <li><a href="tutor-apply.html" style="color:var(--gold);font-weight:600;">Teach With Us</a></li>
 <li><a href="teacher-community.html" style="background:linear-gradient(135deg,rgba(201,168,76,0.15),rgba(201,168,76,0.08));border:1px solid rgba(201,168,76,0.35);color:var(--gold);font-weight:700;padding:.35rem 1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;">👨‍🏫 Teacher Hub</a></li>
-<li><a href="teach.html" style="background:linear-gradient(135deg,rgba(42,82,152,0.2),rgba(42,82,152,0.08));border:1px solid rgba(91,164,232,0.35);color:#5ba4e8;font-weight:700;padding:.35rem 1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;">🖥️ Classroom</a></li>
+<li><a href="ncert-maths-solutions.html" style="background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.25);color:#a78bfa;font-weight:700;padding:.35rem 1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;">📐 NCERT Maths</a>
+<a href="jee-neet-material.html" style="background:rgba(224,92,92,0.1);border:1px solid rgba(224,92,92,0.25);color:#e05c5c;font-weight:700;padding:.35rem 1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;">🔬 JEE/NEET</a>
+<a href="upsc-study-material.html" style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.25);color:var(--gold);font-weight:700;padding:.35rem 1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;">🏛️ UPSC</a><a href="teach.html" style="background:linear-gradient(135deg,rgba(42,82,152,0.2),rgba(42,82,152,0.08));border:1px solid rgba(91,164,232,0.35);color:#5ba4e8;font-weight:700;padding:.35rem 1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;">🖥️ Classroom</a></li>
 <li><a href="kids-activities.html" style="color:#4ecb71;font-weight:600;">🎮 Kids Zone</a></li>
 <li>        <a href="/ai-tutor" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-weight:700;padding:.4rem 1.1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;box-shadow:0 4px 10px rgba(201,168,76,.3)">🤖 AI Tutor</a>
 <a href="/login" style="color:var(--cream);">Login</a></li>
@@ -2040,18 +2087,6 @@ document.addEventListener('mouseleave',e=>{
 </div>
 </section>
 
-<!-- TEACHER'S CLASSROOM BANNER — after Free Study Material -->
-<div class="teach-banner reveal">
-<div>
-<h2>Are You an Expert? <em style="color:var(--gold)">Teach With Us.</em></h2>
-<p>Join 150+ tutors earning on their own schedule. Flexible hours, great pay, and real impact on students' lives.</p>
-</div>
-<div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;">
-<a class="btn-primary" href="teach.html">🖥️ Open Classroom →</a>
-<a href="tutor-apply.html" style="color:var(--gold);font-size:.9rem;font-weight:600;text-decoration:none;">Apply as Tutor →</a>
-</div>
-</div>
-
 <!-- ── GLOBAL STUDIES ── -->
 <section class="global-studies reveal" id="global-studies">
 <div class="gs-inner">
@@ -2059,7 +2094,7 @@ document.addEventListener('mouseleave',e=>{
   <!-- Header -->
   <div class="gs-header">
     <div class="section-label">🌍 Worldwide Learning</div>
-    <h2 class="section-title">Global Studies — <em style="color:var(--gold)">How the World Learns</em></h2>
+    <h2 class="section-title">International Curricula — <em style="color:var(--gold)">How the World Learns</em></h2>
     <p class="section-sub">Compare how India, Japan, China, UK and USA teach the same subjects at every grade level. Discover world-class teaching methods and give your child a global edge.</p>
   </div>
 
@@ -2546,6 +2581,18 @@ document.addEventListener('mouseleave',e=>{
 </div>
 <!-- STUDY MATERIAL PROMO -->
 
+<!-- TEACH WITH US BANNER -->
+<div class="teach-banner reveal">
+<div>
+<h2>Are You an Expert? <em style="color:var(--gold)">Teach With Us.</em></h2>
+<p>Join 150+ tutors earning on their own schedule. Flexible hours, great pay, and real impact on students' lives.</p>
+</div>
+<div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;">
+<a class="btn-primary" href="teach.html">🖥️ Open Classroom →</a>
+<a href="tutor-apply.html" style="color:var(--gold);font-size:.9rem;font-weight:600;text-decoration:none;">Apply as Tutor →</a>
+</div>
+</div>
+
 <!-- CONTACT SECTION -->
 <section class="contact-section reveal" id="contact">
 <div class="section-label">Get In Touch</div>
@@ -2778,47 +2825,64 @@ document.querySelectorAll('.faq-aeo-q').forEach(function(q){
 });
 </script>
 <footer>
+<!-- Col 1: Brand -->
 <div>
-<div class="footer-logo-text"><span>IQ</span> Pathshala <span style="font-size:.75rem;color:var(--muted);font-weight:400;">GLOBAL</span></div>
-<p style="color:var(--muted);font-size:.88rem;margin-top:.8rem;line-height:1.7;max-width:260px;">Empowering students worldwide through expert, personalised tutoring across 20+ international curricula in 40+ countries.</p>
-<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;">
-  <span style="font-size:1.1rem;">🇮🇳</span><span style="font-size:1.1rem;">🇬🇧</span><span style="font-size:1.1rem;">🇺🇸</span><span style="font-size:1.1rem;">🇦🇺</span><span style="font-size:1.1rem;">🇦🇪</span><span style="font-size:1.1rem;">🇸🇬</span><span style="font-size:1.1rem;">🇨🇦</span>
+  <div class="footer-logo-text"><span>IQ</span> Pathshala <span style="font-size:.65rem;color:var(--muted);font-weight:400;letter-spacing:.06em;">GLOBAL</span></div>
+  <p style="color:rgba(138,155,181,0.7);font-size:.8rem;margin-top:.8rem;line-height:1.75;max-width:240px;">Expert 1-on-1 tutoring across 20+ international curricula, in 40+ countries.</p>
+  <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem;">
+    <span style="font-size:1rem;">🇮🇳</span><span style="font-size:1rem;">🇬🇧</span><span style="font-size:1rem;">🇺🇸</span><span style="font-size:1rem;">🇦🇺</span><span style="font-size:1rem;">🇦🇪</span><span style="font-size:1rem;">🇸🇬</span><span style="font-size:1rem;">🇨🇦</span><span style="font-size:1rem;">🇳🇿</span>
+  </div>
+  <div style="margin-top:1.2rem;display:flex;gap:.5rem;flex-wrap:wrap;">
+    <a href="book-tutor.html" style="background:linear-gradient(135deg,var(--gold),#e8c96a);color:#0a1628;font-size:.72rem;font-weight:700;padding:.35rem .9rem;border-radius:20px;text-decoration:none;">Book a Tutor</a>
+    <a href="tutor-apply.html" style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);color:var(--gold);font-size:.72rem;font-weight:600;padding:.35rem .9rem;border-radius:20px;text-decoration:none;">Teach With Us</a>
+  </div>
 </div>
-</div>
+
+<!-- Col 2: Curricula (pills) -->
 <div>
-<h4>Curricula</h4>
-<ul>
-<li><a href="#international">🌐 IB Diploma</a></li>
-<li><a href="#international">🇬🇧 Cambridge IGCSE</a></li>
-<li><a href="#international">🇬🇧 A-Levels</a></li>
-<li><a href="#international">🇺🇸 AP Courses</a></li>
-<li><a href="#international">🇺🇸 SAT / ACT</a></li>
-<li><a href="#international">🇦🇺 VCE / HSC</a></li>
-<li><a href="#programs">🇮🇳 CBSE / ICSE / JEE</a></li>
-</ul>
+  <h4>Curricula</h4>
+  <div class="footer-curricula-pills">
+    <a class="footer-pill" href="international-curricula.html">🌐 IB Diploma</a>
+    <a class="footer-pill" href="international-curricula.html">🇬🇧 IGCSE</a>
+    <a class="footer-pill" href="international-curricula.html">🇬🇧 A-Levels</a>
+    <a class="footer-pill" href="international-curricula.html">🇺🇸 AP Courses</a>
+    <a class="footer-pill" href="international-curricula.html">🇺🇸 SAT / ACT</a>
+    <a class="footer-pill" href="international-curricula.html">🇦🇺 VCE / HSC</a>
+    <a class="footer-pill" href="international-curricula.html">🇮🇳 CBSE / ICSE</a>
+    <a class="footer-pill" href="international-curricula.html">🏥 JEE / NEET</a>
+    <a class="footer-pill" href="international-curricula.html">🏛️ UPSC / SSC</a>
+    <a class="footer-pill" href="international-curricula.html">🗣️ Languages</a>
+  </div>
 </div>
+
+<!-- Col 3: Resources -->
 <div>
-<h4>Resources</h4>
-<ul>
-<li><a href="study-material.html">📚 Free Study Material</a></li>
-<li><a href="#global-courses">Course Catalogue</a></li>
-<li><a href="index.html#contact">Blog</a></li>
-<li><a href="tutor-apply.html">Teach With Us</a></li>
-<li><a href="teacher-community.html" style="color:var(--gold);">👨‍🏫 Teacher Community</a></li>
-<li><a href="institute.html" style="color:var(--gold);">🏫 Run Your Institute</a></li>
-<li><a href="choose.html" style="color:var(--gold);">✨ Choose Your Path</a></li>
-<li><a href="tutor-dashboard.html">Tutor Dashboard</a></li>
-</ul>
+  <h4>Resources</h4>
+  <ul>
+    <li><a href="study-material.html">📚 Free Study Material</a></li>
+    <li><a href="teach.html">🖥️ Teacher Classroom</a></li>
+    <li><a href="teacher-community.html">👨‍🏫 Teacher Community</a></li>
+    <li><a href="institute.html">🏫 Run Your Institute</a></li>
+    <li><a href="kids-activities.html">🎮 Kids Zone</a></li>
+    <li><a href="choose.html">✨ Choose Your Path</a></li>
+    <li><a href="ai-tutor.html">🤖 AI Tutor</a></li>
+    <li><a href="tutor-dashboard.html">📊 Tutor Dashboard</a></li>
+  </ul>
 </div>
+
+<!-- Col 4: Support -->
 <div>
-<h4>Support</h4>
-<ul>
-<li><a href="#contact">Contact Us</a></li>
-<li><a href="#faq">FAQ</a></li>
-<li><a href="privacy.html">Privacy Policy</a></li>
-<li><a href="terms.html">Terms of Service</a></li>
-<li><a href="mailto:hello@iqpathshala.com">hello@iqpathshala.com</a></li>
-</ul>
+  <h4>Support</h4>
+  <ul>
+    <li><a href="#contact">📩 Contact Us</a></li>
+    <li><a href="#faq">❓ FAQ</a></li>
+    <li><a href="tutor-request.html">🚕 Book Home Tutor</a></li>
+    <li><a href="tutors.html">🔍 Find a Tutor</a></li>
+    <li><a href="privacy.html">Privacy Policy</a></li>
+    <li><a href="terms.html">Terms of Service</a></li>
+    <li><a href="mailto:hello@iqpathshala.com" style="color:var(--gold);">hello@iqpathshala.com</a></li>
+    <li><a href="tel:+919569363985" style="color:var(--gold);">+91 9569 363 985</a></li>
+  </ul>
 </div>
 </footer>
 <div class="footer-bottom">
@@ -3249,12 +3313,7 @@ window.submitContact = function(e) {
 };
 </script>
 
-<!-- ⚠️ REPLACE 919569363985 with your WhatsApp number (country code + number, no +) -->
-<a href="https://wa.me/919569363985" style="position:fixed;bottom:20px;right:20px;background:#25D366;color:white;
-padding:12px 16px;border-radius:50px;font-weight:600;text-decoration:none;
-box-shadow:0 4px 15px rgba(0,0,0,0.3);z-index:999;" target="_blank">
-💬 Chat on WhatsApp
-</a>
+
 
 <!-- ═══════════════════════════════════════════════════
      IQ PATHSHALA — GEMINI AI TUTOR CHATBOT
@@ -4010,5 +4069,8 @@ if ('serviceWorker' in navigator) {
   });
 })();
 </script>
+
+
+<script src="/assets/js/whatsapp.js"></script>
 </body>
 </html>

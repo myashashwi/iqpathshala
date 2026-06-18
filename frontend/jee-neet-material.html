@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>IQ Pathshala — JEE & NEET Study Material | Free Notes, PYQs & PDFs 2026</title>
+<meta name="description" content="Free JEE Main, JEE Advanced and NEET UG study material — Physics, Chemistry, Maths, Biology notes, PYQs, formula sheets and topper notes. Curated by IQ Pathshala."/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#0a1628;--gold:#c9a84c;--gold-l:#e8c96a;--cream:#f5f0e8;--white:#fff;--muted:#8a9bb5;--green:#4ecb71;--red:#e05c5c;--blue:#5ba4e8;--purple:#a78bfa;--orange:#fb923c;--sf2:rgba(255,255,255,0.05);--br:rgba(255,255,255,0.07);--br-gold:rgba(201,168,76,0.3);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--cream);overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1rem 5%;background:rgba(10,22,40,0.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--br-gold);}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--gold),var(--gold-l));border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.9rem;color:var(--navy);}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--white);}
+.logo-text span{color:var(--gold);}
+.nav-links{display:flex;align-items:center;gap:1.2rem;list-style:none;}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.82rem;font-weight:500;transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.ham span{width:22px;height:2px;background:var(--cream);border-radius:2px;}
+/* HERO */
+.hero{padding:8rem 5% 4rem;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 30%,rgba(224,92,92,0.1),transparent 60%),radial-gradient(ellipse 50% 50% at 80% 70%,rgba(91,164,232,0.08),transparent 50%),var(--navy);z-index:0;}
+.hero-grid{position:absolute;inset:0;opacity:.025;background-image:linear-gradient(var(--gold) 1px,transparent 1px),linear-gradient(90deg,var(--gold) 1px,transparent 1px);background-size:55px 55px;z-index:0;}
+.hero-content{position:relative;z-index:1;max-width:700px;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(224,92,92,0.1);border:1px solid rgba(224,92,92,0.3);padding:.35rem 1rem;border-radius:50px;font-size:.72rem;font-weight:700;color:var(--red);letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.4rem;}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--red);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,4rem);font-weight:900;line-height:1.08;color:var(--white);margin-bottom:1.2rem;}
+h1 em{color:var(--gold);font-style:italic;}
+.hero-sub{font-size:1rem;color:var(--muted);line-height:1.75;max-width:520px;margin-bottom:2rem;}
+.exam-toggle{display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap;}
+.etab{padding:.5rem 1.4rem;border-radius:50px;font-size:.85rem;font-weight:700;cursor:pointer;border:2px solid transparent;transition:all .2s;font-family:inherit;}
+.etab.jee{background:rgba(91,164,232,0.12);border-color:rgba(91,164,232,0.3);color:var(--blue);}
+.etab.jee.active,.etab.jee:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+.etab.neet{background:rgba(78,203,113,0.12);border-color:rgba(78,203,113,0.3);color:var(--green);}
+.etab.neet.active,.etab.neet:hover{background:var(--green);color:#0a1628;border-color:var(--green);}
+.etab.both{background:rgba(201,168,76,0.12);border-color:var(--br-gold);color:var(--gold);}
+.etab.both.active,.etab.both:hover{background:var(--gold);color:var(--navy);border-color:var(--gold);}
+.hero-stats{display:flex;gap:2.5rem;flex-wrap:wrap;}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--gold);}
+.stat-label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+/* FILTER */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;padding:1.2rem 5%;background:rgba(0,0,0,0.2);border-bottom:1px solid var(--br);position:sticky;top:65px;z-index:100;backdrop-filter:blur(10px);}
+.ftab{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:var(--muted);padding:.35rem .9rem;border-radius:50px;font-size:.76rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;white-space:nowrap;}
+.ftab:hover{color:var(--cream);}
+.ftab.active{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);border-color:var(--gold);}
+/* CONTENT */
+.content{padding:3rem 5%;}
+.subject-section{margin-bottom:3rem;}
+.subject-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.4rem;}
+.subject-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+.subject-title{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--white);}
+.subject-count{font-size:.72rem;color:var(--muted);margin-top:.2rem;}
+.mat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1rem;}
+.mat-card{background:var(--sf2);border:1px solid var(--br);border-radius:14px;padding:1.2rem;transition:border-color .2s,transform .2s,box-shadow .2s;display:flex;flex-direction:column;gap:.65rem;}
+.mat-card:hover{border-color:var(--br-gold);transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,0.35);}
+.mat-card-top{display:flex;align-items:flex-start;gap:.8rem;}
+.mat-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.mat-title{font-size:.88rem;font-weight:700;color:var(--white);line-height:1.35;flex:1;}
+.mat-desc{font-size:.77rem;color:var(--muted);line-height:1.65;}
+.mat-tags{display:flex;flex-wrap:wrap;gap:.3rem;}
+.mat-tag{font-size:.63rem;padding:.16rem .5rem;border-radius:20px;background:rgba(255,255,255,0.06);color:var(--muted);}
+.mat-tag.jee{background:rgba(91,164,232,0.12);color:var(--blue);}
+.mat-tag.neet{background:rgba(78,203,113,0.12);color:var(--green);}
+.mat-tag.both{background:rgba(201,168,76,0.12);color:var(--gold);}
+.mat-tag.free{background:rgba(78,203,113,0.15);color:var(--green);font-weight:700;}
+.mat-tag.pyq{background:rgba(167,139,250,0.12);color:var(--purple);}
+.mat-actions{display:flex;gap:.5rem;margin-top:auto;}
+.btn-dl{display:inline-flex;align-items:center;gap:.35rem;padding:.42rem .9rem;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-size:.76rem;font-weight:700;text-decoration:none;font-family:inherit;}
+.btn-vw{display:inline-flex;align-items:center;gap:.35rem;padding:.42rem .9rem;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:var(--cream);font-size:.76rem;font-weight:600;text-decoration:none;font-family:inherit;}
+/* COUNTDOWN */
+.countdown-banner{background:linear-gradient(135deg,rgba(224,92,92,0.1),rgba(91,164,232,0.08));border:1px solid rgba(224,92,92,0.2);border-radius:18px;padding:1.4rem 1.8rem;margin-bottom:2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.cd-label{font-size:.72rem;color:var(--muted);font-weight:600;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.3rem;}
+.cd-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--white);}
+.cd-boxes{display:flex;gap:.6rem;}
+.cd-box{background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:.5rem .8rem;text-align:center;min-width:54px;}
+.cd-num{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--gold);line-height:1;}
+.cd-unit{font-size:.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+/* QUICK ACCESS */
+.quick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.8rem;margin-bottom:2.5rem;}
+.quick-card{background:var(--sf2);border:1px solid var(--br);border-radius:12px;padding:1rem;text-align:center;cursor:pointer;transition:border-color .2s,transform .2s;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:.4rem;}
+.quick-card:hover{border-color:var(--br-gold);transform:translateY(-2px);}
+.quick-card-icon{font-size:1.6rem;}
+.quick-card-label{font-size:.75rem;font-weight:700;color:var(--white);}
+.quick-card-sub{font-size:.65rem;color:var(--muted);}
+/* CTA */
+.cta-strip{background:linear-gradient(135deg,rgba(201,168,76,0.1),rgba(42,82,152,0.1));border:1px solid var(--br-gold);border-radius:20px;padding:2.2rem;text-align:center;margin:3rem 0;}
+.cta-strip h2{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;color:var(--white);margin-bottom:.7rem;}
+.cta-strip p{font-size:.88rem;color:var(--muted);max-width:440px;margin:0 auto 1.5rem;line-height:1.7;}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.8rem;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-weight:700;font-size:.92rem;text-decoration:none;box-shadow:0 4px 20px rgba(201,168,76,0.3);}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s;}
+.reveal.visible{opacity:1;transform:none;}
+@media(max-width:768px){.hero{padding:6rem 4% 3rem;}h1{font-size:1.9rem;}.mat-grid{grid-template-columns:1fr;}.nav-links{display:none;position:fixed;top:62px;left:0;right:0;background:rgba(10,22,40,.98);flex-direction:column;padding:1.2rem;gap:.8rem;border-bottom:1px solid var(--br);}.nav-links.open{display:flex;}.ham{display:flex;}.cd-boxes{gap:.4rem;}.cd-box{min-width:44px;padding:.4rem .6rem;}.cd-num{font-size:1.1rem;}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html"><div class="logo-icon">IQ</div><span class="logo-text"><span>IQ</span> Pathshala</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="learn.html">Learn</a></li>
+    <li><a href="study-material.html">Study Material</a></li>
+    <li><a href="ncert-maths-solutions.html" style="background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.25);color:#a78bfa;font-weight:700;padding:.35rem 1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;">📐 NCERT Maths</a>
+<a href="jee-neet-material.html" class="active">🔬 JEE / NEET</a></li>
+    <li><a href="upsc-study-material.html">🏛️ UPSC</a></li>
+    <li><a href="tutors.html">Find Tutors</a></li>
+    <li><a href="book-tutor.html" style="background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);padding:.35rem .9rem;border-radius:20px;font-weight:700;font-size:.78rem;">Get a Tutor</a></li>
+  </ul>
+  <div class="ham" onclick="document.getElementById('navLinks').classList.toggle('open')"><span></span><span></span><span></span></div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🔬 IQ Pathshala — JEE & NEET Study Hub</div>
+    <h1>Crack JEE & NEET<br/>with <em>Free Material</em></h1>
+    <p class="hero-sub">Notes, PYQs, formula sheets, topper handwritten notes and chapter-wise PDFs for JEE Main, JEE Advanced and NEET UG 2026. All free.</p>
+    <div class="exam-toggle">
+      <button class="etab both active" onclick="filterExam('all',this)">All Exams</button>
+      <button class="etab jee" onclick="filterExam('jee',this)">⚛️ JEE Main + Advanced</button>
+      <button class="etab neet" onclick="filterExam('neet',this)">🏥 NEET UG</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">30+</div><div class="stat-label">Free Resources</div></div>
+      <div><div class="stat-num">PCM + B</div><div class="stat-label">All Subjects</div></div>
+      <div><div class="stat-num">2015–24</div><div class="stat-label">PYQs Covered</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="filter-bar">
+  <button class="ftab active" onclick="filterMat('all',this)">All Material</button>
+  <button class="ftab" onclick="filterMat('physics',this)">⚡ Physics</button>
+  <button class="ftab" onclick="filterMat('chemistry',this)">🧪 Chemistry</button>
+  <button class="ftab" onclick="filterMat('maths',this)">📐 Maths</button>
+  <button class="ftab" onclick="filterMat('biology',this)">🌿 Biology</button>
+  <button class="ftab" onclick="filterMat('pyq',this)">📋 PYQs</button>
+  <button class="ftab" onclick="filterMat('formula',this)">🔢 Formula Sheets</button>
+  <button class="ftab" onclick="filterMat('notes',this)">📝 Short Notes</button>
+</div>
+
+<div class="content">
+
+  <!-- COUNTDOWN -->
+  <div class="countdown-banner reveal">
+    <div>
+      <div class="cd-label">Next Exam</div>
+      <div class="cd-title">JEE Main Session 1 — January 2026</div>
+    </div>
+    <div class="cd-boxes" id="countdown"></div>
+  </div>
+
+  <!-- QUICK ACCESS -->
+  <div style="margin-bottom:1rem;font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--white);">Quick Access</div>
+  <div class="quick-grid reveal">
+    <a class="quick-card" href="#" onclick="filterMat('pyq',document.querySelectorAll('.ftab')[5]);return false;">
+      <div class="quick-card-icon">📋</div>
+      <div class="quick-card-label">PYQs</div>
+      <div class="quick-card-sub">2015–2024</div>
+    </a>
+    <a class="quick-card" href="#" onclick="filterMat('formula',document.querySelectorAll('.ftab')[6]);return false;">
+      <div class="quick-card-icon">🔢</div>
+      <div class="quick-card-label">Formula Sheets</div>
+      <div class="quick-card-sub">All chapters</div>
+    </a>
+    <a class="quick-card" href="#" onclick="filterMat('physics',document.querySelectorAll('.ftab')[1]);return false;">
+      <div class="quick-card-icon">⚡</div>
+      <div class="quick-card-label">Physics</div>
+      <div class="quick-card-sub">Mechanics to Modern</div>
+    </a>
+    <a class="quick-card" href="#" onclick="filterMat('chemistry',document.querySelectorAll('.ftab')[2]);return false;">
+      <div class="quick-card-icon">🧪</div>
+      <div class="quick-card-label">Chemistry</div>
+      <div class="quick-card-sub">Org + Inorg + Physical</div>
+    </a>
+    <a class="quick-card" href="#" onclick="filterMat('maths',document.querySelectorAll('.ftab')[3]);return false;">
+      <div class="quick-card-icon">📐</div>
+      <div class="quick-card-label">Maths</div>
+      <div class="quick-card-sub">Calculus to Algebra</div>
+    </a>
+    <a class="quick-card" href="#" onclick="filterMat('biology',document.querySelectorAll('.ftab')[4]);return false;">
+      <div class="quick-card-icon">🌿</div>
+      <div class="quick-card-label">Biology</div>
+      <div class="quick-card-sub">Botany + Zoology</div>
+    </a>
+  </div>
+
+  <!-- PHYSICS -->
+  <div class="subject-section reveal" data-cat="physics" data-exam="jee neet">
+    <div class="subject-header">
+      <div class="subject-icon" style="background:rgba(91,164,232,0.15);">⚡</div>
+      <div><div class="subject-title">Physics</div><div class="subject-count">JEE + NEET · Mechanics, Electricity, Modern Physics</div></div>
+    </div>
+    <div class="mat-grid">
+      <div class="mat-card">
+        <div class="mat-card-top"><div class="mat-icon" style="background:rgba(91,164,232,0.15);">📘</div><div class="mat-title">HC Verma — Concepts of Physics Vol 1 & 2</div></div>
+        <div class="mat-desc">The gold standard Physics book for JEE — Mechanics, Thermodynamics, Waves, Electricity and Magnetism. Every JEE topper has solved HC Verma cover to cover.</div>
+        <div class="mat-tags"><span class="mat-tag jee">JEE</span><span class="mat-tag neet">NEET</span><span class="mat-tag">HC Verma</span><span class="mat-tag free">Free PDF</span></div>
+        <div class="mat-actions"><a class="btn-dl" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">⬇ Download</a><a class="btn-vw" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">👁 View</a></div>
+      </div>
+      <div class="mat-card">
+        <div class="mat-card-top"><div class="mat-icon" style="background:rgba(91,164,232,0.15);">🔢</div><div class="mat-title">Physics Formula Sheet — All Chapters (JEE + NEET)</div></div>
+        <div class="mat-desc">Complete chapter-wise formula sheet — Kinematics, Laws of Motion, Work & Energy, Rotational Motion, Gravitation, Fluid Mechanics, Waves, Electrostatics, Current Electricity, Optics, Modern Physics.</div>
+        <div class="mat-tags"><span class="mat-tag jee">JEE</span><span class="mat-tag neet">NEET</span><span class="mat-tag formula">Formula Sheet</span><span class="mat-tag free">Free PDF</span></div>
+        <div class="mat-actions"><a class="btn-dl" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">⬇ Download</a><a class="btn-vw" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">👁 View</a></div>
+      </div>
+      <div class="mat-card">
+        <div class="mat-card-top"><div class="mat-icon" style="background:rgba(167,139,250,0.15);">📋</div><div class="mat-title">JEE Physics PYQs — Chapter-wise 2015–2024</div></div>
+        <div class="mat-desc">Chapter-wise previous year questions from JEE Main and Advanced — 10 years, fully solved with detailed explanations. The most effective revision tool for JEE Physics.</div>
+        <div class="mat-tags"><span class="mat-tag jee">JEE</span><span class="mat-tag pyq">PYQ</span><span class="mat-tag">2015–2024</span><span class="mat-tag free">Free PDF</span></div>
+        <div class="mat-actions"><a class="btn-dl" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">⬇ Download</a><a class="btn-vw" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">👁 View</a></div>
+      </div>
+      <div class="mat-card">
+        <div class="mat-card-top"><div class="mat-icon" style="background:rgba(78,203,113,0.15);">📋</div><div class="mat-title">NEET Physics PYQs — Chapter-wise 2015–2024</div></div>
+        <div class="mat-desc">NEET Physics previous year questions with NCERT-based explanations. Chapter-wise coverage with difficulty ratings and common trap questions highlighted.</div>
+        <div class="mat-tags"><span class="mat-tag neet">NEET</span><span class="mat-tag pyq">PYQ</span><span class="mat-tag">2015–2024</span><span class="mat-tag free">Free PDF</span></div>
+        <div class="mat-actions"><a class="btn-dl" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">⬇ Download</a><a class="btn-vw" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">👁 View</a></div>
+      </div>
+      <div class="mat-card">
+        <div class="mat-card-top"><div class="mat-icon" style="background:rgba(91,164,232,0.15);">📝</div><div class="mat-title">Short Notes — Modern Physics (Photoelectric, Atoms, Nuclei)</div></div>
+        <div class="mat-desc">Concise revision notes for Modern Physics — one of the highest-scoring chapters in both JEE and NEET. Covers Photoelectric Effect, Bohr's Model, Radioactivity, Nuclear reactions with solved examples.</div>
+        <div class="mat-tags"><span class="mat-tag jee">JEE</span><span class="mat-tag neet">NEET</span><span class="mat-tag notes">Short Notes</span><span class="mat-tag free">Free PDF</span></div>
+        <div class="mat-actions"><a class="btn-dl" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">⬇ Download</a><a class="btn-vw" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">👁 View</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHEMISTRY -->
+  <div class="subject-section reveal" data-cat="chemistry" data-exam="jee neet">
+    <div class="subject-header">
+      <div class="subject-icon" style="background:rgba(251,146,60,0.15);">🧪</div>
+      <div><div class="subject-title">Chemistry</div><div class="subject-count">JEE + NEET · Organic, Inorganic & Physical</div></div>
+    </div>
+    <div class="mat-grid">
+      <div class="mat-card">
+        <div class="mat-card-top"><div class="mat-icon" style="background:rgba(251,146,60,0.15);">📗</div><div class="mat-title">NCERT Chemistry Class 11 & 12 — Annotated</div></div>
+        <div class="mat-desc">NCERT Chemistry books with key points highlighted — the single most important resource for both JEE and NEET Chemistry. 80%+ of NEET Chemistry is directly from NCERT.</div>
+        <div class="mat-tags"><span class="mat-tag jee">JEE</span><span class="mat-tag neet">NEET</span><span class="mat-tag">NCERT</span><span class="mat-tag free">Free PDF</span></div>
+        <div class="mat-actions"><a class="btn-dl" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">⬇ Download</a><a class="btn-vw" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">👁 View</a></div>
+      </div>
+      <div class="mat-card">
+        <div class="mat-card-top"><div class="mat-icon" style="background:rgba(251,146,60,0.15);">🔢</div><div class="mat-title">Organic Chemistry Reaction Mechanism Sheets</div></div>
+        <div class="mat-desc">All named reactions, reagents and mechanisms for JEE Organic Chemistry — SN1/SN2, Elimination, Aldol, Cannizzaro, Grignard, Hoffman and 30+ more reactions in one condensed PDF.</div>
+        <div class="mat-tags"><span class="mat-tag jee">JEE</span><span class="mat-tag neet">NEET</span><span class="mat-tag formula">Reaction Sheet</span><span class="mat-tag free">Free PDF</span></div>
+        <div class="mat-actions"><a class="btn-dl" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">⬇ Download</a><a class="btn-vw" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">👁 View</a></div>
+      </div>
+      <div class="mat-card">
+        <div class="mat-card-top"><div class="mat-icon" style="background:rgba(167,139,250,0.15);">📋</div><div class="mat-title">Chemistry PYQs — JEE Main 2015–2024</div></div>
+        <div class="mat-desc">10 years of JEE Main Chemistry questions, chapter-wise with solutions. Physical Chemistry (Mole Concept, Electrochemistry, Thermodynamics) + Inorganic (P-block, d-block) + Organic chapters all covered.</div>
+        <div class="mat-tags"><span class="mat-tag jee">JEE</span><span class="mat-tag pyq">PYQ</span><span class="mat-tag">2015–2024</span><span class="mat-tag free">Free PDF</span></div>
+        <div class="mat-actions"><a class="btn-dl" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">⬇ Download</a><a class="btn-vw" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">👁 View</a></div>
+      </div>
+      <div class="mat-card">
+        <div class="mat-card-top"><div class="mat-icon" style="background:rgba(91,164,232,0.15);">📝</div><div class="mat-title">P-Block & D-Block Elements — Short Notes</div></div>
+        <div class="mat-desc">The most feared Inorganic Chemistry chapters simplified — Group 15, 16, 17, 18 elements, d and f block properties, colour of compounds, oxidation states and exceptions. A common JEE/NEET high-scorer.</div>
+        <div class="mat-tags"><span class="mat-tag jee">JEE</span><span class="mat-tag neet">NEET</span><span class="mat-tag notes">Short Notes</span><span class="mat-tag free">Free PDF</span></div>
+        <div class="mat-actions"><a class="btn-dl" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">⬇ Download</a><a class="btn-vw" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">👁 View</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MATHS -->
+  <div class="subject-section reveal" data-cat="maths" data-exam="jee">
+    <div class="subject-header">
+      <div class="subject-icon" style="background:rgba(201,168,76,0.15);">📐</div>
+      <div><div class="subject-title">Mathematics</div><div class="subject-count">JEE Only · Calculus, Algebra, Coordinate Geometry, Vectors</div></div>
+    </div>
+    <div class="mat-grid">
+      <div class="mat-card">
+        <div class="mat-card-top"><div class="mat-icon" style="background:rgba(201,168,76,0.15);">📙</div><div class="mat-title">RD Sharma + NCERT Maths Class 11 & 12</div></div>
+        <div class="mat-desc">Foundation books for JEE Maths — NCERT for conceptual clarity and RD Sharma for problem variety. Cover these before moving to advanced JEE-level problems.</div>
+        <div class="mat-tags"><span class="mat-tag jee">JEE</span><span class="mat-tag">RD Sharma</span><span class="mat-tag">NCERT</span><span class="mat-tag free">Free PDF</span></div>
+        <div class="mat-actions"><a class="btn-dl" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">⬇ Download</a><a class="btn-vw" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">👁 View</a></div>
+      </div>
+      <div class="mat-card">
+        <div class="mat-card-top"><div class="mat-icon" style="background:rgba(201,168,76,0.15);">🔢</div><div class="mat-title">Calculus Formula Sheet — Limits, Derivatives, Integrals</div></div>
+        <div class="mat-desc">Complete Calculus reference — standard limits, differentiation formulas, integration standard results, integration by parts, definite integral properties and area under curves. One of the highest-weightage JEE topics.</div>
+        <div class="mat-tags"><span class="mat-tag jee">JEE</span><span class="mat-tag formula">Formula Sheet</span><span class="mat-tag">Calculus</span><span class="mat-tag free">Free PDF</span></div>
+        <div class="mat-actions"><a class="btn-dl" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">⬇ Download</a><a class="btn-vw" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">👁 View</a></div>
+      </div>
+      <div class="mat-card">
+        <div class="mat-card-top"><div class="mat-icon" style="background:rgba(167,139,250,0.15);">📋</div><div class="mat-title">JEE Maths PYQs — Chapter-wise 2015–2024</div></div>
+        <div class="mat-desc">10 years of JEE Main Maths questions chapter-wise — Algebra, Trigonometry, Coordinate Geometry, Calculus, Vectors & 3D, Probability and Matrices. With detailed solutions and shortcut approaches.</div>
+        <div class="mat-tags"><span class="mat-tag jee">JEE</span><span class="mat-tag pyq">PYQ</span><span class="mat-tag">2015–2024</span><span class="mat-tag free">Free PDF</span></div>
+        <div class="mat-actions"><a class="btn-dl" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">⬇ Download</a><a class="btn-vw" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">👁 View</a></div>
+      </div>
+      <div class="mat-card">
+        <div class="mat-card-top"><div class="mat-icon" style="background:rgba(201,168,76,0.15);">📝</div><div class="mat-title">Coordinate Geometry Short Notes — Straight Lines, Circles, Conics</div></div>
+        <div class="mat-desc">Concise notes for all Coordinate Geometry chapters — standard forms, important results, locus problems and common JEE question patterns for Straight Lines, Circles, Parabola, Ellipse and Hyperbola.</div>
+        <div class="mat-tags"><span class="mat-tag jee">JEE</span><span class="mat-tag notes">Short Notes</span><span class="mat-tag free">Free PDF</span></div>
+        <div class="mat-actions"><a class="btn-dl" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">⬇ Download</a><a class="btn-vw" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">👁 View</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BIOLOGY -->
+  <div class="subject-section reveal" data-cat="biology" data-exam="neet">
+    <div class="subject-header">
+      <div class="subject-icon" style="background:rgba(78,203,113,0.15);">🌿</div>
+      <div><div class="subject-title">Biology</div><div class="subject-count">NEET Only · Botany + Zoology · NCERT Based</div></div>
+    </div>
+    <div class="mat-grid">
+      <div class="mat-card">
+        <div class="mat-card-top"><div class="mat-icon" style="background:rgba(78,203,113,0.15);">📗</div><div class="mat-title">NCERT Biology Class 11 & 12 — Highlighted Edition</div></div>
+        <div class="mat-desc">NCERT Biology with important lines highlighted — over 90% of NEET Biology questions come directly from NCERT lines. Botany (Plant Kingdom to Ecosystems) + Zoology (Animal Kingdom to Biotechnology).</div>
+        <div class="mat-tags"><span class="mat-tag neet">NEET</span><span class="mat-tag">NCERT</span><span class="mat-tag">Botany + Zoology</span><span class="mat-tag free">Free PDF</span></div>
+        <div class="mat-actions"><a class="btn-dl" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">⬇ Download</a><a class="btn-vw" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">👁 View</a></div>
+      </div>
+      <div class="mat-card">
+        <div class="mat-card-top"><div class="mat-icon" style="background:rgba(78,203,113,0.15);">📝</div><div class="mat-title">Genetics & Evolution — Short Notes + Diagrams</div></div>
+        <div class="mat-desc">One of the highest-weightage NEET Biology chapters — Mendelian genetics, chromosomal inheritance, molecular basis of inheritance, DNA replication, transcription, translation and evolution theory.</div>
+        <div class="mat-tags"><span class="mat-tag neet">NEET</span><span class="mat-tag notes">Short Notes</span><span class="mat-tag">High Weightage</span><span class="mat-tag free">Free PDF</span></div>
+        <div class="mat-actions"><a class="btn-dl" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">⬇ Download</a><a class="btn-vw" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">👁 View</a></div>
+      </div>
+      <div class="mat-card">
+        <div class="mat-card-top"><div class="mat-icon" style="background:rgba(167,139,250,0.15);">📋</div><div class="mat-title">NEET Biology PYQs — Chapter-wise 2015–2024</div></div>
+        <div class="mat-desc">10 years of NEET Biology questions organised chapter-wise — Cell Biology, Plant Physiology, Human Physiology, Reproduction, Genetics, Ecology and more. Each question tagged with NCERT source line.</div>
+        <div class="mat-tags"><span class="mat-tag neet">NEET</span><span class="mat-tag pyq">PYQ</span><span class="mat-tag">2015–2024</span><span class="mat-tag free">Free PDF</span></div>
+        <div class="mat-actions"><a class="btn-dl" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">⬇ Download</a><a class="btn-vw" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">👁 View</a></div>
+      </div>
+      <div class="mat-card">
+        <div class="mat-card-top"><div class="mat-icon" style="background:rgba(78,203,113,0.15);">🗺️</div><div class="mat-title">Human Physiology — Diagrams & Flowcharts</div></div>
+        <div class="mat-desc">Visual study guide for Human Physiology — digestive system, circulatory system, nervous system, endocrine system, excretory system and respiratory system. Diagram-based questions are frequent in NEET.</div>
+        <div class="mat-tags"><span class="mat-tag neet">NEET</span><span class="mat-tag notes">Diagrams</span><span class="mat-tag">Physiology</span><span class="mat-tag free">Free PDF</span></div>
+        <div class="mat-actions"><a class="btn-dl" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">⬇ Download</a><a class="btn-vw" href="https://drive.google.com/drive/folders/1DnlvkXO1meUPtDgmJ9u4GwIWHRcKn6-X" target="_blank">👁 View</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-strip reveal">
+    <h2>Need a <em style="color:var(--gold);">JEE / NEET Tutor?</em></h2>
+    <p>1-on-1 sessions with IIT alumni and AIIMS doctors. Personalised doubt clearing, mock tests and chapter-wise coaching from ₹900/hr.</p>
+    <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;">
+      <a class="btn-primary" href="book-tutor.html">📅 Book JEE Tutor — From ₹1,200/hr</a>
+      <a class="btn-primary" style="background:linear-gradient(135deg,var(--green),#7de098);color:#0a1628;" href="book-tutor.html">🏥 Book NEET Tutor — From ₹900/hr</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer style="background:#070f1c;border-top:1px solid rgba(201,168,76,0.15);padding:2.5rem 5%;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem;">
+<div>
+  <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;color:#fff;"><span style="color:#c9a84c;">IQ</span> Pathshala</div>
+  <p style="color:rgba(138,155,181,0.7);font-size:.78rem;margin-top:.7rem;line-height:1.75;max-width:220px;">Expert 1-on-1 tutoring across 20+ curricula in 40+ countries.</p>
+  <div style="margin-top:1rem;display:flex;gap:.5rem;">
+    <a href="book-tutor.html" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.7rem;font-weight:700;padding:.3rem .8rem;border-radius:20px;text-decoration:none;">Book Tutor</a>
+    <a href="tutor-apply.html" style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);color:#c9a84c;font-size:.7rem;padding:.3rem .8rem;border-radius:20px;text-decoration:none;">Teach With Us</a>
+  </div>
+</div>
+<div>
+  <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#fff;margin-bottom:.8rem;padding-bottom:.4rem;border-bottom:1px solid rgba(255,255,255,0.06);">JEE / NEET</div>
+  <ul style="list-style:none;display:flex;flex-direction:column;gap:.4rem;">
+    <li><a href="#" onclick="filterMat('physics',document.querySelectorAll('.ftab')[1]);return false;" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">⚡ Physics</a></li>
+    <li><a href="#" onclick="filterMat('chemistry',document.querySelectorAll('.ftab')[2]);return false;" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">🧪 Chemistry</a></li>
+    <li><a href="#" onclick="filterMat('maths',document.querySelectorAll('.ftab')[3]);return false;" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">📐 Maths (JEE)</a></li>
+    <li><a href="#" onclick="filterMat('biology',document.querySelectorAll('.ftab')[4]);return false;" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">🌿 Biology (NEET)</a></li>
+    <li><a href="#" onclick="filterMat('pyq',document.querySelectorAll('.ftab')[5]);return false;" style="color:#c9a84c;font-size:.76rem;text-decoration:none;">📋 PYQs 2015–2024</a></li>
+  </ul>
+</div>
+<div>
+  <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#fff;margin-bottom:.8rem;padding-bottom:.4rem;border-bottom:1px solid rgba(255,255,255,0.06);">More Material</div>
+  <ul style="list-style:none;display:flex;flex-direction:column;gap:.4rem;">
+    <li><a href="upsc-study-material.html" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">🏛️ UPSC Material</a></li>
+    <li><a href="study-material.html" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">📚 All Study Material</a></li>
+    <li><a href="international-curricula.html" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">🌍 International Curricula</a></li>
+    <li><a href="quiz.html" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">🧠 Practice Quiz</a></li>
+    <li><a href="ai-tutor.html" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">🤖 AI Tutor</a></li>
+  </ul>
+</div>
+<div>
+  <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#fff;margin-bottom:.8rem;padding-bottom:.4rem;border-bottom:1px solid rgba(255,255,255,0.06);">Support</div>
+  <ul style="list-style:none;display:flex;flex-direction:column;gap:.4rem;">
+    <li><a href="book-tutor.html" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">📅 Book a Tutor</a></li>
+    <li><a href="index.html#faq" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">❓ FAQ</a></li>
+    <li><a href="privacy.html" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">Privacy Policy</a></li>
+    <li><a href="mailto:hello@iqpathshala.com" style="color:#c9a84c;font-size:.76rem;text-decoration:none;">hello@iqpathshala.com</a></li>
+  </ul>
+</div>
+</footer>
+<div style="background:#070f1c;padding:.9rem 5%;border-top:1px solid rgba(255,255,255,0.04);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;font-size:.72rem;color:#8a9bb5;">
+  <span style="font-family:'Playfair Display',serif;font-weight:700;color:#fff;font-size:.9rem;"><span style="color:#c9a84c;">IQ</span> Education</span>
+  <span>© 2026 IQ Education. All rights reserved.</span>
+</div>
+
+<script>
+// Exam filter
+function filterExam(exam, btn) {
+  document.querySelectorAll('.etab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.subject-section').forEach(s => {
+    if (exam === 'all') { s.style.display = ''; return; }
+    s.style.display = (s.dataset.exam || '').includes(exam) ? '' : 'none';
+  });
+}
+// Subject filter
+function filterMat(cat, btn) {
+  document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.subject-section').forEach(s => {
+    if (cat === 'all') { s.style.display = ''; return; }
+    const matches = (s.dataset.cat || '') === cat ||
+      s.querySelectorAll('.mat-tag.' + cat).length > 0;
+    s.style.display = matches ? '' : 'none';
+    if (!matches && (cat === 'pyq' || cat === 'formula' || cat === 'notes')) {
+      s.style.display = s.querySelectorAll('.mat-tag.' + cat).length > 0 ? '' : 'none';
+    }
+  });
+  if (['pyq','formula','notes'].includes(cat)) {
+    document.querySelectorAll('.subject-section').forEach(s => {
+      const cards = s.querySelectorAll('.mat-card');
+      let anyVisible = false;
+      cards.forEach(c => {
+        const has = c.querySelector('.mat-tag.' + cat);
+        c.style.display = has ? '' : 'none';
+        if (has) anyVisible = true;
+      });
+      s.style.display = anyVisible ? '' : 'none';
+    });
+  } else {
+    document.querySelectorAll('.mat-card').forEach(c => c.style.display = '');
+  }
+}
+// Countdown to JEE Jan 2026
+function tick() {
+  const target = new Date('2026-01-22T09:00:00+05:30');
+  const now = new Date();
+  const diff = target - now;
+  if (diff < 0) { document.getElementById('countdown').innerHTML = '<span style="color:var(--gold);font-size:.9rem;">Exam in progress</span>'; return; }
+  const d = Math.floor(diff/864e5), h = Math.floor((diff%864e5)/36e5), m = Math.floor((diff%36e5)/6e4), sec = Math.floor((diff%6e4)/1e3);
+  document.getElementById('countdown').innerHTML =
+    box(d,'Days') + box(h,'Hrs') + box(m,'Min') + box(sec,'Sec');
+}
+function box(n,l) { return '<div class="cd-box"><div class="cd-num">'+String(n).padStart(2,'0')+'</div><div class="cd-unit">'+l+'</div></div>'; }
+tick(); setInterval(tick, 1000);
+// Reveal
+const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('visible'); }), {threshold:.08});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+
+<script src="/assets/js/whatsapp.js"></script>
+</body>
+</html>
