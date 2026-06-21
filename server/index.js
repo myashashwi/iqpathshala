@@ -18,8 +18,10 @@ app.use(helmet({ contentSecurityPolicy: false }));
 // For extra security you can list explicit origins.
 const allowedOrigins = [
   process.env.CLIENT_URL || "http://localhost:3000",
+  "https://iqpathshala.vercel.app",
   "https://iqpathshala.in",
   "https://www.iqpathshala.in",
+  "http://localhost:3000",
   "http://localhost:5000",
 ];
 app.use(cors({
@@ -56,8 +58,6 @@ app.use("/api/notifications",  require("./routes/notifications"));
 app.use("/api/ai",             require("./routes/ai"));
 app.use("/api/community",      require("./routes/community"));
 app.use("/api/admin",          require("./routes/admin"));
-app.use("/api/whatsapp",       require("./routes/whatsapp"));
-app.use("/api/resources",      require("./routes/resources"));
 
 // ── Real-time tutor presence — REST polling (Vercel-compatible) ───────
 // Replaces Socket.IO which cannot run on Vercel serverless functions.

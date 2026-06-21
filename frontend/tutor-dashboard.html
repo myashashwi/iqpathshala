@@ -339,8 +339,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());
-gtag('config','G-XXXXXXXXXX',{page_path:window.location.pathname,send_page_view:true});
-gtag('config','AW-XXXXXXXXXX');
+// gtag config - add real GA4 ID
+// gtag ads config - add real ID
 </script>
 
 <!-- ══ Microsoft Clarity (Heatmaps) ════════════════════════════ -->
@@ -372,8 +372,7 @@ fbq('init','FB_PIXEL_ID');fbq('track','PageView');
 <body>
 <nav><a class="logo" href="index.html"><div class="logo-icon">IQ</div><div class="logo-text">IQ <span>Pathshala</span></div></a>
 <button class="hamburger" onclick="document.getElementById('nm').classList.toggle('open')"><span></span><span></span><span></span></button>
-<div class="nav-menu" id="nm"><a class="nav-link" href="index.html">🏠 Home</a><a class="nav-link" href="learn.html">🎓 Learn</a><a class="nav-link" href="lesson.html">▶ Lessons</a><a class="nav-link" href="quiz.html">🧠 Quiz</a><a class="nav-link" href="tutors.html">👨‍🏫 Tutors</a><a class="nav-link" href="study-material.html">📚 Material</a><a class="nav-link" href="dashboard.html">📊 Dashboard</a><a class="nav-link nav-teach" href="tutor-apply.html">Teach With Us</a><a class="nav-link" href="teach.html" style="background:linear-gradient(135deg,rgba(42,82,152,0.2),rgba(42,82,152,0.08));border:1px solid rgba(91,164,232,0.35);color:#5ba4e8;font-weight:700;padding:.3rem .8rem;border-radius:50px;">🖥️ Classroom</a><a href="olympiad.html" style="background:rgba(251,146,60,0.1);border:1px solid rgba(251,146,60,0.25);color:#fb923c;font-weight:700;padding:.35rem 1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;">🏆 Olympiad</a>
-<a href="ncert-maths-solutions.html" style="background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.25);color:#a78bfa;font-weight:700;padding:.35rem 1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;">📐 NCERT Maths</a><a class="nav-cta" href="book-tutor.html">Free Demo</a></div>        <a href="ai-tutor.html" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-weight:700;padding:.4rem 1.1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;box-shadow:0 4px 10px rgba(201,168,76,.3)">🤖 AI Tutor</a>
+<div class="nav-menu" id="nm"><a class="nav-link" href="index.html">🏠 Home</a><a class="nav-link" href="learn.html">🎓 Learn</a><a class="nav-link" href="lesson.html">▶ Lessons</a><a class="nav-link" href="quiz.html">🧠 Quiz</a><a class="nav-link" href="tutors.html">👨‍🏫 Tutors</a><a class="nav-link" href="study-material.html">📚 Material</a><a class="nav-link" href="dashboard.html">📊 Dashboard</a><a class="nav-link nav-teach" href="tutor-apply.html">Teach With Us</a><a class="nav-link" href="teach.html" style="background:linear-gradient(135deg,rgba(42,82,152,0.2),rgba(42,82,152,0.08));border:1px solid rgba(91,164,232,0.35);color:#5ba4e8;font-weight:700;padding:.3rem .8rem;border-radius:50px;">🖥️ Classroom</a><a class="nav-cta" href="book-tutor.html">Free Demo</a></div>        <a href="ai-tutor.html" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-weight:700;padding:.4rem 1.1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;box-shadow:0 4px 10px rgba(201,168,76,.3)">🤖 AI Tutor</a>
       </nav>
 
 <!-- ══ LOGIN SCREEN ══════════════════════════════════ -->
@@ -1007,66 +1006,51 @@ document.querySelectorAll('.faq-aeo-q').forEach(function(q){
   q.addEventListener('click',function(){q.parentElement.classList.toggle('open');});
 });
 </script>
-<footer style="background:#070f1c;border-top:1px solid rgba(201,168,76,0.15);padding:2.5rem 5%;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem;">
-<div>
-  <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;color:#fff;"><span style="color:#c9a84c;">IQ</span> Pathshala <span style="font-size:.62rem;color:#8a9bb5;font-weight:400;letter-spacing:.06em;">GLOBAL</span></div>
-  <p style="color:rgba(138,155,181,0.7);font-size:.78rem;margin-top:.7rem;line-height:1.75;max-width:230px;">Expert 1-on-1 tutoring across 20+ international curricula in 40+ countries.</p>
-  <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.8rem;font-size:.9rem;">🇮🇳 🇬🇧 🇺🇸 🇦🇺 🇦🇪 🇸🇬 🇨🇦</div>
-  <div style="margin-top:1rem;display:flex;gap:.5rem;flex-wrap:wrap;">
-    <a href="book-tutor.html" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.7rem;font-weight:700;padding:.3rem .8rem;border-radius:20px;text-decoration:none;">Book a Tutor</a>
-    <a href="tutor-apply.html" style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);color:#c9a84c;font-size:.7rem;font-weight:600;padding:.3rem .8rem;border-radius:20px;text-decoration:none;">Teach With Us</a>
-  </div>
+<footer style="background:#0d1f3c;border-top:1px solid rgba(255,255,255,.07);padding:3rem 5% 1.5rem;margin-top:0;">
+<div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;flex-wrap:wrap;">
+<div><div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:#fff;margin-bottom:.7rem;">IQ <span style="color:#c9a84c;">Pathshala</span></div>
+<p style="color:#8a9bb5;font-size:.82rem;line-height:1.8;max-width:260px;margin-bottom:1rem;">India's leading online tutoring &amp; home tuition platform. CBSE, JEE, NEET, IB, IGCSE &amp; A-Levels. 500+ verified tutors. Free demo.</p>
+<div style="display:flex;gap:.6rem;"><a href="https://facebook.com/iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;text-decoration:none;" title="Facebook">📘</a><a href="https://instagram.com/iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;text-decoration:none;" title="Instagram">📸</a><a href="https://youtube.com/@iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;text-decoration:none;" title="YouTube">📺</a><a href="https://twitter.com/iqpathshala" target="_blank" rel="noopener" style="color:#8a9bb5;text-decoration:none;" title="Twitter">🐦</a></div>
 </div>
-<div>
-  <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#fff;margin-bottom:.9rem;padding-bottom:.4rem;border-bottom:1px solid rgba(255,255,255,0.06);">Curricula</div>
-  <div style="display:flex;flex-wrap:wrap;gap:.35rem;">
-    <a href="international-curricula.html" style="display:inline-flex;align-items:center;gap:.2rem;padding:.25rem .6rem;border-radius:20px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:rgba(240,235,224,0.7);font-size:.68rem;text-decoration:none;transition:all .2s;">🌐 IB Diploma</a>
-    <a href="international-curricula.html" style="display:inline-flex;align-items:center;gap:.2rem;padding:.25rem .6rem;border-radius:20px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:rgba(240,235,224,0.7);font-size:.68rem;text-decoration:none;">🇬🇧 IGCSE</a>
-    <a href="international-curricula.html" style="display:inline-flex;align-items:center;gap:.2rem;padding:.25rem .6rem;border-radius:20px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:rgba(240,235,224,0.7);font-size:.68rem;text-decoration:none;">🇬🇧 A-Levels</a>
-    <a href="international-curricula.html" style="display:inline-flex;align-items:center;gap:.2rem;padding:.25rem .6rem;border-radius:20px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:rgba(240,235,224,0.7);font-size:.68rem;text-decoration:none;">🇺🇸 AP Courses</a>
-    <a href="international-curricula.html" style="display:inline-flex;align-items:center;gap:.2rem;padding:.25rem .6rem;border-radius:20px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:rgba(240,235,224,0.7);font-size:.68rem;text-decoration:none;">🇺🇸 SAT / ACT</a>
-    <a href="international-curricula.html" style="display:inline-flex;align-items:center;gap:.2rem;padding:.25rem .6rem;border-radius:20px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:rgba(240,235,224,0.7);font-size:.68rem;text-decoration:none;">🇦🇺 VCE / HSC</a>
-    <a href="international-curricula.html" style="display:inline-flex;align-items:center;gap:.2rem;padding:.25rem .6rem;border-radius:20px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:rgba(240,235,224,0.7);font-size:.68rem;text-decoration:none;">🇮🇳 CBSE / ICSE</a>
-    <a href="international-curricula.html" style="display:inline-flex;align-items:center;gap:.2rem;padding:.25rem .6rem;border-radius:20px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:rgba(240,235,224,0.7);font-size:.68rem;text-decoration:none;">🏥 JEE / NEET</a>
-    <a href="international-curricula.html" style="display:inline-flex;align-items:center;gap:.2rem;padding:.25rem .6rem;border-radius:20px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:rgba(240,235,224,0.7);font-size:.68rem;text-decoration:none;">🏛️ UPSC / SSC</a>
-    <a href="international-curricula.html" style="display:inline-flex;align-items:center;gap:.2rem;padding:.25rem .6rem;border-radius:20px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:rgba(240,235,224,0.7);font-size:.68rem;text-decoration:none;">🗣️ Languages</a>
-  </div>
+<div><div style="font-size:.68rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem;">Learn</div>
+<div style="display:flex;flex-direction:column;gap:.38rem;">
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">CBSE Classes 1–12</a>
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">JEE Preparation</a>
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">NEET Coaching</a>
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">IB Diploma</a>
+<a href="learn.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Cambridge IGCSE</a>
+<a href="study-material.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Free Study Material</a>
+</div></div>
+<div><div style="font-size:.68rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem;">Tutors</div>
+<div style="display:flex;flex-direction:column;gap:.38rem;">
+<a href="tutors.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Find a Tutor</a>
+<a href="book-tutor.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Book Demo Class</a>
+<a href="tutor-apply.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Become a Tutor</a>
+<a href="quiz.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Practice Quiz</a>
+<a href="dashboard.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">My Dashboard</a>
+</div></div>
+<div><div style="font-size:.68rem;font-weight:700;color:#8a9bb5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8rem;">Support</div>
+<div style="display:flex;flex-direction:column;gap:.38rem;">
+<a href="privacy.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Privacy Policy</a>
+<a href="terms.html" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">Terms of Service</a>
+<a href="mailto:hello@iqpathshala.com" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">hello@iqpathshala.com</a>
+<a href="https://wa.me/919569363985" target="_blank" rel="noopener" style="color:#8a9bb5;font-size:.8rem;text-decoration:none;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#8a9bb5'">WhatsApp Support</a>
 </div>
-<div>
-  <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#fff;margin-bottom:.9rem;padding-bottom:.4rem;border-bottom:1px solid rgba(255,255,255,0.06);">Resources</div>
-  <ul style="list-style:none;display:flex;flex-direction:column;gap:.45rem;">
-    <li><a href="study-material.html" style="color:rgba(138,155,181,0.8);font-size:.78rem;text-decoration:none;">📚 Free Study Material</a></li>
-    <li><a href="teach.html" style="color:rgba(138,155,181,0.8);font-size:.78rem;text-decoration:none;">🖥️ Teacher Classroom</a></li>
-    <li><a href="teacher-community.html" style="color:rgba(138,155,181,0.8);font-size:.78rem;text-decoration:none;">👨‍🏫 Teacher Community</a></li>
-    <li><a href="institute.html" style="color:rgba(138,155,181,0.8);font-size:.78rem;text-decoration:none;">🏫 Run Your Institute</a></li>
-    <li><a href="kids-activities.html" style="color:rgba(138,155,181,0.8);font-size:.78rem;text-decoration:none;">🎮 Kids Zone</a></li>
-    <li><a href="choose.html" style="color:rgba(138,155,181,0.8);font-size:.78rem;text-decoration:none;">✨ Choose Your Path</a></li>
-    <li><a href="ai-tutor.html" style="color:rgba(138,155,181,0.8);font-size:.78rem;text-decoration:none;">🤖 AI Tutor</a></li>
-    <li><a href="tutor-dashboard.html" style="color:rgba(138,155,181,0.8);font-size:.78rem;text-decoration:none;">📊 Tutor Dashboard</a></li>
-  </ul>
+<div style="margin-top:1rem;padding:.9rem;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);border-radius:10px;">
+<div style="font-size:.68rem;font-weight:700;color:#c9a84c;margin-bottom:.25rem;">🎁 FREE Demo Class</div>
+<div style="font-size:.7rem;color:#8a9bb5;line-height:1.6;">No payment. 45-min session.</div>
+<a href="book-tutor.html" style="display:inline-block;margin-top:.5rem;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.7rem;font-weight:800;padding:.35rem .85rem;border-radius:50px;text-decoration:none;">Book Now →</a>
 </div>
-<div>
-  <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#fff;margin-bottom:.9rem;padding-bottom:.4rem;border-bottom:1px solid rgba(255,255,255,0.06);">Support</div>
-  <ul style="list-style:none;display:flex;flex-direction:column;gap:.45rem;">
-    <li><a href="#contact" style="color:rgba(138,155,181,0.8);font-size:.78rem;text-decoration:none;">📩 Contact Us</a></li>
-    <li><a href="#faq" style="color:rgba(138,155,181,0.8);font-size:.78rem;text-decoration:none;">❓ FAQ</a></li>
-    <li><a href="tutor-request.html" style="color:rgba(138,155,181,0.8);font-size:.78rem;text-decoration:none;">🚕 Book Home Tutor</a></li>
-    <li><a href="tutors.html" style="color:rgba(138,155,181,0.8);font-size:.78rem;text-decoration:none;">🔍 Find a Tutor</a></li>
-    <li><a href="privacy.html" style="color:rgba(138,155,181,0.8);font-size:.78rem;text-decoration:none;">Privacy Policy</a></li>
-    <li><a href="terms.html" style="color:rgba(138,155,181,0.8);font-size:.78rem;text-decoration:none;">Terms of Service</a></li>
-    <li><a href="mailto:hello@iqpathshala.com" style="color:#c9a84c;font-size:.78rem;text-decoration:none;">hello@iqpathshala.com</a></li>
-    <li><a href="tel:+919569363985" style="color:#c9a84c;font-size:.78rem;text-decoration:none;">+91 9569 363 985</a></li>
-  </ul>
+</div>
+</div>
+<div style="max-width:1200px;margin:1.8rem auto 0;padding-top:1rem;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;">
+<div style="font-size:.7rem;color:#8a9bb5;">© 2026 IQ Pathshala. All rights reserved. Made with ❤️ for Indian students.</div>
+<div style="display:flex;gap:1rem;flex-wrap:wrap;"><span style="font-size:.7rem;color:#8a9bb5;">🇮🇳 India · 40+ Countries</span><span style="font-size:.7rem;color:#8a9bb5;">⭐ 4.9/5 · 10,000+ Students</span></div>
 </div>
 </footer>
-<div style="background:#070f1c;padding:.9rem 5%;border-top:1px solid rgba(255,255,255,0.04);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;font-size:.72rem;color:#8a9bb5;">
-  <span style="font-family:'Playfair Display',serif;font-weight:700;color:#fff;font-size:.9rem;"><span style="color:#c9a84c;">IQ</span> Education</span>
-  <span>© 2026 IQ Education. All rights reserved.</span>
-</div>
 <div id="ld0" style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;">
-<div id="lp0" style="display:none;position:relative;background:#162038;border:1px solid rgba(201,168,76,.35);border-radius:16px;padding:1.3rem;width:265px;box-shadow:0 20px 60px rgba(0,0,0,.6);">
-<button onclick="cL0()" aria-label="Close" style="position:absolute;top:.55rem;right:.55rem;width:25px;height:25px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#f5f0e8;font-size:.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;padding:0;">✕</button>
-<div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:900;color:#fff;margin-bottom:.2rem;padding-right:1.6rem;">Book Free Demo 🎁</div>
+<div id="lp0" style="display:none;background:#162038;border:1px solid rgba(201,168,76,.35);border-radius:16px;padding:1.3rem;width:265px;box-shadow:0 20px 60px rgba(0,0,0,.6);">
+<div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:900;color:#fff;margin-bottom:.2rem;">Book Free Demo 🎁</div>
 <div style="font-size:.7rem;color:#8a9bb5;margin-bottom:.9rem;">No payment · Tutor matched in 5 min</div>
 <input id="ln0" type="text" placeholder="Your Name" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.45rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
 <input id="lph0" type="tel" placeholder="WhatsApp Number" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.82rem;padding:.48rem .8rem;margin-bottom:.45rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
@@ -1076,10 +1060,9 @@ document.querySelectorAll('.faq-aeo-q').forEach(function(q){
 </div>
 <button onclick="tL0()" id="ltb0" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.82rem;font-weight:800;padding:.65rem 1.3rem;border-radius:50px;border:none;cursor:pointer;box-shadow:0 8px 30px rgba(201,168,76,.4);display:flex;align-items:center;gap:.4rem;">🎁 Free Demo</button>
 </div>
-
+<a href="https://wa.me/919569363985?text=Hi+I+want+a+free+demo+on+IQ+Pathshala" target="_blank" rel="noopener" style="position:fixed;bottom:1.5rem;left:1.5rem;z-index:9999;background:#25d366;color:#fff;font-size:.78rem;font-weight:700;padding:.62rem 1.1rem;border-radius:50px;text-decoration:none;display:flex;align-items:center;gap:.4rem;box-shadow:0 8px 28px rgba(37,211,102,.38);">💬 WhatsApp</a>
 <script>
 function tL0(){var p=document.getElementById('lp0'),b=document.getElementById('ltb0'),s=p.style.display==='none';p.style.display=s?'block':'none';b.textContent=s?'✕ Close':'🎁 Free Demo';}
-function cL0(){document.getElementById('lp0').style.display='none';document.getElementById('ltb0').textContent='🎁 Free Demo';}
 function sL0(){var n=document.getElementById('ln0').value,ph=document.getElementById('lph0').value;if(!n||!ph){if(typeof IQP!=='undefined')IQP.notify.error('Please fill in your name and WhatsApp number.');else if(typeof IQP!=='undefined')IQP.notify.error('Please enter your name and WhatsApp number.');else console.warn('Missing name/phone');return;}try{fetch('/api/contact/book-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,phone:ph,source:window.location.pathname})}).catch(()=>{});}catch(e){}if(typeof gtag!=='undefined'){gtag('event','generate_lead',{event_category:'lead',value:1});}document.getElementById('lp0').innerHTML='<div style="text-align:center;padding:1.2rem;"><div style="font-size:2.5rem;margin-bottom:.5rem;">🎉</div><div style="font-family:Playfair Display,serif;font-size:1.1rem;font-weight:900;color:#fff;margin-bottom:.4rem;">Thanks, '+n+'!</div><div style="font-size:.77rem;color:#8a9bb5;line-height:1.6;">Our team will WhatsApp you within 30 min for your FREE demo.</div></div>';setTimeout(function(){document.getElementById('lp0').style.display='none';},5000);}
 setTimeout(function(){if(!sessionStorage.getItem('ld_shown')){document.getElementById('lp0').style.display='block';sessionStorage.setItem('ld_shown','1');}},35000);
 document.addEventListener('mouseleave',function(e){if(e.clientY<=0&&!sessionStorage.getItem('ld_exit')){document.getElementById('lp0').style.display='block';sessionStorage.setItem('ld_exit','1');}});
@@ -1090,7 +1073,7 @@ document.addEventListener('mouseleave',function(e){if(e.clientY<=0&&!sessionStor
 (function(){
   function gconv(label,val){
     if(typeof gtag==='undefined')return;
-    gtag('event','conversion',{send_to:'AW-XXXXXXXXXX/'+label,value:val||1,currency:'INR'});
+    gtag('event','conversion',{send_to:'AW-REPLACE/REPLACE'+label,value:val||1,currency:'INR'});
   }
   window.addEventListener('load',function(){
     // Track demo bookings
@@ -1111,8 +1094,5 @@ document.addEventListener('mouseleave',function(e){if(e.clientY<=0&&!sessionStor
   });
 })();
 </script>
-
-
-<script src="/assets/js/whatsapp.js"></script>
 </body>
 </html>

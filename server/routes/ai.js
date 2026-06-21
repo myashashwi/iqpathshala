@@ -210,36 +210,4 @@ router.post("/tool", optionalAuth, (req, res) => {
   });
 });
 
-// ── POST /api/ai/public-solve ──────────────────────────────────────
-// Public, rate-limited, non-streaming endpoint for anonymous study
-// material pages (e.g. ncert-maths-solutions.html) that have no login.
-const { apiLimiter } = require("../middleware/rateLimit");
-router.post("/public-solve", apiLimiter, async (req, res) => {
-  const key = process.env.ANTHROPIC_API_KEY || "";
-  if (!key) return res.status(503).json({ success: false, message: "AI service temporarily unavailable" });
-
-  const { message, sysPrompt, maxTokens } = req.body;
-  if (!message || typeof message !== "string" || message.length > 2000) {
-    return res.status(400).json({ success: false, message: "Invalid message" });
-  }
-
-  try {
-    const response = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({
-        model: MODEL,
-        max_tokens: Math.min(maxTokens || 800, 1200),
-        system: sysPrompt || "You are a helpful NCERT tutor for Indian students. Keep answers concise.",
-        messages: [{ role: "user", content: message }],
-      }),
-    });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data?.error?.message || `API error ${response.status}`);
-    res.json({ success: true, text: data.content?.[0]?.text || "" });
-  } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
-  }
-});
-
 module.exports = router;

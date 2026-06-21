@@ -202,8 +202,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());
-gtag('config','G-XXXXXXXXXX',{page_path:window.location.pathname,send_page_view:true});
-gtag('config','AW-XXXXXXXXXX');
+// gtag config - add real GA4 ID
+// gtag ads config - add real ID
 </script>
 
 <!-- ══ Microsoft Clarity (Heatmaps) ════════════════════════════ -->
@@ -829,7 +829,7 @@ document.addEventListener('mouseleave',function(e){if(e.clientY<=0&&!sessionStor
 (function(){
   function gconv(label,val){
     if(typeof gtag==='undefined')return;
-    gtag('event','conversion',{send_to:'AW-XXXXXXXXXX/'+label,value:val||1,currency:'INR'});
+    gtag('event','conversion',{send_to:'AW-REPLACE/REPLACE'+label,value:val||1,currency:'INR'});
   }
   window.addEventListener('load',function(){
     // Track demo bookings
