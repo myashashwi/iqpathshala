@@ -57,6 +57,7 @@ app.use("/api/ai",             require("./routes/ai"));
 app.use("/api/community",      require("./routes/community"));
 app.use("/api/admin",          require("./routes/admin"));
 app.use("/api/whatsapp",       require("./routes/whatsapp"));
+app.use("/api/resources",      require("./routes/resources"));
 
 // ── Real-time tutor presence — REST polling (Vercel-compatible) ───────
 // Replaces Socket.IO which cannot run on Vercel serverless functions.

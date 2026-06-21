@@ -77,6 +77,7 @@ h1 em{font-style:italic;color:var(--gold);}
 
 /* ── PAGE LAYOUT ── */
 .page-body{max-width:1280px;margin:auto;padding:2.5rem 2rem 5rem;}
+.page-body a[href$=".html"]:hover{border-color:rgba(201,168,76,0.3)!important;transform:translateY(-3px);}
 
 /* ── SECTION HEADER ── */
 .sec-hdr{margin-bottom:2rem;}
@@ -409,7 +410,8 @@ h1 em{font-style:italic;color:var(--gold);}
     <a class="nav-link active" href="study-material.html">📚 Study Hub</a>
     <a class="nav-link" href="/dashboard">📊 Dashboard</a>
     <a class="nav-link" href="teacher-community.html" style="color:var(--gold);">👨‍🏫 Teacher Hub</a>
-    <a href="ncert-maths-solutions.html" style="background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.25);color:#a78bfa;font-weight:700;padding:.35rem 1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;">📐 NCERT Maths</a><a class="nav-cta" href="book-tutor.html">Free Demo</a>
+    <a href="olympiad.html" style="background:rgba(251,146,60,0.1);border:1px solid rgba(251,146,60,0.25);color:#fb923c;font-weight:700;padding:.35rem 1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;">🏆 Olympiad</a>
+<a href="ncert-maths-solutions.html" style="background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.25);color:#a78bfa;font-weight:700;padding:.35rem 1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;">📐 NCERT Maths</a><a class="nav-cta" href="book-tutor.html">Free Demo</a>
   </div>
 </nav>
 
@@ -481,7 +483,288 @@ h1 em{font-style:italic;color:var(--gold);}
 
 <div class="page-body">
 
-<!-- ══════════════ KIDS ZONE ══════════════ -->
+<!-- ══════════════ DOWNLOADABLE RESOURCES (Drive PDFs) ══════════════ -->
+<div class="grade-section active" id="sec-downloads" style="margin-bottom:3rem;">
+  <div class="sec-hdr">
+    <span class="sec-label">Free Downloads · Curated by IQ Pathshala</span>
+    <div class="sec-title">📂 Downloadable <em>Study Material</em></div>
+    <p class="sec-sub">PDFs, topper notes and reference books — organised by exam. Click through to the full library for each subject.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-bottom:2rem;">
+
+    <a href="upsc-study-material.html" style="text-decoration:none;display:block;background:var(--sf2);border:1px solid var(--br);border-radius:16px;padding:1.4rem;transition:border-color .2s,transform .2s;">
+      <div style="font-size:1.8rem;margin-bottom:.6rem;">🏛️</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:.4rem;">UPSC Study Material</div>
+      <div style="font-size:.8rem;color:var(--muted);line-height:1.6;margin-bottom:.8rem;">35+ free PDFs — NCERT History, Geography, Polity, Economics, Spectrum, Laxmikant, Shankar IAS Environment, AIR 1 topper notes.</div>
+      <div style="font-size:.75rem;color:var(--gold);font-weight:700;">Browse 35+ PDFs →</div>
+    </a>
+
+    <a href="jee-neet-material.html" style="text-decoration:none;display:block;background:var(--sf2);border:1px solid var(--br);border-radius:16px;padding:1.4rem;transition:border-color .2s,transform .2s;">
+      <div style="font-size:1.8rem;margin-bottom:.6rem;">🔬</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:.4rem;">JEE &amp; NEET Material</div>
+      <div style="font-size:.8rem;color:var(--muted);line-height:1.6;margin-bottom:.8rem;">PYQs 2015–2024, formula sheets, HC Verma, NCERT-based notes for Physics, Chemistry, Maths and Biology.</div>
+      <div style="font-size:.75rem;color:#e05c5c;font-weight:700;">Browse JEE/NEET PDFs →</div>
+    </a>
+
+    <a href="ncert-maths-solutions.html" style="text-decoration:none;display:block;background:var(--sf2);border:1px solid var(--br);border-radius:16px;padding:1.4rem;transition:border-color .2s,transform .2s;">
+      <div style="font-size:1.8rem;margin-bottom:.6rem;">📐</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:.4rem;">NCERT Maths Solutions</div>
+      <div style="font-size:.8rem;color:var(--muted);line-height:1.6;margin-bottom:.8rem;">Step-by-step solutions for Class 6–12, every exercise solved, plus an AI tutor for instant doubt clearing.</div>
+      <div style="font-size:.75rem;color:#a78bfa;font-weight:700;">Browse Solutions →</div>
+    </a>
+
+    <a href="olympiad.html" style="text-decoration:none;display:block;background:var(--sf2);border:1px solid var(--br);border-radius:16px;padding:1.4rem;transition:border-color .2s,transform .2s;">
+      <div style="font-size:1.8rem;margin-bottom:.6rem;">🏆</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:.4rem;">Olympiad Preparation</div>
+      <div style="font-size:.8rem;color:var(--muted);line-height:1.6;margin-bottom:.8rem;">Maths, Science, Reasoning &amp; English Olympiad practice for Class 1–12 with sample questions.</div>
+      <div style="font-size:.75rem;color:#fb923c;font-weight:700;">Practice Olympiad →</div>
+    </a>
+
+  </div>
+
+  <!-- DIRECT UPSC PDF LINKS -->
+  <div style="background:rgba(255,255,255,0.03);border:1px solid var(--br);border-radius:16px;padding:1.4rem 1.6rem;margin-bottom:1rem;">
+    <div style="font-size:.78rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.07em;margin-bottom:1rem;">📥 Quick Downloads — Most Requested PDFs</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.6rem;">
+      <a href="https://drive.google.com/file/d/1nQKqtp4Js6jc1A9hBNSpm5yzITC9YbAp/view" target="_blank" style="display:flex;align-items:center;gap:.5rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:.6rem .8rem;text-decoration:none;color:var(--cream);font-size:.78rem;">📖 Spectrum — Modern History</a>
+      <a href="https://drive.google.com/file/d/1Ld0T9caUjDjoI_m2QzthMJP-QLRomfj4/view" target="_blank" style="display:flex;align-items:center;gap:.5rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:.6rem .8rem;text-decoration:none;color:var(--cream);font-size:.78rem;">📘 Laxmikant — Indian Polity</a>
+      <a href="https://drive.google.com/file/d/1OdinbY_S388QiQRyykMWKInsvJnecsYC/view" target="_blank" style="display:flex;align-items:center;gap:.5rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:.6rem .8rem;text-decoration:none;color:var(--cream);font-size:.78rem;">🌱 Shankar IAS — Environment</a>
+      <a href="https://drive.google.com/file/d/1hm3H6crxynzXexjidbtyPHH9_Bc-J7Te/view" target="_blank" style="display:flex;align-items:center;gap:.5rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:.6rem .8rem;text-decoration:none;color:var(--cream);font-size:.78rem;">🎨 Nitin Singhania — Art &amp; Culture</a>
+      <a href="https://drive.google.com/file/d/1re915yrOwpMpMfr1KA38MVTUQJPHgy19/view" target="_blank" style="display:flex;align-items:center;gap:.5rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:.6rem .8rem;text-decoration:none;color:var(--cream);font-size:.78rem;">🗺️ G.C. Leong — Geography</a>
+      <a href="https://drive.google.com/file/d/17JWLVjgiSkj43-IlVvpnZJVjR4LJMYz4/view" target="_blank" style="display:flex;align-items:center;gap:.5rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:.6rem .8rem;text-decoration:none;color:var(--cream);font-size:.78rem;">🏛️ Constitution — Bare Act</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ LIVE RESOURCE LIBRARY (database-backed) ══════════════ -->
+<div class="grade-section active" id="sec-library" style="margin-bottom:3rem;">
+  <div class="sec-hdr">
+    <span class="sec-label">Live Library · Search &amp; Upload</span>
+    <div class="sec-title">🗂️ Community <em>Resource Library</em></div>
+    <p class="sec-sub">Search uploaded notes, PYQs and formula sheets from our tutors — or generate fresh original content instantly with AI.</p>
+  </div>
+
+  <div style="display:flex;gap:.5rem;margin-bottom:1.4rem;flex-wrap:wrap;">
+    <button class="lib-tab active" onclick="libSwitch('browse',this)" style="background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#0a1628;border:none;padding:.5rem 1.2rem;border-radius:50px;font-size:.82rem;font-weight:700;cursor:pointer;font-family:inherit;">🔍 Browse Library</button>
+    <button class="lib-tab" onclick="libSwitch('ai',this)" style="background:rgba(167,139,250,0.1);color:#a78bfa;border:1px solid rgba(167,139,250,0.3);padding:.5rem 1.2rem;border-radius:50px;font-size:.82rem;font-weight:700;cursor:pointer;font-family:inherit;">🤖 AI Generate</button>
+    <button class="lib-tab" onclick="libSwitch('upload',this)" style="background:rgba(78,203,113,0.1);color:#4ecb71;border:1px solid rgba(78,203,113,0.3);padding:.5rem 1.2rem;border-radius:50px;font-size:.82rem;font-weight:700;cursor:pointer;font-family:inherit;">⬆️ Upload Resource</button>
+  </div>
+
+  <div id="libPanel-browse">
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.2rem;">
+      <input id="libSearch" placeholder="Search by title, chapter, topic…" style="flex:1;min-width:200px;background:var(--sf2);border:1px solid var(--br);border-radius:8px;padding:.6rem .9rem;color:var(--cream);font-size:.85rem;font-family:inherit;" onkeydown="if(event.key==='Enter')libSearchNow()">
+      <select id="libSubject" style="background:var(--sf2);border:1px solid var(--br);border-radius:8px;padding:.6rem .9rem;color:var(--cream);font-size:.82rem;font-family:inherit;" onchange="libSearchNow()"><option value="">All Subjects</option></select>
+      <select id="libExam" style="background:var(--sf2);border:1px solid var(--br);border-radius:8px;padding:.6rem .9rem;color:var(--cream);font-size:.82rem;font-family:inherit;" onchange="libSearchNow()"><option value="">All Exams</option></select>
+      <button onclick="libSearchNow()" style="background:var(--gold);color:#0a1628;border:none;border-radius:8px;padding:.6rem 1.1rem;font-size:.82rem;font-weight:700;cursor:pointer;font-family:inherit;">Search</button>
+    </div>
+    <div id="libResults" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;min-height:80px;">
+      <div style="color:var(--muted);font-size:.85rem;padding:1rem;">Loading resources…</div>
+    </div>
+    <div id="libEmpty" style="display:none;text-align:center;padding:2rem;color:var(--muted);font-size:.85rem;">
+      No resources found yet for this filter. Be the first to <a href="#" onclick="libSwitch('upload',document.querySelectorAll('.lib-tab')[2]);return false;" style="color:var(--gold);">upload one</a> or <a href="#" onclick="libSwitch('ai',document.querySelectorAll('.lib-tab')[1]);return false;" style="color:#a78bfa;">generate with AI</a>.
+    </div>
+  </div>
+
+  <div id="libPanel-ai" style="display:none;background:linear-gradient(135deg,rgba(167,139,250,0.07),rgba(91,164,232,0.05));border:1px solid rgba(167,139,250,0.25);border-radius:16px;padding:1.6rem;">
+    <div style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:.4rem;">🤖 Generate Original Study Content</div>
+    <p style="font-size:.8rem;color:var(--muted);margin-bottom:1rem;line-height:1.6;">Get fresh, original notes, practice questions or summaries instantly — written by AI for IQ Pathshala, not copied from anywhere.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.7rem;margin-bottom:1rem;">
+      <input id="aiSubject" placeholder="Subject (e.g. Physics)" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:.55rem .8rem;color:var(--cream);font-size:.82rem;font-family:inherit;">
+      <input id="aiClass" placeholder="Class (e.g. Class 10)" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:.55rem .8rem;color:var(--cream);font-size:.82rem;font-family:inherit;">
+      <input id="aiChapter" placeholder="Chapter/Topic" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:.55rem .8rem;color:var(--cream);font-size:.82rem;font-family:inherit;">
+      <select id="aiType" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:.55rem .8rem;color:var(--cream);font-size:.82rem;font-family:inherit;">
+        <option value="notes">📝 Study Notes</option>
+        <option value="questions">❓ Practice Questions</option>
+        <option value="explanation">💡 Simple Explanation</option>
+        <option value="summary">⚡ Revision Summary</option>
+      </select>
+    </div>
+    <button onclick="generateAIContent()" style="background:linear-gradient(135deg,#a78bfa,#c4b5fd);color:#fff;border:none;border-radius:8px;padding:.65rem 1.5rem;font-size:.85rem;font-weight:700;cursor:pointer;font-family:inherit;">✨ Generate Now</button>
+    <div id="aiGenLoading" style="display:none;margin-top:1rem;font-size:.82rem;color:var(--muted);">🤖 Generating original content…</div>
+    <div id="aiGenOutput" style="display:none;margin-top:1.2rem;background:rgba(0,0,0,0.2);border-radius:10px;padding:1.2rem;font-size:.85rem;color:var(--cream);line-height:1.8;max-height:400px;overflow-y:auto;"></div>
+  </div>
+
+  <div id="libPanel-upload" style="display:none;background:rgba(78,203,113,0.05);border:1px solid rgba(78,203,113,0.2);border-radius:16px;padding:1.6rem;">
+    <div id="uploadLoggedOut" style="text-align:center;padding:1rem;">
+      <div style="font-size:1.8rem;margin-bottom:.6rem;">🔐</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;color:#fff;margin-bottom:.5rem;">Login required to upload</div>
+      <p style="font-size:.82rem;color:var(--muted);margin-bottom:1rem;">Tutors and admins can upload notes/PDFs directly — students can upload too, pending review.</p>
+      <a href="login.html" style="background:var(--gold);color:#0a1628;padding:.6rem 1.4rem;border-radius:8px;font-size:.85rem;font-weight:700;text-decoration:none;">Login to Upload</a>
+    </div>
+    <form id="uploadForm" style="display:none;flex-direction:column;gap:.8rem;" onsubmit="submitUpload(event)">
+      <div style="font-family:'Playfair Display',serif;font-size:1.05rem;color:#fff;margin-bottom:.2rem;">⬆️ Upload a Resource</div>
+      <input id="upTitle" required placeholder="Title (e.g. Class 10 Trigonometry Formula Sheet)" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:.6rem .9rem;color:var(--cream);font-size:.85rem;font-family:inherit;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.7rem;">
+        <input id="upSubject" required placeholder="Subject" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:.6rem .9rem;color:var(--cream);font-size:.85rem;font-family:inherit;">
+        <input id="upClass" placeholder="Class/Level" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:.6rem .9rem;color:var(--cream);font-size:.85rem;font-family:inherit;">
+        <input id="upChapter" placeholder="Chapter (optional)" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:.6rem .9rem;color:var(--cream);font-size:.85rem;font-family:inherit;">
+        <input id="upExam" placeholder="Exam tag (JEE/NEET/UPSC)" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:.6rem .9rem;color:var(--cream);font-size:.85rem;font-family:inherit;">
+      </div>
+      <textarea id="upDesc" placeholder="Short description" rows="2" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:.6rem .9rem;color:var(--cream);font-size:.85rem;font-family:inherit;resize:vertical;"></textarea>
+      <input id="upFile" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp" required style="color:var(--cream);font-size:.82rem;">
+      <button type="submit" id="upSubmitBtn" style="background:#4ecb71;color:#0a1628;border:none;border-radius:8px;padding:.65rem 1.5rem;font-size:.85rem;font-weight:700;cursor:pointer;font-family:inherit;align-self:flex-start;">Upload Resource</button>
+      <div id="uploadStatus" style="font-size:.8rem;"></div>
+    </form>
+  </div>
+</div>
+
+<script>
+function libSwitch(panel, btn) {
+  ['browse','ai','upload'].forEach(p => {
+    document.getElementById('libPanel-'+p).style.display = p === panel ? 'block' : 'none';
+  });
+  document.querySelectorAll('.lib-tab').forEach(b => { b.style.opacity = '0.55'; });
+  btn.style.opacity = '1';
+  if (panel === 'upload') checkUploadAuth();
+}
+
+let libCurrentFilters = {};
+
+async function loadFacets() {
+  try {
+    const res = await fetch('/api/resources/facets');
+    const data = await res.json();
+    if (data.success) {
+      const subjSel = document.getElementById('libSubject');
+      data.subjects.forEach(s => { if(s) subjSel.innerHTML += `<option value="${s}">${s}</option>`; });
+      const examSel = document.getElementById('libExam');
+      data.examTags.forEach(e => { if(e) examSel.innerHTML += `<option value="${e}">${e}</option>`; });
+    }
+  } catch(e) { /* silent */ }
+}
+
+async function libSearchNow() {
+  libCurrentFilters = {
+    q: document.getElementById('libSearch').value.trim(),
+    subject: document.getElementById('libSubject').value,
+    examTag: document.getElementById('libExam').value,
+  };
+  await loadLibrary();
+}
+
+async function loadLibrary() {
+  const results = document.getElementById('libResults');
+  const empty = document.getElementById('libEmpty');
+  results.innerHTML = '<div style="color:var(--muted);font-size:.85rem;padding:1rem;">Loading resources…</div>';
+  empty.style.display = 'none';
+
+  const params = new URLSearchParams();
+  Object.entries(libCurrentFilters).forEach(([k,v]) => { if (v) params.set(k, v); });
+
+  try {
+    const res = await fetch('/api/resources?' + params.toString());
+    const data = await res.json();
+    if (!data.success || !data.resources.length) {
+      results.innerHTML = '';
+      empty.style.display = 'block';
+      return;
+    }
+    results.innerHTML = data.resources.map(r => `
+      <div style="background:var(--sf2);border:1px solid var(--br);border-radius:14px;padding:1.1rem;display:flex;flex-direction:column;gap:.5rem;">
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap;">
+          <span style="font-size:.62rem;padding:.15rem .5rem;border-radius:20px;background:${r.isAIGenerated?'rgba(167,139,250,0.15)':'rgba(201,168,76,0.12)'};color:${r.isAIGenerated?'#a78bfa':'var(--gold)'};font-weight:700;">${r.isAIGenerated?'🤖 AI':'📄 '+r.type}</span>
+          ${r.examTag ? `<span style="font-size:.62rem;padding:.15rem .5rem;border-radius:20px;background:rgba(255,255,255,0.06);color:var(--muted);">${r.examTag}</span>` : ''}
+        </div>
+        <div style="font-size:.88rem;font-weight:700;color:#fff;line-height:1.4;">${r.title}</div>
+        <div style="font-size:.74rem;color:var(--muted);">${r.subject}${r.classLevel ? ' · '+r.classLevel : ''}</div>
+        ${r.description ? `<div style="font-size:.76rem;color:var(--muted);line-height:1.5;">${r.description.slice(0,90)}${r.description.length>90?'…':''}</div>` : ''}
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.3rem;">
+          <span style="font-size:.68rem;color:var(--muted);">⬇ ${r.downloads||0} · 👁 ${r.views||0}</span>
+          ${r.isAIGenerated ? '<span style="font-size:.72rem;color:#a78bfa;">Generated</span>' : `<a href="/api/resources/${r._id}/download" target="_blank" style="font-size:.74rem;color:var(--gold);font-weight:700;text-decoration:none;">Download →</a>`}
+        </div>
+      </div>
+    `).join('');
+  } catch(e) {
+    results.innerHTML = '<div style="color:var(--red);font-size:.85rem;padding:1rem;">Could not load resources. Please try again.</div>';
+  }
+}
+
+async function generateAIContent() {
+  const subject = document.getElementById('aiSubject').value.trim();
+  const classLevel = document.getElementById('aiClass').value.trim();
+  const chapter = document.getElementById('aiChapter').value.trim();
+  const contentType = document.getElementById('aiType').value;
+  if (!subject || !chapter) { alert('Please enter a subject and chapter/topic.'); return; }
+
+  document.getElementById('aiGenLoading').style.display = 'block';
+  document.getElementById('aiGenOutput').style.display = 'none';
+
+  try {
+    const res = await fetch('/api/resources/generate', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ subject, classLevel, chapter, contentType })
+    });
+    const data = await res.json();
+    document.getElementById('aiGenLoading').style.display = 'none';
+    const out = document.getElementById('aiGenOutput');
+    out.style.display = 'block';
+    if (data.success) {
+      out.innerHTML = data.text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong style="color:var(--gold)">$1</strong>');
+      loadLibrary();
+    } else {
+      out.innerHTML = '<span style="color:var(--red);">'+(data.message||'Could not generate content. Please try again.')+'</span>';
+    }
+  } catch(e) {
+    document.getElementById('aiGenLoading').style.display = 'none';
+    document.getElementById('aiGenOutput').style.display = 'block';
+    document.getElementById('aiGenOutput').innerHTML = '<span style="color:var(--red);">Connection error. Please try again.</span>';
+  }
+}
+
+function checkUploadAuth() {
+  const token = localStorage.getItem('iqp_token') || sessionStorage.getItem('iqp_token');
+  document.getElementById('uploadLoggedOut').style.display = token ? 'none' : 'block';
+  document.getElementById('uploadForm').style.display = token ? 'flex' : 'none';
+}
+
+async function submitUpload(e) {
+  e.preventDefault();
+  const token = localStorage.getItem('iqp_token') || sessionStorage.getItem('iqp_token');
+  if (!token) { checkUploadAuth(); return; }
+
+  const fileInput = document.getElementById('upFile');
+  if (!fileInput.files.length) { alert('Please select a file.'); return; }
+
+  const fd = new FormData();
+  fd.append('file', fileInput.files[0]);
+  fd.append('title', document.getElementById('upTitle').value);
+  fd.append('subject', document.getElementById('upSubject').value);
+  fd.append('classLevel', document.getElementById('upClass').value);
+  fd.append('chapter', document.getElementById('upChapter').value);
+  fd.append('examTag', document.getElementById('upExam').value);
+  fd.append('description', document.getElementById('upDesc').value);
+
+  const btn = document.getElementById('upSubmitBtn');
+  const status = document.getElementById('uploadStatus');
+  btn.disabled = true; btn.textContent = 'Uploading…';
+  status.textContent = '';
+
+  try {
+    const res = await fetch('/api/resources/upload', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + token },
+      body: fd
+    });
+    const data = await res.json();
+    if (data.success) {
+      status.innerHTML = '<span style="color:var(--green);">✅ '+(data.message||'Uploaded!')+'</span>';
+      document.getElementById('uploadForm').reset();
+      loadLibrary();
+    } else {
+      status.innerHTML = '<span style="color:var(--red);">❌ '+(data.message||'Upload failed.')+'</span>';
+    }
+  } catch(e) {
+    status.innerHTML = '<span style="color:var(--red);">❌ Connection error. Please try again.</span>';
+  }
+  btn.disabled = false; btn.textContent = 'Upload Resource';
+}
+
+loadFacets();
+loadLibrary();
+</script>
+
 <div class="grade-section active" id="sec-kids">
   <div class="sec-hdr">
     <span class="sec-label">Ages 4–9 · Pre-K to Grade 3</span>
@@ -859,6 +1142,9 @@ const GRADE_UNITS = {
     {n:'My Body & Family',ls:['Parts of the Body','My Family','Senses','Feelings']},
     {n:'Plants & Animals',ls:['Common Plants','Pet Animals','Wild Animals','Birds']},
     {n:'My World',ls:['Seasons','Day and Night','Transport','Food We Eat']},
+  ], Art:[
+    {n:'Colours & Drawing',ls:['Primary Colours','Free Drawing','Colouring Within Lines','Crayons & Pencils']},
+    {n:'Shapes in Art',ls:['Drawing Circles & Squares','Patterns','Tracing','Simple Animals']},
   ]},
 
   g3:{ Maths:[
@@ -878,6 +1164,16 @@ const GRADE_UNITS = {
     {n:'Animals',ls:['Classification','Life Cycles','Food Chains','Habitats']},
     {n:'Materials',ls:['Properties','Solids Liquids Gases','Dissolving','Separating Mixtures']},
     {n:'Forces & Magnets',ls:['Push and Pull','Gravity','Magnets','Friction']},
+  ], Hindi:[
+    {n:'व्याकरण',ls:['संज्ञा','सर्वनाम','विशेषण','क्रिया']},
+    {n:'पठन कौशल',ls:['कहानी पढ़ना','कविता पाठ','चित्र वर्णन','प्रश्न उत्तर']},
+    {n:'लेखन',ls:['वाक्य निर्माण','अनुच्छेद लेखन','पत्र लेखन','सुलेख']},
+  ], EVS:[
+    {n:'हमारा परिवेश',ls:['पेड़-पौधे','जल स्रोत','मौसम','यातायात के साधन']},
+    {n:'स्वच्छता और स्वास्थ्य',ls:['व्यक्तिगत स्वच्छता','संतुलित आहार','व्यायाम','सुरक्षा']},
+  ], Art:[
+    {n:'Drawing & Colouring',ls:['Nature Drawing','Shading','Colour Mixing','Pattern Making']},
+    {n:'Craft',ls:['Paper Folding','Clay Modelling','Collage','Simple Origami']},
   ]},
 
   g6:{ Maths:[
@@ -905,6 +1201,252 @@ const GRADE_UNITS = {
     {n:'Writing',ls:['Formal Letters','Descriptive Writing','Story Writing','Notice Writing']},
     {n:'Grammar',ls:['Nouns and Pronouns','Verbs and Tenses','Adjectives and Adverbs','Prepositions']},
     {n:'Vocabulary',ls:['Idioms','Proverbs','Synonyms & Antonyms','Word Formation']},
+  ], Hindi:[
+    {n:'व्याकरण',ls:['कारक','वचन','काल','मुहावरे']},
+    {n:'पाठ्य पुस्तक',ls:['गद्य बोध','पद्य बोध','चरित्र चित्रण','सारांश लेखन']},
+    {n:'रचना',ls:['निबंध लेखन','पत्र लेखन','अनुच्छेद लेखन','संवाद लेखन']},
+  ], Computer:[
+    {n:'Computer Basics',ls:['Parts of a Computer','Input & Output Devices','Operating System','File Management']},
+    {n:'MS Office Basics',ls:['MS Word Basics','MS PowerPoint Basics','MS Paint','Typing Skills']},
+    {n:'Intro to Internet',ls:['What is Internet','Browsers','Safe Browsing','Email Basics']},
+  ], Sanskrit:[
+    {n:'वर्णमाला एवं शब्द',ls:['स्वर एवं व्यंजन','शब्द रूप','सरल वाक्य','गणना — संख्या 1–50']},
+    {n:'व्याकरण परिचय',ls:['संधि परिचय','कारक परिचय','धातु रूप — परिचय','सर्वनाम']},
+  ]},
+
+  g2:{ Maths:[
+    {n:'Numbers to 100',ls:['Counting to 100','Place Value — Tens & Ones','Skip Counting','Before After Between']},
+    {n:'Addition & Subtraction',ls:['2-digit Addition','2-digit Subtraction','Adding 3 Numbers','Word Problems']},
+    {n:'Shapes & Patterns',ls:['Flat & Solid Shapes','Repeating Patterns','Symmetry Basics','Sorting Shapes']},
+    {n:'Measurement & Time',ls:['Comparing Lengths','Reading a Clock','Days Weeks Months','Money — Coins & Notes']},
+  ], English:[
+    {n:'Phonics & Reading',ls:['Blends & Digraphs','Long Vowel Sounds','Reading Short Stories','Rhyming Words']},
+    {n:'Writing',ls:['Forming Sentences','My Family — Writing','Picture Composition','Punctuation Basics']},
+    {n:'Grammar',ls:['Singular & Plural','Pronouns','Action Words — Past/Present','Describing Words']},
+  ], Hindi:[
+    {n:'वर्णमाला एवं शब्द',ls:['संयुक्त व्यंजन','मात्रा वाले शब्द','दो अक्षर के शब्द','चार अक्षर के शब्द']},
+    {n:'पढ़ना एवं व्याकरण',ls:['छोटी कहानी','विलोम शब्द','लिंग — पुरुष स्त्री','वचन — एकवचन बहुवचन']},
+  ], EVS:[
+    {n:'My Surroundings',ls:['My Home','My School','My Neighbourhood','Helpers Around Us']},
+    {n:'Living Things',ls:['Plants Around Us','Animals Around Us','Caring for Pets','Good Habits']},
+    {n:'Our Earth',ls:['Land Water Air','Weather Changes','Things We Use','Travel & Transport']},
+  ], Art:[
+    {n:'Drawing Basics',ls:['Free Drawing','Colouring Within Lines','Tracing Shapes','Nature Drawing']},
+    {n:'Craft',ls:['Paper Folding','Simple Collage','Finger Painting','Clay Shapes']},
+  ]},
+
+  g4:{ Maths:[
+    {n:'Large Numbers',ls:['Numbers up to 1 Lakh','Place Value Chart','Comparing & Ordering','Roman Numerals']},
+    {n:'Operations',ls:['4-digit Addition & Subtraction','Multiplication by 2-digit Numbers','Long Division','Word Problems']},
+    {n:'Fractions & Decimals',ls:['Equivalent Fractions','Adding Like Fractions','Decimal Place Value','Comparing Decimals']},
+    {n:'Geometry',ls:['Types of Angles','Perimeter','Area of Squares & Rectangles','Symmetry & Patterns']},
+    {n:'Measurement',ls:['Units of Length','Units of Weight','Units of Capacity','Time — Calendars & Clocks']},
+  ], English:[
+    {n:'Reading Comprehension',ls:['Story Passages','Information Texts','Poems','Inference Skills']},
+    {n:'Writing',ls:['Paragraph Writing','Letter Writing','Diary Entry','Story Completion']},
+    {n:'Grammar',ls:['Types of Sentences','Tenses — Simple Forms','Conjunctions','Prepositions']},
+    {n:'Vocabulary',ls:['Synonyms & Antonyms','Compound Words','Prefixes & Suffixes','Contractions']},
+  ], Hindi:[
+    {n:'गद्य एवं पद्य',ls:['कहानी पाठ','कविता पाठ','चित्र वर्णन','मुहावरे']},
+    {n:'व्याकरण',ls:['संज्ञा के भेद','सर्वनाम','विशेषण','क्रिया']},
+  ], Science:[
+    {n:'Living World',ls:['Plant Life Processes','Animal Adaptations','Food Chains','Habitats']},
+    {n:'Materials & Matter',ls:['States of Matter','Properties of Materials','Mixtures','Changes — Reversible & Irreversible']},
+    {n:'Force & Energy',ls:['Simple Machines','Sources of Energy','Light & Shadow','Sound']},
+  ], 'Social Studies':[
+    {n:'Our Country',ls:['States & Capitals','Maps & Directions','Festivals of India','Famous Monuments']},
+    {n:'History Basics',ls:['Ancient India Glimpse','Great Rulers','Important Inventions','Timeline Basics']},
+  ], Art:[
+    {n:'Drawing & Painting',ls:['Landscape Drawing','Colour Mixing','Object Drawing','Poster Making']},
+  ]},
+
+  g5:{ Maths:[
+    {n:'Numbers & Operations',ls:['Numbers up to 10 Crore','All Four Operations','Factors & Multiples','HCF & LCM']},
+    {n:'Fractions & Decimals',ls:['Operations on Fractions','Decimal Operations','Converting Fractions to Decimals','Word Problems']},
+    {n:'Geometry & Measurement',ls:['Area of Composite Shapes','Volume Basics','Angles & Triangles','Unit Conversions']},
+    {n:'Data Handling',ls:['Bar Graphs','Pictographs','Mean & Average','Tally Marks']},
+  ], English:[
+    {n:'Reading Comprehension',ls:['Fiction Passages','Non-fiction Articles','Poetry Analysis','Critical Thinking']},
+    {n:'Writing',ls:['Essay Writing','Formal & Informal Letters','Report Writing','Creative Writing']},
+    {n:'Grammar',ls:['All Tenses','Direct & Indirect Speech — Basics','Active & Passive — Basics','Clauses']},
+  ], Hindi:[
+    {n:'गद्य खंड',ls:['कहानी','निबंध','संस्मरण','यात्रा वृतांत']},
+    {n:'व्याकरण',ls:['काल','वचन एवं लिंग','समानार्थी शब्द','अनेकार्थी शब्द']},
+  ], Science:[
+    {n:'Human Body',ls:['Digestive System','Respiratory System','Skeletal System','Sense Organs']},
+    {n:'Plants & Environment',ls:['Photosynthesis','Plant Reproduction','Ecosystems','Conservation']},
+    {n:'Matter & Energy',ls:['Physical & Chemical Changes','Forms of Energy','Simple Circuits','Natural Resources']},
+  ], 'Social Studies':[
+    {n:'Geography',ls:['Continents & Oceans','Climate Zones','Natural Vegetation','Map Skills']},
+    {n:'History',ls:['Medieval India','Mughal Empire','Freedom Movement Glimpse','Important Personalities']},
+    {n:'Civics',ls:['Local Government','Rights & Duties','Community Helpers','Democracy Basics']},
+  ], Computer:[
+    {n:'Computer Basics',ls:['Parts of a Computer','Input & Output Devices','MS Word Basics','Internet Safety']},
+  ]},
+
+  g7:{ Maths:[
+    {n:'Integers',ls:['Properties of Integers','Operations on Integers','Number Line','Word Problems']},
+    {n:'Fractions & Decimals',ls:['Multiplying Fractions','Dividing Fractions','Decimal Operations','Word Problems']},
+    {n:'Simple Equations',ls:['Forming Equations','Solving Linear Equations','Applications','Word Problems']},
+    {n:'Lines & Angles',ls:['Complementary & Supplementary Angles','Parallel Lines','Transversals','Pairs of Angles']},
+    {n:'Triangles',ls:['Properties of Triangles','Angle Sum Property','Exterior Angle','Congruence of Triangles']},
+    {n:'Comparing Quantities',ls:['Ratios & Percentages','Profit & Loss','Simple Interest','Word Problems']},
+    {n:'Algebraic Expressions',ls:['Terms & Coefficients','Like & Unlike Terms','Adding Expressions','Simplification']},
+  ], Science:[
+    {n:'Nutrition',ls:['Nutrition in Plants','Nutrition in Animals','Modes of Nutrition','Photosynthesis']},
+    {n:'Heat',ls:['Temperature & Heat','Transfer of Heat','Thermometers','Clothing & Climate']},
+    {n:'Acids Bases & Salts',ls:['Properties of Acids','Properties of Bases','Indicators','Neutralisation']},
+    {n:'Physical & Chemical Changes',ls:['Physical Changes','Chemical Changes','Rusting','Crystallisation']},
+    {n:'Respiration & Transportation',ls:['Respiration in Organisms','Breathing','Transportation in Plants','Circulatory System']},
+    {n:'Weather & Soil',ls:['Climate & Adaptation','Soil Formation','Soil Types','Soil Conservation']},
+  ], 'Social Science':[
+    {n:'History — Medieval India',ls:['New Kings & Kingdoms','Delhi Sultanate','Mughal Empire','Regional Cultures']},
+    {n:'Geography — Our Environment',ls:['Environment Components','Inside the Earth','Air','Water']},
+    {n:'Civics',ls:['On Equality','Role of the Government','Markets Around Us','Understanding Media']},
+  ], English:[
+    {n:'Reading',ls:['Honeycomb Prose','Honeycomb Poetry','An Alien Hand Stories','Comprehension Practice']},
+    {n:'Writing',ls:['Diary Entry','Notice Writing','Paragraph Writing','Story Writing']},
+    {n:'Grammar',ls:['Tenses Review','Reported Speech','Modals','Active & Passive Voice']},
+  ], Hindi:[
+    {n:'व्याकरण',ls:['समास','विलोम शब्द','पर्यायवाची शब्द','वाक्य शुद्धि']},
+    {n:'पाठ्य पुस्तक',ls:['गद्य खंड','पद्य खंड','लेखक परिचय','भावार्थ']},
+    {n:'रचना',ls:['निबंध लेखन','पत्र लेखन','अनुच्छेद लेखन','विज्ञापन लेखन']},
+  ], Computer:[
+    {n:'Programming Basics',ls:['Intro to Scratch','Loops & Conditions','Algorithms','Flowcharts']},
+  ], Sanskrit:[
+    {n:'पाठ एवं श्लोक',ls:['गद्य पाठ','पद्य पाठ','सुभाषितानि','शब्दार्थ']},
+    {n:'व्याकरण',ls:['धातु रूप','शब्द रूप','कारक','संधि']},
+  ]},
+
+  g8:{ Maths:[
+    {n:'Rational Numbers',ls:['Properties of Rational Numbers','Representation on Number Line','Operations','Word Problems']},
+    {n:'Linear Equations',ls:['Solving One-Variable Equations','Applications','Reducing Equations','Word Problems']},
+    {n:'Quadrilaterals & Mensuration',ls:['Properties of Quadrilaterals','Area of Trapezium','Surface Area of Cube/Cuboid','Volume Problems']},
+    {n:'Squares & Square Roots',ls:['Perfect Squares','Finding Square Roots','Cube & Cube Roots','Patterns']},
+    {n:'Algebraic Expressions & Identities',ls:['Multiplying Polynomials','Standard Identities','Factorisation','Applications']},
+    {n:'Exponents & Powers',ls:['Laws of Exponents','Negative Exponents','Scientific Notation','Word Problems']},
+    {n:'Direct & Inverse Proportions',ls:['Direct Proportion','Inverse Proportion','Time & Work','Word Problems']},
+  ], Science:[
+    {n:'Crop Production',ls:['Agricultural Practices','Crop Production Methods','Animal Husbandry','Food Security']},
+    {n:'Microorganisms',ls:['Friend & Foe','Food Preservation','Nitrogen Fixation','Diseases']},
+    {n:'Force & Pressure',ls:['Types of Forces','Pressure','Friction','Applications']},
+    {n:'Sound & Light',ls:['Production of Sound','Characteristics of Sound','Reflection of Light','Human Eye']},
+    {n:'Cell — Structure & Function',ls:['Discovery of Cell','Cell Structure','Cell Division','Comparing Cells']},
+    {n:'Metals & Non-metals',ls:['Physical Properties','Chemical Properties','Reactivity','Uses']},
+    {n:'Combustion & Flame',ls:['Combustible Substances','Types of Combustion','Flame Structure','Fire Safety']},
+  ], 'Social Science':[
+    {n:'History — Modern India',ls:['From Trade to Territory','Ruling the Countryside','Tribals Dikus','Women Caste Reform']},
+    {n:'Geography — Resources',ls:['Resources Types','Land Soil & Water','Agriculture','Industries']},
+    {n:'Civics',ls:['Indian Constitution','Understanding Secularism','Parliament & Laws','Judiciary']},
+  ], English:[
+    {n:'Reading',ls:['Honeydew Prose','Honeydew Poetry','It So Happened Stories','Comprehension Practice']},
+    {n:'Writing',ls:['Formal & Informal Letters','Story Writing','Article Writing','Notice & Message']},
+    {n:'Grammar',ls:['Clauses','Determiners','Subject-Verb Agreement','Verbs & Tenses Advanced']},
+  ], Hindi:[
+    {n:'व्याकरण',ls:['अलंकार','रस','छंद परिचय','मुहावरे एवं लोकोक्तियाँ']},
+    {n:'पाठ्य पुस्तक',ls:['गद्य खंड विश्लेषण','पद्य खंड विश्लेषण','चरित्र चित्रण','सारांश'] },
+    {n:'रचना',ls:['निबंध लेखन','संवाद लेखन','पत्र लेखन','अनुच्छेद लेखन']},
+  ], Computer:[
+    {n:'Web & Programming',ls:['HTML Basics','Intro to Python','Internet & Cybersecurity','Data Representation']},
+  ], Sanskrit:[
+    {n:'पाठ एवं व्याकरण',ls:['गद्य एवं पद्य','समास','कारक','अव्यय']},
+  ]},
+
+  g9:{ Maths:[
+    {n:'Number Systems',ls:['Real Numbers','Irrational Numbers','Laws of Exponents','Rationalisation']},
+    {n:'Polynomials',ls:['Zeroes of Polynomial','Remainder Theorem','Factorisation','Algebraic Identities']},
+    {n:'Coordinate Geometry',ls:['Cartesian Plane','Plotting Points','Quadrants','Distance Concepts']},
+    {n:'Linear Equations in Two Variables',ls:['Graph of Linear Equation','Solutions','Equations of Lines Parallel to Axes']},
+    {n:"Euclid's Geometry & Lines",ls:["Euclid's Axioms",'Lines and Angles','Parallel Lines','Triangle Angle Sum']},
+    {n:'Triangles & Quadrilaterals',ls:['Congruence Rules','Properties of Triangles','Properties of Quadrilaterals','Mid-point Theorem']},
+    {n:'Circles',ls:['Circle Theorems','Angle Subtended by Chord','Cyclic Quadrilaterals']},
+    {n:"Heron's Formula & Mensuration",ls:["Heron's Formula",'Surface Area','Volume','Word Problems']},
+    {n:'Statistics & Probability',ls:['Collection of Data','Graphical Representation','Measures of Central Tendency','Probability Basics']},
+  ], Physics:[
+    {n:'Motion',ls:['Distance & Displacement','Velocity & Acceleration','Equations of Motion','Graphs']},
+    {n:'Force & Laws of Motion',ls:["Newton's First Law","Newton's Second Law","Newton's Third Law",'Conservation of Momentum']},
+    {n:'Gravitation',ls:["Universal Law of Gravitation",'Free Fall','Mass & Weight','Thrust & Pressure']},
+    {n:'Work & Energy',ls:['Work Done','Kinetic Energy','Potential Energy','Power']},
+    {n:'Sound',ls:['Production & Propagation','Characteristics of Sound','Reflection & Echo','Applications']},
+  ], Chemistry:[
+    {n:'Matter in Our Surroundings',ls:['States of Matter','Change of State','Evaporation','Latent Heat']},
+    {n:'Is Matter Around Us Pure',ls:['Mixtures & Solutions','Suspensions & Colloids','Separation Techniques','Physical vs Chemical Changes']},
+    {n:'Atoms & Molecules',ls:['Laws of Chemical Combination','Atomic Mass','Molecular Mass','Mole Concept Basics']},
+    {n:'Structure of the Atom',ls:["Discovery of Electron Proton Neutron",'Atomic Models','Distribution of Electrons','Valency']},
+  ], Biology:[
+    {n:'Fundamental Unit of Life',ls:['Cell Structure','Cell Organelles','Plant vs Animal Cell','Cell Division']},
+    {n:'Tissues',ls:['Plant Tissues','Animal Tissues','Meristematic Tissue','Epithelial Tissue']},
+    {n:'Diversity in Living Organisms',ls:['Classification Basics','Five Kingdom Classification','Plant Classification','Animal Classification']},
+    {n:'Why Do We Fall Ill',ls:['Health & Disease','Infectious Diseases','Means of Spread','Principles of Treatment']},
+  ], 'Social Science':[
+    {n:'History — French Revolution & World',ls:['French Revolution','Russian Revolution','Rise of Nazism','Forest Society']},
+    {n:'Geography — India',ls:['Size & Location','Physical Features','Drainage','Climate']},
+    {n:'Political Science',ls:['Democracy in the Contemporary World','Constitutional Design','Electoral Politics','Working of Institutions']},
+    {n:'Economics',ls:['Village Story — Palampur','People as Resource','Poverty as a Challenge','Food Security']},
+  ], English:[
+    {n:'Beehive Prose & Poetry',ls:['The Fun They Had','The Sound of Music','Wind','Rain on the Roof']},
+    {n:'Moments Stories',ls:['The Lost Child','The Adventures of Toto','Iswaran the Storyteller','In the Kingdom of Fools']},
+    {n:'Grammar',ls:['Tenses Advanced','Modals','Reported Speech','Determiners']},
+  ], Hindi:[
+    {n:'व्याकरण',ls:['समास','रस','छंद','अलंकार'] },
+    {n:'पाठ्य पुस्तक — क्षितिज',ls:['पद्य संग्रह','गद्य संग्रह','कवि परिचय','भावार्थ एवं व्याख्या']},
+    {n:'पाठ्य पुस्तक — कृतिका',ls:['पूरक पाठ्यपुस्तक कहानियाँ','चरित्र चित्रण','सारांश लेखन']},
+    {n:'रचना',ls:['निबंध लेखन','पत्र लेखन','अनुच्छेद लेखन','संवाद लेखन']},
+  ], 'Computer Science':[
+    {n:'Programming Fundamentals',ls:['Python Basics','Data Types & Variables','Control Structures','Functions']},
+  ]},
+
+  g11:{ Maths:[
+    {n:'Sets & Relations',ls:['Set Operations','Venn Diagrams','Relations','Types of Relations']},
+    {n:'Functions',ls:['Domain & Range','Types of Functions','Composition of Functions','Graphs of Functions']},
+    {n:'Trigonometric Functions',ls:['Trigonometric Identities','Trigonometric Equations','Graphs','Sum & Difference Formulas']},
+    {n:'Complex Numbers',ls:['Algebra of Complex Numbers','Modulus & Argument','Quadratic Equations','Argand Plane']},
+    {n:'Permutations & Combinations',ls:["Fundamental Principle of Counting",'Permutations','Combinations','Applications']},
+    {n:'Binomial Theorem',ls:['Expansion','General Term','Middle Term','Applications']},
+    {n:'Sequences & Series',ls:['Arithmetic Progression','Geometric Progression','Sum of Series','Applications']},
+    {n:'Straight Lines & Conic Sections',ls:['Slope of a Line','Equations of Lines','Circle','Parabola Ellipse Hyperbola']},
+    {n:'Limits & Derivatives',ls:['Concept of Limits','Algebra of Limits','Derivatives — First Principles','Standard Derivatives']},
+  ], Physics:[
+    {n:'Physical World & Units',ls:['Units & Measurement','Dimensional Analysis','Errors in Measurement','Significant Figures']},
+    {n:'Kinematics',ls:['Motion in a Straight Line','Motion in a Plane','Projectile Motion','Relative Velocity']},
+    {n:'Laws of Motion',ls:["Newton's Laws",'Friction','Circular Motion','Applications']},
+    {n:'Work Energy & Power',ls:['Work-Energy Theorem','Conservative Forces','Power','Collisions']},
+    {n:'Rotational Motion',ls:['Centre of Mass','Torque','Moment of Inertia','Angular Momentum']},
+    {n:'Gravitation',ls:["Kepler's Laws",'Universal Law of Gravitation','Gravitational Potential Energy','Escape Velocity']},
+    {n:'Thermodynamics',ls:['Thermal Equilibrium','Laws of Thermodynamics','Heat Engines','Specific Heat']},
+  ], Chemistry:[
+    {n:'Basic Concepts of Chemistry',ls:['Mole Concept','Stoichiometry','Laws of Chemical Combination','Empirical Formula']},
+    {n:'Structure of Atom',ls:['Atomic Models','Quantum Numbers','Electronic Configuration','Bohr Model']},
+    {n:'Classification of Elements',ls:['Periodic Table Trends','Periodicity','Ionisation Energy','Electron Affinity']},
+    {n:'Chemical Bonding',ls:['Ionic Bond','Covalent Bond','VSEPR Theory','Hybridisation']},
+    {n:'States of Matter',ls:['Gas Laws','Kinetic Theory','Liquid State','Intermolecular Forces']},
+    {n:'Equilibrium',ls:['Chemical Equilibrium','Acids & Bases','pH & Buffers',"Le Chatelier's Principle"]},
+    {n:'Organic Chemistry Basics',ls:['IUPAC Nomenclature','Isomerism','Reaction Mechanisms','Hydrocarbons']},
+  ], Biology:[
+    {n:'Diversity in Living World',ls:['Classification Systems','Five Kingdoms','Plant Classification','Animal Classification']},
+    {n:'Structural Organisation',ls:['Plant Morphology','Animal Tissues','Plant Tissues','Anatomy Basics']},
+    {n:'Cell Structure & Function',ls:['Cell Theory','Cell Organelles','Biomolecules','Cell Division']},
+    {n:'Plant Physiology',ls:['Photosynthesis','Respiration in Plants','Plant Growth','Transport in Plants']},
+    {n:'Human Physiology',ls:['Digestion','Breathing & Respiration','Body Fluids & Circulation','Excretion']},
+  ], English:[
+    {n:'Hornbill Prose & Poetry',ls:['The Portrait of a Lady','A Photograph',"We're Not Afraid to Die",'The Laburnum Top']},
+    {n:'Snapshots Stories',ls:['The Summer of the Beautiful White Horse','The Address',"Mother's Day",'Birth']},
+    {n:'Writing Skills',ls:['Notice Writing','Article Writing','Speech Writing','Report Writing']},
+  ], Economics:[
+    {n:'Statistics for Economics',ls:['Collection of Data','Organisation of Data','Presentation of Data','Measures of Central Tendency']},
+    {n:'Indian Economic Development',ls:['Indian Economy Pre-Independence','Economic Reforms','Poverty','Human Capital Formation']},
+  ], Accounts:[
+    {n:'Basics of Accounting',ls:['Accounting Concepts','Accounting Equation','Journal','Ledger']},
+    {n:'Financial Statements Basics',ls:['Trial Balance','Bank Reconciliation','Depreciation','Rectification of Errors']},
+  ], 'Business Studies':[
+    {n:'Nature of Business',ls:['Forms of Business Organisation','Private Public & Global Enterprises','Business Services','Emerging Trends']},
+    {n:'Business Environment',ls:['Forms of Business Organisation','Sources of Business Finance','Small Business','Internal Trade']},
+  ], 'Computer Science':[
+    {n:'Computer Fundamentals',ls:['Computer System','Number Systems','Boolean Algebra','Encoding Schemes']},
+    {n:'Python Programming',ls:['Python Basics','Flow of Control','Functions','Strings & Lists']},
+  ], 'Physical Education':[
+    {n:'Changing Trends in Sports',ls:['Olympic Movement','Career Options in Sports','Khelo India Programme','Awards in Sports']},
+    {n:'Fitness & Wellness',ls:['Components of Fitness','Physiology of Exercise','Test Procedures','Sports Injuries']},
   ]},
 
   g10:{ Maths:[
@@ -944,6 +1486,14 @@ const GRADE_UNITS = {
     {n:'Footprints Without Feet',ls:['A Triumph of Surgery','The Thief\'s Story','The Midnight Visitor','A Question of Trust']},
     {n:'Grammar',ls:['Determiners','Subject-Verb Agreement','Tenses — Advanced','Modals & Reported Speech']},
     {n:'Writing',ls:['Formal Letters','Analytical Paragraphs','Notice Writing','Email Writing']},
+  ], Hindi:[
+    {n:'व्याकरण',ls:['समास','रस','छंद','अलंकार']},
+    {n:'पाठ्य पुस्तक — क्षितिज',ls:['पद्य संग्रह विश्लेषण','गद्य संग्रह विश्लेषण','कवि एवं लेखक परिचय','व्याख्या']},
+    {n:'पाठ्य पुस्तक — कृतिका',ls:['पूरक पाठ्यपुस्तक','चरित्र चित्रण','सारांश लेखन']},
+    {n:'रचना',ls:['निबंध लेखन','पत्र लेखन','विज्ञापन लेखन','अनुच्छेद लेखन']},
+  ], 'Computer Science':[
+    {n:'Programming with Python',ls:['Python Basics Recap','Functions & Modules','File Handling','Data Structures Intro']},
+    {n:'Database Concepts',ls:['Intro to Databases','SQL Basics','Tables & Queries','Data Management']},
   ]},
 
   g12:{ Maths:[
@@ -989,6 +1539,34 @@ const GRADE_UNITS = {
     {n:'Human Health & Disease',ls:['Immunity','AIDS & HIV','Cancer','Drugs & Alcohol']},
     {n:'Biotechnology',ls:['Tools and Techniques','GMO','Applications','Ethics']},
     {n:'Ecology',ls:['Ecosystem','Biodiversity','Environmental Issues','Conservation']},
+  ], English:[
+    {n:'Flamingo Prose & Poetry',ls:['The Last Lesson','Lost Spring','Deep Water','My Mother at Sixty-six']},
+    {n:'Vistas Stories',ls:['The Third Level','The Tiger King','Journey to the End of the Earth','The Enemy']},
+    {n:'Writing Skills',ls:['Notice & Advertisement','Letter to Editor','Report Writing','Article Writing']},
+    {n:'Grammar & Vocabulary',ls:['Determiners & Modals','Tenses Advanced','Editing Exercises','Vocabulary Building']},
+  ], Economics:[
+    {n:'Introductory Microeconomics',ls:['Consumer Behaviour','Demand & Supply','Production & Costs','Market Equilibrium']},
+    {n:'Introductory Macroeconomics',ls:['National Income','Money & Banking','Government Budget','Balance of Payments']},
+    {n:'Indian Economic Development',ls:['Liberalisation & Globalisation','Poverty','Human Capital','Rural Development']},
+  ], Accounts:[
+    {n:'Accounting for Partnership',ls:['Partnership Deed','Profit & Loss Appropriation','Admission of a Partner','Retirement & Death']},
+    {n:'Accounting for Companies',ls:['Share Capital','Issue of Shares','Debentures','Forfeiture & Reissue']},
+    {n:'Financial Statement Analysis',ls:['Comparative Statements','Common Size Statements','Ratio Analysis','Cash Flow Statement']},
+  ], 'Business Studies':[
+    {n:'Principles of Management',ls:['Nature & Significance',"Fayol's Principles",'Scientific Management','Coordination']},
+    {n:'Business Finance',ls:['Financial Management','Financial Planning','Capital Structure','Fixed & Working Capital']},
+    {n:'Marketing Management',ls:['Marketing Mix','Product','Price','Promotion & Place']},
+    {n:'Consumer Protection',ls:['Consumer Rights','Consumer Responsibilities','Redressal Agencies','Consumer Awareness']},
+  ], 'Computer Science':[
+    {n:'Python Revisited',ls:['Functions Advanced','Recursion','File Handling Advanced','Exception Handling']},
+    {n:'Data Structures',ls:['Stacks','Queues','Searching Algorithms','Sorting Algorithms']},
+    {n:'Database Management',ls:['SQL Queries Advanced','Joins','Database Design','Normalisation Basics']},
+    {n:'Computer Networks',ls:['Network Types','Network Devices','Network Protocols','Network Security']},
+  ], 'Physical Education':[
+    {n:'Planning in Sports',ls:['Meaning & Objectives','Tournament Planning','Knock-out & League','Intramural & Extramural']},
+    {n:'Sports & Nutrition',ls:['Balanced Diet','Nutritive & Non-Nutritive Components','Eating Disorders','Diet for Sportspersons']},
+    {n:'Yoga & Lifestyle',ls:['Asanas','Pranayama','Yoga for Concentration','Lifestyle Diseases']},
+    {n:'Physiology & Injuries',ls:['Effect of Exercise on Body','Sports Injuries','First Aid','Sports Medicine Basics']},
   ]},
 
   jee:{ Maths:[
@@ -1146,6 +1724,8 @@ function generateUnits(subj, grade){
     'History':   [{n:'Ancient History',ls:['Civilisations','Empires','Religion & Culture','Trade Routes']},{n:'Medieval History',ls:['Delhi Sultanate','Mughal Empire','Bhakti & Sufi','Regional Kingdoms']},{n:'Modern History',ls:['Colonial Period','Freedom Struggle','Independence','Post-independence']}],
     'Art':       [{n:'Drawing & Painting',ls:['Basic Shapes','Shading','Colour Theory','Still Life']},{n:'Craft',ls:['Paper Craft','Clay Modelling','Collage','Origami']}],
     'Music':     [{n:'Theory',ls:['Notes & Scales','Rhythm','Ragas','Notation']},{n:'Instruments',ls:['Keyboard Basics','Percussion','String Instruments','Indian Classical']}],
+    'EVS':       [{n:'My Family & Friends',ls:['People Around Me','Helpers in Our Life','Living Together','Festivals We Celebrate']},{n:'Plants & Animals',ls:['Plants Around Us','Animals Around Us','Caring for Living Things','Habitats']},{n:'Our Environment',ls:['Air, Water & Land','Weather & Seasons','Food We Eat','Travel & Transport']},{n:'Things We Make & Use',ls:['Materials Around Us','Tools We Use','Energy in Our Life','Waste & Recycling']}],
+    'Social Studies':[{n:'Our Country India',ls:['States & Capitals','Major Rivers & Mountains','Important Festivals','National Symbols']},{n:'My Community',ls:['Rural & Urban Life','Local Government','Community Helpers','Rights & Duties']},{n:'History Around Us',ls:['Early Civilisations','Famous Rulers','Freedom Fighters','Important Events']},{n:'Maps & Directions',ls:['Reading a Map','Cardinal Directions','Map Symbols','Scale & Distance']}],
   };
   return map[subj] || [{n:`${subj} — ${grade.toUpperCase()} Units`,ls:['Introduction','Core Concepts','Applications','Practice Exercises','Review & Assessment']}];
 }
@@ -1343,11 +1923,11 @@ const GCMP = {
     {subject:'Curriculum Choice',india:'Science (PCM/PCB) or Commerce or Arts — rigid stream',japan:'Wide subject choice, no rigid streaming',china:'Science or Humanities track — decided at Grade 10',uk:'3–4 A-Level subjects chosen — deep specialisation',us:'Core + AP courses + electives — most flexible system'},
     {subject:'Maths Level',india:'Class 12: Calculus, Matrices, 3D Geometry, Probability — very strong',japan:'Advanced calculus, complex numbers, proof-writing',china:'Even more advanced — covers undergraduate-level topics',uk:'A-Level Maths: calculus, statistics, mechanics — deep',us:'AP Calculus AB/BC — similar depth to A-Levels'},
     {subject:'Science Depth',india:'PCM/PCB very deep — JEE/NEET standard is world-class',japan:'University-prep level — strong in Physics',china:'Extremely deep — top Chinese students beat most Western ones',uk:'A-Level sciences recognised worldwide — rigorous',us:'AP Physics/Chemistry/Biology — good but not as deep as IIT level'},
-    {subject:'Key Exam',india:'CBSE Board + JEE (IIT) / NEET — world's hardest entrance exams',japan:'University Centre Exam (SUNEAC) + individual university tests',china:'Gaokao — 9-hr exam, once a year, decides everything',uk:'A-Levels — 3 exams per subject, June, grades A*–E',us:'SAT/ACT + GPA + essays + extracurriculars for university'},
+    {subject:'Key Exam',india:"CBSE Board + JEE (IIT) / NEET — world's hardest entrance exams",japan:'University Centre Exam (SUNEAC) + individual university tests',china:'Gaokao — 9-hr exam, once a year, decides everything',uk:'A-Levels — 3 exams per subject, June, grades A*–E',us:'SAT/ACT + GPA + essays + extracurriculars for university'},
     {subject:'University Entry',india:'JEE Advanced: 150,000 for 11,000 IIT seats (1 in 14)',japan:'University exam — less competitive than India or China',china:'Gaokao: 12M students compete for top universities',uk:'UCAS application — predicted grades + personal statement',us:'Holistic admissions — no single exam decides'},
     {subject:'Extra Coaching',india:'80%+ of Grade 11–12 students attend coaching institutes (Kota, etc.)',japan:'Juku (cram schools) — ~50% of students attend',china:'Sishu (private tutors) — nearly universal',uk:'Private tutoring growing — ~27% use tutors',us:'SAT prep courses common — tutoring industry large'},
     {subject:'Practical/Project',india:'Science practicals mandatory — biology dissection, chemistry titration',japan:'Strong practical component — design projects',china:'Less practical focus — exam-oriented',uk:'A-Level coursework 20–40% of grade in some subjects',us:'AP labs + independent research projects encouraged'},
-    {subject:'IQP Advantage',india:'IQP gives CBSE students the depth of JEE + the breadth of UK A-Levels',japan:'IQP adds Japan's conceptual depth to Indian students',china:'IQP matches China's rigour without the stress',uk:'IQP prepares Indian students for UK university admissions',us:'IQP + SAT prep = Indian students competitive for US colleges'},
+    {subject:'IQP Advantage',india:'IQP gives CBSE students the depth of JEE + the breadth of UK A-Levels',japan:"IQP adds Japan's conceptual depth to Indian students",china:"IQP matches China's rigour without the stress",uk:'IQP prepares Indian students for UK university admissions',us:'IQP + SAT prep = Indian students competitive for US colleges'},
   ],
 };
 

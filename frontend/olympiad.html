@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>IQ Pathshala — Olympiad Prep | Maths, Science &amp; Reasoning Class 1-12</title>
+<meta name="description" content="Free Olympiad preparation for Class 1 to 12 — Maths, Science, Reasoning and English Olympiad practice questions, sample papers and live tutoring."/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#0a1628;--gold:#c9a84c;--gold-l:#e8c96a;--cream:#f5f0e8;--white:#fff;--muted:#8a9bb5;--green:#4ecb71;--blue:#5ba4e8;--purple:#a78bfa;--red:#e05c5c;--orange:#fb923c;--sf2:rgba(255,255,255,0.05);--br:rgba(255,255,255,0.07);--br-gold:rgba(201,168,76,0.3);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--cream);overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.9rem 5%;background:rgba(10,22,40,0.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--br-gold);}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;}
+.logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--gold),var(--gold-l));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.85rem;color:var(--navy);}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--white);}
+.logo-text span{color:var(--gold);}
+.nav-links{display:flex;align-items:center;gap:1.1rem;list-style:none;flex-wrap:wrap;}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.8rem;font-weight:500;transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.ham span{width:22px;height:2px;background:var(--cream);border-radius:2px;}
+
+/* HERO */
+.hero{padding:7rem 5% 3.5rem;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 65% 55% at 50% 30%,rgba(251,146,60,0.1),transparent 70%),radial-gradient(ellipse 50% 40% at 85% 20%,rgba(91,164,232,0.08),transparent 60%),var(--navy);z-index:0;}
+.hero-grid{position:absolute;inset:0;opacity:.025;background-image:linear-gradient(var(--gold) 1px,transparent 1px),linear-gradient(90deg,var(--gold) 1px,transparent 1px);background-size:50px 50px;z-index:0;}
+.hero-content{position:relative;z-index:1;max-width:700px;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(251,146,60,0.1);border:1px solid rgba(251,146,60,0.3);padding:.32rem .9rem;border-radius:50px;font-size:.7rem;font-weight:700;color:var(--orange);letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.2rem;}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--orange);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2.1rem,5vw,3.8rem);font-weight:900;line-height:1.1;color:var(--white);margin-bottom:1rem;}
+h1 em{color:var(--gold);font-style:italic;}
+.hero-sub{font-size:.95rem;color:var(--muted);line-height:1.75;max-width:540px;margin-bottom:1.8rem;}
+.hero-stats{display:flex;gap:2.2rem;flex-wrap:wrap;margin-top:1.5rem;}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;color:var(--gold);}
+.stat-label{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.8rem;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-weight:700;font-size:.9rem;text-decoration:none;box-shadow:0 4px 20px rgba(201,168,76,0.3);border:none;cursor:pointer;font-family:inherit;}
+.btn-outline{display:inline-flex;align-items:center;gap:.4rem;padding:.75rem 1.6rem;border-radius:8px;border:1.5px solid var(--br-gold);color:var(--cream);text-decoration:none;font-size:.88rem;background:transparent;cursor:pointer;font-family:inherit;}
+
+/* EXAM LOGOS STRIP */
+.exam-strip{display:flex;flex-wrap:wrap;gap:.6rem;padding:1.4rem 5%;background:rgba(0,0,0,0.2);border-bottom:1px solid var(--br);align-items:center;}
+.exam-strip-label{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600;margin-right:.5rem;}
+.exam-chip{font-size:.74rem;padding:.3rem .8rem;border-radius:20px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:var(--cream);font-weight:500;}
+
+/* CLASS SELECTOR */
+.class-bar{display:flex;flex-wrap:wrap;gap:.5rem;padding:1.3rem 5%;background:rgba(0,0,0,0.15);border-bottom:1px solid var(--br);position:sticky;top:60px;z-index:100;backdrop-filter:blur(10px);}
+.ctab{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:var(--muted);padding:.4rem .95rem;border-radius:50px;font-size:.78rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;white-space:nowrap;}
+.ctab:hover{color:var(--cream);}
+.ctab.active{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);border-color:var(--gold);font-weight:700;}
+
+.content{padding:3rem 5%;}
+
+/* OLYMPIAD TYPE TABS */
+.subj-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem;}
+.stab{padding:.45rem 1.1rem;border-radius:10px;font-size:.82rem;font-weight:700;cursor:pointer;border:2px solid transparent;transition:all .2s;font-family:inherit;}
+.stab.maths{background:rgba(91,164,232,0.1);border-color:rgba(91,164,232,0.25);color:var(--blue);}
+.stab.maths.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.stab.science{background:rgba(78,203,113,0.1);border-color:rgba(78,203,113,0.25);color:var(--green);}
+.stab.science.active{background:var(--green);color:#0a1628;border-color:var(--green);}
+.stab.reasoning{background:rgba(167,139,250,0.1);border-color:rgba(167,139,250,0.25);color:var(--purple);}
+.stab.reasoning.active{background:var(--purple);color:#fff;border-color:var(--purple);}
+.stab.english{background:rgba(251,146,60,0.1);border-color:rgba(251,146,60,0.25);color:var(--orange);}
+.stab.english.active{background:var(--orange);color:#0a1628;border-color:var(--orange);}
+
+/* TOPIC GRID */
+.topic-header{margin-bottom:1.5rem;}
+.topic-class-badge{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:.4rem;}
+.topic-title{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--white);}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-bottom:2.5rem;}
+.topic-card{background:var(--sf2);border:1px solid var(--br);border-radius:14px;padding:1.2rem;transition:border-color .2s,transform .2s;cursor:pointer;}
+.topic-card:hover{border-color:var(--br-gold);transform:translateY(-2px);}
+.topic-card-top{display:flex;align-items:center;gap:.7rem;margin-bottom:.6rem;}
+.topic-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.topic-name{font-size:.88rem;font-weight:700;color:var(--white);}
+.topic-desc{font-size:.78rem;color:var(--muted);line-height:1.6;margin-bottom:.7rem;}
+.topic-meta{display:flex;justify-content:space-between;align-items:center;}
+.topic-qcount{font-size:.7rem;color:var(--green);font-weight:600;}
+.topic-try{font-size:.72rem;color:var(--gold);font-weight:700;}
+
+/* SAMPLE QUESTION PANEL */
+.sample-panel{background:linear-gradient(135deg,rgba(251,146,60,0.07),rgba(91,164,232,0.05));border:1px solid var(--br-gold);border-radius:18px;padding:2rem;margin-bottom:2.5rem;}
+.sample-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;flex-wrap:wrap;gap:.8rem;}
+.sample-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--white);}
+.sample-nav{display:flex;gap:.5rem;}
+.sample-nav button{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:var(--cream);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:.9rem;}
+.q-display{background:rgba(0,0,0,0.2);border-radius:12px;padding:1.4rem 1.6rem;margin-bottom:1rem;}
+.q-display-num{font-size:.7rem;color:var(--orange);font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.5rem;}
+.q-display-text{font-size:.95rem;color:var(--cream);line-height:1.7;margin-bottom:1rem;}
+.q-options{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;}
+.q-option{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:.6rem .9rem;font-size:.84rem;color:var(--cream);cursor:pointer;transition:all .15s;}
+.q-option:hover{border-color:var(--br-gold);}
+.q-option.correct{background:rgba(78,203,113,0.15);border-color:var(--green);color:var(--green);font-weight:600;}
+.q-option.wrong{background:rgba(224,92,92,0.15);border-color:var(--red);color:var(--red);}
+.q-explain{display:none;background:rgba(78,203,113,0.06);border:1px solid rgba(78,203,113,0.2);border-radius:10px;padding:1rem 1.2rem;font-size:.82rem;color:var(--cream);line-height:1.7;margin-top:.8rem;}
+.q-explain.show{display:block;}
+.q-explain-label{font-size:.65rem;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.4rem;}
+
+/* OLYMPIAD EXAM CARDS */
+.exam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-bottom:2.5rem;}
+.exam-card{background:var(--sf2);border:1px solid var(--br);border-radius:14px;padding:1.3rem;}
+.exam-card-name{font-size:.9rem;font-weight:700;color:var(--white);margin-bottom:.3rem;}
+.exam-card-org{font-size:.7rem;color:var(--muted);margin-bottom:.7rem;}
+.exam-card-tags{display:flex;flex-wrap:wrap;gap:.3rem;}
+.exam-tag{font-size:.62rem;padding:.15rem .5rem;border-radius:20px;background:rgba(255,255,255,0.06);color:var(--muted);}
+
+/* CTA */
+.cta-strip{background:linear-gradient(135deg,rgba(201,168,76,0.1),rgba(42,82,152,0.1));border:1px solid var(--br-gold);border-radius:18px;padding:2rem;text-align:center;margin:2.5rem 0;}
+.cta-strip h2{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--white);margin-bottom:.6rem;}
+.cta-strip p{font-size:.85rem;color:var(--muted);max-width:440px;margin:0 auto 1.4rem;line-height:1.7;}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s,transform .55s;}
+.reveal.visible{opacity:1;transform:none;}
+
+@media(max-width:768px){.hero{padding:6rem 4% 3rem;}h1{font-size:1.9rem;}.topic-grid{grid-template-columns:1fr;}.q-options{grid-template-columns:1fr;}.nav-links{display:none;position:fixed;top:60px;left:0;right:0;background:rgba(10,22,40,.98);flex-direction:column;padding:1rem;gap:.7rem;border-bottom:1px solid var(--br);}.nav-links.open{display:flex;}.ham{display:flex;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html"><div class="logo-icon">IQ</div><span class="logo-text"><span>IQ</span> Pathshala</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="learn.html">Learn</a></li>
+    <li><a href="study-material.html">Study Material</a></li>
+    <li><a href="olympiad.html" class="active">🏆 Olympiad</a></li>
+    <li><a href="ncert-maths-solutions.html">📐 NCERT Maths</a></li>
+    <li><a href="jee-neet-material.html">🔬 JEE/NEET</a></li>
+    <li><a href="kids-activities.html" style="color:var(--green);">🎮 Kids Zone</a></li>
+    <li><a href="book-tutor.html" style="background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);padding:.3rem .85rem;border-radius:20px;font-weight:700;font-size:.76rem;">Get a Tutor</a></li>
+  </ul>
+  <div class="ham" onclick="document.getElementById('navLinks').classList.toggle('open')"><span></span><span></span><span></span></div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🏆 IQ Pathshala — Olympiad Preparation</div>
+    <h1>Olympiad Prep<br/><em>Class 1 to 12</em></h1>
+    <p class="hero-sub">Maths, Science, Reasoning and English Olympiad practice for every grade — sample questions, topic-wise tests and live tutoring to help your child rank in the top percentile.</p>
+    <div style="display:flex;gap:.8rem;flex-wrap:wrap;">
+      <a class="btn-primary" href="#practice">📝 Start Practicing</a>
+      <a class="btn-outline" href="book-tutor.html">👨‍🏫 Get an Olympiad Tutor</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">12</div><div class="stat-label">Classes Covered</div></div>
+      <div><div class="stat-num">4</div><div class="stat-label">Subjects</div></div>
+      <div><div class="stat-num">500+</div><div class="stat-label">Practice Questions</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXAM TYPES STRIP -->
+<div class="exam-strip">
+  <span class="exam-strip-label">Prepares you for:</span>
+  <span class="exam-chip">IMO (Maths)</span>
+  <span class="exam-chip">NSO (Science)</span>
+  <span class="exam-chip">IEO (English)</span>
+  <span class="exam-chip">NCO (Computers)</span>
+  <span class="exam-chip">ASSET</span>
+  <span class="exam-chip">SilverZone</span>
+  <span class="exam-chip">Unified Council</span>
+  <span class="exam-chip">Indian Talent Olympiad</span>
+</div>
+
+<!-- CLASS SELECTOR -->
+<div class="class-bar" id="practice">
+  <button class="ctab active" onclick="setClass(1,this)">Class 1</button>
+  <button class="ctab" onclick="setClass(2,this)">Class 2</button>
+  <button class="ctab" onclick="setClass(3,this)">Class 3</button>
+  <button class="ctab" onclick="setClass(4,this)">Class 4</button>
+  <button class="ctab" onclick="setClass(5,this)">Class 5</button>
+  <button class="ctab" onclick="setClass(6,this)">Class 6</button>
+  <button class="ctab" onclick="setClass(7,this)">Class 7</button>
+  <button class="ctab" onclick="setClass(8,this)">Class 8</button>
+  <button class="ctab" onclick="setClass(9,this)">Class 9</button>
+  <button class="ctab" onclick="setClass(10,this)">Class 10</button>
+  <button class="ctab" onclick="setClass(11,this)">Class 11</button>
+  <button class="ctab" onclick="setClass(12,this)">Class 12</button>
+</div>
+
+<div class="content">
+
+  <!-- SUBJECT TABS -->
+  <div class="subj-tabs">
+    <button class="stab maths active" onclick="setSubject('maths',this)">🔢 Maths Olympiad</button>
+    <button class="stab science" onclick="setSubject('science',this)">🔬 Science Olympiad</button>
+    <button class="stab reasoning" onclick="setSubject('reasoning',this)">🧩 Logical Reasoning</button>
+    <button class="stab english" onclick="setSubject('english',this)">📖 English Olympiad</button>
+  </div>
+
+  <!-- TOPIC HEADER -->
+  <div class="topic-header reveal visible">
+    <div class="topic-class-badge" id="topicBadge">Class 1 · Maths Olympiad</div>
+    <div class="topic-title" id="topicTitle">Topic-wise Practice</div>
+  </div>
+
+  <!-- TOPICS GRID -->
+  <div class="topic-grid" id="topicGrid"></div>
+
+  <!-- SAMPLE QUESTION -->
+  <div class="sample-panel reveal visible">
+    <div class="sample-header">
+      <div class="sample-title">🎯 Try a Sample Question</div>
+      <div class="sample-nav">
+        <button onclick="prevQ()">←</button>
+        <button onclick="nextQ()">→</button>
+      </div>
+    </div>
+    <div class="q-display">
+      <div class="q-display-num" id="qNum">Question 1 of 5</div>
+      <div class="q-display-text" id="qText">Loading...</div>
+      <div class="q-options" id="qOptions"></div>
+      <div class="q-explain" id="qExplain"></div>
+    </div>
+  </div>
+
+  <!-- TUTOR CTA -->
+  <div class="cta-strip reveal visible">
+    <h2>Want personalised <em style="color:var(--gold);">Olympiad coaching?</em></h2>
+    <p>Our Olympiad specialists help your child build speed, accuracy and confidence — with weekly mock tests and rank tracking.</p>
+    <a class="btn-primary" href="book-tutor.html">📅 Book an Olympiad Tutor — From ₹400/hr</a>
+  </div>
+
+  <!-- OLYMPIAD EXAMS REFERENCE -->
+  <div class="topic-header reveal visible">
+    <div class="topic-class-badge">Know Your Exams</div>
+    <div class="topic-title">Popular Olympiad Exams in India</div>
+  </div>
+  <div class="exam-grid reveal visible">
+    <div class="exam-card">
+      <div class="exam-card-name">IMO — International Mathematics Olympiad</div>
+      <div class="exam-card-org">Conducted by SOF (Science Olympiad Foundation)</div>
+      <div class="exam-card-tags"><span class="exam-tag">Class 1–12</span><span class="exam-tag">2 Levels</span><span class="exam-tag">MCQ Format</span></div>
+    </div>
+    <div class="exam-card">
+      <div class="exam-card-name">NSO — National Science Olympiad</div>
+      <div class="exam-card-org">Conducted by SOF</div>
+      <div class="exam-card-tags"><span class="exam-tag">Class 1–12</span><span class="exam-tag">Physics+Chem+Bio</span></div>
+    </div>
+    <div class="exam-card">
+      <div class="exam-card-name">IEO — International English Olympiad</div>
+      <div class="exam-card-org">Conducted by SOF</div>
+      <div class="exam-card-tags"><span class="exam-tag">Class 1–12</span><span class="exam-tag">Grammar+Comprehension</span></div>
+    </div>
+    <div class="exam-card">
+      <div class="exam-card-name">NCO — National Cyber Olympiad</div>
+      <div class="exam-card-org">Conducted by SOF</div>
+      <div class="exam-card-tags"><span class="exam-tag">Class 1–12</span><span class="exam-tag">Computers+Logic</span></div>
+    </div>
+    <div class="exam-card">
+      <div class="exam-card-name">ASSET — Skill Evaluation Test</div>
+      <div class="exam-card-org">Conducted by Educational Initiatives</div>
+      <div class="exam-card-tags"><span class="exam-tag">Class 3–10</span><span class="exam-tag">Diagnostic</span></div>
+    </div>
+    <div class="exam-card">
+      <div class="exam-card-name">SilverZone Olympiads</div>
+      <div class="exam-card-org">Conducted by Silverzone Foundation</div>
+      <div class="exam-card-tags"><span class="exam-tag">Class 1–12</span><span class="exam-tag">Maths/Science/GK</span></div>
+    </div>
+    <div class="exam-card">
+      <div class="exam-card-name">Unified Council Olympiads</div>
+      <div class="exam-card-org">Conducted by Unified Council</div>
+      <div class="exam-card-tags"><span class="exam-tag">Class 1–10</span><span class="exam-tag">Multiple Subjects</span></div>
+    </div>
+    <div class="exam-card">
+      <div class="exam-card-name">Indian Talent Olympiad</div>
+      <div class="exam-card-org">Conducted by ITO</div>
+      <div class="exam-card-tags"><span class="exam-tag">Class 1–12</span><span class="exam-tag">Maths/Science/GK/English</span></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer style="background:#070f1c;border-top:1px solid rgba(201,168,76,0.15);padding:2.5rem 5%;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem;">
+<div>
+  <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;color:#fff;"><span style="color:#c9a84c;">IQ</span> Pathshala</div>
+  <p style="color:rgba(138,155,181,0.7);font-size:.78rem;margin-top:.7rem;line-height:1.75;max-width:220px;">Expert tutoring + AI-powered practice for Class 1–12, Olympiads, JEE, NEET and UPSC.</p>
+  <div style="margin-top:1rem;display:flex;gap:.5rem;">
+    <a href="book-tutor.html" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-size:.7rem;font-weight:700;padding:.3rem .8rem;border-radius:20px;text-decoration:none;">Book Tutor</a>
+    <a href="kids-activities.html" style="background:rgba(78,203,113,0.1);border:1px solid rgba(78,203,113,0.3);color:#4ecb71;font-size:.7rem;padding:.3rem .8rem;border-radius:20px;text-decoration:none;">Kids Zone</a>
+  </div>
+</div>
+<div>
+  <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#fff;margin-bottom:.8rem;padding-bottom:.4rem;border-bottom:1px solid rgba(255,255,255,0.06);">Olympiad</div>
+  <ul style="list-style:none;display:flex;flex-direction:column;gap:.4rem;">
+    <li><a href="#" onclick="setSubject('maths',document.querySelectorAll('.stab')[0]);return false;" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">🔢 Maths Olympiad</a></li>
+    <li><a href="#" onclick="setSubject('science',document.querySelectorAll('.stab')[1]);return false;" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">🔬 Science Olympiad</a></li>
+    <li><a href="#" onclick="setSubject('reasoning',document.querySelectorAll('.stab')[2]);return false;" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">🧩 Logical Reasoning</a></li>
+    <li><a href="#" onclick="setSubject('english',document.querySelectorAll('.stab')[3]);return false;" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">📖 English Olympiad</a></li>
+  </ul>
+</div>
+<div>
+  <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#fff;margin-bottom:.8rem;padding-bottom:.4rem;border-bottom:1px solid rgba(255,255,255,0.06);">More Resources</div>
+  <ul style="list-style:none;display:flex;flex-direction:column;gap:.4rem;">
+    <li><a href="ncert-maths-solutions.html" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">📐 NCERT Maths Solutions</a></li>
+    <li><a href="study-material.html" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">📚 Study Material</a></li>
+    <li><a href="jee-neet-material.html" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">🔬 JEE/NEET Material</a></li>
+    <li><a href="quiz.html" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">🧠 Practice Quiz</a></li>
+  </ul>
+</div>
+<div>
+  <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#fff;margin-bottom:.8rem;padding-bottom:.4rem;border-bottom:1px solid rgba(255,255,255,0.06);">Support</div>
+  <ul style="list-style:none;display:flex;flex-direction:column;gap:.4rem;">
+    <li><a href="book-tutor.html" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">📅 Book a Tutor</a></li>
+    <li><a href="index.html#faq" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">❓ FAQ</a></li>
+    <li><a href="privacy.html" style="color:rgba(138,155,181,0.8);font-size:.76rem;text-decoration:none;">Privacy Policy</a></li>
+    <li><a href="mailto:hello@iqpathshala.com" style="color:#c9a84c;font-size:.76rem;text-decoration:none;">hello@iqpathshala.com</a></li>
+  </ul>
+</div>
+</footer>
+<div style="background:#070f1c;padding:.9rem 5%;border-top:1px solid rgba(255,255,255,0.04);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.72rem;color:#8a9bb5;">
+  <span style="font-family:'Playfair Display',serif;font-weight:700;color:#fff;font-size:.9rem;"><span style="color:#c9a84c;">IQ</span> Education</span>
+  <span>© 2026 IQ Education. All rights reserved.</span>
+</div>
+
+<script>
+// ── DATA: Topics per class per subject (original content) ──────────
+const TOPICS = {
+  maths: {
+    1:[{i:'🔢',n:'Number Names 1–50',d:'Recognise and write numbers in words',q:20},{i:'➕',n:'Addition up to 20',d:'Single-step addition word problems',q:18},{i:'➖',n:'Subtraction up to 20',d:'Simple subtraction with pictures',q:18},{i:'📏',n:'Shapes & Patterns',d:'Identify basic shapes and simple patterns',q:15},{i:'⏰',n:'Time — Hour & Half Hour',d:'Reading clocks to the hour',q:12}],
+    2:[{i:'🔢',n:'Numbers up to 1000',d:'Place value, expanded form',q:20},{i:'➕',n:'Addition & Subtraction',d:'3-digit numbers with carrying/borrowing',q:22},{i:'✖️',n:'Intro to Multiplication',d:'Tables of 2, 3, 4, 5, 10',q:18},{i:'📐',n:'Measurement Basics',d:'Length, weight, comparing quantities',q:15},{i:'🧩',n:'Pattern Recognition',d:'Number and shape patterns',q:14}],
+    3:[{i:'🔢',n:'Numbers up to 10,000',d:'Place value and number sense',q:20},{i:'✖️',n:'Multiplication Tables',d:'Tables up to 12, word problems',q:24},{i:'➗',n:'Intro to Division',d:'Equal sharing and grouping',q:18},{i:'🍕',n:'Fractions Basics',d:'Halves, quarters, simple fractions',q:16},{i:'📊',n:'Data Handling',d:'Pictographs and simple bar graphs',q:14}],
+    4:[{i:'🔢',n:'Large Numbers',d:'Numbers up to 1 lakh, place value',q:22},{i:'✖️',n:'Multiplication & Division',d:'2-digit multiplication, long division',q:24},{i:'🍕',n:'Fractions & Decimals',d:'Equivalent fractions, decimal basics',q:20},{i:'📐',n:'Geometry Basics',d:'Angles, perimeter, area of squares/rectangles',q:18},{i:'🧩',n:'Logical Patterns',d:'Number sequences and series',q:16}],
+    5:[{i:'🔢',n:'Large Numbers & Operations',d:'Numbers up to 10 crore, all 4 operations',q:24},{i:'🍕',n:'Fractions & Decimals',d:'Operations on fractions and decimals',q:22},{i:'📐',n:'Perimeter, Area & Volume',d:'Composite shapes, basic 3D volume',q:20},{i:'📊',n:'Data & Average',d:'Mean, mode, bar graphs',q:16},{i:'🧩',n:'Speed & Logical Math',d:'Pattern completion, magic squares',q:18}],
+    6:[{i:'🔢',n:'Number System & Integers',d:'Integers, factors, multiples, HCF/LCM',q:24},{i:'🍕',n:'Fractions & Decimals',d:'All operations on fractions and decimals',q:22},{i:'📐',n:'Basic Geometry',d:'Angles, lines, basic shapes',q:18},{i:'📊',n:'Ratio & Proportion',d:'Simple ratio problems',q:16},{i:'🧩',n:'Logical Reasoning in Maths',d:'Number puzzles, sequences',q:20}],
+    7:[{i:'🔢',n:'Integers & Rational Numbers',d:'Operations on integers and rationals',q:24},{i:'📐',n:'Lines, Angles & Triangles',d:'Properties of triangles, angle sums',q:20},{i:'📊',n:'Percentage & Ratio',d:'Profit-loss, simple interest basics',q:22},{i:'🔣',n:'Algebraic Expressions',d:'Simple equations and expressions',q:18},{i:'🧩',n:'Pattern & Sequence Puzzles',d:'Advanced numeric reasoning',q:18}],
+    8:[{i:'🔢',n:'Rational Numbers & Exponents',d:'Laws of exponents, rational number ops',q:22},{i:'📐',n:'Quadrilaterals & Mensuration',d:'Area and perimeter of complex shapes',q:22},{i:'🔣',n:'Linear Equations',d:'Solving one-variable equations',q:20},{i:'📊',n:'Data Handling & Probability',d:'Basic probability concepts',q:16},{i:'🧩',n:'Number Theory Puzzles',d:'Divisibility rules, number patterns',q:20}],
+    9:[{i:'🔢',n:'Number Systems',d:'Real numbers, irrational numbers',q:22},{i:'🔣',n:'Polynomials',d:'Factorisation, remainder theorem',q:22},{i:'📐',n:'Coordinate Geometry',d:'Plotting points, distance formula basics',q:18},{i:'📐',n:'Triangles & Circles',d:'Congruence, circle theorems',q:20},{i:'🧩',n:'Mathematical Reasoning',d:'Logical statements and proofs',q:18}],
+    10:[{i:'🔢',n:'Real Numbers & Polynomials',d:'Euclid\'s algorithm, polynomial roots',q:22},{i:'🔣',n:'Quadratic Equations & AP',d:'Solving quadratics, arithmetic progressions',q:24},{i:'📐',n:'Trigonometry',d:'Trig ratios and identities',q:20},{i:'📐',n:'Coordinate Geometry',d:'Distance and section formula',q:18},{i:'🧩',n:'Mensuration & Probability',d:'Surface area, volume, probability',q:18}],
+    11:[{i:'🔢',n:'Sets, Relations & Functions',d:'Set theory and function basics',q:20},{i:'📐',n:'Trigonometric Functions',d:'Identities and equations',q:22},{i:'🔣',n:'Complex Numbers & Quadratics',d:'Complex number operations',q:18},{i:'🧮',n:'Sequences, Series & Limits',d:'AP, GP, intro to calculus',q:20},{i:'🧩',n:'Permutations & Combinations',d:'Counting principles, probability',q:18}],
+    12:[{i:'🔣',n:'Relations, Functions & Matrices',d:'Function types, matrix operations',q:20},{i:'🧮',n:'Calculus — Derivatives & Integrals',d:'Differentiation and integration techniques',q:24},{i:'📐',n:'Vectors & 3D Geometry',d:'Vector algebra, 3D coordinate geometry',q:20},{i:'🧩',n:'Probability & Linear Programming',d:'Conditional probability, LP problems',q:18}],
+  },
+  science: {
+    1:[{i:'🌱',n:'Plants Around Us',d:'Parts of a plant, types of plants',q:14},{i:'🐾',n:'Animals Around Us',d:'Wild and domestic animals',q:14},{i:'👤',n:'My Body',d:'Body parts and senses',q:12},{i:'🌤️',n:'Weather & Seasons',d:'Day, night, seasons basics',q:10}],
+    2:[{i:'🌱',n:'Plants & Their Needs',d:'Plant growth, parts and functions',q:16},{i:'🐾',n:'Animals & Habitats',d:'Where animals live',q:16},{i:'🍎',n:'Food & Health',d:'Healthy eating habits',q:12},{i:'💧',n:'Water Around Us',d:'Sources and uses of water',q:12}],
+    3:[{i:'🌱',n:'Plant Life Cycle',d:'Germination, growth stages',q:16},{i:'🐾',n:'Animal Adaptations',d:'How animals adapt to environments',q:16},{i:'🧪',n:'Materials & Their Properties',d:'Solids, liquids, basic materials',q:14},{i:'🌍',n:'Our Environment',d:'Air, water, land basics',q:14}],
+    4:[{i:'🌱',n:'Plant Reproduction',d:'Seeds, pollination basics',q:16},{i:'🐾',n:'Animal Classification',d:'Vertebrates and invertebrates',q:16},{i:'⚡',n:'Force & Energy Basics',d:'Push, pull, simple machines',q:16},{i:'🌍',n:'Natural Resources',d:'Conservation of resources',q:14}],
+    5:[{i:'🌱',n:'Plant & Animal Systems',d:'Photosynthesis, digestion basics',q:18},{i:'⚡',n:'Light, Sound & Force',d:'Basic physics concepts',q:18},{i:'🧪',n:'States of Matter',d:'Solid, liquid, gas properties',q:16},{i:'🌍',n:'Earth & Solar System',d:'Planets, day-night cycle',q:16}],
+    6:[{i:'🧪',n:'Food & Components',d:'Nutrients, balanced diet',q:18},{i:'🔬',n:'Cell — The Basic Unit',d:'Plant and animal cells',q:16},{i:'⚡',n:'Motion & Measurement',d:'Types of motion, SI units',q:18},{i:'🌍',n:'Air & Water',d:'Composition and pollution',q:16}],
+    7:[{i:'🧪',n:'Nutrition in Plants & Animals',d:'Photosynthesis, modes of nutrition',q:18},{i:'⚡',n:'Heat, Light & Acids-Bases',d:'Basic physics and chemistry',q:20},{i:'🔬',n:'Respiration & Transportation',d:'Human body systems',q:18},{i:'🌍',n:'Weather & Soil',d:'Climate, soil types',q:16}],
+    8:[{i:'🧪',n:'Crop Production & Microorganisms',d:'Agriculture, microbes',q:18},{i:'⚡',n:'Force, Pressure & Friction',d:'Physics fundamentals',q:20},{i:'🔬',n:'Cell Structure & Reproduction',d:'Cell division, reproduction in plants',q:18},{i:'🧪',n:'Metals, Non-metals & Combustion',d:'Chemical reactions basics',q:18}],
+    9:[{i:'🔬',n:'Cell Biology & Tissues',d:'Cell structure, plant and animal tissues',q:20},{i:'⚡',n:'Motion, Force & Gravitation',d:'Laws of motion, gravity',q:22},{i:'🧪',n:'Matter & Atoms',d:'Atomic structure, states of matter',q:20},{i:'🌍',n:'Natural Resources & Health',d:'Ecosystem, disease basics',q:16}],
+    10:[{i:'🔬',n:'Life Processes & Heredity',d:'Nutrition, respiration, genetics basics',q:22},{i:'⚡',n:'Light, Electricity & Magnetism',d:'Reflection, refraction, circuits',q:22},{i:'🧪',n:'Chemical Reactions & Acids',d:'Reaction types, pH, metals',q:20},{i:'🌍',n:'Environment & Resources',d:'Sustainable management',q:16}],
+    11:[{i:'🔬',n:'Cell Biology & Plant Physiology',d:'Cell organelles, plant systems',q:20},{i:'⚡',n:'Mechanics & Thermodynamics',d:'Laws of motion, heat, work-energy',q:22},{i:'🧪',n:'Atomic Structure & Bonding',d:'Periodic table, chemical bonding',q:22},{i:'🧬',n:'Diversity in Living World',d:'Classification, biodiversity',q:16}],
+    12:[{i:'🔬',n:'Genetics & Biotechnology',d:'Molecular biology, genetic engineering',q:20},{i:'⚡',n:'Electrostatics & Magnetism',d:'Electric fields, electromagnetic induction',q:22},{i:'🧪',n:'Organic Chemistry & Electrochemistry',d:'Reaction mechanisms, electrochemical cells',q:22},{i:'🧬',n:'Human Physiology & Ecology',d:'Reproduction, ecosystems',q:18}],
+  },
+  reasoning: {
+    1:[{i:'🧩',n:'Picture Patterns',d:'Identify what comes next',q:14},{i:'🔤',n:'Odd One Out',d:'Find the different object',q:12},{i:'📏',n:'Size & Shape Comparison',d:'Bigger, smaller, same',q:10}],
+    2:[{i:'🧩',n:'Sequence Completion',d:'Number and shape sequences',q:16},{i:'🔤',n:'Classification',d:'Group similar objects',q:14},{i:'🪞',n:'Mirror Images',d:'Basic symmetry recognition',q:12}],
+    3:[{i:'🧩',n:'Series Completion',d:'Number, alphabet series',q:18},{i:'🔢',n:'Coding-Decoding',d:'Simple letter/number codes',q:16},{i:'🪞',n:'Mirror & Water Images',d:'Reflection puzzles',q:14}],
+    4:[{i:'🧩',n:'Analogy & Classification',d:'Find the relationship pattern',q:18},{i:'🔢',n:'Coding-Decoding',d:'Word and number codes',q:16},{i:'📐',n:'Direction Sense',d:'Basic directions and distance',q:14}],
+    5:[{i:'🧩',n:'Analogy & Series',d:'Advanced pattern matching',q:20},{i:'🔢',n:'Coding-Decoding',d:'Complex coding patterns',q:18},{i:'📐',n:'Direction & Ranking Tests',d:'Position and order puzzles',q:16}],
+    6:[{i:'🧩',n:'Verbal & Non-Verbal Analogy',d:'Word and figure relationships',q:20},{i:'🔢',n:'Coding-Decoding',d:'Letter-number coding systems',q:18},{i:'📐',n:'Blood Relations',d:'Family relationship puzzles',q:14}],
+    7:[{i:'🧩',n:'Logical Sequences',d:'Number and letter series',q:20},{i:'🔢',n:'Coding-Decoding',d:'Advanced coding patterns',q:18},{i:'👥',n:'Blood Relations & Direction',d:'Combined logic puzzles',q:16}],
+    8:[{i:'🧩',n:'Statement & Conclusion',d:'Logical deduction problems',q:20},{i:'🔢',n:'Number & Letter Series',d:'Pattern-based series',q:18},{i:'👥',n:'Syllogism Basics',d:'Simple logical syllogisms',q:14}],
+    9:[{i:'🧩',n:'Syllogism & Statements',d:'Logical reasoning and conclusions',q:20},{i:'🔢',n:'Data Sufficiency',d:'Determine sufficient data',q:16},{i:'👥',n:'Puzzle Solving',d:'Seating arrangement basics',q:18}],
+    10:[{i:'🧩',n:'Advanced Syllogism',d:'Complex logical deductions',q:20},{i:'🔢',n:'Data Interpretation',d:'Graphs and table-based questions',q:18},{i:'👥',n:'Seating Arrangements',d:'Linear and circular arrangements',q:18}],
+    11:[{i:'🧩',n:'Critical Reasoning',d:'Argument analysis',q:18},{i:'🔢',n:'Data Sufficiency & Interpretation',d:'Advanced data problems',q:18},{i:'👥',n:'Puzzles & Arrangements',d:'Multi-variable puzzles',q:16}],
+    12:[{i:'🧩',n:'Advanced Critical Reasoning',d:'Complex argument evaluation',q:18},{i:'🔢',n:'Data Interpretation',d:'Advanced graphs and statistics',q:18},{i:'👥',n:'Logical Puzzles',d:'Competition-level puzzle solving',q:16}],
+  },
+  english: {
+    1:[{i:'🔤',n:'Alphabet & Phonics',d:'Letter sounds and recognition',q:16},{i:'📖',n:'Simple Words',d:'3-4 letter word reading',q:14},{i:'🎨',n:'Picture Comprehension',d:'Story understanding through pictures',q:10}],
+    2:[{i:'🔤',n:'Vowels & Consonants',d:'Sound identification',q:16},{i:'📖',n:'Simple Sentences',d:'Basic sentence formation',q:16},{i:'📚',n:'Short Stories',d:'Simple comprehension passages',q:12}],
+    3:[{i:'🔤',n:'Nouns & Pronouns',d:'Parts of speech basics',q:18},{i:'📖',n:'Tenses Basics',d:'Present, past, future tense',q:16},{i:'📚',n:'Comprehension Passages',d:'Short passage based questions',q:14}],
+    4:[{i:'🔤',n:'Adjectives & Adverbs',d:'Descriptive parts of speech',q:18},{i:'📖',n:'Tenses & Sentence Types',d:'Forms of sentences',q:18},{i:'📚',n:'Comprehension & Vocabulary',d:'Reading and word meaning',q:16}],
+    5:[{i:'🔤',n:'Grammar Fundamentals',d:'All parts of speech review',q:20},{i:'📖',n:'Active & Passive Voice',d:'Voice conversion basics',q:16},{i:'📚',n:'Comprehension & Synonyms',d:'Advanced passage questions',q:18}],
+    6:[{i:'🔤',n:'Tenses & Voice',d:'All tense forms, active-passive',q:20},{i:'📖',n:'Direct-Indirect Speech',d:'Speech conversion basics',q:16},{i:'📚',n:'Comprehension & Vocabulary',d:'Synonyms, antonyms, passages',q:18}],
+    7:[{i:'🔤',n:'Clauses & Conjunctions',d:'Sentence structure analysis',q:18},{i:'📖',n:'Speech & Voice',d:'Advanced conversion exercises',q:18},{i:'📚',n:'Comprehension & Idioms',d:'Idiomatic expressions',q:16}],
+    8:[{i:'🔤',n:'Advanced Grammar',d:'Modals, determiners, prepositions',q:20},{i:'📖',n:'Error Spotting',d:'Find grammatical errors',q:18},{i:'📚',n:'Comprehension & Vocabulary',d:'Para-jumbles, vocabulary building',q:18}],
+    9:[{i:'🔤',n:'Advanced Tenses & Clauses',d:'Complex sentence structures',q:20},{i:'📖',n:'Error Detection',d:'Spot and correct errors',q:18},{i:'📚',n:'Reading Comprehension',d:'Long passage analysis',q:18}],
+    10:[{i:'🔤',n:'Grammar Mastery',d:'Comprehensive grammar review',q:20},{i:'📖',n:'Editing & Omission',d:'Error correction exercises',q:18},{i:'📚',n:'Comprehension & Literature',d:'Advanced reading skills',q:20}],
+    11:[{i:'🔤',n:'Advanced Syntax',d:'Sentence transformation',q:18},{i:'📖',n:'Vocabulary & Word Usage',d:'Contextual vocabulary',q:18},{i:'📚',n:'Critical Reading',d:'Analytical comprehension',q:18}],
+    12:[{i:'🔤',n:'Advanced Grammar & Syntax',d:'Competition-level grammar',q:18},{i:'📖',n:'Vocabulary Mastery',d:'Advanced word usage',q:18},{i:'📚',n:'Critical Analysis',d:'Literary and analytical passages',q:18}],
+  }
+};
+
+// ── SAMPLE QUESTIONS (original, by class+subject) ────────────────────
+const SAMPLES = {
+  'maths-1':[{q:'There are 5 apples in a basket. 3 more apples are added. How many apples are there now?',opts:['6','7','8','9'],correct:2,exp:'5 + 3 = 8. Adding the original 5 apples to the 3 new apples gives a total of 8 apples.'}],
+  'maths-3':[{q:'Riya has 24 candies. She wants to share them equally among 4 friends. How many candies does each friend get?',opts:['4','6','8','12'],correct:1,exp:'24 ÷ 4 = 6. Each friend gets 6 candies when 24 candies are divided equally among 4 friends.'}],
+  'maths-5':[{q:'What is the value of (15 × 4) − (20 ÷ 5)?',opts:['56','60','64','52'],correct:0,exp:'15 × 4 = 60, and 20 ÷ 5 = 4. So 60 − 4 = 56.'}],
+  'maths-6':[{q:'Find the HCF of 18 and 24.',opts:['3','6','9','12'],correct:1,exp:'Factors of 18: 1,2,3,6,9,18. Factors of 24: 1,2,3,4,6,8,12,24. The highest common factor is 6.'}],
+  'maths-8':[{q:'If x + 5 = 12, what is the value of 3x?',opts:['15','18','21','24'],correct:2,exp:'x + 5 = 12, so x = 7. Then 3x = 3 × 7 = 21.'}],
+  'maths-10':[{q:'The sum of first 10 terms of an AP with first term 2 and common difference 3 is:',opts:['145','155','165','175'],correct:0,exp:'Sum = n/2 × [2a + (n-1)d] = 10/2 × [4 + 27] = 5 × 31 = 155. Wait — recalculating: 5 × [2(2)+(9)(3)] = 5×[4+27]=5×31=155.'}],
+  'science-1':[{q:'Which of these is NOT a part of a plant?',opts:['Root','Stem','Wing','Leaf'],correct:2,exp:'A wing is an animal body part (used for flying), not a plant part. Plants have roots, stems, leaves and flowers.'}],
+  'science-3':[{q:'Which of these animals lives both on land and in water?',opts:['Fish','Frog','Bird','Lion'],correct:1,exp:'A frog is an amphibian — it can live both on land and in water, unlike fish (water only) or lions (land only).'}],
+  'science-6':[{q:'Which part of the cell controls all its activities?',opts:['Cell wall','Cytoplasm','Nucleus','Mitochondria'],correct:2,exp:'The nucleus is often called the "control center" of the cell because it contains genetic material that directs all cell activities.'}],
+  'science-9':[{q:'What is the SI unit of force?',opts:['Joule','Newton','Watt','Pascal'],correct:1,exp:'The SI unit of force is Newton (N), named after Sir Isaac Newton. Force = mass × acceleration, measured in kg⋅m/s² = Newton.'}],
+  'science-10':[{q:'Which gas is released during photosynthesis?',opts:['Carbon dioxide','Nitrogen','Oxygen','Hydrogen'],correct:2,exp:'During photosynthesis, plants take in carbon dioxide and release oxygen as a by-product, using sunlight to convert CO₂ and water into glucose.'}],
+  'reasoning-3':[{q:'Find the next number in the series: 2, 4, 6, 8, ___',opts:['9','10','11','12'],correct:1,exp:'This is a series of even numbers increasing by 2 each time: 2, 4, 6, 8, 10.'}],
+  'reasoning-6':[{q:'If A is coded as 1, B as 2, C as 3, what does "CAB" represent?',opts:['312','321','123','132'],correct:0,exp:'C=3, A=1, B=2. So "CAB" in code is 3-1-2, giving 312.'}],
+  'reasoning-8':[{q:'All cats are animals. All animals need food. Therefore:',opts:['All cats need food','All animals are cats','Some cats are not animals','No conclusion possible'],correct:0,exp:'This is a valid syllogism: Cats ⊂ Animals, and Animals need food, so Cats need food (all cats need food).'}],
+  'reasoning-10':[{q:'Pointing to a man, Riya said, "He is the son of my grandfather\'s only son." How is the man related to Riya?',opts:['Father','Brother','Uncle','Cousin'],correct:1,exp:'Riya\'s grandfather\'s only son is Riya\'s father. So the man (son of Riya\'s father) is Riya\'s brother.'}],
+  'english-2':[{q:'Choose the correct plural of "child":',opts:['childs','childes','children','childen'],correct:2,exp:'"Child" has an irregular plural form: "children" — it does not follow the regular -s or -es pattern.'}],
+  'english-5':[{q:'Choose the synonym of "Happy":',opts:['Sad','Joyful','Angry','Tired'],correct:1,exp:'"Joyful" means feeling or expressing great happiness, making it a synonym of "Happy".'}],
+  'english-7':[{q:'Identify the correctly punctuated sentence:',opts:['"Where are you going" she asked.','"Where are you going?" she asked.','Where are you going she asked?','"Where are you going," she asked?'],correct:1,exp:'Direct questions inside quotation marks need a question mark before the closing quote: "Where are you going?" she asked.'}],
+  'english-10':[{q:'Choose the word that is OPPOSITE in meaning to "Abundant":',opts:['Plentiful','Scarce','Generous','Excessive'],correct:1,exp:'"Abundant" means existing in large quantities; "Scarce" means insufficient or rare — making it the opposite.'}],
+};
+
+let currentClass = 1;
+let currentSubject = 'maths';
+let currentQIndex = 0;
+
+function setClass(cls, btn) {
+  currentClass = cls;
+  document.querySelectorAll('.ctab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentQIndex = 0;
+  renderAll();
+}
+
+function setSubject(subj, btn) {
+  currentSubject = subj;
+  document.querySelectorAll('.stab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentQIndex = 0;
+  renderAll();
+}
+
+function renderAll() {
+  renderTopics();
+  renderSample();
+}
+
+function renderTopics() {
+  const subjLabels = {maths:'Maths Olympiad', science:'Science Olympiad', reasoning:'Logical Reasoning', english:'English Olympiad'};
+  document.getElementById('topicBadge').textContent = `Class ${currentClass} · ${subjLabels[currentSubject]}`;
+  document.getElementById('topicTitle').textContent = 'Topic-wise Practice';
+
+  const topics = (TOPICS[currentSubject] && TOPICS[currentSubject][currentClass]) || [];
+  const grid = document.getElementById('topicGrid');
+  if (topics.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--muted);">Topics for this combination are being added. Try another class or subject, or <a href="book-tutor.html" style="color:var(--gold);">book a tutor</a> for personalised guidance.</div>`;
+    return;
+  }
+  grid.innerHTML = topics.map(t => `
+    <div class="topic-card">
+      <div class="topic-card-top">
+        <div class="topic-icon" style="background:rgba(255,255,255,0.06);">${t.i}</div>
+        <div class="topic-name">${t.n}</div>
+      </div>
+      <div class="topic-desc">${t.d}</div>
+      <div class="topic-meta">
+        <span class="topic-qcount">${t.q} practice Qs</span>
+        <span class="topic-try">Practice →</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderSample() {
+  const key = `${currentSubject}-${currentClass}`;
+  let samples = SAMPLES[key];
+
+  // Fallback: find nearest available class for this subject
+  if (!samples) {
+    const available = Object.keys(SAMPLES).filter(k => k.startsWith(currentSubject + '-')).map(k => parseInt(k.split('-')[1]));
+    if (available.length) {
+      const nearest = available.reduce((a,b) => Math.abs(b-currentClass) < Math.abs(a-currentClass) ? b : a);
+      samples = SAMPLES[`${currentSubject}-${nearest}`];
+    }
+  }
+  if (!samples) samples = [{q:'Sample question coming soon for this class.', opts:['—','—','—','—'], correct:0, exp:'More questions are being added by our Olympiad team.'}];
+
+  currentQIndex = Math.max(0, Math.min(currentQIndex, samples.length - 1));
+  const s = samples[currentQIndex];
+
+  document.getElementById('qNum').textContent = `Question ${currentQIndex + 1} of ${samples.length}`;
+  document.getElementById('qText').textContent = s.q;
+  document.getElementById('qOptions').innerHTML = s.opts.map((opt, i) =>
+    `<div class="q-option" onclick="checkAnswer(this, ${i}, ${s.correct})">${String.fromCharCode(65+i)}. ${opt}</div>`
+  ).join('');
+  document.getElementById('qExplain').classList.remove('show');
+  document.getElementById('qExplain').innerHTML = `<div class="q-explain-label">✅ Explanation</div>${s.exp}`;
+
+  window._currentSamples = samples;
+}
+
+function checkAnswer(el, idx, correct) {
+  document.querySelectorAll('.q-option').forEach((o, i) => {
+    o.classList.remove('correct', 'wrong');
+    if (i === correct) o.classList.add('correct');
+  });
+  if (idx !== correct) el.classList.add('wrong');
+  document.getElementById('qExplain').classList.add('show');
+}
+
+function nextQ() {
+  const samples = window._currentSamples || [];
+  currentQIndex = (currentQIndex + 1) % Math.max(samples.length, 1);
+  renderSample();
+}
+function prevQ() {
+  const samples = window._currentSamples || [];
+  currentQIndex = (currentQIndex - 1 + samples.length) % Math.max(samples.length, 1);
+  renderSample();
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────
+renderAll();
+
+const obs = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) x.target.classList.add('visible'); }), {threshold:.05});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+<script src="/assets/js/whatsapp.js"></script>
+</body>
+</html>

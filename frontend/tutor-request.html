@@ -392,7 +392,8 @@ fbq('init','FB_PIXEL_ID');fbq('track','PageView');
 <li><a href="login.html" style="color:var(--cream);">Login</a></li>
 <li><a href="dashboard.html" style="color:var(--green);font-weight:600;">My Dashboard</a></li>
 <li><a class="nav-cta" href="book-tutor.html">Get Started</a></li>
-<li><a href="ncert-maths-solutions.html" style="background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.25);color:#a78bfa;font-weight:700;padding:.35rem 1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;">📐 NCERT Maths</a>
+<li><a href="olympiad.html" style="background:rgba(251,146,60,0.1);border:1px solid rgba(251,146,60,0.25);color:#fb923c;font-weight:700;padding:.35rem 1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;">🏆 Olympiad</a>
+<a href="ncert-maths-solutions.html" style="background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.25);color:#a78bfa;font-weight:700;padding:.35rem 1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;">📐 NCERT Maths</a>
 <a href="jee-neet-material.html" style="background:rgba(224,92,92,0.1);border:1px solid rgba(224,92,92,0.25);color:#e05c5c;font-weight:700;padding:.35rem 1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;">🔬 JEE/NEET</a>
 <a href="teach.html" style="background:linear-gradient(135deg,rgba(42,82,152,0.2),rgba(42,82,152,0.08));border:1px solid rgba(91,164,232,0.35);color:#5ba4e8;font-weight:700;padding:.35rem 1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;">🖥️ Classroom</a></li>
 </ul>
@@ -995,8 +996,9 @@ document.querySelectorAll('.faq-aeo-q').forEach(function(q){
 
 <!-- LEAD WIDGET -->
 <div id="ld0">
-  <div id="lp0" style="background:#162038;border:1px solid rgba(201,168,76,.35);border-radius:16px;padding:1.2rem;width:260px;box-shadow:0 20px 60px rgba(0,0,0,.6);">
-    <div style="font-family:'Playfair Display',serif;font-size:.95rem;font-weight:900;color:#fff;margin-bottom:.2rem;">🏠 Find Home Tutor</div>
+  <div id="lp0" style="position:relative;background:#162038;border:1px solid rgba(201,168,76,.35);border-radius:16px;padding:1.2rem;width:260px;box-shadow:0 20px 60px rgba(0,0,0,.6);">
+    <button onclick="cL0()" aria-label="Close" style="position:absolute;top:.5rem;right:.5rem;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#f5f0e8;font-size:.78rem;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;padding:0;">✕</button>
+    <div style="font-family:'Playfair Display',serif;font-size:.95rem;font-weight:900;color:#fff;margin-bottom:.2rem;padding-right:1.5rem;">🏠 Find Home Tutor</div>
     <div style="font-size:.68rem;color:#8a9bb5;margin-bottom:.8rem;">Tutors near you notified instantly</div>
     <input id="ln0" type="text" placeholder="Your Name" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.8rem;padding:.45rem .75rem;margin-bottom:.4rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
     <input id="lph0" type="tel" placeholder="WhatsApp Number" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#f5f0e8;font-size:.8rem;padding:.45rem .75rem;margin-bottom:.8rem;outline:none;box-sizing:border-box;font-family:inherit;"/>
@@ -1359,6 +1361,7 @@ function confetti() {
    LEAD WIDGET
 ═══════════════════════════════════════════════════════ */
 function tL0(){var p=document.getElementById('lp0'),b=document.getElementById('ltb0'),s=p.style.display==='none';p.style.display=s?'block':'none';b.textContent=s?'✕ Close':'🏠 Find Tutor';}
+function cL0(){document.getElementById('lp0').style.display='none';document.getElementById('ltb0').textContent='🏠 Find Tutor';}
 function sL0(){var n=document.getElementById('ln0').value,ph=document.getElementById('lph0').value;if(!n||!ph){(typeof IQP!=='undefined'?IQP.notify.error:console.warn)('Please enter name and number.');return;}document.getElementById('lp0').innerHTML='<div style="text-align:center;padding:.8rem;"><div style="font-size:2rem;margin-bottom:.4rem;">🎉</div><div style="font-family:Playfair Display,serif;font-size:1rem;font-weight:900;color:#fff;">Thanks, '+n+'!</div><div style="font-size:.72rem;color:#8a9bb5;margin-top:.3rem;line-height:1.6;">Notifying tutors near you now!</div></div>';setTimeout(function(){document.getElementById('lp0').style.display='none';},4000);}
 
 /* Analytics */
