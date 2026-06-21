@@ -85,13 +85,13 @@
   .logo-text span { color: var(--gold); }
 
   nav ul {
-    list-style: none; display: flex; gap: 2.5rem;
+    list-style: none; display: flex; gap: 1.4rem; align-items: center;
   }
 
   nav a {
     text-decoration: none; color: var(--muted);
-    font-size: .9rem; font-weight: 500; letter-spacing: .04em;
-    transition: color .3s;
+    font-size: .82rem; font-weight: 500; letter-spacing: .02em;
+    transition: color .3s; white-space: nowrap;
   }
 
   nav a:hover { color: var(--gold); }
@@ -1695,20 +1695,14 @@ document.addEventListener('mouseleave',e=>{
 <span class="logo-text"><span>IQ</span> Pathshala <span style="font-size:.65rem;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:400;letter-spacing:.05em;vertical-align:middle;">GLOBAL</span></span>
 </a>
 <ul>
-<li><a href="learn.html">🎓 Learn by Class</a></li>
-<li><a href="study-material.html">📚 Study Material</a></li>
-<li><a href="lesson.html">▶ Video Lessons</a></li>
-<li><a href="quiz.html">🧠 Practice & Quiz</a></li>
-<li><a href="tutors.html">👨‍🏫 Find Tutors</a></li>
-<li><a href="book-tutor.html" style="color:var(--blue);font-weight:600;">📅 Book Tutor</a></li>
-<li><a href="tutor-request.html" style="color:#fb923c;font-weight:700;">🚕 Find Home Tutor</a></li>
-<li><a href="tutor-apply.html" style="color:var(--gold);font-weight:600;">Teach With Us</a></li>
-<li><a href="teacher-community.html" style="background:linear-gradient(135deg,rgba(201,168,76,0.15),rgba(201,168,76,0.08));border:1px solid rgba(201,168,76,0.35);color:var(--gold);font-weight:700;padding:.35rem 1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;">👨‍🏫 Teacher Hub</a></li>
-<li><a href="teach.html" style="background:linear-gradient(135deg,rgba(42,82,152,0.2),rgba(42,82,152,0.08));border:1px solid rgba(91,164,232,0.35);color:#5ba4e8;font-weight:700;padding:.35rem 1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;">🖥️ Classroom</a></li>
-<li><a href="kids-activities.html" style="color:#4ecb71;font-weight:600;">🎮 Kids Zone</a></li>
-<li>        <a href="/ai-tutor" style="background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#0a1628;font-weight:700;padding:.4rem 1.1rem;border-radius:50px;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;box-shadow:0 4px 10px rgba(201,168,76,.3)">🤖 AI Tutor</a>
-<a href="/login" style="color:var(--cream);">Login</a></li>
-<li><a href="/dashboard" style="color:var(--green);font-weight:600;">My Dashboard</a></li>
+<li><a href="learn.html">🎓 Learn</a></li>
+<li><a href="study-material.html">📚 Study</a></li>
+<li><a href="quiz.html">🧠 Quiz</a></li>
+<li><a href="tutors.html">👨‍🏫 Tutors</a></li>
+<li><a href="book-tutor.html" style="color:#4a9eff;font-weight:700;">📅 Book Tutor</a></li>
+<li><a href="kids-activities.html" style="color:#4ecb71;font-weight:600;">🎮 Kids</a></li>
+<li><a href="teach.html" style="color:#5ba4e8;font-weight:600;">🖥️ Classroom</a></li>
+<li><a href="login.html">Login</a></li>
 <li><a class="nav-cta" href="book-tutor.html">Get Started</a></li>
 </ul>
 </nav>
@@ -1723,16 +1717,10 @@ document.addEventListener('mouseleave',e=>{
 <p class="hero-sub">IQ Pathshala connects students (Class 1–12, JEE, NEET, IB, IGCSE, A-Levels, SAT) with 500+ verified expert tutors for online classes and home tuition across 50+ countries worldwide.</p>
 <div class="hero-mode-buttons">
 
-  <a class="mode-btn tutorial-mode" href="tutor-request.html">
-    <span class="mb-icon">🏠</span>
-    <span class="mb-title">Pathshala Tutorial</span>
-    <span class="mb-sub">Home tuition · Tutor visits you</span>
-  </a>
-
-  <a class="mode-btn online-mode" href="book-tutor.html">
-    <span class="mb-icon">💻</span>
-    <span class="mb-title">Tutorial Services</span>
-    <span class="mb-sub">Live online classes · Book now</span>
+  <a class="mode-btn tutorial-mode" href="book-tutor.html">
+    <span class="mb-icon">🎓</span>
+    <span class="mb-title">Book a Tutor</span>
+    <span class="mb-sub">Online & home tuition · 500+ tutors</span>
   </a>
 
   <a class="mode-btn study-mode" href="study-material.html">
@@ -1741,10 +1729,10 @@ document.addEventListener('mouseleave',e=>{
     <span class="mb-sub">Free NCERT · Class 6–12</span>
   </a>
 
-  <a class="mode-btn global-mode" href="study-material.html?grade=global">
+  <a class="mode-btn global-mode" href="compare-chinese-apps.html">
     <span class="mb-icon">🌍</span>
     <span class="mb-title">Global Study</span>
-    <span class="mb-sub">India vs Japan · China · UK · USA</span>
+    <span class="mb-sub">India · UK · USA · Japan · China</span>
   </a>
 
 </div>
@@ -3548,11 +3536,9 @@ window.submitContact = function(e) {
 };
 </script>
 
-<!-- ⚠️ REPLACE 919569363985 with your WhatsApp number (country code + number, no +) -->
-<a href="https://wa.me/919569363985" style="position:fixed;bottom:20px;right:20px;background:#25D366;color:white;
-padding:12px 16px;border-radius:50px;font-weight:600;text-decoration:none;
-box-shadow:0 4px 15px rgba(0,0,0,0.3);z-index:999;" target="_blank">
-💬 Chat on WhatsApp
+<!-- WhatsApp Float — LEFT side, icon only -->
+<a href="https://wa.me/919569363985?text=Hi%2C%20I%20want%20to%20book%20a%20free%20demo%20class" class="wa-float-btn" target="_blank" rel="noopener" style="position:fixed;bottom:24px;left:24px;z-index:999;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.55rem;box-shadow:0 4px 20px rgba(37,211,102,0.5);text-decoration:none;" title="Chat on WhatsApp">
+  💬
 </a>
 
 <!-- ═══════════════════════════════════════════════════
