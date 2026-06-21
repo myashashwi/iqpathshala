@@ -571,40 +571,56 @@
   footer {
     background: rgba(255,255,255,0.02);
     border-top: 1px solid rgba(255,255,255,0.06);
-    padding: 3rem 5% 2rem;
-    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 3rem;
+    padding: 3.5rem 5% 2rem;
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr 1fr;
+    gap: 2.5rem;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   footer h4 {
     font-family: 'Playfair Display', serif;
-    color: var(--white); font-size: 1rem; margin-bottom: 1.2rem;
+    color: var(--white); font-size: .95rem; margin-bottom: 1rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
   }
 
   footer ul { list-style: none; }
 
-  footer li { margin-bottom: .6rem; }
+  footer li { margin-bottom: .5rem; }
 
   footer a {
     text-decoration: none; color: var(--muted);
-    font-size: .88rem; transition: color .2s;
+    font-size: .83rem; transition: color .2s;
+    display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 
   footer a:hover { color: var(--gold); }
 
   .footer-bottom {
-    padding: 1.5rem 5% 1.5rem;
+    padding: 1.2rem 5%;
     border-top: 1px solid rgba(255,255,255,0.05);
     display: flex; justify-content: space-between; align-items: center;
-    color: var(--muted); font-size: .82rem;
+    color: var(--muted); font-size: .8rem;
+    flex-wrap: wrap; gap: .5rem;
   }
 
   .footer-logo-text {
     font-family: 'Playfair Display', serif; font-weight: 700;
-    font-size: 1.1rem; color: var(--white);
+    font-size: 1.05rem; color: var(--white);
   }
 
   .footer-logo-text span { color: var(--gold); }
+
+  @media (max-width: 1024px) {
+    footer { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  }
+
+  @media (max-width: 560px) {
+    footer { grid-template-columns: 1fr; gap: 1.5rem; padding: 2rem 5%; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
 
   /* ── ANIMATIONS ── */
   @keyframes fadeUp {
@@ -928,8 +944,6 @@
   /* ── RESPONSIVE ── */
   @media (max-width: 768px) {
     nav ul { display: none; }
-    footer { grid-template-columns: 1fr 1fr; }
-    .footer-bottom { flex-direction: column; gap: .5rem; text-align: center; }
     .hero-stats { gap: 2rem; }
     .cta-banner { padding: 2.5rem 1.5rem; }
   }
@@ -3066,10 +3080,10 @@ document.querySelectorAll('.faq-aeo-q').forEach(function(q){
 </script>
 <footer>
 <div>
-<div class="footer-logo-text"><span>IQ</span> Pathshala <span style="font-size:.75rem;color:var(--muted);font-weight:400;">GLOBAL</span></div>
-<p style="color:var(--muted);font-size:.88rem;margin-top:.8rem;line-height:1.7;max-width:260px;">Empowering students worldwide through expert, personalised tutoring across 20+ international curricula in 40+ countries.</p>
-<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;">
-  <span style="font-size:1.1rem;">🇮🇳</span><span style="font-size:1.1rem;">🇬🇧</span><span style="font-size:1.1rem;">🇺🇸</span><span style="font-size:1.1rem;">🇦🇺</span><span style="font-size:1.1rem;">🇦🇪</span><span style="font-size:1.1rem;">🇸🇬</span><span style="font-size:1.1rem;">🇨🇦</span>
+<div class="footer-logo-text"><span>IQ</span> Pathshala <span style="font-size:.72rem;color:var(--muted);font-weight:400;">GLOBAL</span></div>
+<p style="color:var(--muted);font-size:.83rem;margin-top:.8rem;line-height:1.7;max-width:240px;">Empowering students worldwide through expert tutoring across 20+ curricula in 40+ countries.</p>
+<div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem;">
+  <span style="font-size:1rem;">🇮🇳</span><span style="font-size:1rem;">🇬🇧</span><span style="font-size:1rem;">🇺🇸</span><span style="font-size:1rem;">🇦🇺</span><span style="font-size:1rem;">🇦🇪</span><span style="font-size:1rem;">🇸🇬</span><span style="font-size:1rem;">🇨🇦</span>
 </div>
 </div>
 <div>
@@ -3078,8 +3092,7 @@ document.querySelectorAll('.faq-aeo-q').forEach(function(q){
 <li><a href="#international">🌐 IB Diploma</a></li>
 <li><a href="#international">🇬🇧 Cambridge IGCSE</a></li>
 <li><a href="#international">🇬🇧 A-Levels</a></li>
-<li><a href="#international">🇺🇸 AP Courses</a></li>
-<li><a href="#international">🇺🇸 SAT / ACT</a></li>
+<li><a href="#international">🇺🇸 AP / SAT / ACT</a></li>
 <li><a href="#international">🇦🇺 VCE / HSC</a></li>
 <li><a href="#programs">🇮🇳 CBSE / ICSE / JEE</a></li>
 </ul>
@@ -3088,12 +3101,10 @@ document.querySelectorAll('.faq-aeo-q').forEach(function(q){
 <h4>Resources</h4>
 <ul>
 <li><a href="study-material.html">📚 Free Study Material</a></li>
-<li><a href="#global-courses">Course Catalogue</a></li>
-<li><a href="index.html#contact">Blog</a></li>
+<li><a href="teach.html">🖥️ Teacher Classroom</a></li>
 <li><a href="tutor-apply.html">Teach With Us</a></li>
-<li><a href="teacher-community.html" style="color:var(--gold);">👨‍🏫 Teacher Community</a></li>
-<li><a href="institute.html" style="color:var(--gold);">🏫 Run Your Institute</a></li>
-<li><a href="choose.html" style="color:var(--gold);">✨ Choose Your Path</a></li>
+<li><a href="teacher-community.html">👨‍🏫 Teacher Community</a></li>
+<li><a href="kids-activities.html">🎮 Kids Zone</a></li>
 <li><a href="tutor-dashboard.html">Tutor Dashboard</a></li>
 </ul>
 </div>
@@ -3104,7 +3115,8 @@ document.querySelectorAll('.faq-aeo-q').forEach(function(q){
 <li><a href="#faq">FAQ</a></li>
 <li><a href="privacy.html">Privacy Policy</a></li>
 <li><a href="terms.html">Terms of Service</a></li>
-<li><a href="mailto:hello@iqpathshala.com">hello@iqpathshala.com</a></li>
+<li><a href="login.html">Login</a></li>
+<li><a href="mailto:hello@iqpathshala.in">hello@iqpathshala.in</a></li>
 </ul>
 </div>
 </footer>
